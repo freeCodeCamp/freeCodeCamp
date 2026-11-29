@@ -1,4 +1,4 @@
-import { test, expect } from './fixtures/isolated-user';
+import { test, expect } from '../../fixtures/isolated-user';
 
 test.use({ userPreset: 'certified' });
 

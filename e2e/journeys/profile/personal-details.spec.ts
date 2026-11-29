@@ -1,5 +1,5 @@
-import { test, expect } from './fixtures/isolated-user';
-import translations from '../client/i18n/locales/english/translations.json';
+import { test, expect } from '../../fixtures/isolated-user';
+import translations from '../../../client/i18n/locales/english/translations.json';
 
 test.use({
   userPreset: 'certified',
@@ -12,7 +12,7 @@ test.beforeEach(async ({ page, isolatedUser }) => {
   await page.getByRole('button', { name: 'Edit my profile' }).click();
 });
 
-test('Should allow empty string in any field in about settings', async ({
+test('keeps personal details cleared after reloading the profile', async ({
   page
 }) => {
   test.setTimeout(20000);
