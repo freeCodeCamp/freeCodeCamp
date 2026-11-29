@@ -11,12 +11,12 @@ import UsernameSettings from './username';
 
 const username = 'current-camper';
 
-function renderUsername() {
+function renderUsername({ isValidUsername = true } = {}) {
   const store = configureStore({
     reducer: () => ({
       [ns]: {
         usernameValidation: {
-          isValidUsername: true,
+          isValidUsername,
           fetchState: { pending: false }
         }
       }
@@ -80,6 +80,25 @@ describe('<UsernameSettings />', () => {
       expect(dispatch).not.toHaveBeenCalledWith(submitNewUsername(value));
     }
   );
+
+  it('shows an unavailable username message and prevents saving', async () => {
+    const user = userEvent.setup();
+    const { dispatch } = renderUsername({ isValidUsername: false });
+    const unavailableUsername = 'another-camper';
+
+    await user.clear(getUsernameInput());
+    await user.type(getUsernameInput(), unavailableUsername);
+
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'settings.username.unavailable'
+    );
+    expect(getSaveButton()).toHaveAttribute('aria-disabled', 'true');
+
+    await user.click(getSaveButton());
+    expect(dispatch).not.toHaveBeenCalledWith(
+      submitNewUsername(unavailableUsername)
+    );
+  });
 
   it.each(['clicking Save', 'pressing Enter'])(
     'submits the entered username without changing its case when %s',
