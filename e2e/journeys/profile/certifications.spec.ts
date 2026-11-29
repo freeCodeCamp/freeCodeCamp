@@ -5,7 +5,53 @@ import { alertToBeVisible } from '../../utils/alerts';
 
 test.use({ userPreset: 'certified' });
 
+// The certified account has earned these current and legacy certificates.
+const expectedCertificateSlugs = [
+  'a2-english-for-developers',
+  'b1-english-for-developers',
+  'responsive-web-design-v9',
+  'javascript-v9',
+  'front-end-development-libraries-v9',
+  'foundational-c-sharp-with-microsoft',
+  'python-v9',
+  'relational-databases-v9',
+  'back-end-development-and-apis-v9',
+  'responsive-web-design',
+  'javascript-algorithms-and-data-structures-v8',
+  'front-end-development-libraries',
+  'data-visualization',
+  'relational-database-v8',
+  'back-end-development-and-apis',
+  'quality-assurance-v7',
+  'scientific-computing-with-python-v7',
+  'data-analysis-with-python-v7',
+  'information-security-v7',
+  'machine-learning-with-python-v7',
+  'college-algebra-with-python-v8',
+  'legacy-front-end',
+  'javascript-algorithms-and-data-structures',
+  'legacy-back-end',
+  'legacy-data-visualization',
+  'information-security-and-quality-assurance',
+  'full-stack'
+];
+
 async function openCertificateFromProfile(page: Page, username: string) {
+  const certificateLinks = page.getByRole('link', {
+    name: /View.+Certification/
+  });
+  const expectedUrls = expectedCertificateSlugs
+    .map(slug => `/certification/${username}/${slug}`)
+    .sort();
+
+  await expect
+    .poll(() =>
+      certificateLinks.evaluateAll(links =>
+        links.map(link => link.getAttribute('href')).sort()
+      )
+    )
+    .toEqual(expectedUrls);
+
   await page
     .getByRole('link', {
       name: translations.buttons['view-cert-title'].replace(

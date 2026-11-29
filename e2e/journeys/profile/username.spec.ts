@@ -8,19 +8,28 @@ test.beforeEach(async ({ page, isolatedUser }) => {
   await page.getByRole('button', { name: 'Edit my profile' }).click();
 });
 
-test('a user can change their username and keep it after refreshing', async ({
+test('a user can choose an available username and keep it after refreshing', async ({
   page,
-  isolatedUser
+  isolatedUser,
+  createUser
 }) => {
+  const otherUser = await createUser();
   const newUsername = `Camper-${isolatedUser.email.split('@')[0]}`;
   const savedUsername = newUsername.toLowerCase();
+  const usernameInput = page.getByLabel(translations.settings.labels.username);
+  const saveButton = page.getByRole('button', {
+    name: translations.settings.labels.username
+  });
 
-  await page
-    .getByLabel(translations.settings.labels.username)
-    .fill(newUsername);
-  await page
-    .getByRole('button', { name: translations.settings.labels.username })
-    .click();
+  await usernameInput.fill(otherUser.username.toUpperCase());
+  await expect(
+    page.getByText(translations.settings.username.unavailable, { exact: true })
+  ).toBeVisible();
+  await expect(saveButton).toBeDisabled();
+
+  await usernameInput.fill(newUsername);
+  await expect(saveButton).toBeEnabled();
+  await saveButton.click();
 
   await expect(page).toHaveURL(`/${newUsername}`);
   await page.reload();
@@ -29,7 +38,5 @@ test('a user can change their username and keep it after refreshing', async ({
     page.getByRole('heading', { name: `@${savedUsername}`, exact: true })
   ).toBeVisible();
   await page.getByRole('button', { name: 'Edit my profile' }).click();
-  await expect(
-    page.getByLabel(translations.settings.labels.username)
-  ).toHaveValue(savedUsername);
+  await expect(usernameInput).toHaveValue(savedUsername);
 });
