@@ -1,7 +1,7 @@
 export type ProgressTimestamp = number | { timestamp: number } | null;
 export type Calendar = Record<number, 1>;
 /**
- * Converts a ProgressTimestamp array to a object with keys based on the timestamps.
+ * Converts a ProgressTimestamp array to an object with keys based on the timestamps.
  *
  * @param progressTimestamps The ProgressTimestamp array.
  * @returns The object with keys based on the timestamps.
