@@ -5485,6 +5485,12 @@
           "You will build a Library Book Search application and use <code>try...catch...finally</code> blocks, along with the <code>throw</code> statement, to catch and manage custom errors."
         ]
       },
+      "workshop-debugging-registration-form": {
+        "title": "Debugging a Registration Form",
+        "intro": [
+          "In this workshop, you will explore the browser console to debug a user registration form."
+        ]
+      },
       "lab-random-background-color-changer": {
         "title": "Debug a Random Background Color Changer",
         "intro": [
@@ -10522,19 +10528,13 @@
       "review-python-programming-fundamentals": "Python Review"
     },
     "blocks": {
-      "workshop-first-python-program": {
-        "title": "Build Your First Python Program",
+      "workshop-python-photo-gallery": {
+        "title": "Build a Python Photo Gallery",
         "intro": [
-          "For this workshop, you'll build your first program in Python."
+          "In this workshop, you will practice working with strings, variables, and the print function to display a photo gallery in the terminal using Python."
         ]
       },
-      "lecture-introduction-to-python": {
-        "title": "Introduction to Python",
-        "intro": [
-          "In these lessons, you will learn what Python is and common uses in the industry."
-        ]
-      },
-      "lecture-understanding-variables-and-data-types": {
+      "lecture-understanding-variables-and-data-types-v2": {
         "title": "Understanding Variables and Data Types",
         "intro": [
           "In these lessons, you will learn about variables and data types in Python."
@@ -11207,10 +11207,22 @@
           "In this lesson, you will learn about dynamic programming, an algorithmic technique used to solve complex problems efficiently by breaking them down into simpler subproblems."
         ]
       },
+      "workshop-grid-path-counter": {
+        "title": "Build a Grid Path Counter",
+        "intro": [
+          "In this workshop, you'll build a grid path counter using both top-down memoization and bottom-up tabulation."
+        ]
+      },
       "lab-nth-fibonacci-number": {
         "title": "Build an Nth Fibonacci Number Calculator",
         "intro": [
           "In this lab you will implement a Fibonacci sequence calculator using a dynamic programming approach."
+        ]
+      },
+      "lab-shift-scheduler": {
+        "title": "Build a Shift Scheduler",
+        "intro": [
+          "In this lab, you will plan which shifts to work to earn the most pay, using dynamic programming."
         ]
       },
       "review-dynamic-programming": {

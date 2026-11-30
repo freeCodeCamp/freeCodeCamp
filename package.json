@@ -51,7 +51,7 @@
     "lint:css": "stylelint '**/*.css'",
     "clickhouse:migrate": "pnpm --filter=@freecodecamp/api clickhouse:migrate",
     "clickhouse:test-db:cleanup": "pnpm --filter=@freecodecamp/api clickhouse:test-db:cleanup",
-    "preseed": "turbo setup",
+    "preseed": "turbo run setup",
     "playwright:install-build-tools": "npx playwright install --with-deps",
     "rename-challenges": "tsx tools/challenge-helper-scripts/rename-challenge-files.ts",
     "seed": "pnpm seed:surveys && pnpm seed:exams && DEBUG=fcc:* node ./tools/scripts/seed/seed-demo-user",
@@ -64,7 +64,7 @@
     "seed:ms-username": "DEBUG=fcc:* node ./tools/scripts/seed/seed-ms-username",
     "serve:client": "cd ./client && pnpm run serve",
     "serve:client-ci": "cd ./client && pnpm run serve-ci",
-    "start": "turbo setup && npm-run-all -p develop:api serve:client",
+    "start": "turbo run setup && npm-run-all -p develop:api serve:client",
     "test": "turbo test",
     "test-client": "turbo -F=@freecodecamp/client test",
     "test-api": "turbo -F=@freecodecamp/api test",
@@ -92,14 +92,14 @@
     "lint-staged": "^16.4.0",
     "lodash": "4.18.1",
     "npm-run-all2": "5.0.2",
-    "oxlint": "1.93.0",
+    "oxlint": "1.94.0",
     "oxlint-tsgolint": "7.0.2007",
     "prettier": "3.10.1",
     "stylelint": "16.26.1",
     "tsx": "4.23.15",
-    "turbo": "2.11.7",
+    "turbo": "2.11.13",
     "typescript": "7.0.2",
     "yargs": "17.7.2"
   },
-  "packageManager": "pnpm@12.21.0"
+  "packageManager": "pnpm@12.22.0"
 }
