@@ -10,7 +10,7 @@
 
 Our full-stack web development and machine learning curriculum is completely free and self-paced. We have thousands of interactive coding challenges to help you expand your skills.
 
-## Table of Contents
+## Table of Contents Azizbek was there it is uni project 
 
 - [Certifications](#certifications)
 - [The Learning Platform](#the-learning-platform)
