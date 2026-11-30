@@ -42,6 +42,7 @@ import MobileAppModal from '../components/mobile-app-modal';
 import { SceneSubject } from '../components/scene/scene-subject';
 import GenericChallengeButtons from './challenge-buttons';
 import ContentOutline from './content-outline';
+import { getBlockNameTitle } from '../utils';
 
 // Styles
 import './show.css';
@@ -150,9 +151,11 @@ const ShowGeneric = ({
   const { t } = useTranslation();
   const container = useRef<HTMLElement | null>(null);
 
-  const blockNameTitle = `${t(
-    `intro:${superBlock}.blocks.${block}.title`
-  )} - ${title}`;
+  const blockNameTitle = getBlockNameTitle(
+    t(`intro:${superBlock}.blocks.${block}.title`),
+    title,
+    ' - '
+  );
 
   useEffect(() => {
     initTests(tests);
