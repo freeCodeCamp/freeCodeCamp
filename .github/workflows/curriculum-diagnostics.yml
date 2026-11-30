@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   curriculum:
-    name: Curriculum only - workers ${{ matrix.worker-order }}
+    name: Curriculum only - iframe ${{ matrix.variant-order }}
     runs-on: ubuntu-26.04
     timeout-minutes: 40
     strategy:
@@ -26,7 +26,7 @@ jobs:
       matrix:
         # Each job runs the whole suite twice on the same runner. Reverse the
         # order on a second runner to expose warm-cache and run-order effects.
-        worker-order: ['2,3', '3,2']
+        variant-order: ['baseline,candidate', 'candidate,baseline']
 
     steps:
       - name: Checkout
@@ -104,34 +104,102 @@ jobs:
           }
           EOF
 
-      - name: Compare workers with complete curriculum test suites
+      - name: Prepare verified runner variants
+        shell: bash
+        run: |
+          node --input-type=module <<'EOF'
+          import assert from 'node:assert/strict';
+          import { createHash } from 'node:crypto';
+          import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+          import { join } from 'node:path';
+
+          const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+          const packageDir = 'tools/client-plugins/browser-scripts/node_modules/@freecodecamp/curriculum-helpers';
+          const servedPath = 'tools/client-plugins/browser-scripts/dist/js/test-runner/9.0.1/index.js';
+          const packageSha = '556afc1180346cc0eb22686efc1b9ce138a93b097f312f1302a9185ae75238f9';
+          const baselineSha = 'f92e6f0463f7cd4d9cb3784acc98f473b7d605ce43a6d1537c4607d5fb99b375';
+          const candidateSha = 'e7eeb30cdb559e9ab52d24290e23ec587703da4a33af2feec95bca9f06faf46c';
+          const packageBytes = readFileSync(join(packageDir, 'package.json'));
+          const pkg = JSON.parse(packageBytes);
+          assert.equal(pkg.name, '@freecodecamp/curriculum-helpers');
+          assert.equal(pkg.version, '9.0.1');
+          assert.equal(hash(packageBytes), packageSha, 'Unexpected helper package manifest');
+          assert.equal(hash(readFileSync(join(packageDir, 'dist/test-runner/index.js'))), baselineSha,
+            'Unexpected installed helper bundle');
+          const baseline = readFileSync(servedPath, 'utf8');
+          assert.equal(hash(baseline), baselineSha, 'Unexpected served baseline bundle');
+          const needle = 'document.body.appendChild(this.#t)';
+          const replacement = 'this.#t.isConnected||document.body.appendChild(this.#t)';
+          assert.equal(baseline.split(needle).length, 2, 'Expected exactly one append');
+          assert.ok(!baseline.includes(replacement), 'Baseline already contains the guard');
+          const candidate = baseline.replace(needle, replacement);
+          assert.equal(hash(candidate), candidateSha, 'Unexpected candidate bundle');
+          const variantDir = join(process.env.RUNNER_TEMP, 'curriculum-diagnostics', 'variants');
+          mkdirSync(variantDir, { recursive: true });
+          writeFileSync(join(variantDir, 'baseline.js'), baseline);
+          writeFileSync(join(variantDir, 'candidate.js'), candidate);
+          writeFileSync(join(variantDir, 'manifest.json'), JSON.stringify({
+            packageName: pkg.name, packageVersion: pkg.version, packageSha256: packageSha,
+            servedPath, baselineSha256: baselineSha, candidateSha256: candidateSha,
+            needle, replacement
+          }, null, 2));
+          EOF
+
+      - name: Compare iframe attachment with complete curriculum test suites
         shell: bash
         env:
-          WORKER_ORDER: ${{ matrix.worker-order }}
+          VARIANT_ORDER: ${{ matrix.variant-order }}
           FCC_PROFILE_BLOCKS: workshop-build-a-football-player-card-builder,workshop-decimal-to-binary-converter,learn-introductory-javascript-by-building-a-pyramid-generator
         run: |
-          IFS=',' read -r -a worker_counts <<< "$WORKER_ORDER"
+          IFS=',' read -r -a variants <<< "$VARIANT_ORDER"
+          variant_dir="$RUNNER_TEMP/curriculum-diagnostics/variants"
+          served_bundle='tools/client-plugins/browser-scripts/dist/js/test-runner/9.0.1/index.js'
+          stub_bundle='curriculum/src/test/stubs/js/test-runner/9.0.1/index.js'
+          baseline_sha='f92e6f0463f7cd4d9cb3784acc98f473b7d605ce43a6d1537c4607d5fb99b375'
+          candidate_sha='e7eeb30cdb559e9ab52d24290e23ec587703da4a33af2feec95bca9f06faf46c'
+          monitor_pid=''
+          cleanup() {
+            if [[ -n "$monitor_pid" ]]; then
+              kill "$monitor_pid" 2>/dev/null || true
+              wait "$monitor_pid" 2>/dev/null || true
+            fi
+            cp "$variant_dir/baseline.js" "$served_bundle"
+          }
+          trap cleanup EXIT
+          trap 'exit 130' INT
+          trap 'exit 143' TERM
           result=0
           sequence=0
-          for workers in "${worker_counts[@]}"; do
+          for variant in "${variants[@]}"; do
+            case "$variant" in
+              baseline) expected_sha="$baseline_sha" ;;
+              candidate) expected_sha="$candidate_sha" ;;
+              *) exit 1 ;;
+            esac
             sequence=$((sequence + 1))
-            diagnostic_dir="$RUNNER_TEMP/curriculum-diagnostics/run-$sequence-workers-$workers"
+            diagnostic_dir="$RUNNER_TEMP/curriculum-diagnostics/run-$sequence-$variant"
             mkdir -p "$diagnostic_dir"
             export FCC_DIAGNOSTIC_OUTPUT="$diagnostic_dir/modules.json"
-            printf 'workers=%s\nsequence=%s\norder=%s\n' \
-              "$workers" "$sequence" "$WORKER_ORDER" > "$diagnostic_dir/run.txt"
+
+            # Start each attempt from the verified original, even after a failure.
+            cp "$variant_dir/baseline.js" "$served_bundle"
+            printf '%s  %s\n' "$baseline_sha" "$served_bundle" | sha256sum --check --status
+            cp "$variant_dir/$variant.js" "$served_bundle"
+            bundle_sha=$(sha256sum "$served_bundle" | cut -d' ' -f1)
+            test "$bundle_sha" = "$expected_sha"
+            printf 'variant=%s\nworkers=3\nsequence=%s\norder=%s\nbundle_sha256=%s\n' \
+              "$variant" "$sequence" "$VARIANT_ORDER" "$bundle_sha" > "$diagnostic_dir/run.txt"
 
             vmstat -w -t 1 > "$diagnostic_dir/vmstat.log" &
             monitor_pid=$!
-            trap 'kill "$monitor_pid" 2>/dev/null || true' EXIT
 
             # Direct execution prevents Turbo from replaying cached test results.
-            # Keep going after a failure so both worker counts are measured.
+            # Keep going after a failure so both variants are measured.
             # Bound each attempt so a hang still leaves time to upload diagnostics.
             if /usr/bin/time -v -o "$diagnostic_dir/time.txt" \
               timeout --signal=TERM --kill-after=30s 15m \
                 pnpm --filter=@freecodecamp/curriculum test \
-                --maxWorkers="$workers" --no-cache \
+                --maxWorkers=3 --no-cache \
                 --reporter=default \
                 --reporter="$RUNNER_TEMP/curriculum-timing-reporter.mjs" \
               2>&1 | tee "$diagnostic_dir/tests.log"; then
@@ -144,7 +212,29 @@ jobs:
 
             kill "$monitor_pid" 2>/dev/null || true
             wait "$monitor_pid" 2>/dev/null || true
-            trap - EXIT
+            monitor_pid=''
+            # Detect any unexpected rebuilding during the timed test command.
+            after_sha=$(sha256sum "$served_bundle" | cut -d' ' -f1)
+            printf 'bundle_after_sha256=%s\n' "$after_sha" >> "$diagnostic_dir/run.txt"
+            if [[ "$after_sha" != "$expected_sha" ]]; then
+              printf 'Bundle changed during the test run\n' >&2
+              result=1
+            fi
+            # Global setup copies the built bundle into the HTTP server's stubs.
+            if [[ -f "$stub_bundle" ]]; then
+              stub_sha=$(sha256sum "$stub_bundle" | cut -d' ' -f1)
+              printf 'stub_bundle_sha256=%s\n' "$stub_sha" >> "$diagnostic_dir/run.txt"
+              if [[ "$stub_sha" != "$expected_sha" ]]; then
+                printf 'Test server used an unexpected bundle\n' >&2
+                result=1
+              fi
+            else
+              printf 'Test server bundle was not created\n' >&2
+              result=1
+            fi
+            cp "$variant_dir/baseline.js" "$served_bundle"
+            printf '%s  %s\n' "$baseline_sha" "$served_bundle" | sha256sum --check --status
+            printf 'restored_bundle_sha256=%s\n' "$baseline_sha" >> "$diagnostic_dir/run.txt"
           done
           exit "$result"
 
@@ -152,7 +242,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: curriculum-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}-workers-${{ matrix.worker-order }}
+          name: curriculum-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}-iframe-${{ matrix.variant-order }}
           path: ${{ runner.temp }}/curriculum-diagnostics
           if-no-files-found: warn
           retention-days: 7
