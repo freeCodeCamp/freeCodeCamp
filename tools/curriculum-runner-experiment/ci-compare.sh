@@ -59,8 +59,9 @@ for runner in "${runners[@]}"; do
   # Generation, collection, browser startup, all tests and teardown are inside
   # /usr/bin/time for both commands. No Turbo test invocation/result cache.
   if [[ "$runner" == vitest ]]; then
+    # Vitest accepts a snapshot mode here; the string "false" is truthy.
     command=(pnpm --filter=@freecodecamp/curriculum test
-      --maxWorkers=3 --no-cache --update=false --reporter=default
+      --maxWorkers=3 --no-cache --update=none --reporter=default
       --reporter=json "--outputFile=$output/vitest.json")
   else
     command=("$binary" --repo "$repo" --node "$node_binary"
