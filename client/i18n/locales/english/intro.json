@@ -6477,12 +6477,9 @@
     }
   },
   "python-v9": {
-    "title": "Python Certification",
+    "title": "Python V9",
     "intro": [
-      "This course teaches you the fundamentals of Python programming.",
-      "To earn your Python Certification:",
-      "- Complete the five required projects to qualify for the certification exam.",
-      "- Pass the Python Certification exam."
+      "This course teaches you the fundamentals of Python programming."
     ],
     "chapters": {
       "python": "Python",

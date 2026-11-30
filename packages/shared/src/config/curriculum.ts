@@ -185,10 +185,10 @@ export type StageMap = {
 // Groups of superblocks in learn map. This should include all superblocks.
 export const superBlockStages: StageMap = {
   [SuperBlockStage.Core]: [
+    SuperBlocks.PythonProgrammingFundamentals,
     SuperBlocks.RespWebDesignV9,
     SuperBlocks.JsV9,
     SuperBlocks.FrontEndDevLibsV9,
-    SuperBlocks.PythonV9,
     SuperBlocks.RelationalDbV9,
     SuperBlocks.BackEndDevApisV9,
     SuperBlocks.FullStackDeveloperV9
@@ -204,6 +204,7 @@ export const superBlockStages: StageMap = {
     SuperBlocks.RosettaCode
   ],
   [SuperBlockStage.Legacy]: [
+    SuperBlocks.PythonV9,
     SuperBlocks.RespWebDesignNew,
     SuperBlocks.JsAlgoDataStructNew,
     SuperBlocks.FrontEndDevLibs,
@@ -226,7 +227,6 @@ export const superBlockStages: StageMap = {
     SuperBlocks.A2Spanish,
     SuperBlocks.A2Chinese,
     SuperBlocks.DevPlayground,
-    SuperBlocks.PythonProgrammingFundamentals,
     SuperBlocks.AlgorithmsAndDataStructures,
     SuperBlocks.FrontEndDevelopment
   ],
