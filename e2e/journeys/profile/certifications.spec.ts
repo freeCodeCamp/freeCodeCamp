@@ -103,7 +103,8 @@ test.describe('Opening certifications from a profile', () => {
         newUsername
       )
     );
-    await page.goto(`/${newUsername.toLowerCase()}`);
+    await page.goto(`/${newUsername}`);
+    await expect(page).toHaveURL(`/${newUsername}`);
 
     await openCertificateFromProfile(page, newUsername.toLowerCase());
   });
