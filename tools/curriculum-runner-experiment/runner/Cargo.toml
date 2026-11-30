@@ -1,0 +1,12 @@
+[package]
+name = "fcc-rust-curriculum-runner"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+serde_json = "=1.0.151"
+
+[profile.release]
+opt-level = 3
+debug = 1

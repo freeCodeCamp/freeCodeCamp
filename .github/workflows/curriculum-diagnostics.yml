@@ -1,3 +1,4 @@
+# Temporary diagnostic comparisons; every measured run executes the full suite.
 name: CI - Curriculum Diagnostics
 
 on:
@@ -7,7 +8,17 @@ on:
     paths:
       - '.github/workflows/curriculum-diagnostics.yml'
       - 'curriculum/src/test/test-challenges.js'
+      - 'tools/curriculum-runner-experiment/**'
   workflow_dispatch:
+    inputs:
+      experiment:
+        description: Which complete-suite experiment to run
+        required: true
+        type: choice
+        default: rust
+        options:
+          - rust
+          - iframe
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -17,7 +28,8 @@ permissions:
   contents: read
 
 jobs:
-  curriculum:
+  iframe:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.experiment == 'iframe' }}
     name: Curriculum only - iframe ${{ matrix.variant-order }}
     runs-on: ubuntu-26.04
     timeout-minutes: 40
@@ -244,5 +256,106 @@ jobs:
         with:
           name: curriculum-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}-iframe-${{ matrix.variant-order }}
           path: ${{ runner.temp }}/curriculum-diagnostics
+          if-no-files-found: warn
+          retention-days: 7
+
+  rust:
+    if: ${{ github.event_name == 'pull_request' || inputs.experiment == 'rust' }}
+    name: Full curriculum - ${{ matrix.order }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        # Every matrix job runs both complete suites on its own VM.
+        order: ['vitest,rust', 'rust,vitest']
+    env:
+      CI: 'true'
+      NO_COLOR: '1'
+      RUSTUP_TOOLCHAIN: '1.98.0'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Use Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6
+        with:
+          run_install: false
+
+      - name: Set curriculum environment
+        run: |
+          sed '/^[[:space:]]*#/d; /^$/d' sample.env >> "$GITHUB_ENV"
+          echo 'SHOW_UPCOMING_CHANGES=true' >> "$GITHUB_ENV"
+          echo "CARGO_TARGET_DIR=$RUNNER_TEMP/curriculum-rust-target" >> "$GITHUB_ENV"
+          echo "FCC_COMPARISON_OUTPUT=$RUNNER_TEMP/curriculum-runner-comparison" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/curriculum-runner-comparison"
+
+      - name: Install dependencies
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Chrome for Puppeteer
+        run: |
+          pnpm -F=curriculum install-puppeteer
+          # Share Puppeteer's resolved executable with both runners. The local
+          # experiment's sibling browser-cache directory does not exist in CI.
+          pnpm --filter=@freecodecamp/curriculum exec node --input-type=module <<'EOF'
+          import { appendFileSync } from 'node:fs';
+          import puppeteer from 'puppeteer';
+          const executable = await puppeteer.executablePath({ headless: 'shell' });
+          appendFileSync(process.env.GITHUB_ENV, `PUPPETEER_EXECUTABLE_PATH=${executable}\n`);
+          EOF
+
+      - name: Prepare common curriculum dependencies
+        # Includes required browser assets/builders; no API, client tests or Mongo.
+        # Common setup is outside each test-command measurement.
+        run: |
+          /usr/bin/time -v -o "$FCC_COMPARISON_OUTPUT/common-setup.time.txt" \
+            pnpm exec turbo run setup --filter=@freecodecamp/curriculum
+
+      - name: Install pinned Rust toolchain
+        run: |
+          /usr/bin/time -v -o "$FCC_COMPARISON_OUTPUT/rust-toolchain-install.time.txt" \
+            rustup toolchain install 1.98.0 --profile minimal \
+            2>&1 | tee "$FCC_COMPARISON_OUTPUT/rust-toolchain-install.log"
+
+      - name: Fetch locked Rust dependencies
+        run: |
+          /usr/bin/time -v -o "$FCC_COMPARISON_OUTPUT/rust-fetch.time.txt" \
+            cargo fetch --locked \
+            --manifest-path tools/curriculum-runner-experiment/runner/Cargo.toml
+
+      - name: Compile experimental runner separately
+        # No target cache: record clean compilation cost rather than hiding it
+        # inside one of the two test runs or restoring a precompiled executable.
+        run: |
+          test ! -e "$CARGO_TARGET_DIR"
+          /usr/bin/time -v -o "$FCC_COMPARISON_OUTPUT/rust-build.time.txt" \
+            cargo build --release --locked --offline \
+            --manifest-path tools/curriculum-runner-experiment/runner/Cargo.toml \
+            2>&1 | tee "$FCC_COMPARISON_OUTPUT/rust-build.log"
+
+      - name: Compare complete suites on the same VM
+        env:
+          FCC_RUNNER_ORDER: ${{ matrix.order }}
+        run: bash tools/curriculum-runner-experiment/ci-compare.sh
+
+      - name: Upload reports and timings
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: curriculum-runner-comparison-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.order }}
+          path: |
+            ${{ runner.temp }}/curriculum-runner-comparison
+            !${{ runner.temp }}/curriculum-runner-comparison/**/bootstrap-scratch/**
           if-no-files-found: warn
           retention-days: 7
