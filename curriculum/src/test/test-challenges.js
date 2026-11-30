@@ -1,7 +1,8 @@
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { performance } from 'node:perf_hooks';
 
-import { describe, it, beforeAll, expect, vi } from 'vitest';
+import { describe, it, beforeAll, afterAll, expect, vi } from 'vitest';
 
 import jsdom from 'jsdom';
 import lodash from 'lodash';
@@ -27,6 +28,54 @@ import createPseudoWorker from './utils/pseudo-worker.js';
 import { sortChallenges } from './utils/sort-challenges.js';
 
 const { flatten, isEmpty, cloneDeep } = lodash;
+
+// Opt-in diagnostics. Keep every test and report once per selected block.
+const profileBlocks = new Set(
+  (process.env.FCC_PROFILE_BLOCKS ?? '').split(',').filter(Boolean)
+);
+const phaseProfiles = new Map();
+
+function getPhaseProfile(block) {
+  if (!profileBlocks.has(block)) return;
+  if (!phaseProfiles.has(block)) {
+    phaseProfiles.set(block, {
+      block,
+      poolId: process.env.VITEST_POOL_ID,
+      initial: {},
+      solution: {}
+    });
+  }
+  return phaseProfiles.get(block);
+}
+
+function recordPhase(profile, source, phase, elapsed) {
+  if (!profile) return;
+  const stats = (profile[source][phase] ??= { count: 0, ms: 0, maxMs: 0 });
+  stats.count++;
+  stats.ms += elapsed;
+  stats.maxMs = Math.max(stats.maxMs, elapsed);
+}
+
+function profilePhase(profile, source, phase, run) {
+  if (!profile) return run();
+  const start = performance.now();
+  const finish = () => {
+    recordPhase(profile, source, phase, performance.now() - start);
+  };
+  try {
+    return Promise.resolve(run()).finally(finish);
+  } catch (error) {
+    finish();
+    throw error;
+  }
+}
+
+function reportPhaseProfile(block) {
+  const profile = phaseProfiles.get(block);
+  if (!profile) return;
+  console.log(`FCC_PHASE_PROFILE ${JSON.stringify(profile)}`);
+  phaseProfiles.delete(block);
+}
 
 vi.mock(
   '@freecodecamp/challenge-builder/typescript-worker-handler',
@@ -135,6 +184,9 @@ export async function defineTestsForBlock(testFilter) {
   const challengeData = { meta, challenges, lang: CURRICULUM_LOCALE };
 
   describe('Check challenges', async () => {
+    if (profileBlocks.has(testFilter.block)) {
+      afterAll(() => reportPhaseProfile(testFilter.block));
+    }
     beforeAll(async () => {
       page = await newPageContext();
       global.Worker = createPseudoWorker(page);
@@ -268,7 +320,9 @@ async function populateTestsForLang({ lang, challenges, meta }) {
                   testRunner = await createTestRunner(
                     challenge,
                     challenge.challengeFiles,
-                    buildChallenge
+                    buildChallenge,
+                    false,
+                    'initial'
                   );
                 } catch (e) {
                   console.error(
@@ -374,7 +428,8 @@ seed goes here
                     challenge,
                     solution,
                     buildChallenge,
-                    solutionFromNext
+                    solutionFromNext,
+                    'solution'
                   );
                 });
 
@@ -402,8 +457,10 @@ async function createTestRunner(
   challenge,
   solutionFiles,
   buildChallenge,
-  solutionFromNext
+  solutionFromNext,
+  profileSource
 ) {
+  const profile = getPhaseProfile(challenge.block);
   const { runnerTypes } = await import('@freecodecamp/challenge-builder/build');
 
   const challengeFiles = replaceChallengeFilesContentsWithSolutions(
@@ -411,30 +468,46 @@ async function createTestRunner(
     solutionFiles
   );
 
-  const { build, sources, loadEnzyme } = await buildChallenge(
-    {
-      ...challenge,
-      challengeFiles
-    },
-    { usesTestRunner: true }
+  const { build, sources, loadEnzyme } = await profilePhase(
+    profile,
+    profileSource,
+    'build',
+    () =>
+      buildChallenge(
+        {
+          ...challenge,
+          challengeFiles
+        },
+        { usesTestRunner: true }
+      )
   );
 
   if (!page) throw new Error('Browser page is not ready yet');
 
-  const evaluator = await getContextEvaluator({
-    // passing in challengeId so it's easier to debug timeouts
-    challengeId: challenge.id,
-    build,
-    sources,
-    type: runnerTypes[challenge.challengeType],
-    loadEnzyme,
-    hooks: challenge.hooks
-  });
+  // Host elapsed time: includes readiness check, browser IPC and runner init.
+  const evaluator = await profilePhase(profile, profileSource, 'init', () =>
+    getContextEvaluator(
+      {
+        // passing in challengeId so it's easier to debug timeouts
+        challengeId: challenge.id,
+        build,
+        sources,
+        type: runnerTypes[challenge.challengeType],
+        loadEnzyme,
+        hooks: challenge.hooks
+      },
+      profile,
+      profileSource
+    )
+  );
 
   return async tests => {
     const testStrings = tests.map(test => test.testString);
 
-    const results = await evaluator.evaluate(testStrings, 5000);
+    // Includes the whole unchanged hint list and its browser IPC round trip.
+    const results = await profilePhase(profile, profileSource, 'hints', () =>
+      evaluator.evaluate(testStrings, 5000)
+    );
     for (let i = 0; i < results.length; i++) {
       const { err } = results[i];
       let { text } = tests[i];
@@ -472,66 +545,148 @@ function replaceChallengeFilesContentsWithSolutions(
   });
 }
 
-async function getContextEvaluator(config) {
-  await initializeTestRunner(config);
+async function getContextEvaluator(config, profile, profileSource) {
+  await initializeTestRunner(config, profile, profileSource);
 
   return {
-    evaluate: async (testStrings, timeout) =>
-      await page.evaluate(
-        async (type, testStrings, timeout) => {
-          return await window.FCCTestRunner.getRunner(type).runAllTests(
+    evaluate: async (testStrings, timeout) => {
+      const response = await profilePhase(
+        profile,
+        profileSource,
+        'hintsHost',
+        () =>
+          page.evaluate(
+            async (type, testStrings, timeout, profileEnabled) => {
+              const start = profileEnabled
+                ? globalThis.performance.now()
+                : undefined;
+              const results = await window.FCCTestRunner.getRunner(
+                type
+              ).runAllTests(testStrings, timeout);
+              return profileEnabled
+                ? { results, browserMs: globalThis.performance.now() - start }
+                : results;
+            },
+            config.type,
             testStrings,
-            timeout
-          );
-        },
-        config.type,
-        testStrings,
-        timeout
-      )
+            timeout,
+            Boolean(profile)
+          )
+      );
+      if (!profile) return response;
+      recordPhase(profile, profileSource, 'hintsBrowser', response.browserMs);
+      return response.results;
+    }
   };
 }
 
-async function _initializeTestRunner({
-  build,
-  sources,
-  type,
-  hooks,
-  loadEnzyme
-}) {
+async function _initializeTestRunner(
+  { build, sources, type, hooks, loadEnzyme },
+  profile,
+  profileSource
+) {
   const source = type === 'dom' ? prefixDoctype({ build, sources }) : build;
-  await page.evaluate(
-    async (sources, source, type, hooks, loadEnzyme) => {
-      await window.FCCTestRunner.createTestRunner({
+  const browserTiming = await profilePhase(
+    profile,
+    profileSource,
+    'initHost',
+    () =>
+      page.evaluate(
+        async (sources, source, type, hooks, loadEnzyme, profileEnabled) => {
+          const start = profileEnabled
+            ? globalThis.performance.now()
+            : undefined;
+          const observeLoad = profileEnabled && type === 'dom';
+          let iframeLoadMs;
+          let iframeLoadCount = 0;
+          const onFrameLoad = event => {
+            if (
+              event.target instanceof HTMLIFrameElement &&
+              event.target.id === 'test-frame'
+            ) {
+              iframeLoadCount++;
+              iframeLoadMs ??= globalThis.performance.now() - start;
+            }
+          };
+          if (observeLoad) {
+            document.addEventListener('load', onFrameLoad, true);
+          }
+          try {
+            await window.FCCTestRunner.createTestRunner({
+              source,
+              type,
+              code: sources,
+              hooks,
+              loadEnzyme
+            });
+            if (!profileEnabled) return;
+            const browserMs = globalThis.performance.now() - start;
+            return { browserMs, iframeLoadMs, iframeLoadCount };
+          } finally {
+            if (observeLoad) {
+              document.removeEventListener('load', onFrameLoad, true);
+            }
+          }
+        },
+        sources,
         source,
         type,
-        code: sources,
         hooks,
-        loadEnzyme
-      });
-    },
-    sources,
-    source,
-    type,
-    hooks,
-    loadEnzyme
+        loadEnzyme,
+        Boolean(profile)
+      )
   );
+  // Browser timings are available for successful round trips; host timings also
+  // include failed attempts. Compare counts before subtracting their totals.
+  if (!profile) return;
+  recordPhase(profile, profileSource, 'initBrowser', browserTiming.browserMs);
+  if (type === 'dom') {
+    const loadStats = (profile[profileSource].iframeLoadBrowser ??= {
+      count: 0,
+      ms: 0,
+      maxMs: 0,
+      missingCount: 0,
+      multipleCount: 0
+    });
+    if (Number.isFinite(browserTiming.iframeLoadMs)) {
+      recordPhase(
+        profile,
+        profileSource,
+        'iframeLoadBrowser',
+        browserTiming.iframeLoadMs
+      );
+      recordPhase(
+        profile,
+        profileSource,
+        'postLoadInitBrowser',
+        browserTiming.browserMs - browserTiming.iframeLoadMs
+      );
+      if (browserTiming.iframeLoadCount > 1) loadStats.multipleCount++;
+    } else {
+      loadStats.missingCount++;
+    }
+  }
 }
 
-async function initializeTestRunner({
-  build,
-  sources,
-  type,
-  hooks,
-  loadEnzyme
-}) {
+async function initializeTestRunner(
+  { build, sources, type, hooks, loadEnzyme },
+  profile,
+  profileSource
+) {
   // Ensure FCCTestRunner is available before creating it
-  await page.waitForFunction(
-    'window.FCCTestRunner && window.FCCTestRunner.createTestRunner',
-    { timeout: 5000 }
+  await profilePhase(profile, profileSource, 'ready', () =>
+    page.waitForFunction(
+      'window.FCCTestRunner && window.FCCTestRunner.createTestRunner',
+      { timeout: 5000 }
+    )
   );
 
   try {
-    await _initializeTestRunner({ build, sources, type, hooks, loadEnzyme });
+    await _initializeTestRunner(
+      { build, sources, type, hooks, loadEnzyme },
+      profile,
+      profileSource
+    );
   } catch (e) {
     // It's not clear why, but sometimes the iframe load times out. It seems to
     // be an issue with Puppeteer, so we give it one more try to reduce test
@@ -539,7 +694,11 @@ async function initializeTestRunner({
     if (e.message.includes('Timed out waiting for the test frame to load')) {
       console.warn('Test frame load timed out. Retrying...');
       page = await createAndVisitNewPage();
-      await _initializeTestRunner({ build, sources, type, hooks, loadEnzyme });
+      await _initializeTestRunner(
+        { build, sources, type, hooks, loadEnzyme },
+        profile,
+        profileSource
+      );
     } else {
       throw e;
     }

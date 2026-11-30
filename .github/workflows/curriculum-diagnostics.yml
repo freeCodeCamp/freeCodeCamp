@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - '.github/workflows/curriculum-diagnostics.yml'
+      - 'curriculum/src/test/test-challenges.js'
   workflow_dispatch:
 
 concurrency:
@@ -17,9 +18,15 @@ permissions:
 
 jobs:
   curriculum:
-    name: Curriculum only - Upcoming Changes
+    name: Curriculum only - workers ${{ matrix.worker-order }}
     runs-on: ubuntu-26.04
-    timeout-minutes: 30
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        # Each job runs the whole suite twice on the same runner. Reverse the
+        # order on a second runner to expose warm-cache and run-order effects.
+        worker-order: ['2,3', '3,2']
 
     steps:
       - name: Checkout
@@ -59,6 +66,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/curriculum-diagnostics"
           {
+            git rev-parse HEAD
             node --version
             pnpm --version
             node -e 'console.log({ availableParallelism: require("node:os").availableParallelism(), heapLimitMiB: require("node:v8").getHeapStatistics().heap_size_limit / 1024 ** 2 })'
@@ -96,28 +104,55 @@ jobs:
           }
           EOF
 
-      - name: Run complete curriculum test suite
+      - name: Compare workers with complete curriculum test suites
         shell: bash
         env:
-          FCC_DIAGNOSTIC_OUTPUT: ${{ runner.temp }}/curriculum-diagnostics/modules.json
+          WORKER_ORDER: ${{ matrix.worker-order }}
+          FCC_PROFILE_BLOCKS: workshop-build-a-football-player-card-builder,workshop-decimal-to-binary-converter,learn-introductory-javascript-by-building-a-pyramid-generator
         run: |
-          vmstat -w -t 1 > "$RUNNER_TEMP/curriculum-diagnostics/vmstat.log" &
-          monitor_pid=$!
-          trap 'kill "$monitor_pid" 2>/dev/null || true' EXIT
+          IFS=',' read -r -a worker_counts <<< "$WORKER_ORDER"
+          result=0
+          sequence=0
+          for workers in "${worker_counts[@]}"; do
+            sequence=$((sequence + 1))
+            diagnostic_dir="$RUNNER_TEMP/curriculum-diagnostics/run-$sequence-workers-$workers"
+            mkdir -p "$diagnostic_dir"
+            export FCC_DIAGNOSTIC_OUTPUT="$diagnostic_dir/modules.json"
+            printf 'workers=%s\nsequence=%s\norder=%s\n' \
+              "$workers" "$sequence" "$WORKER_ORDER" > "$diagnostic_dir/run.txt"
 
-          # Direct pnpm execution prevents Turbo from replaying cached test results.
-          /usr/bin/time -v -o "$RUNNER_TEMP/curriculum-diagnostics/time.txt" \
-            pnpm --filter=@freecodecamp/curriculum test \
-              --maxWorkers=3 --no-cache \
-              --reporter=default \
-              --reporter="$RUNNER_TEMP/curriculum-timing-reporter.mjs" \
-            2>&1 | tee "$RUNNER_TEMP/curriculum-diagnostics/tests.log"
+            vmstat -w -t 1 > "$diagnostic_dir/vmstat.log" &
+            monitor_pid=$!
+            trap 'kill "$monitor_pid" 2>/dev/null || true' EXIT
+
+            # Direct execution prevents Turbo from replaying cached test results.
+            # Keep going after a failure so both worker counts are measured.
+            # Bound each attempt so a hang still leaves time to upload diagnostics.
+            if /usr/bin/time -v -o "$diagnostic_dir/time.txt" \
+              timeout --signal=TERM --kill-after=30s 15m \
+                pnpm --filter=@freecodecamp/curriculum test \
+                --maxWorkers="$workers" --no-cache \
+                --reporter=default \
+                --reporter="$RUNNER_TEMP/curriculum-timing-reporter.mjs" \
+              2>&1 | tee "$diagnostic_dir/tests.log"; then
+              printf 'exit_status=0\n' >> "$diagnostic_dir/run.txt"
+            else
+              run_status=$?
+              printf 'exit_status=%s\n' "$run_status" >> "$diagnostic_dir/run.txt"
+              result=1
+            fi
+
+            kill "$monitor_pid" 2>/dev/null || true
+            wait "$monitor_pid" 2>/dev/null || true
+            trap - EXIT
+          done
+          exit "$result"
 
       - name: Upload diagnostics
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: curriculum-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          name: curriculum-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}-workers-${{ matrix.worker-order }}
           path: ${{ runner.temp }}/curriculum-diagnostics
           if-no-files-found: warn
           retention-days: 7
