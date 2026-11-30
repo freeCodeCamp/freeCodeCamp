@@ -241,8 +241,7 @@
 /* Set a temporary class to make sure it goes to 100% of its container */
 div[data-testid='project-links'] table {
   display: revert;
-  margin-left: auto;
-  margin-right: auto;
+  margin-inline: auto;
 }
 
 /* OPTIONAL: If table only has 1 column, set max width 500px. */
@@ -255,9 +254,7 @@ div[data-testid='project-links']
   .certification-namespace header {
     height: 100px;
   }
-  div[data-testid='project-links'] table {
-    background: aqua;
-  }
+
   .certification-namespace .logo {
     margin-inline-start: 0;
     padding: 20px;
