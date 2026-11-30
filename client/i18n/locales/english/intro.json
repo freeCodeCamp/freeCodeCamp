@@ -10459,14 +10459,6 @@
       "review-python-programming-fundamentals": "Python Review",
       "python-programming-fundamentals-certification-exam": "Python Programming Fundamentals Certification Exam"
     },
-    "module-intros": {
-      "python-programming-fundamentals-certification-exam": {
-        "note": "Under Development",
-        "intro": [
-          "Pass this exam to earn your Python Programming Fundamentals Certification."
-        ]
-      }
-    },
     "blocks": {
       "workshop-python-photo-gallery": {
         "title": "Build a Python Photo Gallery",
@@ -10893,7 +10885,6 @@
         ]
       },
       "lab-paint-bucket-tool": {
-        "note": "Coming 2026",
         "intro": [
           "In this lab, you will build a paint bucket tool that uses graph traversal to fill connected regions of a grid."
         ]
@@ -10905,7 +10896,6 @@
         ]
       },
       "algorithms-and-data-structures-certification-exam": {
-        "note": "Under Development",
         "intro": [
           "Pass this exam to earn your Data Structures and Algorithms with Python Certification"
         ]

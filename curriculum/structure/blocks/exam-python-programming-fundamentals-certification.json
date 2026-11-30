@@ -1,7 +1,7 @@
 {
   "blockLabel": "exam",
   "blockLayout": "link",
-  "isUpcomingChange": true,
+  "isUpcomingChange": false,
   "dashedName": "exam-python-programming-fundamentals-certification",
   "helpCategory": "Python",
   "challengeOrder": [
