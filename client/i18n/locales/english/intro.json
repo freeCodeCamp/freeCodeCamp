@@ -10510,7 +10510,8 @@
       "Complete the required projects and pass the exam to earn the Python Programming Fundamentals Certification."
     ],
     "chapters": {
-      "python-programming-fundamentals": "Python Programming Fundamentals"
+      "python-programming-fundamentals": "Python Programming Fundamentals",
+      "python-programming-fundamentals-certification-exam": "Python Programming Fundamentals Certification Exam"
     },
     "modules": {
       "python-basics": "Python Basics",
@@ -10525,7 +10526,8 @@
       "lab-budget-app": "Build a Budget App",
       "python-object-oriented-programming": "Object-Oriented Programming (OOP)",
       "lab-polygon-area-calculator": "Build a Polygon Area Calculator",
-      "review-python-programming-fundamentals": "Python Review"
+      "review-python-programming-fundamentals": "Python Review",
+      "python-programming-fundamentals-certification-exam": "Python Programming Fundamentals Certification Exam"
     },
     "blocks": {
       "workshop-python-photo-gallery": {
@@ -10895,6 +10897,12 @@
       "review-python": {
         "title": "Python Programming Fundamentals Review",
         "intro": ["Review Python concepts to prepare for the upcoming exam."]
+      },
+      "exam-python-programming-fundamentals-certification": {
+        "title": "Python Programming Fundamentals Certification Exam",
+        "intro": [
+          "Pass this exam to earn your Python Programming Fundamentals Certification"
+        ]
       }
     }
   },

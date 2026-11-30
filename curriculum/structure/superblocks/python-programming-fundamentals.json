@@ -127,6 +127,16 @@
           "blocks": ["review-python"]
         }
       ]
+    },
+    {
+      "chapterType": "exam",
+      "dashedName": "python-programming-fundamentals-certification-exam",
+      "modules": [
+        {
+          "dashedName": "python-programming-fundamentals-certification-exam",
+          "blocks": ["exam-python-programming-fundamentals-certification"]
+        }
+      ]
     }
   ]
 }
