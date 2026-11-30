@@ -36,6 +36,8 @@ const foundationalCSharpBase =
 const respWebV9Base = '/learn/responsive-web-design-v9';
 const jsV9Base = '/learn/javascript-v9';
 const frontEndDevLibsV9Base = '/learn/front-end-development-libraries-v9';
+const pythonProgrammingFundamentalsBase =
+  '/learn/python-programming-fundamentals';
 const pythonV9Base = '/learn/python-v9';
 const relationalDbV9Base = '/learn/relational-databases-v9';
 const backEndDevApisV9Base = '/learn/back-end-development-and-apis-v9';
@@ -843,6 +845,19 @@ const allStandardCerts = [
         title: 'Front-End Development Libraries Certification Exam',
         link: `${frontEndDevLibsV9Base}/exam-front-end-development-libraries-certification/exam-front-end-development-libraries-certification`,
         certSlug: Certification.FrontEndDevLibsV9
+      }
+    ]
+  },
+  {
+    id: '6b0dad51c000a5bde3a561cb',
+    title: 'Python Programming Fundamentals',
+    certSlug: Certification.PythonProgrammingFundamentals,
+    projects: [
+      {
+        id: '6b0dad0ec000a5bde3a561ca',
+        title: 'Python Programming Fundamentals Certification Exam',
+        link: `${pythonProgrammingFundamentalsBase}/exam-python-programming-fundamentals-certification/exam-python-programming-fundamentals-certification`,
+        certSlug: Certification.PythonProgrammingFundamentals
       }
     ]
   },

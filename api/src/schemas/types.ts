@@ -15,6 +15,7 @@ export const isCertMap = Type.Object({
   is2018DataVisCert: Type.Boolean(),
   isApisMicroservicesCert: Type.Boolean(),
   isInfosecQaCert: Type.Boolean(),
+  isPyFundamentalsCert: Type.Boolean(),
   isPythonCertV9: Type.Boolean(),
   isQaCertV7: Type.Boolean(),
   isInfosecCertV7: Type.Boolean(),

@@ -241,6 +241,7 @@ module.exports.fullyCertifiedUser = {
   isJsAlgoDataStructCertV8: true,
   isApisMicroservicesCert: true,
   isInfosecQaCert: true,
+  isPyFundamentalsCert: true,
   isPythonCertV9: true,
   isQaCertV7: true,
   isInfosecCertV7: true,

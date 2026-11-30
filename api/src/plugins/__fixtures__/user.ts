@@ -48,6 +48,7 @@ export const newUser = (email: string) => ({
   isJsAlgoDataStructCert: false,
   isJsAlgoDataStructCertV8: false,
   isMachineLearningPyCertV7: false,
+  isPyFundamentalsCert: false,
   isPythonCertV9: false,
   isQaCertV7: false,
   isRelationalDatabaseCertV8: false,

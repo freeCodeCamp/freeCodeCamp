@@ -180,6 +180,7 @@ export function ShowSettings(props: ShowSettingsProps): JSX.Element {
     isFullStackCert,
     isRespWebDesignCert,
     isRespWebDesignCertV9,
+    isPyFundamentalsCert,
     isPythonCertV9,
     isRelationalDatabaseCertV9,
     isSciCompPyCertV7,
@@ -305,6 +306,7 @@ export function ShowSettings(props: ShowSettingsProps): JSX.Element {
               isInfosecQaCert={isInfosecQaCert}
               isJsAlgoDataStructCert={isJsAlgoDataStructCert}
               isMachineLearningPyCertV7={isMachineLearningPyCertV7}
+              isPyFundamentalsCert={isPyFundamentalsCert}
               isPythonCertV9={isPythonCertV9}
               isQaCertV7={isQaCertV7}
               isRelationalDatabaseCertV8={isRelationalDatabaseCertV8}

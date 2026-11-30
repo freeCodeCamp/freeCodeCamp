@@ -235,6 +235,11 @@ export function orderedSuperBlockInfo(
   return {
     [SuperBlockStage.Core]: [
       {
+        dashedName: SuperBlocks.PythonProgrammingFundamentals,
+        public: true,
+        title: intros[SuperBlocks.PythonProgrammingFundamentals].title
+      },
+      {
         dashedName: SuperBlocks.RespWebDesignV9,
         public: true,
         title: intros[SuperBlocks.RespWebDesignV9].title
@@ -243,11 +248,6 @@ export function orderedSuperBlockInfo(
         dashedName: SuperBlocks.JsV9,
         public: true,
         title: intros[SuperBlocks.JsV9].title
-      },
-      {
-        dashedName: SuperBlocks.PythonV9,
-        public: true,
-        title: intros[SuperBlocks.PythonV9].title
       },
       {
         dashedName: SuperBlocks.FrontEndDevLibsV9,
@@ -324,6 +324,11 @@ export function orderedSuperBlockInfo(
     ],
 
     [SuperBlockStage.Legacy]: [
+      {
+        dashedName: SuperBlocks.PythonV9,
+        public: true,
+        title: intros[SuperBlocks.PythonV9].title
+      },
       {
         dashedName: SuperBlocks.RespWebDesignNew,
         public: true,

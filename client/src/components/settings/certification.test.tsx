@@ -271,6 +271,7 @@ const defaultTestProps = {
   isFullStackCert: false,
   isHonest: false,
   isInfosecQaCert: false,
+  isPyFundamentalsCert: false,
   isPythonCertV9: false,
   isQaCertV7: false,
   isInfosecCertV7: false,

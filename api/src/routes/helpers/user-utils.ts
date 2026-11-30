@@ -27,6 +27,7 @@ const nullableFlags = [
   'isJsAlgoDataStructCert',
   'isJsAlgoDataStructCertV8',
   'isMachineLearningPyCertV7',
+  'isPyFundamentalsCert',
   'isPythonCertV9',
   'isQaCertV7',
   'isRelationalDatabaseCertV8',
