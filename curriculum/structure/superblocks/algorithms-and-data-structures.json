@@ -95,11 +95,9 @@
     {
       "chapterType": "exam",
       "dashedName": "algorithms-and-data-structures-certification-exam",
-      "comingSoon": true,
       "modules": [
         {
           "dashedName": "algorithms-and-data-structures-certification-exam",
-          "comingSoon": true,
           "blocks": ["exam-algorithms-and-data-structures-certification"]
         }
       ]

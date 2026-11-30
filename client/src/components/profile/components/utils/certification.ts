@@ -15,6 +15,9 @@ export const getCertifications = (user: User) => {
     isJsAlgoDataStructCert,
     isApisMicroservicesCert,
     isInfosecQaCert,
+    isPyFundamentalsCert,
+    isAlgoDataStructPyCert,
+    isHtmlCssJsCert,
     isPythonCertV9,
     isQaCertV7,
     isInfosecCertV7,
@@ -36,11 +39,11 @@ export const getCertifications = (user: User) => {
     hasModernCert:
       isA2EnglishCert ||
       isB1EnglishCert ||
-      isRespWebDesignCertV9 ||
-      isJavascriptCertV9 ||
+      isPyFundamentalsCert ||
+      isAlgoDataStructPyCert ||
+      isHtmlCssJsCert ||
       isFrontEndLibsCertV9 ||
       isFoundationalCSharpCertV8 ||
-      isPythonCertV9 ||
       isRelationalDatabaseCertV9 ||
       isBackEndDevApisCertV9,
     hasLegacyCert:
@@ -53,6 +56,9 @@ export const getCertifications = (user: User) => {
       is2018DataVisCert ||
       isFrontEndLibsCert ||
       isApisMicroservicesCert ||
+      isRespWebDesignCertV9 ||
+      isJavascriptCertV9 ||
+      isPythonCertV9 ||
       isQaCertV7 ||
       isInfosecCertV7 ||
       isFullStackCert ||
@@ -75,16 +81,6 @@ export const getCertifications = (user: User) => {
         certSlug: Certification.B1English
       },
       {
-        show: isRespWebDesignCertV9,
-        title: 'Responsive Web Design Certification',
-        certSlug: Certification.RespWebDesignV9
-      },
-      {
-        show: isJavascriptCertV9,
-        title: 'JavaScript Certification',
-        certSlug: Certification.JsV9
-      },
-      {
         show: isFrontEndLibsCertV9,
         title: 'Front End Developer Libraries Certification',
         certSlug: Certification.FrontEndDevLibsV9
@@ -95,9 +91,19 @@ export const getCertifications = (user: User) => {
         certSlug: Certification.FoundationalCSharp
       },
       {
-        show: isPythonCertV9,
-        title: 'Python Certification',
-        certSlug: Certification.PythonV9
+        show: isPyFundamentalsCert,
+        title: 'Python Programming Fundamentals Certification',
+        certSlug: Certification.PythonProgrammingFundamentals
+      },
+      {
+        show: isAlgoDataStructPyCert,
+        title: 'Algorithms and Data Structures Certification',
+        certSlug: Certification.AlgorithmsAndDataStructures
+      },
+      {
+        show: isHtmlCssJsCert,
+        title: 'Web Design with HTML, CSS, and JavaScript Certification',
+        certSlug: Certification.HtmlCssJavascript
       },
       {
         show: isRelationalDatabaseCertV9,
@@ -111,6 +117,21 @@ export const getCertifications = (user: User) => {
       }
     ],
     legacyCerts: [
+      {
+        show: isRespWebDesignCertV9,
+        title: 'Responsive Web Design Certification',
+        certSlug: Certification.RespWebDesignV9
+      },
+      {
+        show: isJavascriptCertV9,
+        title: 'JavaScript Certification',
+        certSlug: Certification.JsV9
+      },
+      {
+        show: isPythonCertV9,
+        title: 'Python Certification',
+        certSlug: Certification.PythonV9
+      },
       {
         show: isRespWebDesignCert,
         title: 'Legacy Responsive Web Design V8 Certification',

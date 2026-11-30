@@ -512,8 +512,8 @@ describe('orderedSuperBlockInfo', () => {
     const info = orderedSuperBlockInfo(dummyIntro);
 
     expect(info.core[0]).toMatchObject({
-      dashedName: SuperBlocks.RespWebDesignV9,
-      title: dummyIntro[SuperBlocks.RespWebDesignV9].title
+      dashedName: SuperBlocks.PythonProgrammingFundamentals,
+      title: dummyIntro[SuperBlocks.PythonProgrammingFundamentals].title
     });
   });
 });

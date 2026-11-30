@@ -36,6 +36,10 @@ const foundationalCSharpBase =
 const respWebV9Base = '/learn/responsive-web-design-v9';
 const jsV9Base = '/learn/javascript-v9';
 const frontEndDevLibsV9Base = '/learn/front-end-development-libraries-v9';
+const pythonProgrammingFundamentalsBase =
+  '/learn/python-programming-fundamentals';
+const algorithmsAndDataStructuresBase = '/learn/algorithms-and-data-structures';
+const htmlCssJavascriptBase = '/learn/html-css-javascript';
 const pythonV9Base = '/learn/python-v9';
 const relationalDbV9Base = '/learn/relational-databases-v9';
 const backEndDevApisV9Base = '/learn/back-end-development-and-apis-v9';
@@ -843,6 +847,45 @@ const allStandardCerts = [
         title: 'Front-End Development Libraries Certification Exam',
         link: `${frontEndDevLibsV9Base}/exam-front-end-development-libraries-certification/exam-front-end-development-libraries-certification`,
         certSlug: Certification.FrontEndDevLibsV9
+      }
+    ]
+  },
+  {
+    id: '6b0dad51c000a5bde3a561cb',
+    title: 'Python Programming Fundamentals',
+    certSlug: Certification.PythonProgrammingFundamentals,
+    projects: [
+      {
+        id: '6b0dad0ec000a5bde3a561ca',
+        title: 'Python Programming Fundamentals Certification Exam',
+        link: `${pythonProgrammingFundamentalsBase}/exam-python-programming-fundamentals-certification/exam-python-programming-fundamentals-certification`,
+        certSlug: Certification.PythonProgrammingFundamentals
+      }
+    ]
+  },
+  {
+    id: '6b216e1dc000a5bde3a561ce',
+    title: 'Algorithms and Data Structures',
+    certSlug: Certification.AlgorithmsAndDataStructures,
+    projects: [
+      {
+        id: '6b132f4bc000a5bde3a561cc',
+        title: 'Algorithms and Data Structures Certification Exam',
+        link: `${algorithmsAndDataStructuresBase}/exam-algorithms-and-data-structures-certification/exam-algorithms-and-data-structures-certification`,
+        certSlug: Certification.AlgorithmsAndDataStructures
+      }
+    ]
+  },
+  {
+    id: '6b221a91c000a5bde3a561cf',
+    title: 'Web Design with HTML, CSS, and JavaScript',
+    certSlug: Certification.HtmlCssJavascript,
+    projects: [
+      {
+        id: '6b20ca20c000a5bde3a561cd',
+        title: 'Web Design with HTML, CSS, and JavaScript Certification Exam',
+        link: `${htmlCssJavascriptBase}/exam-html-css-javascript-certification/exam-html-css-javascript-certification`,
+        certSlug: Certification.HtmlCssJavascript
       }
     ]
   },
