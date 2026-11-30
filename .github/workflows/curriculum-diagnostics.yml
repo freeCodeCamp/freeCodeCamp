@@ -1,0 +1,123 @@
+name: CI - Curriculum Diagnostics
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/curriculum-diagnostics.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  curriculum:
+    name: Curriculum only - Upcoming Changes
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Use Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6
+        with:
+          run_install: false
+
+      - name: Set environment variables
+        run: |
+          sed '/^[[:space:]]*#/d; /^$/d' sample.env >> "$GITHUB_ENV"
+          echo 'SHOW_UPCOMING_CHANGES=true' >> "$GITHUB_ENV"
+
+      - name: Install dependencies
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Chrome for Puppeteer
+        run: pnpm -F=curriculum install-puppeteer
+
+      - name: Prepare curriculum dependencies
+        # Finish all builds before measuring the isolated test suite.
+        run: pnpm exec turbo run setup --filter=@freecodecamp/curriculum
+
+      - name: Prepare diagnostics
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/curriculum-diagnostics"
+          {
+            node --version
+            pnpm --version
+            node -e 'console.log({ availableParallelism: require("node:os").availableParallelism(), heapLimitMiB: require("node:v8").getHeapStatistics().heap_size_limit / 1024 ** 2 })'
+            lscpu
+            free -h
+            pnpm --filter=@freecodecamp/curriculum exec node --input-type=module -e 'import puppeteer from "puppeteer"; import { execFileSync } from "node:child_process"; const executable = await puppeteer.executablePath({ headless: "shell" }); console.log(execFileSync(executable, ["--version"], { encoding: "utf8" }))'
+          } | tee "$RUNNER_TEMP/curriculum-diagnostics/environment.txt"
+
+          cat > "$RUNNER_TEMP/curriculum-timing-reporter.mjs" <<'EOF'
+          import { writeFileSync } from 'node:fs';
+
+          export default class TimingReporter {
+            modules = [];
+            started = new Map();
+
+            onTestModuleStart(module) {
+              this.started.set(module.moduleId, Date.now());
+            }
+
+            onTestModuleEnd(module) {
+              this.modules.push({
+                file: module.relativeModuleId,
+                state: module.state(),
+                // Vitest emits the start event after module collection.
+                testStartedAt: this.started.get(module.moduleId),
+                endedAt: Date.now(),
+                ...module.diagnostic()
+              });
+            }
+
+            onTestRunEnd() {
+              writeFileSync(process.env.FCC_DIAGNOSTIC_OUTPUT,
+                JSON.stringify(this.modules, null, 2));
+            }
+          }
+          EOF
+
+      - name: Run complete curriculum test suite
+        shell: bash
+        env:
+          FCC_DIAGNOSTIC_OUTPUT: ${{ runner.temp }}/curriculum-diagnostics/modules.json
+        run: |
+          vmstat -w -t 1 > "$RUNNER_TEMP/curriculum-diagnostics/vmstat.log" &
+          monitor_pid=$!
+          trap 'kill "$monitor_pid" 2>/dev/null || true' EXIT
+
+          # Direct pnpm execution prevents Turbo from replaying cached test results.
+          /usr/bin/time -v -o "$RUNNER_TEMP/curriculum-diagnostics/time.txt" \
+            pnpm --filter=@freecodecamp/curriculum test \
+              --maxWorkers=3 --no-cache \
+              --reporter=default \
+              --reporter="$RUNNER_TEMP/curriculum-timing-reporter.mjs" \
+            2>&1 | tee "$RUNNER_TEMP/curriculum-diagnostics/tests.log"
+
+      - name: Upload diagnostics
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: curriculum-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/curriculum-diagnostics
+          if-no-files-found: warn
+          retention-days: 7
