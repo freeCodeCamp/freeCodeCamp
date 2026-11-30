@@ -60,7 +60,6 @@ export const currentCertifications = [
   Certification.RespWebDesignV9,
   Certification.JsV9,
   Certification.FrontEndDevLibsV9,
-  Certification.PythonV9,
   Certification.RelationalDbV9,
   Certification.BackEndDevApisV9
 ] as const;
@@ -68,6 +67,7 @@ export const currentCertifications = [
 // "Legacy" certifications are another class of standard certifications. They're
 // still live and claimable, but some parts of the UI handle them differently.
 export const legacyCertifications = [
+  Certification.PythonV9,
   Certification.RespWebDesign,
   Certification.JsAlgoDataStruct,
   Certification.FrontEndDevLibs,
@@ -292,7 +292,7 @@ export const certToTitleMap: Record<Certification, string> = {
   [Certification.RespWebDesignV9]: 'Responsive Web Design',
   [Certification.JsV9]: 'JavaScript',
   [Certification.FrontEndDevLibsV9]: 'Frontend Development Libraries',
-  [Certification.PythonV9]: 'Python',
+  [Certification.PythonV9]: 'Python V9',
   [Certification.RelationalDbV9]: 'Relational Database',
   [Certification.BackEndDevApisV9]: 'Backend Development and APIs',
   [Certification.FullStackDeveloperV9]: 'Full-Stack Developer',
@@ -412,10 +412,10 @@ export const certificationRequirements: Partial<
   Record<Certification, SuperBlocks[]>
 > = {
   [Certification.FullStackDeveloperV9]: [
+    SuperBlocks.PythonProgrammingFundamentals,
     SuperBlocks.RespWebDesignV9,
     SuperBlocks.JsV9,
     SuperBlocks.FrontEndDevLibsV9,
-    SuperBlocks.PythonV9,
     SuperBlocks.RelationalDbV9,
     SuperBlocks.BackEndDevApisV9
   ]
