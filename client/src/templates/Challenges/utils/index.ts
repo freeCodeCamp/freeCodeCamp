@@ -31,6 +31,19 @@ export function getGuideUrl({
   )}%20in%3Atitle%20order%3Aviews`;
 }
 
+/**
+ * Builds the "block title + challenge title" part of a challenge page title.
+ * When both titles are the same (e.g. a quiz whose name matches its block),
+ * the title is shown only once instead of being repeated.
+ */
+export function getBlockNameTitle(
+  blockTitle: string,
+  title: string,
+  separator: ': ' | ' - '
+): string {
+  return blockTitle === title ? title : `${blockTitle}${separator}${title}`;
+}
+
 export function isGoodXHRStatus(status?: string): boolean {
   if (!status) return false;
   const statusInt = parseInt(status, 10);

@@ -50,6 +50,7 @@ import RdbStep2Instructions from '../codeally/rdb-step-2-instructions';
 import { isCodeAllyProjectCompleted } from '../codeally/project-submit';
 import { LocalInstructions } from './local-instructions';
 import { CodespacesInstructions } from './codespaces-instructions';
+import { getBlockNameTitle } from '../utils';
 
 import '../codeally/codeally.css';
 
@@ -146,9 +147,11 @@ function ShowFreeCodeCampOs({
       }
     }
   } = data;
-  const blockNameTitle = `${t(
-    `intro:${superBlock}.blocks.${block}.title`
-  )}: ${title}`;
+  const blockNameTitle = getBlockNameTitle(
+    t(`intro:${superBlock}.blocks.${block}.title`),
+    title,
+    ': '
+  );
   const windowTitle = `${blockNameTitle} | freeCodeCamp.org`;
 
   const isPartiallyCompleted = partiallyCompletedChallenges.some(

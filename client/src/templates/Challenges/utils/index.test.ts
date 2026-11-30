@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import i18n from '../../../../i18n/config-for-tests';
 import envData from '../../../../config/env.json';
-import { getGuideUrl } from './index';
+import { getBlockNameTitle, getGuideUrl } from './index';
 
 vi.unmock('react-i18next');
 
@@ -36,6 +36,23 @@ describe('index', () => {
       expect(value).toEqual(
         `${forumLocation}/search?q=javascript-algorithms-and-data-structures-v8.blocks.learn-basic-javascript-by-building-a-role-playing-game.title%20-%20Step%2019%20in%3Atitle%20order%3Aviews`
       );
+    });
+  });
+
+  describe('getBlockNameTitle', () => {
+    it('should join the block and challenge titles with the separator', () => {
+      expect(getBlockNameTitle('Basic CSS', 'Step 1', ': ')).toBe(
+        'Basic CSS: Step 1'
+      );
+      expect(getBlockNameTitle('Basic CSS', 'Step 1', ' - ')).toBe(
+        'Basic CSS - Step 1'
+      );
+    });
+
+    it('should show the title only once when block and challenge titles are the same', () => {
+      const title = 'Tech Updates and Trends Quiz';
+      expect(getBlockNameTitle(title, title, ' - ')).toBe(title);
+      expect(getBlockNameTitle(title, title, ': ')).toBe(title);
     });
   });
 });
