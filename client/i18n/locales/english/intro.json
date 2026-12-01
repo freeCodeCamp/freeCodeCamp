@@ -7646,7 +7646,7 @@
     },
     "module-intros": {
       "certified-full-stack-developer-exam": {
-        "note": "Coming Late 2026",
+        "note": "Under Development",
         "intro": [
           "This exam will test what you have learned throughout the previous six certifications."
         ]
@@ -10704,6 +10704,12 @@
         "title": "Working with Dictionaries",
         "intro": ["Learn about working with dictionaries in these lessons."]
       },
+      "workshop-contact-book": {
+        "title": "Build a Contact Book",
+        "intro": [
+          "In this workshop, you'll practice working with dictionaries by building a contact book that can save, display, rename, search, and count contacts."
+        ]
+      },
       "lecture-working-with-sets": {
         "title": "Working with Sets",
         "intro": ["Learn about working with sets in this lesson."]
@@ -11092,6 +11098,12 @@
           "In this lab you will implement the quicksort algorithm to sort a list of integers."
         ]
       },
+      "lecture-understanding-backtracking": {
+        "title": "Understanding Backtracking",
+        "intro": [
+          "In this lesson, you will learn about the backtracking algorithm and how it differs from the brute force approach."
+        ]
+      },
       "workshop-sudoku-solver": {
         "title": "Build a Sudoku Solver",
         "intro": [
@@ -11259,11 +11271,7 @@
     "chapters": {
       "front-end-development": "Front-End Web Development with HTML, CSS, and JavaScript"
     },
-    "modules": {
-      "html": "HTML",
-      "css": "CSS",
-      "javascript": "JavaScript"
-    },
+    "modules": { "html": "HTML", "css": "CSS", "javascript": "JavaScript" },
     "blocks": {
       "workshop-curriculum-outline": {
         "title": "Build a Curriculum Outline",
