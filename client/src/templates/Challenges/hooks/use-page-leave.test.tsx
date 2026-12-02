@@ -35,6 +35,7 @@ describe('usePageLeave', () => {
 
   beforeEach(() => {
     onHistoryChange.mockClear();
+    onHistoryChange.mockReturnValue(true);
     pushStateSpy = vi.spyOn(window.history, 'pushState');
   });
 
@@ -98,7 +99,7 @@ describe('usePageLeave', () => {
     rerender({ enabled: true });
     expect(pushStateSpy).toHaveBeenCalledTimes(1);
 
-    // Disarm and re-arm, as happens on every save-then-edit cycle.
+    // Disarm and re-arm without a back navigation. That must not stack entries.
     rerender({ enabled: false });
     rerender({ enabled: true });
     rerender({ enabled: false });
@@ -119,5 +120,48 @@ describe('usePageLeave', () => {
 
     expect(onHistoryChange).not.toHaveBeenCalled();
     expect(event.defaultPrevented).toBe(false);
+  });
+
+  it('should re-arm the guard after each blocked back navigation', () => {
+    const { rerender } = renderHook(
+      ({ enabled }: { enabled: boolean }) =>
+        usePageLeave({ onWindowClose, onHistoryChange, enabled }),
+      { initialProps: { enabled: true } }
+    );
+
+    expect(pushStateSpy).toHaveBeenCalledTimes(1);
+
+    // Back -> Stay, three times. Returning true is the Stay path: the caller
+    // keeps the page mounted and the next Back must be confirmed again.
+    for (let cycle = 1; cycle <= 3; cycle++) {
+      window.dispatchEvent(new PopStateEvent('popstate'));
+      expect(onHistoryChange).toHaveBeenCalledTimes(cycle);
+      expect(onHistoryChange).toHaveBeenLastCalledWith('');
+      expect(pushStateSpy).toHaveBeenCalledTimes(cycle + 1);
+
+      // Closing the confirmation rerenders the page and may toggle `enabled`.
+      // That must not stack another entry on top of the one just restored.
+      rerender({ enabled: false });
+      rerender({ enabled: true });
+      expect(pushStateSpy).toHaveBeenCalledTimes(cycle + 1);
+    }
+  });
+
+  it('should not restore the guard when the caller allows back navigation', () => {
+    // The quiz page returns false once the quiz is submitted or the camper
+    // confirms leaving. That must consume the dummy entry instead of re-arming,
+    // and a later rerender must not push a new one.
+    onHistoryChange.mockReturnValue(false);
+    const { rerender } = renderHook(() =>
+      usePageLeave({ onWindowClose, onHistoryChange })
+    );
+
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    rerender();
+
+    expect(onHistoryChange).toHaveBeenCalledTimes(2);
+    expect(onHistoryChange).toHaveBeenCalledWith('');
+    expect(pushStateSpy).toHaveBeenCalledTimes(1);
   });
 });

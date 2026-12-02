@@ -13,9 +13,10 @@ export const usePageLeave = ({
   enabled = true
 }: Props) => {
   const curLocation = useLocation();
-  // The dummy history entry must be pushed at most once per mount, or every
-  // re-arming of the hook would add another entry and the back button would
-  // need one dead press per entry to leave the page.
+  // True once this mount has pushed its protective history entry. The effect
+  // must not push again on rerender: that stacks entries and makes Back a
+  // no-op once per entry. Back consumes the entry, so handlePopState pushes a
+  // replacement only when the caller blocks navigation.
   const hasPushedState = useRef(false);
 
   useEffect(() => {
@@ -31,8 +32,16 @@ export const usePageLeave = ({
 
     const handlePopState = () => {
       // The argument should be an empty string, so that onHistoryChange knows
-      // to use the default navigation target
-      onHistoryChange('');
+      // to use the default navigation target.
+      const blocked = onHistoryChange('');
+      if (!blocked) return;
+
+      // Back consumed the dummy entry. Restore it so the next Back is
+      // confirmed as well. The previous entry is already gone, so this does
+      // not stack an extra one, and the effect above will not push again
+      // while hasPushedState stays true.
+      window.history.pushState({}, curLocation.pathname);
+      hasPushedState.current = true;
     };
 
     window.addEventListener('popstate', handlePopState);

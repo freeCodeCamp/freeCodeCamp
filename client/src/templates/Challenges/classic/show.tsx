@@ -64,10 +64,7 @@ import {
   consoleOutputSelector,
   isChallengeCompletedSelector
 } from '../redux/selectors';
-import {
-  isSignedInSelector,
-  savedChallengesSelector
-} from '../../../redux/selectors';
+import { savedChallengesSelector } from '../../../redux/selectors';
 import { getBlockNameTitle, getGuideUrl } from '../utils';
 import { preloadPage } from '../../../../utils/gatsby/page-loading';
 import envData from '../../../../config/env.json';
@@ -79,14 +76,13 @@ import { XtermTerminal } from './xterm';
 import MultifileEditor from './multifile-editor';
 import DesktopLayout from './desktop-layout';
 import MobileLayout from './mobile-layout';
-import { mergeChallengeFiles, hasUnsavedChanges } from './saved-challenges';
+import { mergeChallengeFiles } from './saved-challenges';
 
 import './classic.css';
 import '../components/test-frame.css';
 
 const mapStateToProps = (state: unknown) => ({
   challengeFiles: challengeFilesSelector(state) as ChallengeFiles,
-  isSignedIn: isSignedInSelector(state),
   output: consoleOutputSelector(state) as string,
   isChallengeCompleted: isChallengeCompletedSelector(state),
   savedChallenges: savedChallengesSelector(state) as SavedChallenge[]
@@ -126,7 +122,6 @@ interface ShowClassicProps extends Pick<PreviewProps, 'previewMounted'> {
   initHooks: (hooks?: Hooks) => void;
   initVisibleEditors: () => void;
   isChallengeCompleted: boolean;
-  isSignedIn: boolean;
   isDailyCodingChallenge?: boolean;
   output: string;
   pageContext: PageContext | DailyCodingChallengePageContext;
@@ -241,7 +236,6 @@ function ShowClassic({
   setIsAdvancing,
   savedChallenges,
   isChallengeCompleted,
-  isSignedIn,
   output,
   executeChallenge,
   previewMounted
@@ -257,35 +251,15 @@ function ShowClassic({
     query: `(max-width: ${MAX_MOBILE_WIDTH}px)`
   });
 
-  // Warn campers before they leave a certification project page with changes
-  // that would actually be lost. Only signed-in campers can save to their
-  // account, and the code-storage epic mirrors the editor contents to
-  // localStorage when they run the tests, so the warning arms only when the
-  // contents differ from both of those recoverable copies.
+  // Certification projects do not save automatically. Ask before in-app
+  // navigation or a tab close, including immediately after Save or Check.
+  // The copy is a reminder to save, not a claim that the editor is dirty.
+  // Completion and submission call `navigate` directly, which this hook does
+  // not intercept. Modified clicks and new-tab links are ignored in the hook.
   const exitConfirmed = useRef(false);
   const [exitPathname, setExitPathname] = useState('');
 
-  const hasChangesToLose = (): boolean => {
-    const savedChallenge = savedChallenges?.find(
-      challenge => challenge.id === challengeMeta.id
-    );
-    const storedFiles: unknown = store.get(challengeMeta.id);
-    const localStorageFiles = Array.isArray(storedFiles)
-      ? (storedFiles as { fileKey?: unknown; contents?: unknown }[]).filter(
-          (file): file is { fileKey: string; contents: string } =>
-            typeof file?.fileKey === 'string' &&
-            typeof file?.contents === 'string'
-        )
-      : [];
-
-    return hasUnsavedChanges(challengeFiles, [
-      mergeChallengeFiles(seedChallengeFiles, savedChallenge?.challengeFiles),
-      localStorageFiles
-    ]);
-  };
-
-  const showLeaveWarning =
-    !!saveSubmissionToDB && isSignedIn && hasChangesToLose();
+  const showLeaveWarning = !!saveSubmissionToDB;
 
   const handleExitProject = () => {
     exitConfirmed.current = true;

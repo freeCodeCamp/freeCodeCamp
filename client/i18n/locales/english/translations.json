@@ -750,10 +750,10 @@
       "exit-modal-no": "No, I would like to continue the quiz"
     },
     "exit-project-modal": {
-      "header": "You have unsaved changes",
-      "body": "Your code is not saved automatically. If you leave this page now, your unsaved changes will be lost.",
-      "yes": "Yes, leave the page",
-      "no": "No, stay on this page"
+      "header": "Leave this project?",
+      "body": "Before leaving, make sure you've saved your code. Do you want to leave this project?",
+      "yes": "Leave",
+      "no": "Stay"
     },
     "exam": {
       "qualified": "Congratulations, you have completed all the requirements to qualify for the exam.",
