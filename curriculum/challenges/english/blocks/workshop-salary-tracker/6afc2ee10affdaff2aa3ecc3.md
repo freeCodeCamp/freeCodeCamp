@@ -1,8 +1,8 @@
 ---
 id: 6afc2ee10affdaff2aa3ecc3
-title: Step 40
+title: Step 41
 challengeType: 20
-dashedName: step-40
+dashedName: step-41
 ---
 
 # --description--
@@ -96,7 +96,7 @@ class Employee:
         if not isinstance(new_salary, (int, float)):
             raise TypeError("'salary' must be a number.")
         if new_salary < Employee._base_salaries[self.level]:
-            raise ValueError(f'Salary must be higher than minimum salary ${Employee._base_salaries[self.level]:.2f}.')
+            raise ValueError(f'Salary cannot be lower than minimum salary ${Employee._base_salaries[self.level]:.2f}.')
         self._salary = new_salary
 
 charlie_brown = Employee('Charlie Brown', 'trainee')
@@ -170,7 +170,7 @@ class Employee:
         if not isinstance(new_salary, (int, float)):
             raise TypeError("'salary' must be a number.")
         if new_salary < Employee._base_salaries[self.level]:
-            raise ValueError(f'Salary must be higher than minimum salary ${Employee._base_salaries[self.level]:.2f}.')
+            raise ValueError(f'Salary cannot be lower than minimum salary ${Employee._base_salaries[self.level]:.2f}.')
         self._salary = new_salary
 
 charlie_brown = Employee('Charlie Brown', 'trainee')

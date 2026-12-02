@@ -1,8 +1,8 @@
 ---
 id: 68caa8fb3bed34833ef24aee
-title: Step 32
+title: Step 33
 challengeType: 20
-dashedName: step-32
+dashedName: step-33
 ---
 
 # --description--
