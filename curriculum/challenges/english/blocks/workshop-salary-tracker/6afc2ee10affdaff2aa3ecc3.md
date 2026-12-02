@@ -9,7 +9,7 @@ dashedName: step-41
 
 Now, it's time to give `charlie_brown` a raise. At the bottom of your code, set `charlie_brown.salary` to `2550.5`. Then, print `New salary: $` followed by `charlie_brown`'s salary formatted to two decimal places.
 
-After doing that, take a look at the console. You'll see `New salary: $2550.50` instead of `New salary: $2550.5`, because `.2f` always shows two decimal places.
+After doing that, take a look at the terminal. You'll see `New salary: $2550.50` instead of `New salary: $2550.5`, because `.2f` always shows two decimal places.
 
 With that, your salary tracker workshop is complete!
 
