@@ -408,8 +408,8 @@ importers:
   client:
     dependencies:
       '@babel/plugin-proposal-export-default-from':
-        specifier: 7.29.7
-        version: 7.29.7(@babel/core@7.29.13(supports-color@8.1.1))
+        specifier: 7.29.15
+        version: 7.29.15(@babel/core@7.29.13(supports-color@8.1.1))
       '@babel/plugin-proposal-function-bind':
         specifier: 7.29.7
         version: 7.29.7(@babel/core@7.29.13(supports-color@8.1.1))
@@ -929,8 +929,8 @@ importers:
   packages/challenge-builder:
     dependencies:
       '@babel/standalone':
-        specifier: 7.29.14
-        version: 7.29.14
+        specifier: 7.29.15
+        version: 7.29.15
       '@freecodecamp/browser-scripts':
         specifier: workspace:*
         version: link:../../tools/client-plugins/browser-scripts
@@ -1621,8 +1621,8 @@ packages:
     peerDependencies:
       '@babel/core': ^7.0.0-0
 
-  '@babel/plugin-proposal-export-default-from@7.29.7':
-    resolution: {integrity: sha512-p+G5BNXDcy3bOXplhY4HybQ1GxH3i2Tppmdm/3epyRu2VgJJZuUlZ61MqRTg582Q7ZLBdP7fePYvsumSEkMxcQ==}
+  '@babel/plugin-proposal-export-default-from@7.29.15':
+    resolution: {integrity: sha512-G9TJJ6ZTxhCGuFlYXB2W8ljMXhkaR2nZEV1DVetC0LgwaibQSVBHq2gD4ldxsfT4/vSzy/V2ARtCmGz1NUlSZg==}
     engines: {node: '>=6.9.0'}
     peerDependencies:
       '@babel/core': ^7.0.0-0
@@ -2150,8 +2150,8 @@ packages:
     resolution: {integrity: sha512-NpugTzbKgGrNe45Ui32cN8vCFFMxVtP/9rtfwv0nP5FRDAjvYBxJcLVpYA9mr1jxP6cnIT7x9LUzuDTbWYYNRA==}
     engines: {node: '>=6.9.0'}
 
-  '@babel/standalone@7.29.14':
-    resolution: {integrity: sha512-IX0KAsB87uxHpiHgN57N8Pp7P+5NgWoD2GbjW1esrq4F+OQpbXo8Ol2eVcx5YXF3UFT2pfiicLSIvz+33PCHhg==}
+  '@babel/standalone@7.29.15':
+    resolution: {integrity: sha512-Oc50SajEHbwrl7nQZbTm2QgEMYl7ipgV/jWSbK9J2qDhXBmuHh3Lidk5NY004RB2S/r7gRQTLpFUhMDZUcKJPg==}
     engines: {node: '>=6.9.0'}
 
   '@babel/template@7.29.7':
@@ -12956,7 +12956,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@babel/plugin-proposal-export-default-from@7.29.7(@babel/core@7.29.13(supports-color@8.1.1))':
+  '@babel/plugin-proposal-export-default-from@7.29.15(@babel/core@7.29.13(supports-color@8.1.1))':
     dependencies:
       '@babel/core': 7.29.13(supports-color@8.1.1)
       '@babel/helper-plugin-utils': 7.29.7
@@ -13619,7 +13619,7 @@ snapshots:
 
   '@babel/runtime@7.29.10': {}
 
-  '@babel/standalone@7.29.14': {}
+  '@babel/standalone@7.29.15': {}
 
   '@babel/template@7.29.7':
     dependencies:
