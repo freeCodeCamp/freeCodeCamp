@@ -1,7 +1,8 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import { describe, it, expect, vi, beforeAll } from 'vitest';
+import { describe, it, expect, vi, beforeAll, afterEach } from 'vitest';
 import { Provider } from 'react-redux';
+import { scroller } from 'react-scroll';
 import envData from '../../config/env.json';
 import ShowSettings from './show-settings';
 import { createStore } from '../redux/create-store';
@@ -49,6 +50,12 @@ describe('<ShowSettings />', () => {
     // an object of the same type, it is safe to ignore.
     delete global.window.location;
     global.window.location = Object.assign({}, location);
+  });
+
+  afterEach(() => {
+    window.location.hash = '';
+    document.documentElement.style.removeProperty('--header-height');
+    vi.restoreAllMocks();
   });
 
   it('does not navigate if already signed in', () => {
@@ -244,5 +251,130 @@ describe('<ShowSettings />', () => {
     expect(
       screen.getByRole('button', { name: 'settings.danger.delete' })
     ).toBeInTheDocument();
+  });
+
+  it('scrolls to the URL hash with sticky header offset once user finishes loading', () => {
+    const scrollToSpy = vi
+      .spyOn(scroller, 'scrollTo')
+      .mockImplementation(() => {});
+    document.documentElement.style.setProperty('--header-height', '38px');
+    window.location.hash = '#cert-a2-english-for-developers';
+
+    const loadingStore = createStore({
+      app: {
+        ...initialState,
+        user: { sessionUser: baseUser },
+        userFetchState: { pending: true, complete: false, errored: false }
+      }
+    });
+
+    const { rerender } = render(
+      <Provider store={loadingStore}>
+        <ShowSettings />
+      </Provider>
+    );
+
+    expect(scrollToSpy).not.toHaveBeenCalled();
+
+    const loadedStore = createStore({
+      app: {
+        ...initialState,
+        user: { sessionUser: baseUser },
+        userFetchState: { pending: false, complete: true, errored: false }
+      }
+    });
+
+    rerender(
+      <Provider store={loadedStore}>
+        <ShowSettings />
+      </Provider>
+    );
+
+    expect(scrollToSpy).toHaveBeenCalledTimes(1);
+    expect(scrollToSpy).toHaveBeenCalledWith('cert-a2-english-for-developers', {
+      smooth: true,
+      duration: 500,
+      offset: -38
+    });
+  });
+
+  it('does not re-scroll to initial hash when user state updates later', () => {
+    const scrollToSpy = vi
+      .spyOn(scroller, 'scrollTo')
+      .mockImplementation(() => {});
+    document.documentElement.style.setProperty('--header-height', '38px');
+    window.location.hash = '#certifications';
+
+    const loadedStore = createStore({
+      app: {
+        ...initialState,
+        user: { sessionUser: baseUser },
+        userFetchState: { pending: false, complete: true, errored: false }
+      }
+    });
+
+    const { rerender } = render(
+      <Provider store={loadedStore}>
+        <ShowSettings />
+      </Provider>
+    );
+
+    expect(scrollToSpy).toHaveBeenCalledTimes(1);
+    expect(scrollToSpy).toHaveBeenCalledWith('certifications', {
+      smooth: true,
+      duration: 500,
+      offset: -38
+    });
+    scrollToSpy.mockClear();
+
+    const updatedStore = createStore({
+      app: {
+        ...initialState,
+        user: { sessionUser: { ...baseUser, isHonest: true } },
+        userFetchState: { pending: false, complete: true, errored: false }
+      }
+    });
+
+    rerender(
+      <Provider store={updatedStore}>
+        <ShowSettings />
+      </Provider>
+    );
+
+    expect(scrollToSpy).not.toHaveBeenCalled();
+  });
+
+  it('scrolls with sticky header offset on hashchange events', () => {
+    const scrollToSpy = vi
+      .spyOn(scroller, 'scrollTo')
+      .mockImplementation(() => {});
+    document.documentElement.style.setProperty('--header-height', '38px');
+
+    const loadedStore = createStore({
+      app: {
+        ...initialState,
+        user: { sessionUser: baseUser },
+        userFetchState: { pending: false, complete: true, errored: false }
+      }
+    });
+
+    render(
+      <Provider store={loadedStore}>
+        <ShowSettings />
+      </Provider>
+    );
+
+    window.dispatchEvent(
+      new HashChangeEvent('hashchange', {
+        oldURL: 'http://localhost:8000/settings',
+        newURL: 'http://localhost:8000/settings#danger-zone'
+      })
+    );
+
+    expect(scrollToSpy).toHaveBeenCalledWith('danger-zone', {
+      smooth: true,
+      duration: 500,
+      offset: -38
+    });
   });
 });
