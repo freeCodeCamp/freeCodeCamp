@@ -1,10 +1,7 @@
-import { createElement } from 'react';
 import type { ReactElement } from 'react';
-import { render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import {
-  DailyCodingChallengeCalendar,
   getDaysInMonth,
   getMonthInfo,
   type DailyChallengeMap
@@ -12,10 +9,6 @@ import {
 
 vi.mock('../../utils/get-words', () => ({
   randomQuote: () => ({ quote: 'Test quote', author: 'Test author' })
-}));
-
-vi.mock('./not-found', () => ({
-  default: () => createElement('div', null, 'Daily coding challenge not found')
 }));
 
 function buildMap(
@@ -90,37 +83,4 @@ describe('getMonthInfo', () => {
     expect(isAvailable(days, 5)).toBe(false);
     expect(isAvailable(days, 10)).toBe(true);
   });
-});
-
-describe('DailyCodingChallengeCalendar', () => {
-  afterEach(() => {
-    vi.clearAllMocks();
-    vi.unstubAllGlobals();
-  });
-});
-
-it('handles unsuccessful HTTP responses without parsing JSON', async () => {
-  const json = vi.fn();
-
-  const fetchMock = vi.fn().mockResolvedValue({
-    ok: false,
-    status: 500,
-    json
-  });
-
-  vi.stubGlobal('fetch', fetchMock);
-
-  render(
-    createElement(DailyCodingChallengeCalendar, {
-      completedDailyCodingChallenges: [],
-      isSignedIn: false
-    })
-  );
-
-  expect(
-    await screen.findByText('Daily coding challenge not found')
-  ).toBeInTheDocument();
-
-  expect(fetchMock).toHaveBeenCalledTimes(1);
-  expect(json).not.toHaveBeenCalled();
 });

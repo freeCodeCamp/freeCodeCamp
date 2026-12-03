@@ -111,7 +111,7 @@ export const getMonthInfo = (
   };
 };
 
-export function DailyCodingChallengeCalendar({
+function DailyCodingChallengeCalendar({
   completedDailyCodingChallenges,
   isSignedIn
 }: DailyCodingChallengeCalendarProps): JSX.Element {
@@ -136,10 +136,6 @@ export function DailyCodingChallengeCalendar({
   const fetchChallenges = async () => {
     try {
       const response = await fetch(`${apiLocation}/daily-coding-challenge/all`);
-      if (!response.ok) {
-        setError(true);
-        return;
-      }
       const challenges = (await response.json()) as AllDailyChallengeFromDb[];
 
       if (Array.isArray(challenges) && challenges.length > 0) {
