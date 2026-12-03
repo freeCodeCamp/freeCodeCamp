@@ -8,7 +8,7 @@ saveSubmissionToDB: true
 
 # --description--
 
-In this project, you will use object-oriented programming to create a `Rectangle` class and a `Square` class. The `Square` class should be a subclass of `Rectangle` and inherit its methods and attributes.
+In this lab, you will use object-oriented programming to create a `Rectangle` class and a `Square` class. The `Square` class should be a subclass of `Rectangle` and inherit its methods and attributes.
 
 **Objective:** Fulfill the user stories below and get all the tests to pass to complete the lab.
 
@@ -282,7 +282,7 @@ else:
 `) });
 ```
 
-`Rectangle(3, 2).picture` should return `"***\n***\n"`.
+`Rectangle(3, 2).picture` should return the string `***\n***\n`.
 
 ```js
 ({ test: () => runPython(`
@@ -292,7 +292,7 @@ for width, height in [(1, 4), (50, 1), (1, 50), (50, 50)]:
 `) });
 ```
 
-`Rectangle(51, 1).picture` and `Rectangle(1, 51).picture` should return `"Too big for picture."`.
+`Rectangle(51, 1).picture` and `Rectangle(1, 51).picture` should return the string `Too big for picture.`
 
 ```js
 ({ test: () => runPython(`
@@ -439,7 +439,7 @@ for name in ['area', 'perimeter', 'diagonal', 'picture', 'amount_inside']:
 `) });
 ```
 
-After setting `Square(5).side` to `2`, its area should be `4`, perimeter `8`, diagonal `2.8284271247461903`, and picture `"**\n**\n"`.
+After setting `Square(5).side` to `2`, its area should be `4`, perimeter `8`, diagonal `2.8284271247461903`, and picture `**\n**\n`.
 
 ```js
 ({ test: () => runPython(`
@@ -455,7 +455,7 @@ assert Square(51).picture == 'Too big for picture.'
 `) });
 ```
 
-`Rectangle(True, 5)`, `Rectangle(5, True)`, and `Square(True)` should raise `TypeError` with `"Dimension must be an integer."`.
+Instantiating `Rectangle` or `Square` with non-integer values should raise a `TypeError` with the message `Dimension must be an integer.`
 
 ```js
 ({ test: () => runPython(`
@@ -470,7 +470,7 @@ for value in [1.5, "3", None, True, False]:
 `) });
 ```
 
-Assigning `True` to `width`, `height`, or `side` should raise `TypeError` with `"Dimension must be an integer."` and leave the dimensions unchanged.
+Assigning non-integer values to `width`, `height`, or `side` should raise a `TypeError` with the message `Dimension must be an integer.` and leave the dimensions unchanged.
 
 ```js
 ({ test: () => runPython(`
@@ -490,7 +490,7 @@ for shape, names in [(Rectangle(3, 6), ['width', 'height']), (Square(5), ['width
 `) });
 ```
 
-`Rectangle(0, 5)`, `Rectangle(5, 0)`, and `Square(0)` should raise `ValueError` with `"Dimension must be positive."`.
+Instantiating `Rectangle` or `Square` with values less than or equal to zero should raise a `TypeError` with the message `Dimension must be positive.`
 
 ```js
 ({ test: () => runPython(`
@@ -505,7 +505,7 @@ for value in [0, -1, -10]:
 `) });
 ```
 
-Assigning `0` to `width`, `height`, or `side` should raise `ValueError` with `"Dimension must be positive."` and leave the dimensions unchanged.
+Assigning values less than or equal to zero to `width`, `height`, or `side` should raise a `ValueError` with the message `Dimension must be positive.` and leave the dimensions unchanged.
 
 ```js
 ({ test: () => runPython(`
@@ -525,7 +525,7 @@ for shape, names in [(Rectangle(3, 6), ['width', 'height']), (Square(5), ['width
 `) });
 ```
 
-`str(Rectangle(5, 10))` should return `"Rectangle(width=5, height=10)"`, and `str(Square(9))` should return `"Square(side=9)"`.
+`str(Rectangle(5, 10))` should return the string `Rectangle(width=5, height=10)`, and `str(Square(9))` should return the string `Square(side=9)`.
 
 ```js
 ({ test: () => runPython(`
@@ -534,7 +534,7 @@ assert str(Square(9)) == 'Square(side=9)'
 `) });
 ```
 
-After dimension updates, `str` should return `"Rectangle(width=7, height=2)"` for a rectangle with width `7` and height `2`, and `"Square(side=4)"` for a square with side `4`.
+After dimension updates, `str` should return the string `Rectangle(width=7, height=2)` for a rectangle with width `7` and height `2`, and `Square(side=4)` for a square with side `4`.
 
 ```js
 ({ test: () => runPython(`
@@ -547,7 +547,7 @@ assert str(square) == 'Square(side=4)'
 `) });
 ```
 
-`repr(Rectangle(5, 10))` should return `"Rectangle(5, 10)"`, and `repr(Square(9))` should return `"Square(9)"`.
+`repr(Rectangle(5, 10))` should return the string `Rectangle(5, 10)`, and `repr(Square(9))` should return `Square(9)`.
 
 ```js
 ({ test: () => runPython(`
@@ -556,7 +556,7 @@ assert repr(Square(9)) == 'Square(9)'
 `) });
 ```
 
-After dimension updates, `repr` should return `"Rectangle(7, 2)"` for a rectangle with width `7` and height `2`, and `"Square(4)"` for a square with side `4`.
+After dimension updates, `repr` should return the string `Rectangle(7, 2)` for a rectangle with width `7` and height `2`, and `Square(4)` for a square with side `4`.
 
 ```js
 ({ test: () => runPython(`
