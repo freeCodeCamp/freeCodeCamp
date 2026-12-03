@@ -37,11 +37,11 @@ export const getCertifications = (user: User) => {
     hasModernCert:
       isA2EnglishCert ||
       isB1EnglishCert ||
+      isPyFundamentalsCert ||
       isRespWebDesignCertV9 ||
       isJavascriptCertV9 ||
       isFrontEndLibsCertV9 ||
       isFoundationalCSharpCertV8 ||
-      isPythonCertV9 ||
       isRelationalDatabaseCertV9 ||
       isBackEndDevApisCertV9,
     hasLegacyCert:
@@ -54,7 +54,7 @@ export const getCertifications = (user: User) => {
       is2018DataVisCert ||
       isFrontEndLibsCert ||
       isApisMicroservicesCert ||
-      isPyFundamentalsCert ||
+      isPythonCertV9 ||
       isQaCertV7 ||
       isInfosecCertV7 ||
       isFullStackCert ||
