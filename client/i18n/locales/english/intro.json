@@ -10743,10 +10743,10 @@
           "In this workshop, you'll practice working with dictionaries and sets while validating a collection of medical data."
         ]
       },
-      "lab-user-configuration-manager": {
+      "lab-user-configuration-manager-v2": {
         "title": "Build a User Configuration Manager",
         "intro": [
-          "In this lab, you will practice working with dictionaries in Python."
+          "In this lab, you will manage user settings, validate configurations, and retrieve settings with fallback values."
         ]
       },
       "lecture-understanding-error-handling": {
