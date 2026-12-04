@@ -1,0 +1,14 @@
+{
+  "isUpcomingChange": false,
+  "usesMultifileEditor": true,
+  "dashedName": "lab-budget-app-v2",
+  "challengeOrder": [
+    {
+      "id": "6b12ed37ea4d214291fd2ce1",
+      "title": "Build a Budget App"
+    }
+  ],
+  "helpCategory": "Python",
+  "blockLayout": "link",
+  "blockLabel": "lab"
+}

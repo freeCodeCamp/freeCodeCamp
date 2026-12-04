@@ -10820,10 +10820,10 @@
           "Test what you've learned about classes and objects in Python with this quiz."
         ]
       },
-      "lab-budget-app": {
+      "lab-budget-app-v2": {
         "title": "Build a Budget App",
         "intro": [
-          "In this lab you will build a budget app and practice creating a class and methods for that class."
+          "In this lab, you will build a budget app with an iterable category class, configurable statements, and spending summaries."
         ]
       },
       "lecture-understanding-object-oriented-programming-and-encapsulation": {
