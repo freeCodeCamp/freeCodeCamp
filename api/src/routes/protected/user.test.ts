@@ -1,6 +1,6 @@
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/no-unsafe-argument */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+/* oxlint-disable typescript/no-unsafe-member-access */
+/* oxlint-disable typescript/no-unsafe-argument */
+/* oxlint-disable typescript/no-unsafe-assignment */
 import {
   describe,
   test,
@@ -26,7 +26,8 @@ import {
   superRequest,
   createSuperRequest,
   defaultUsername,
-  resetDefaultUser
+  resetDefaultUser,
+  getSetCookies
 } from '../../../vitest.utils.js';
 import { JWT_SECRET } from '../../utils/env.js';
 import {
@@ -346,6 +347,7 @@ const baseProgressData = {
   isRespWebDesignCert: false,
   is2018DataVisCert: false,
   isFrontEndLibsCert: false,
+  isFrontEndLibsCertV9: false,
   isJsAlgoDataStructCert: false,
   isApisMicroservicesCert: false,
   isInfosecQaCert: false,
@@ -354,6 +356,7 @@ const baseProgressData = {
   is2018FullStackCert: false,
   isFrontEndCert: false,
   isBackEndCert: false,
+  isBackEndDevApisCertV9: false,
   isDataVisCert: false,
   isFullStackCert: false,
   isJavascriptCertV9: false,
@@ -514,7 +517,7 @@ describe('userRoutes', () => {
       test("POST deletes all the user's cookies", async () => {
         const res = await superPost('/account/delete');
 
-        const setCookie = res.headers['set-cookie'] as string[];
+        const setCookie = getSetCookies(res);
         expect(setCookie).toEqual(
           expect.arrayContaining([
             expect.stringMatching(
@@ -704,7 +707,7 @@ describe('userRoutes', () => {
       test("DELETE deletes all the user's cookies", async () => {
         const res = await superDelete(`/users/${defaultUserId}`);
 
-        const setCookie = res.headers['set-cookie'] as string[];
+        const setCookie = getSetCookies(res);
         expect(setCookie).toEqual(
           expect.arrayContaining([
             expect.stringMatching(
@@ -752,10 +755,11 @@ describe('userRoutes', () => {
 
       test("only deletes the logged in user's data", async () => {
         const initialCount = await fastifyTestInstance.prisma.user.count();
+        const otherEmail = 'an.random@user';
         await fastifyTestInstance.prisma.user.create({
           data: {
             ...testUserData,
-            email: 'an.random@user'
+            email: otherEmail
           }
         });
         expect(await fastifyTestInstance.prisma.user.count()).toBe(
@@ -766,6 +770,29 @@ describe('userRoutes', () => {
 
         const userCount = await fastifyTestInstance.prisma.user.count();
         expect(userCount).toBe(initialCount);
+        const remaining = await fastifyTestInstance.prisma.user.findFirst({
+          where: { email: otherEmail }
+        });
+        expect(remaining).not.toBeNull();
+      });
+
+      test('handles concurrent requests to delete the same user', async () => {
+        const deletePromises = Array.from({ length: 2 }, () =>
+          superDelete(`/users/${defaultUserId}`)
+        );
+
+        const responses = await Promise.all(deletePromises);
+
+        const userCount = await fastifyTestInstance.prisma.user.count({
+          where: { email: testUserData.email }
+        });
+        // Both requests race: one deletes the user and returns 204. The other
+        // gets a 401 if the auth middleware queries the DB after the delete, or
+        // a 404 if it clears auth but finds no user left to delete.
+        responses.forEach(response => {
+          expect([204, 401, 404]).toContain(response.status);
+        });
+        expect(userCount).toBe(0);
       });
 
       test('logs if it is asked to delete a non-existent user', async () => {
@@ -782,6 +809,34 @@ describe('userRoutes', () => {
           ([firstArg]) => firstArg === 'User not found for deletion'
         );
         expect(found).toBe(true);
+      });
+
+      // Pins the P2025 check itself: without it the handler would report every
+      // database failure as a 404, silently leaving the account in place.
+      test('rethrows if the delete fails for any other reason', async () => {
+        const errorLog = vi.spyOn(fastifyTestInstance.log, 'error');
+        const spy = vi
+          .spyOn(fastifyTestInstance.prisma.user, 'delete')
+          .mockRejectedValueOnce(new Error('connection reset'));
+
+        try {
+          const res = await superDelete(`/users/${defaultUserId}`);
+
+          expect(res.status).toBe(500);
+          expect(res.body).not.toStrictEqual({
+            type: 'error',
+            message: 'not found'
+          });
+          expect(errorLog).toHaveBeenCalled();
+          // The account must survive a failure the handler does not understand.
+          const stillThere = await fastifyTestInstance.prisma.user.findFirst({
+            where: { email: testUserData.email }
+          });
+          expect(stillThere).not.toBeNull();
+        } finally {
+          spy.mockRestore();
+          errorLog.mockRestore();
+        }
       });
 
       test('returns 403 if attempting to delete a different user', async () => {
@@ -1010,9 +1065,7 @@ describe('userRoutes', () => {
         });
 
         expect(user?.completedChallenges).toHaveLength(2);
-        const challengeIds = (
-          user?.completedChallenges as { id: string }[]
-        ).map(c => c.id);
+        const challengeIds = user?.completedChallenges.map(c => c.id);
         expect(challengeIds).toContain('block-two-challenge-1');
         expect(challengeIds).toContain('block-two-challenge-2');
         expect(challengeIds).not.toContain('block-one-challenge-1');
@@ -1464,7 +1517,7 @@ describe('userRoutes', () => {
 
         // devLogin must not be used here since it overrides the user
         const res = await superRequest('/signin', { method: 'GET' });
-        const setCookies = res.get('Set-Cookie');
+        const setCookies = getSetCookies(res);
 
         const publicUser = {
           ...omit(minimalUserData, ['externalId', 'unsubscribeId']),
@@ -1616,7 +1669,7 @@ describe('userRoutes', () => {
         fastifyTestInstance.Sentry = originalSentry;
       });
 
-      test('POST returns 403 for users with no email', async () => {
+      test('POST returns 400 for users with no email', async () => {
         const count = vi.fn();
         const originalSentry = fastifyTestInstance.Sentry;
         fastifyTestInstance.Sentry = {
@@ -1634,7 +1687,7 @@ describe('userRoutes', () => {
           reportDescription: 'Test Report'
         });
 
-        expect(response.statusCode).toBe(403);
+        expect(response.statusCode).toBe(400);
         expect(response.body).toStrictEqual({
           type: 'danger',
           message: 'flash.report-error'
@@ -1956,7 +2009,7 @@ Thanks and regards,
             message: 'flash.ms.transcript.link-err-4'
           });
 
-          expect(response.statusCode).toBe(403);
+          expect(response.statusCode).toBe(409);
           expect(count).toHaveBeenCalledWith('ms_username.link_completed', 1, {
             attributes: { result: 'username_taken' }
           });
@@ -2149,7 +2202,7 @@ Thanks and regards,
         });
       });
 
-      test('POST returns 400 if user already submitted survey', async () => {
+      test('POST returns 409 if user already submitted survey', async () => {
         // Submit survey for first time
         await superPost('/user/submit-survey').send({
           surveyResults: mockSurveyResults
@@ -2160,7 +2213,7 @@ Thanks and regards,
           surveyResults: mockSurveyResults
         });
 
-        expect(response.statusCode).toBe(400);
+        expect(response.statusCode).toBe(409);
         expect(response.body).toStrictEqual({
           type: 'error',
           message: 'flash.survey.err-2'
@@ -2343,7 +2396,7 @@ Thanks and regards,
     // Get the CSRF cookies from an unprotected route
     beforeAll(async () => {
       const res = await superRequest('/status/ping', { method: 'GET' });
-      setCookies = res.get('Set-Cookie');
+      setCookies = getSetCookies(res);
     });
 
     const endpoints: { path: string; method: 'GET' | 'POST' | 'DELETE' }[] = [

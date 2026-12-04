@@ -36,11 +36,13 @@ import {
 } from '../redux/actions';
 import { isChallengeCompletedSelector } from '../redux/selectors';
 import PrismFormatted from '../components/prism-formatted';
+import { getChallengeContentLangProps } from '../../../utils/challenge-content-lang';
 import { usePageLeave } from '../hooks';
 import { sounds } from '../components/scene/scene-assets';
 import ExitQuizModal from './exit-quiz-modal';
 import FinishQuizModal from './finish-quiz-modal';
 import MobileAppModal from '../components/mobile-app-modal';
+import { getBlockNameTitle } from '../utils';
 
 import './show.css';
 
@@ -133,12 +135,16 @@ const ShowQuiz = ({
 
   const [exitPathname, setExitPathname] = useState(blockHashSlug);
 
-  const blockNameTitle = `${t(
-    `intro:${superBlock}.blocks.${block}.title`
-  )} - ${title}`;
+  const blockNameTitle = getBlockNameTitle(
+    t(`intro:${superBlock}.blocks.${block}.title`),
+    title,
+    ' - '
+  );
 
   const [quizId] = useState(Math.floor(Math.random() * quizzes.length));
   const quiz = quizzes[quizId].questions;
+
+  const contentLangProps = getChallengeContentLangProps(superBlock);
 
   // Initialize the data passed to `useQuiz`
   const [initialQuizData] = useState(
@@ -151,6 +157,7 @@ const ShowQuiz = ({
               text={removeParagraphTags(distractor)}
               useSpan
               noAria
+              {...contentLangProps}
             />
           ),
           value: index + 1
@@ -164,6 +171,7 @@ const ShowQuiz = ({
             text={removeParagraphTags(question.answer)}
             useSpan
             noAria
+            {...contentLangProps}
           />
         ),
         value: 4
@@ -191,6 +199,7 @@ const ShowQuiz = ({
           <PrismFormatted
             className='quiz-question-label'
             text={question.text}
+            {...contentLangProps}
           />
         ),
         answers: allAnswers,
@@ -245,7 +254,7 @@ const ShowQuiz = ({
     // and Gatsby doesn't interfere with the focus.
     requestAnimationFrame(() => container.current?.focus());
     // This effect should be run once on mount
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, []);
 
   const handleFinishQuiz = () => {

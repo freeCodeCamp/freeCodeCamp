@@ -19,7 +19,10 @@ import {
 import { completedChallengesIdsSelector } from '../../../redux/selectors';
 import { curriculumData } from '../../../services/curriculum-data';
 import { getTestRunner } from '../utils/build';
-import ConnectedCompletionModal, {  CompletionModal, buildZipEntries } from './completion-modal';
+import ConnectedCompletionModal, {
+  CompletionModal,
+  buildZipEntries
+} from './completion-modal';
 import { strFromU8 } from 'fflate';
 import { mockCurriculumData } from '../utils/__fixtures__/curriculum-data';
 import { useStaticQuery } from 'gatsby';
@@ -247,7 +250,7 @@ describe('<CompletionModal />', () => {
       mockCurrentBlockIdsSelector.mockReturnValue(blockIds);
       mockCompletedChallengesIdsSelector.mockReturnValue(['step1', 'step2']);
       // Curriculum data is initialized in beforeEach
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // oxlint-disable-next-line typescript/ban-ts-comment
       // @ts-ignore
       await runSaga(store, executeChallengeSaga, { payload }).done;
       expect(mockFireConfetti).toHaveBeenCalledTimes(1);
@@ -276,7 +279,7 @@ describe('<CompletionModal />', () => {
         challengeNodes: [],
         superBlockStructures: {}
       });
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // oxlint-disable-next-line typescript/ban-ts-comment
       // @ts-ignore
       await runSaga(store, executeChallengeSaga, { payload }).done;
       expect(mockFireConfetti).toHaveBeenCalledTimes(0);
@@ -293,7 +296,7 @@ describe('<CompletionModal />', () => {
         }
       });
       mockIsBlockNewlyCompletedSelector.mockReturnValue(false);
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // oxlint-disable-next-line typescript/ban-ts-comment
       // @ts-ignore
       await runSaga(store, executeChallengeSaga, { payload }).done;
       expect(mockFireConfetti).toHaveBeenCalledTimes(0);

@@ -49,8 +49,8 @@ import RdbStep1Instructions from '../codeally/rdb-step-1-instructions';
 import RdbStep2Instructions from '../codeally/rdb-step-2-instructions';
 import { isCodeAllyProjectCompleted } from '../codeally/project-submit';
 import { LocalInstructions } from './local-instructions';
-import { OnaInstructions } from './ona-instructions';
 import { CodespacesInstructions } from './codespaces-instructions';
+import { getBlockNameTitle } from '../utils';
 
 import '../codeally/codeally.css';
 
@@ -147,9 +147,11 @@ function ShowFreeCodeCampOs({
       }
     }
   } = data;
-  const blockNameTitle = `${t(
-    `intro:${superBlock}.blocks.${block}.title`
-  )}: ${title}`;
+  const blockNameTitle = getBlockNameTitle(
+    t(`intro:${superBlock}.blocks.${block}.title`),
+    title,
+    ': '
+  );
   const windowTitle = `${blockNameTitle} | freeCodeCamp.org`;
 
   const isPartiallyCompleted = partiallyCompletedChallenges.some(
@@ -178,7 +180,7 @@ function ShowFreeCodeCampOs({
     // and Gatsby doesn't interfere with the focus.
     requestAnimationFrame(() => container.current?.focus());
     // This effect should be run once on mount
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, []);
 
   const handleSubmit = ({
@@ -245,10 +247,6 @@ function ShowFreeCodeCampOs({
     {
       name: t('learn.local.summary'),
       component: LocalInstructions
-    },
-    {
-      name: t('learn.ona.summary'),
-      component: OnaInstructions
     }
   ];
 

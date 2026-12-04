@@ -401,7 +401,19 @@ figcaption.caption {
   line-height: 1.5;
 }
 
+.landing-cta-placeholder {
+  height: 50px;
+}
+
+.landing-page-figure {
+  display: none;
+}
+
 @media (min-width: 1200px) {
+  .landing-page-figure {
+    display: block;
+  }
+
   .landing-top-two-column {
     flex-direction: row;
     align-items: center;
@@ -433,7 +445,7 @@ figcaption.caption {
 
 .landing-top .landing-top-two-column figure,
 .landing-top .landing-top-two-column figure img {
-  margin-left: -120px;
+  margin-inline-start: -120px;
   margin-top: 0px;
   height: 550px;
   width: 850px;

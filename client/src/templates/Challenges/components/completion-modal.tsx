@@ -104,7 +104,7 @@ export function CompletionModal({
       });
       setDownloadURL(URL.createObjectURL(blob));
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, [challengeFiles]);
 
   useEffect(() => {

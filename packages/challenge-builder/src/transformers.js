@@ -13,7 +13,7 @@ import {
   transformContents,
   createSource
 } from '@freecodecamp/shared/utils/polyvinyl';
-import { version } from '@freecodecamp/browser-scripts/package.json';
+import browserScripts from '@freecodecamp/browser-scripts/package.json';
 
 import { WorkerExecutor } from './worker-executor';
 import { compileTypeScriptCode } from './typescript-worker-handler';
@@ -25,6 +25,14 @@ const testLoopsPerTimeoutCheck = 2000;
 const MODULE_TRANSFORM_PLUGIN = 'transform-modules-umd';
 const BABEL_ENV_OPTIONS = {
   targets: '> 0.4%, not dead'
+};
+
+// These presets are already included in @babel/standalone.
+const presetsJS = {
+  presets: [['env', BABEL_ENV_OPTIONS]]
+};
+const presetsJSX = {
+  presets: [['env', BABEL_ENV_OPTIONS], 'react']
 };
 
 function loopProtectCB(line) {
@@ -39,11 +47,9 @@ function testLoopProtectCB(line) {
   );
 }
 
-// hold Babel and presets so we don't try to import them multiple times
+// Hold Babel between transformations.
 
 let Babel;
-let presetEnv, presetReact;
-let presetsJS, presetsJSX;
 
 async function loadBabel() {
   if (Babel) return;
@@ -58,32 +64,6 @@ async function loadBabel() {
     'testLoopProtection',
     protect(testProtectTimeout, testLoopProtectCB, testLoopsPerTimeoutCheck)
   );
-}
-
-async function loadPresetEnv() {
-  if (!presetEnv)
-    presetEnv = await import(
-      /* webpackChunkName: "@babel/preset-env" */ '@babel/preset-env'
-    );
-
-  presetsJS = {
-    presets: [[presetEnv, BABEL_ENV_OPTIONS]]
-  };
-}
-
-async function loadPresetReact() {
-  if (!presetReact)
-    presetReact = await import(
-      /* webpackChunkName: "@babel/preset-react" */ '@babel/preset-react'
-    );
-  if (!presetEnv)
-    presetEnv = await import(
-      /* webpackChunkName: "@babel/preset-env" */ '@babel/preset-env'
-    );
-
-  presetsJSX = {
-    presets: [[presetEnv, BABEL_ENV_OPTIONS], presetReact]
-  };
 }
 
 const babelTransformCode = options => code =>
@@ -112,23 +92,20 @@ const replaceNBSP = cond([
   [stubTrue, identity]
 ]);
 
-const getJSTranspiler = loopProtectOptions => async challengeFile => {
+export const getJSTranspiler = loopProtectOptions => async challengeFile => {
   await loadBabel();
-  await loadPresetEnv();
   const babelOptions = getBabelOptions(presetsJS, loopProtectOptions);
   return transformContents(babelTransformCode(babelOptions), challengeFile);
 };
 
 const getJSXTranspiler = loopProtectOptions => async challengeFile => {
   await loadBabel();
-  await loadPresetReact();
   const babelOptions = getBabelOptions(presetsJSX, loopProtectOptions);
   return transformContents(babelTransformCode(babelOptions), challengeFile);
 };
 
 const getJSXModuleTranspiler = loopProtectOptions => async challengeFile => {
   await loadBabel();
-  await loadPresetReact();
   const baseOptions = getBabelOptions(presetsJSX, loopProtectOptions);
   const babelOptions = {
     ...baseOptions,
@@ -149,7 +126,6 @@ const getTSTranspiler = loopProtectOptions => async challengeFile => {
 
 const getTSXModuleTranspiler = loopProtectOptions => async challengeFile => {
   await loadBabel();
-  await loadPresetReact();
   const baseOptions = getBabelOptions(presetsJSX, loopProtectOptions);
   const babelOptions = {
     ...baseOptions,
@@ -199,7 +175,7 @@ function getBabelOptions(
 }
 
 const sassWorkerExecutor = new WorkerExecutor(
-  `workers/${version}/sass-compile`
+  `workers/${browserScripts.version}/sass-compile`
 );
 async function transformSASS(documentElement) {
   // we only teach scss syntax, not sass. Also the compiler does not seem to be
@@ -219,8 +195,6 @@ async function transformSASS(documentElement) {
 
 async function transformScript(documentElement, { useModules }) {
   await loadBabel();
-  await loadPresetEnv();
-  await loadPresetReact();
   const scriptTags = documentElement.querySelectorAll('script');
   scriptTags.forEach(script => {
     const isBabel = script.type === 'text/babel';
@@ -276,6 +250,113 @@ export const embedScript = (script, source, contents) => {
   script.innerHTML = script.hasAttribute('defer') ? deferScript(code) : code;
   script.removeAttribute('src');
   script.setAttribute('data-src', source);
+};
+
+const localResourceConfigs = [
+  {
+    selector: 'link[rel~="stylesheet"][href]',
+    sourceAttribute: 'href',
+    fileKey: 'stylesCss',
+    resourceType: 'stylesheet',
+    allowedSource: 'styles.css',
+    warnWhenNoSourceFile: true
+  },
+  {
+    selector: 'script[src]',
+    sourceAttribute: 'src',
+    fileKey: 'scriptJs',
+    resourceType: 'script',
+    allowedSource: 'script.js',
+    warnWhenNoSourceFile: false
+  }
+];
+
+const getAllowedSources = (challengeFile, allowedSource) =>
+  challengeFile ? new Set([allowedSource]) : new Set();
+
+const hasScheme = source => /^[a-zA-Z][a-zA-Z\d+.-]*:/.test(source);
+
+const isLocalResource = source => {
+  if (!source || source.startsWith('#') || source.startsWith('//')) {
+    return false;
+  }
+  if (hasScheme(source)) {
+    return false;
+  }
+  return true;
+};
+
+const normalizeSource = source =>
+  source
+    .trim()
+    .split(/[?#]/, 1)[0]
+    .replace(/^\.\/+/, '')
+    .replace(/^\/+/, '');
+
+const createUnexpectedSourceWarning = ({
+  resourceType,
+  source,
+  allowedSources
+}) => ({
+  type: 'unavailable-local-resource',
+  source,
+  resourceType,
+  allowedSources: [...allowedSources]
+});
+
+export const getLocalSourceWarnings = challengeFiles => {
+  const { indexHtml, stylesCss, scriptJs } =
+    challengeFilesToObject(challengeFiles);
+
+  if (!indexHtml) {
+    return [];
+  }
+
+  const warnings = new Map();
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(indexHtml.contents, 'text/html');
+  const challengeFilesByKey = { stylesCss, scriptJs };
+
+  localResourceConfigs.forEach(
+    ({
+      selector,
+      sourceAttribute,
+      fileKey,
+      resourceType,
+      allowedSource,
+      warnWhenNoSourceFile
+    }) => {
+      const allowedSources = getAllowedSources(
+        challengeFilesByKey[fileKey],
+        allowedSource
+      );
+
+      if (allowedSources.size === 0 && !warnWhenNoSourceFile) {
+        return;
+      }
+
+      doc.querySelectorAll(selector).forEach(node => {
+        const source = node.getAttribute(sourceAttribute) ?? '';
+
+        if (!isLocalResource(source)) {
+          return;
+        }
+
+        if (allowedSources.has(normalizeSource(source))) {
+          return;
+        }
+
+        const warning = createUnexpectedSourceWarning({
+          resourceType,
+          source,
+          allowedSources
+        });
+        warnings.set(JSON.stringify(warning), warning);
+      });
+    }
+  );
+
+  return [...warnings.values()];
 };
 
 // This does the final transformations of the files needed to embed them into

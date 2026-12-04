@@ -33,8 +33,8 @@ vi.mock('../../utils/exam.js', async () => {
   };
 });
 
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+/* oxlint-disable typescript/no-unsafe-member-access */
+/* oxlint-disable typescript/no-unsafe-assignment */
 import { omit } from 'lodash-es';
 import { Static } from '@fastify/type-provider-typebox';
 import { DailyCodingChallengeLanguage } from '@prisma/client';
@@ -49,7 +49,8 @@ import {
   seedExam,
   defaultUserEmail,
   createSuperRequest,
-  defaultUsername
+  defaultUsername,
+  getSetCookies
 } from '../../../vitest.utils.js';
 import {
   completedExamChallengeOneCorrect,
@@ -276,7 +277,7 @@ describe('challengeRoutes', () => {
         expect(response.status).toBe(400);
       });
 
-      test('should return 400 if the token is valid, but has no userToken property', async () => {
+      test('should return 401 if the token is valid, but has no userToken property', async () => {
         // @ts-expect-error TS is trying to protect us, but we need to test this
         // edge case.
         const emptyToken = encodeUserToken(undefined);
@@ -292,10 +293,10 @@ describe('challengeRoutes', () => {
           msg: 'invalid user token',
           type: 'error'
         });
-        expect(response.status).toBe(400);
+        expect(response.status).toBe(401);
       });
 
-      test('should return 400 for invalid user tokens', async () => {
+      test('should return 401 for invalid user tokens', async () => {
         const count = vi.fn();
         const originalSentry = fastifyTestInstance.Sentry;
         fastifyTestInstance.Sentry = {
@@ -313,14 +314,14 @@ describe('challengeRoutes', () => {
           msg: 'invalid user token',
           type: 'error'
         });
-        expect(response.status).toBe(400);
+        expect(response.status).toBe(401);
         expect(count).toHaveBeenCalledWith('coderoad.request_rejected', 1, {
           attributes: { reason: 'invalid_token' }
         });
         fastifyTestInstance.Sentry = originalSentry;
       });
 
-      test('should return 400 for nonsensical user tokens', async () => {
+      test('should return 401 for nonsensical user tokens', async () => {
         // @ts-expect-error TS is trying to protect us, but we need to test this
         // edge case.
         const weirdToken = encodeUserToken({});
@@ -334,7 +335,7 @@ describe('challengeRoutes', () => {
           msg: 'invalid user token',
           type: 'error'
         });
-        expect(response.status).toBe(400);
+        expect(response.status).toBe(401);
       });
 
       test('should return 400 if invalid tutorialId', async () => {
@@ -366,7 +367,7 @@ describe('challengeRoutes', () => {
         fastifyTestInstance.Sentry = originalSentry;
       });
 
-      test('should return 400 if invalid tutorialId but is hosted on freeCodeCamp', async () => {
+      test('should return 404 if invalid tutorialId but is hosted on freeCodeCamp', async () => {
         const tokenResponse = await superPost('/user/user-token');
         expect(tokenResponse.body).toHaveProperty('userToken');
         expect(tokenResponse.status).toBe(200);
@@ -388,9 +389,77 @@ describe('challengeRoutes', () => {
           msg: 'Tutorial name is not valid',
           type: 'error'
         });
-        expect(response.status).toBe(400);
+        expect(response.status).toBe(404);
         expect(count).toHaveBeenCalledWith('coderoad.request_rejected', 1, {
           attributes: { reason: 'invalid_tutorial' }
+        });
+        fastifyTestInstance.Sentry = originalSentry;
+      });
+
+      test('should return 401 if user token not found', async () => {
+        const count = vi.fn();
+        const originalSentry = fastifyTestInstance.Sentry;
+        fastifyTestInstance.Sentry = {
+          ...originalSentry,
+          metrics: { ...originalSentry.metrics, count }
+        };
+
+        const nonexistentToken = encodeUserToken('5fa5c1c3b1c9d40000000000');
+
+        const response = await superPost('/coderoad-challenge-completed')
+          .set('coderoad-user-token', nonexistentToken)
+          .send({
+            tutorialId:
+              'freeCodeCamp/learn-bash-by-building-a-boilerplate:v1.0.0'
+          });
+
+        expect(response.body).toEqual({
+          msg: 'User token not found',
+          type: 'error'
+        });
+        expect(response.status).toBe(401);
+        expect(count).toHaveBeenCalledWith('coderoad.request_rejected', 1, {
+          attributes: { reason: 'token_not_found' }
+        });
+        fastifyTestInstance.Sentry = originalSentry;
+      });
+
+      test('should return 401 if the token user no longer exists', async () => {
+        const count = vi.fn();
+        const originalSentry = fastifyTestInstance.Sentry;
+        fastifyTestInstance.Sentry = {
+          ...originalSentry,
+          metrics: { ...originalSentry.metrics, count }
+        };
+
+        const orphanTokenId = 'aaaaaaaaaaaaaaaaaaaaaaaa';
+        await fastifyTestInstance.prisma.userToken.create({
+          data: {
+            id: orphanTokenId,
+            created: new Date(),
+            ttl: 1000,
+            userId: '5fa5c1c3b1c9d40000000000'
+          }
+        });
+
+        const response = await superPost('/coderoad-challenge-completed')
+          .set('coderoad-user-token', encodeUserToken(orphanTokenId))
+          .send({
+            tutorialId:
+              'freeCodeCamp/learn-bash-by-building-a-boilerplate:v1.0.0'
+          });
+
+        await fastifyTestInstance.prisma.userToken.deleteMany({
+          where: { id: orphanTokenId }
+        });
+
+        expect(response.body).toEqual({
+          type: 'error',
+          msg: 'User for user token not found'
+        });
+        expect(response.status).toBe(401);
+        expect(count).toHaveBeenCalledWith('coderoad.request_rejected', 1, {
+          attributes: { reason: 'user_not_found' }
         });
         fastifyTestInstance.Sentry = originalSentry;
       });
@@ -1256,7 +1325,7 @@ describe('challengeRoutes', () => {
           expect(
             resUpdate.body.savedChallenges[0].lastSavedDate
           ).toBeGreaterThan(
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+            // oxlint-disable-next-line typescript/no-unsafe-argument
             resOriginal.body.savedChallenges[0].lastSavedDate
           );
 
@@ -1471,7 +1540,7 @@ describe('challengeRoutes', () => {
         });
 
         expect(resUpdate.body.savedChallenges[0].lastSavedDate).toBeGreaterThan(
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+          // oxlint-disable-next-line typescript/no-unsafe-argument
           resOriginal.body.savedChallenges[0].lastSavedDate
         );
 
@@ -1509,7 +1578,7 @@ describe('challengeRoutes', () => {
         });
 
         test('POST rejects requests without an id', async () => {
-          // eslint-disable-next-line @typescript-eslint/no-unused-vars
+          // oxlint-disable-next-line no-unused-vars
           const { id, ...noIdReqBody } = dailyCodingChallengeBody;
           const response = await superPost(
             '/daily-coding-challenge-completed'
@@ -1522,7 +1591,7 @@ describe('challengeRoutes', () => {
         });
 
         test('POST rejects requests without a language', async () => {
-          // eslint-disable-next-line @typescript-eslint/no-unused-vars
+          // oxlint-disable-next-line no-unused-vars
           const { language, ...noLanguageReqBody } = dailyCodingChallengeBody;
           const response = await superPost(
             '/daily-coding-challenge-completed'
@@ -1752,7 +1821,10 @@ describe('challengeRoutes', () => {
             });
 
           expect(response.statusCode).toBe(400);
-          expect(response.text).toEqual('That challenge type is not saveable.');
+          expect(response.body).toStrictEqual({
+            type: 'error',
+            message: 'That challenge type is not saveable.'
+          });
           expect(savedChallenges).toHaveLength(0);
           expect(count).toHaveBeenCalledWith('challenge.saved', 1, {
             attributes: { result: 'not_saveable' }
@@ -1819,7 +1891,10 @@ describe('challengeRoutes', () => {
           });
 
         expect(response.statusCode).toBe(400);
-        expect(response.text).toEqual('That challenge type is not saveable.');
+        expect(response.body).toStrictEqual({
+          type: 'error',
+          message: 'That challenge type is not saveable.'
+        });
         expect(savedChallenges).toHaveLength(0);
       });
 
@@ -2581,6 +2656,35 @@ describe('challengeRoutes', () => {
           });
         };
 
+        test('POST rejects exams with duplicate question ids', async () => {
+          const [firstQuestion] = examWithAllCorrect.userExamQuestions;
+          const response = await submitExam({
+            ...examWithAllCorrect,
+            userExamQuestions: [firstQuestion!, firstQuestion!, firstQuestion!]
+          });
+
+          expect(response.body).toStrictEqual({
+            error: 'An error occurred validating the submitted exam.'
+          });
+          expect(response.statusCode).toBe(400);
+        });
+
+        test('POST rejects exams with question ids not in the exam', async () => {
+          const [, ...otherQuestions] = examWithAllCorrect.userExamQuestions;
+          const response = await submitExam({
+            ...examWithAllCorrect,
+            userExamQuestions: [
+              { ...otherQuestions[0]!, id: 'zzzzzzzzzz' },
+              ...otherQuestions
+            ]
+          });
+
+          expect(response.body).toStrictEqual({
+            error: 'An error occurred validating the submitted exam.'
+          });
+          expect(response.statusCode).toBe(400);
+        });
+
         test('POST handles submitting a failing exam', async () => {
           const now = Date.now();
           const count = vi.fn();
@@ -2950,7 +3054,7 @@ describe('challengeRoutes', () => {
     // Get the CSRF cookies from an unprotected route
     beforeAll(async () => {
       const res = await superRequest('/status/ping', { method: 'GET' });
-      setCookies = res.get('Set-Cookie');
+      setCookies = getSetCookies(res);
     });
 
     const endpoints: { path: string; method: 'POST' | 'GET' }[] = [
