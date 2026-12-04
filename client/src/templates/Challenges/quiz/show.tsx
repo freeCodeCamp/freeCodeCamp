@@ -42,6 +42,7 @@ import { sounds } from '../components/scene/scene-assets';
 import ExitQuizModal from './exit-quiz-modal';
 import FinishQuizModal from './finish-quiz-modal';
 import MobileAppModal from '../components/mobile-app-modal';
+import { getBlockNameTitle } from '../utils';
 
 import './show.css';
 
@@ -134,9 +135,11 @@ const ShowQuiz = ({
 
   const [exitPathname, setExitPathname] = useState(blockHashSlug);
 
-  const blockNameTitle = `${t(
-    `intro:${superBlock}.blocks.${block}.title`
-  )} - ${title}`;
+  const blockNameTitle = getBlockNameTitle(
+    t(`intro:${superBlock}.blocks.${block}.title`),
+    title,
+    ' - '
+  );
 
   const [quizId] = useState(Math.floor(Math.random() * quizzes.length));
   const quiz = quizzes[quizId].questions;

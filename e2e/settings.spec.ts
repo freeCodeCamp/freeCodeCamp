@@ -64,6 +64,42 @@ test.describe('Setting - Hash Navigation', () => {
       });
 
       await expect(certHeading).toBeInViewport();
+      await expect(page).toHaveURL(new RegExp(`#cert-${certSlug}$`));
+    }
+  });
+
+  test('should preserve hash fragment and scroll to settings sections on direct load', async ({
+    page
+  }) => {
+    const sections = [
+      {
+        hash: '#cert-a2-english-for-developers',
+        heading: translations.certification.title['a2-english-for-developers']
+      },
+      {
+        hash: '#certifications',
+        heading: translations.settings.headings.certs
+      },
+      {
+        hash: '#danger-zone',
+        heading: translations.settings.danger.heading
+      }
+    ];
+
+    for (const { hash, heading } of sections) {
+      await page.goto('about:blank');
+      await page.goto(`/settings${hash}`);
+
+      const sectionHeading = page.getByRole('heading', {
+        name: heading,
+        exact: true
+      });
+
+      await expect(sectionHeading).toBeInViewport();
+      // Wait past the 500ms scroll animation so scrollSpy/hashSpy settles
+      await page.waitForTimeout(700);
+      await expect(sectionHeading).toBeInViewport();
+      await expect(page).toHaveURL(new RegExp(`${hash}$`));
     }
   });
 });
