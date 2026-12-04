@@ -4,10 +4,29 @@
   font-size: 18px;
 }
 
-.checkbox-container {
+.help-confirmation {
+  position: relative;
   display: flex;
   width: 100%;
-  text-align: left;
+  text-align: start;
+}
+
+/* Extend the label across the row without nesting the link inside it. */
+.help-confirmation label {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.help-confirmation a,
+.help-confirmation input {
+  position: relative;
+}
+
+.help-confirmation input[type='checkbox'] {
+  inset-block-start: 0.5lh;
+  transform: translateY(-50%);
 }
 
 .help-text-warning {

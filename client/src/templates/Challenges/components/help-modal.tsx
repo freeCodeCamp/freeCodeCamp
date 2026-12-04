@@ -74,7 +74,10 @@ function Checkbox({
   const { t } = useTranslation();
 
   return (
-    <div className='checkbox-container'>
+    <div className='help-confirmation'>
+      <label htmlFor={name}>
+        <span className='sr-only'>{t(label)}</span>
+      </label>
       <input
         id={name}
         name={name}
@@ -82,9 +85,6 @@ function Checkbox({
         onChange={onChange}
         checked={value}
         required
-        // Instead of reusing the `i18nKey`, use a plain text version for label
-        // as input label should not contain interactive elements
-        aria-label={t(label)}
       />
 
       <span>
@@ -171,7 +171,17 @@ export function HelpModal({
     callGA({ event: 'pageview', pagePath: '/help-modal' });
   }
   return (
-    <Modal onClose={handleClose} open={!!isOpen}>
+    <Modal
+      onClose={handleClose}
+      open={!!isOpen}
+      onKeyDown={event => {
+        // Challenge hotkeys can intercept Escape before the modal handles it.
+        if (event.key === 'Escape' && !event.nativeEvent.isComposing) {
+          event.stopPropagation();
+          handleClose();
+        }
+      }}
+    >
       <Modal.Header closeButtonClassNames='close'>
         {t('buttons.get-help')}
       </Modal.Header>

@@ -219,6 +219,40 @@ describe('<HelpModal />', () => {
     });
   });
 
+  it('closes on Escape before challenge hotkeys intercept the event', async () => {
+    const { helpModalProps } = renderHelpModal();
+    await openHelpForm();
+    await userEvent.click(screen.getAllByRole('checkbox')[0]);
+    const intercept = (event: KeyboardEvent) => event.stopPropagation();
+    document.addEventListener('keydown', intercept);
+    try {
+      await userEvent.keyboard('{Escape}');
+    } finally {
+      document.removeEventListener('keydown', intercept);
+    }
+
+    expect(helpModalProps.closeHelpModal).toHaveBeenCalledOnce();
+  });
+
+  it('toggles each confirmation via its label but not its forum link', async () => {
+    renderHelpModal();
+    await openHelpForm();
+
+    const links = screen.getAllByRole('link');
+    const checkboxes = screen.getAllByRole<HTMLInputElement>('checkbox');
+    expect(checkboxes).toHaveLength(2);
+
+    for (const [index, checkbox] of checkboxes.entries()) {
+      const label = checkbox.labels![0];
+      await userEvent.click(label);
+      expect(checkbox).toBeChecked();
+      await userEvent.click(links[index]);
+      expect(checkbox).toBeChecked();
+      await userEvent.click(label);
+      expect(checkbox).not.toBeChecked();
+    }
+  });
+
   it('keeps submit disabled until both confirmations are checked', async () => {
     renderHelpModal();
 
