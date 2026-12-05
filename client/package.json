@@ -45,7 +45,7 @@
     "@babel/plugin-transform-runtime": "^7.23.7",
     "@babel/preset-env": "7.29.14",
     "@babel/preset-react": "7.29.7",
-    "@babel/preset-typescript": "7.29.7",
+    "@babel/preset-typescript": "7.29.16",
     "@codesandbox/sandpack-react": "2.20.0",
     "@codesandbox/sandpack-themes": "2.0.21",
     "@fortawesome/fontawesome-svg-core": "7.3.1",
