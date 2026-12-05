@@ -244,7 +244,7 @@ div[data-testid='project-links'] table {
   margin-inline: auto;
 }
 
-/* OPTIONAL: If table only has 1 column, set max width 500px. */
+/* OPTIONAL: If table only has 1 column, set max width 550px. */
 div[data-testid='project-links']
   table:has(tbody > tr:first-child > :only-child) {
   max-width: 550px;
