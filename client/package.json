@@ -75,6 +75,7 @@
     "crypto-browserify": "3.12.1",
     "date-fns": "4.4.0",
     "date-fns-tz": "3.2.0",
+    "fflate": "0.8.2",
     "final-form": "4.20.10",
     "gatsby": "5.16.1",
     "gatsby-plugin-postcss": "6.16.0",
