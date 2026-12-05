@@ -68,6 +68,7 @@ type StateProps = ReturnType<typeof mapStateToProps>;
 
 interface CompletionModalProps extends StateProps {
   close: () => void;
+  score?: string;
   t: TFunction;
 }
 
@@ -85,6 +86,7 @@ export function CompletionModal({
   isSignedIn,
   isSubmitting,
   message,
+  score,
   t
 }: CompletionModalProps): JSX.Element {
   const [downloadURL, setDownloadURL] = useState<string>();
@@ -161,7 +163,18 @@ export function CompletionModal({
       size='large'
       onKeyDown={isOpen ? handleKeypress : undefined}
     >
-      <Modal.Header closeButtonClassNames='close'>{message}</Modal.Header>
+      <Modal.Header closeButtonClassNames='close'>
+        {message}
+        {score && (
+          <span
+            className='completion-modal-quiz-score'
+            data-testid='quiz-score'
+          >
+            {' '}
+            {score}
+          </span>
+        )}
+      </Modal.Header>
       <Modal.Body className='completion-modal-body'>
         <GreenPass
           className='completion-success-icon'

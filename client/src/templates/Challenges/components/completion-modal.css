@@ -91,6 +91,12 @@
   align-items: center;
 }
 
+.completion-modal-quiz-score {
+  display: block;
+  margin-block-start: 0.5rem;
+  font-weight: normal;
+}
+
 @media screen and (max-width: 991px) {
   .progress-bar-wrap,
   .progress-bar-background {
