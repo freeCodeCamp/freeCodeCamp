@@ -108,6 +108,18 @@
           "blocks": ["review-python-algorithms-and-data-structures"]
         }
       ]
+    },
+    {
+      "chapterType": "exam",
+      "dashedName": "algorithms-and-data-structures-certification-exam",
+      "comingSoon": true,
+      "modules": [
+        {
+          "dashedName": "algorithms-and-data-structures-certification-exam",
+          "comingSoon": true,
+          "blocks": ["exam-algorithms-and-data-structures-certification"]
+        }
+      ]
     }
   ]
 }

@@ -10905,7 +10905,8 @@
       "Complete the required projects and pass the exam to earn the Algorithms and Data Structures Certification."
     ],
     "chapters": {
-      "algorithms-and-data-structures": "Algorithms and Data Structures"
+      "algorithms-and-data-structures": "Algorithms and Data Structures",
+      "algorithms-and-data-structures-certification-exam": "Algorithms and Data Structures Certification Exam"
     },
     "modules": {
       "python-algorithms": "Algorithms",
@@ -10918,7 +10919,8 @@
       "lab-paint-bucket-tool": "Build a Paint Bucket Tool",
       "python-dynamic-programming": "Dynamic Programming",
       "lab-knapsack-algorithm": "Implement the Knapsack Algorithm",
-      "review-python-algorithms-and-data-structures": "Algorithms and Data Structures Review"
+      "review-python-algorithms-and-data-structures": "Algorithms and Data Structures Review",
+      "algorithms-and-data-structures-certification-exam": "Algorithms and Data Structures Certification Exam"
     },
     "module-intros": {
       "python-recursion": {
@@ -10936,6 +10938,12 @@
         "note": "Coming 2026",
         "intro": [
           "In this lab, you will use dynamic programming to solve the knapsack problem."
+        ]
+      },
+      "algorithms-and-data-structures-certification-exam": {
+        "note": "Under Development",
+        "intro": [
+          "Pass this exam to earn your Algorithms and Data Structures Certification"
         ]
       }
     },
@@ -11259,6 +11267,12 @@
         "title": "Algorithms and Data Structures Review",
         "intro": [
           "Review algorithms and data structures concepts to prepare for the upcoming exam."
+        ]
+      },
+      "exam-algorithms-and-data-structures-certification": {
+        "title": "Algorithms and Data Structures Certification Exam",
+        "intro": [
+          "Pass this exam to earn your Algorithms and Data Structures Certification"
         ]
       }
     }
