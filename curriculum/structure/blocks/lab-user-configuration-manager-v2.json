@@ -1,0 +1,13 @@
+{
+  "isUpcomingChange": false,
+  "dashedName": "lab-user-configuration-manager-v2",
+  "challengeOrder": [
+    {
+      "id": "6b12ed72d1f7e2e7923fb99c",
+      "title": "Build a User Configuration Manager"
+    }
+  ],
+  "blockLayout": "link",
+  "blockLabel": "lab",
+  "helpCategory": "Python"
+}
