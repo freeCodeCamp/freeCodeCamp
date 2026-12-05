@@ -130,7 +130,7 @@ describe('<ShowProjectLinks />', () => {
 
     expect(screen.getByRole('columnheader')).toHaveAttribute('colspan', '1');
   });
-  test('renders table header with 2 colspan on project certificacion', () => {
+  test('renders table header with 2 colspan on project certification', () => {
     renderWithI18n(
       <ShowProjectLinks
         certSlug={Certification.RespWebDesignV9}
