@@ -1,7 +1,12 @@
-import type { ReactElement } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+// @vitest-environment jsdom
+
+import React, { type ReactElement } from 'react';
+import '@testing-library/jest-dom/vitest';
+import { render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
+  DailyCodingChallengeCalendar,
   getDaysInMonth,
   getMonthInfo,
   type DailyChallengeMap
@@ -11,10 +16,21 @@ vi.mock('../../utils/get-words', () => ({
   randomQuote: () => ({ quote: 'Test quote', author: 'Test author' })
 }));
 
+vi.mock('react-spinkit', () => ({
+  default: () => null
+}));
+
+vi.mock('react-i18next', () => ({
+  useTranslation: () => ({
+    t: (key: string) => key
+  })
+}));
+
 function buildMap(
   entries: Record<string, Partial<DailyChallengeMap>>
 ): Map<string, DailyChallengeMap> {
   const map = new Map<string, DailyChallengeMap>();
+
   for (const [monthDay, entry] of Object.entries(entries)) {
     map.set(monthDay, {
       id: monthDay,
@@ -24,11 +40,15 @@ function buildMap(
       completedLanguages: entry.completedLanguages ?? []
     });
   }
+
   return map;
 }
 
 function isAvailable(days: JSX.Element[], day: number): boolean {
-  const element = days[day - 1] as ReactElement<{ isAvailable: boolean }>;
+  const element = days[day - 1] as ReactElement<{
+    isAvailable: boolean;
+  }>;
+
   return element.props.isAvailable;
 }
 
@@ -50,17 +70,23 @@ describe('getDaysInMonth', () => {
 describe('getMonthInfo', () => {
   it('never generates a 29th day for February', () => {
     const { days } = getMonthInfo(2028, 1, buildMap({}));
+
     expect(days).toHaveLength(28);
   });
 
   it('marks a day unavailable when no challenge exists for it', () => {
     const { days } = getMonthInfo(2026, 6, buildMap({}));
+
     expect(isAvailable(days, 15)).toBe(false);
   });
 
   it('marks a day available when a challenge exists and no gating applies', () => {
-    const map = buildMap({ '07-15': { date: '2026-07-15' } });
+    const map = buildMap({
+      '07-15': { date: '2026-07-15' }
+    });
+
     const { days } = getMonthInfo(2026, 6, map);
+
     expect(isAvailable(days, 15)).toBe(true);
   });
 
@@ -69,7 +95,9 @@ describe('getMonthInfo', () => {
       '07-05': { date: '2026-07-05' },
       '07-10': { date: '2026-07-10' }
     });
+
     const { days } = getMonthInfo(2026, 6, map, 5);
+
     expect(isAvailable(days, 5)).toBe(true);
     expect(isAvailable(days, 10)).toBe(false);
   });
@@ -79,8 +107,46 @@ describe('getMonthInfo', () => {
       '07-05': { date: '2026-07-05' },
       '07-10': { date: '2026-07-10' }
     });
+
     const { days } = getMonthInfo(2026, 6, map, undefined, 5);
+
     expect(isAvailable(days, 5)).toBe(false);
     expect(isAvailable(days, 10)).toBe(true);
+  });
+});
+
+describe('DailyCodingChallengeCalendar', () => {
+  afterEach(() => {
+    vi.clearAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  it('handles unsuccessful HTTP responses without parsing JSON', async () => {
+    const mockJson = vi.fn().mockRejectedValue(new SyntaxError('Invalid JSON'));
+
+    const mockFetch = vi.fn().mockResolvedValue({
+      ok: false,
+      status: 500,
+      statusText: 'Internal Server Error',
+      json: mockJson
+    });
+
+    vi.stubGlobal('fetch', mockFetch);
+
+    render(
+      <DailyCodingChallengeCalendar
+        completedDailyCodingChallenges={[]}
+        isSignedIn={false}
+      />
+    );
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'daily-coding-challenges.not-found'
+      })
+    ).toBeInTheDocument();
+
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+    expect(mockJson).not.toHaveBeenCalled();
   });
 });

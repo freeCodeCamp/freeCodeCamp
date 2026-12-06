@@ -1,4 +1,7 @@
+// @vitest-environment jsdom
+
 import React from 'react';
+import '@testing-library/jest-dom/vitest';
 import {
   afterAll,
   afterEach,
@@ -28,8 +31,16 @@ import Archive from './archive';
 vi.mock('../../../components/Map', () => ({
   default: () => <div>curriculum map</div>
 }));
+
 vi.mock('../../../utils/get-words', () => ({
-  randomQuote: () => ({ quote: 'Test quote', author: 'Test author' })
+  randomQuote: () => ({
+    quote: 'Test quote',
+    author: 'Test author'
+  })
+}));
+
+vi.mock('react-spinkit', () => ({
+  default: () => null
 }));
 
 vi.useFakeTimers({ toFake: ['Date'] });
@@ -78,6 +89,7 @@ describe('<DailyCodingChallengeArchive />', () => {
 
   it('renders the calendar from the daily coding challenge API', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: true,
       json: vi.fn().mockResolvedValue([
         {
           id: 'completed-challenge-id',
@@ -102,14 +114,23 @@ describe('<DailyCodingChallengeArchive />', () => {
         name: 'daily-coding-challenges.title'
       })
     ).toBeInTheDocument();
+
     expect(
-      await screen.findByRole('button', { name: 'aria.previous-month' })
+      await screen.findByRole('button', {
+        name: 'aria.previous-month'
+      })
     ).toBeInTheDocument();
+
     expect(
-      screen.getByRole('button', { name: 'aria.next-month' })
+      screen.getByRole('button', {
+        name: 'aria.next-month'
+      })
     ).toBeInTheDocument();
+
     expect(
-      screen.getByRole('link', { name: 'buttons.go-to-dcc-today' })
+      screen.getByRole('link', {
+        name: 'buttons.go-to-dcc-today'
+      })
     ).toHaveAttribute(
       'href',
       `/learn/daily-coding-challenge/${toMonthDay(todayUsCentral)}`
@@ -118,13 +139,18 @@ describe('<DailyCodingChallengeArchive />', () => {
     await waitFor(() => {
       expect(screen.getAllByTestId('calendar-day')).toHaveLength(daysInMonth);
     });
+
     expect(screen.getAllByTestId('calendar-day-completed')).toHaveLength(1);
+
     expect(screen.getAllByTestId('calendar-day-not-completed')).toHaveLength(1);
   });
 
   it('renders the not found page when the API response is invalid', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue({
-      json: vi.fn().mockResolvedValue({ invalid: 'data structure' })
+      ok: true,
+      json: vi.fn().mockResolvedValue({
+        invalid: 'data structure'
+      })
     } as unknown as Response);
 
     renderArchive();
@@ -138,6 +164,7 @@ describe('<DailyCodingChallengeArchive />', () => {
 
   it('renders the not found page when there are no challenges', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: true,
       json: vi.fn().mockResolvedValue([])
     } as unknown as Response);
 
@@ -148,5 +175,26 @@ describe('<DailyCodingChallengeArchive />', () => {
         name: 'daily-coding-challenges.not-found'
       })
     ).toBeInTheDocument();
+  });
+
+  it('handles unsuccessful HTTP responses without parsing JSON', async () => {
+    const mockJson = vi.fn().mockRejectedValue(new SyntaxError('Invalid JSON'));
+
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: false,
+      status: 500,
+      statusText: 'Internal Server Error',
+      json: mockJson
+    } as unknown as Response);
+
+    renderArchive();
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'daily-coding-challenges.not-found'
+      })
+    ).toBeInTheDocument();
+
+    expect(mockJson).not.toHaveBeenCalled();
   });
 });
