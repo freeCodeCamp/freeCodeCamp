@@ -1,0 +1,14 @@
+{
+  "isUpcomingChange": true,
+  "dashedName": "lab-priority-queue-python",
+  "blockLayout": "link",
+  "blockLabel": "lab",
+  "helpCategory": "Python",
+  "challengeOrder": [
+    {
+      "id": "6b16d27b6c58cf33311cf92d",
+      "title": "Build a Priority Queue"
+    }
+  ],
+  "usesMultifileEditor": true
+}
