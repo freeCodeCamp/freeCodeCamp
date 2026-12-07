@@ -1,5 +1,5 @@
-import { test, expect } from './fixtures/isolated-user';
-import translations from '../client/i18n/locales/english/translations.json';
+import { test, expect } from '../../fixtures/isolated-user';
+import translations from '../../../client/i18n/locales/english/translations.json';
 
 test.use({
   userPreset: 'certified',
@@ -12,7 +12,7 @@ test.beforeEach(async ({ page, isolatedUser }) => {
   await page.getByRole('button', { name: 'Edit my profile' }).click();
 });
 
-test('Should allow empty string in any field in about settings', async ({
+test('keeps saved and cleared personal details after reloading', async ({
   page
 }) => {
   test.setTimeout(20000);
@@ -42,9 +42,17 @@ test('Should allow empty string in any field in about settings', async ({
   await expect(saveButton).not.toBeDisabled();
   await saveButton.click();
   await expect(updatedAlert).toBeVisible();
-  // clear the alert to make sure it's gone before we save again.
-  await updatedAlert.getByRole('button').click();
+
+  await page.reload();
+
   await page.getByRole('button', { name: 'Edit my profile' }).click();
+  await expect(nameInput).toHaveValue('Quincy Larson');
+  await expect(locationInput).toHaveValue('USA');
+  await expect(pictureInput).toHaveValue(
+    'https://cdn.freecodecamp.org/platform/english/images/quincy-larson-signature.svg'
+  );
+  await expect(aboutInput).toHaveValue('Teacher at freeCodeCamp');
+
   await nameInput.fill('');
   await locationInput.fill('');
   await pictureInput.fill('');

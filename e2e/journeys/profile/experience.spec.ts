@@ -1,5 +1,5 @@
-import { test, expect } from './fixtures/isolated-user';
-import { alertToBeVisible } from './utils/alerts';
+import { test, expect } from '../../fixtures/isolated-user';
+import { alertToBeVisible } from '../../utils/alerts';
 
 test.use({ userPreset: 'development' });
 
