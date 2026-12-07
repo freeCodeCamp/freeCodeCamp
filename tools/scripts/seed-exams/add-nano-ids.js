@@ -15,40 +15,15 @@ const examJson = yaml.load(examFile);
 
 // The strangeness of how the id's are added below is to keep the id at the top
 // of each object when rewriting the YAML at the end
-const newQuestions = [];
-examJson.questions?.forEach(question => {
-  let newQuestion;
+function ensureId({ id, ...fields }) {
+  return { id: id || newId(), ...fields };
+}
 
-  if (!question.id) {
-    newQuestion = { id: newId(), ...question };
-  } else {
-    newQuestion = { ...question };
-  }
-
-  let newWrongAnswers = [];
-  question.wrongAnswers?.forEach(answer => {
-    if (!answer.id) {
-      newWrongAnswers.push({ id: newId(), ...answer });
-    } else {
-      newWrongAnswers.push(answer);
-    }
-  });
-
-  let newCorrectAnswers = [];
-  question.correctAnswers?.forEach(answer => {
-    if (!answer.id) {
-      newCorrectAnswers.push({ id: newId(), ...answer });
-    } else {
-      newCorrectAnswers.push(answer);
-    }
-  });
-
-  newQuestion.wrongAnswers = newWrongAnswers;
-  newQuestion.correctAnswers = newCorrectAnswers;
-  newQuestions.push(newQuestion);
-});
-
-examJson.questions = newQuestions;
+examJson.questions = (examJson.questions ?? []).map(question => ({
+  ...ensureId(question),
+  wrongAnswers: (question.wrongAnswers ?? []).map(ensureId),
+  correctAnswers: (question.correctAnswers ?? []).map(ensureId)
+}));
 
 const yamlStr = yaml.dump(examJson);
 writeFileSync(examPath, yamlStr, 'utf8');
