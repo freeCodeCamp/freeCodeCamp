@@ -511,7 +511,7 @@ const Editor = (props: EditorProps): JSX.Element => {
     }
 
     const storedAccessibilityMode = () => {
-      const accessibility = store.get('accessibilityMode') as boolean;
+      const accessibility = store.get('accessibilityMode') !== false;
 
       const isMacOS = navigator.userAgent.includes('Mac OS');
       const a11yOffText = isMacOS
@@ -521,17 +521,13 @@ const Editor = (props: EditorProps): JSX.Element => {
         ? t('aria.editor-a11y-on-macos', { editorName: ariaEditorName })
         : t('aria.editor-a11y-on-non-macos', { editorName: ariaEditorName });
 
-      if (!accessibility) {
-        store.set('accessibilityMode', false);
-
-        editor.updateOptions({
-          ariaLabel: a11yOffText
-        });
-      }
-
       if (accessibility) {
         editor.updateOptions({
           ariaLabel: a11yOnText
+        });
+      } else {
+        editor.updateOptions({
+          ariaLabel: a11yOffText
         });
       }
 
@@ -561,9 +557,12 @@ const Editor = (props: EditorProps): JSX.Element => {
       setTabTrapped(false, { announce: false });
     }
 
+    const accessibilityModeExplicitlyEnabled =
+      store.get('accessibilityMode') === true;
     const accessibilityMode = storedAccessibilityMode();
+    // Full content in small files is needed for reliable screen reader reading.
     editor.updateOptions({
-      accessibilitySupport: accessibilityMode ? 'on' : 'auto'
+      accessibilitySupport: accessibilityMode ? 'on' : 'off'
     });
 
     document.fonts.ready
@@ -575,7 +574,7 @@ const Editor = (props: EditorProps): JSX.Element => {
     if (!isMobileLayout || !isUsingKeyboardInTablist) {
       // Users who are using screen readers should not have to move focus from
       // the editor to the description every time they open a challenge.
-      if (props.canFocus && !accessibilityMode) {
+      if (props.canFocus && !accessibilityModeExplicitlyEnabled) {
         focusIfTargetEditor();
       } else focusOnHotkeys();
     }
@@ -679,7 +678,7 @@ const Editor = (props: EditorProps): JSX.Element => {
         store.set('accessibilityMode', !currentAccessibility);
 
         editor.updateOptions({
-          accessibilitySupport: storedAccessibilityMode() ? 'on' : 'auto'
+          accessibilitySupport: storedAccessibilityMode() ? 'on' : 'off'
         });
       }
     });
