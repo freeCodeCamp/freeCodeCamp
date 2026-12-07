@@ -10556,7 +10556,7 @@
           "In this workshop, you will practice working with primitive data types in Python by creating and printing data for a simple report card."
         ]
       },
-      "lecture-introduction-to-python-strings": {
+      "lecture-introduction-to-python-strings-v2": {
         "title": "Introduction to Strings",
         "intro": ["In these lessons, you will learn about strings in Python."]
       },
@@ -11301,7 +11301,11 @@
     "chapters": {
       "front-end-development": "Front-End Web Development with HTML, CSS, and JavaScript"
     },
-    "modules": { "html": "HTML", "css": "CSS", "javascript": "JavaScript" },
+    "modules": {
+      "html": "HTML",
+      "css": "CSS",
+      "javascript": "JavaScript"
+    },
     "blocks": {
       "workshop-curriculum-outline": {
         "title": "Build a Curriculum Outline",
