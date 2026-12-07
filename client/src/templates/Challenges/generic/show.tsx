@@ -42,6 +42,7 @@ import MobileAppModal from '../components/mobile-app-modal';
 import { SceneSubject } from '../components/scene/scene-subject';
 import GenericChallengeButtons from './challenge-buttons';
 import ContentOutline from './content-outline';
+import { getBlockNameTitle } from '../utils';
 
 // Styles
 import './show.css';
@@ -150,9 +151,11 @@ const ShowGeneric = ({
   const { t } = useTranslation();
   const container = useRef<HTMLElement | null>(null);
 
-  const blockNameTitle = `${t(
-    `intro:${superBlock}.blocks.${block}.title`
-  )} - ${title}`;
+  const blockNameTitle = getBlockNameTitle(
+    t(`intro:${superBlock}.blocks.${block}.title`),
+    title,
+    ' - '
+  );
 
   useEffect(() => {
     initTests(tests);
@@ -172,7 +175,7 @@ const ShowGeneric = ({
     // and Gatsby doesn't interfere with the focus.
     requestAnimationFrame(() => container.current?.focus());
     // This effect should be run once on mount
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, []);
 
   // video
@@ -180,9 +183,9 @@ const ShowGeneric = ({
 
   const handleVideoIsLoaded = (e: YouTubeEvent) => {
     const playbackRate = Number(store.get('fcc-yt-playback-rate')) || 1;
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+    // oxlint-disable-next-line typescript/no-unsafe-assignment
     const player = e.target;
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
+    // oxlint-disable-next-line typescript/no-unsafe-call, typescript/no-unsafe-member-access
     player.setPlaybackRate(playbackRate);
 
     setVideoIsLoaded(true);

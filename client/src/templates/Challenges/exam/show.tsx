@@ -61,6 +61,7 @@ import ExamResults from './components/exam-results';
 import MissingPrerequisites from './components/missing-prerequisites';
 import FoundationalCSharpSurveyAlert from './components/foundational-c-sharp-survey-alert';
 import { useSubmit } from '../utils/fetch-all-curriculum-data';
+import { getBlockNameTitle } from '../utils';
 
 import './exam.css';
 
@@ -329,7 +330,7 @@ function ExamIntroduction({
                 variant='primary'
                 disabled={!qualifiedForExam}
                 // `runExam` being an async callback is acceptable
-                //eslint-disable-next-line @typescript-eslint/no-misused-promises
+                //oxlint-disable-next-line typescript/no-misused-promises
                 onClick={runExam}
               >
                 {t('buttons.click-start-exam')}
@@ -422,7 +423,7 @@ function ShowExam(props: ShowExamProps) {
       cleanUp();
       props.stopExam();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, []);
 
   // Normally you would clear listeners in a useEffect cleanup function, but we
@@ -546,9 +547,11 @@ function ShowExam(props: ShowExamProps) {
   const prerequisitesComplete = missingPrerequisites.length === 0;
   const qualifiedForExam = prerequisitesComplete && surveyCompleted;
 
-  const blockNameTitle = `${t(
-    `intro:${superBlock}.blocks.${block}.title`
-  )}: ${title}`;
+  const blockNameTitle = getBlockNameTitle(
+    t(`intro:${superBlock}.blocks.${block}.title`),
+    title,
+    ': '
+  );
   const windowTitle = `${blockNameTitle} | freeCodeCamp.org`;
 
   // TODO: If already taken exam, show different messages

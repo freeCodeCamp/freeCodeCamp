@@ -728,8 +728,8 @@
     "challenges-completed": "{{completedCount}} of {{totalChallenges}} challenges completed",
     "season-greetings-fcc": "Season's Greetings from the freeCodeCamp community 🎉",
     "if-getting-value": "If you're getting a lot out of freeCodeCamp, now is a great time to donate to support our charity's mission.",
-    "building-a-university": "We're Building a Free Computer Science University Degree Program 🎉",
-    "if-help-university": "We've already made a ton of progress. Donate now to help our charity with the road ahead.",
+    "building-a-curriculum": "We are building a free math and science curriculum 🎉",
+    "if-help-curriculum": "Help us build the world's best free math and science curriculum, created by humans, for curious minds everywhere.",
     "preview-external-window": "Preview currently showing in external window.",
     "fill-in-the-blank": {
       "heading": "Fill in the blank",
@@ -748,6 +748,12 @@
       "exit-modal-body": "Are you sure you want to leave the quiz? You will lose any progress you have made.",
       "exit-modal-yes": "Yes, I want to leave the quiz",
       "exit-modal-no": "No, I would like to continue the quiz"
+    },
+    "exit-project-modal": {
+      "header": "Leave this project?",
+      "body": "Before leaving, make sure you've saved your code. Do you want to leave this project?",
+      "yes": "Leave",
+      "no": "Stay"
     },
     "exam": {
       "qualified": "Congratulations, you have completed all the requirements to qualify for the exam.",
