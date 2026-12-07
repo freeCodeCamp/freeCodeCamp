@@ -1,0 +1,13 @@
+{
+  "isUpcomingChange": false,
+  "dashedName": "lab-heap-sort",
+  "challengeOrder": [
+    {
+      "id": "6b16cf033fc990eb02da219b",
+      "title": "Implement the Heap Sort Algorithm"
+    }
+  ],
+  "helpCategory": "Python",
+  "blockLayout": "link",
+  "blockLabel": "lab"
+}
