@@ -1,10 +1,11 @@
-import { test, expect } from './fixtures/isolated-user';
-import translations from '../client/i18n/locales/english/translations.json';
+import { test, expect } from '../../fixtures/isolated-user';
+import translations from '../../../client/i18n/locales/english/translations.json';
+import { alertToBeVisible } from '../../utils/alerts';
 
 test.use({ userPreset: 'certified' });
 
 test.describe('Portfolio item management', () => {
-  test('It should be possible to add and remove a portfolio item', async ({
+  test('keeps a portfolio item saved and then removed after reloading', async ({
     page,
     isolatedUser
   }) => {
@@ -38,12 +39,17 @@ test.describe('Portfolio item management', () => {
     await expect(saveButton).toBeEnabled();
     await saveButton.click();
 
-    await expect(page.getByRole('alert').first()).toContainText(
-      /We have updated your portfolio/
+    await alertToBeVisible(page, 'We have updated your portfolio');
+
+    await page.reload();
+
+    const projectLink = page.getByRole('link', { name: /My portfolio/ });
+    await expect(projectLink).toBeVisible();
+    await expect(projectLink).toHaveAttribute(
+      'href',
+      'https://my-portfolio.com'
     );
-    await expect(
-      page.getByRole('link', { name: /My portfolio/ })
-    ).toBeVisible();
+    await expect(projectLink).toContainText('My description');
 
     await page
       .getByRole('button', { name: translations.aria['edit-portfolio'] })
@@ -52,11 +58,14 @@ test.describe('Portfolio item management', () => {
       .getByRole('button', { name: translations.buttons['remove-portfolio'] })
       .click();
 
-    await expect(page.getByRole('alert').first()).toContainText(
-      /We have updated your portfolio/
-    );
+    await alertToBeVisible(page, 'We have updated your portfolio');
+
+    await page.reload();
+
+    // Wait for the profile data before checking that the saved item is gone.
     await expect(
-      page.getByRole('link', { name: /My portfolio/ })
-    ).not.toBeVisible();
+      page.getByRole('button', { name: translations.aria['add-portfolio'] })
+    ).toBeVisible();
+    await expect(projectLink).toHaveCount(0);
   });
 });

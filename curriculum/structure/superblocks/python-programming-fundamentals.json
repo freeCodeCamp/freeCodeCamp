@@ -9,7 +9,7 @@
             "workshop-python-photo-gallery",
             "lecture-understanding-variables-and-data-types-v2",
             "workshop-report-card-printer-v2",
-            "lecture-introduction-to-python-strings",
+            "lecture-introduction-to-python-strings-v2",
             "workshop-employee-profile-generator",
             "workshop-employee-profile-validator",
             "lecture-numbers-and-mathematical-operations",
@@ -125,6 +125,18 @@
           "moduleType": "review",
           "dashedName": "review-python-programming-fundamentals",
           "blocks": ["review-python"]
+        }
+      ]
+    },
+    {
+      "chapterType": "exam",
+      "dashedName": "python-programming-fundamentals-certification-exam",
+      "comingSoon": true,
+      "modules": [
+        {
+          "dashedName": "python-programming-fundamentals-certification-exam",
+          "comingSoon": true,
+          "blocks": ["exam-python-programming-fundamentals-certification"]
         }
       ]
     }

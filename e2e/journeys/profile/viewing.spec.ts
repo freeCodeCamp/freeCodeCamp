@@ -1,4 +1,4 @@
-import { test, expect } from './fixtures/isolated-user';
+import { test, expect } from '../../fixtures/isolated-user';
 
 test.use({ userPreset: 'certified' });
 
@@ -11,6 +11,9 @@ test.describe('Profile page', () => {
 
     await expect(
       page.getByRole('heading', { name: `@${isolatedUser.username}` })
+    ).toBeVisible();
+    await expect(
+      page.getByRole('button', { name: 'Edit my profile', exact: true })
     ).toBeVisible();
   });
 
