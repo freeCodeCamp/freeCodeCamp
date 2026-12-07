@@ -11110,6 +11110,12 @@
           "In this workshop, you'll use recursion and backtracking to build a program that solves Sudoku puzzles."
         ]
       },
+      "lab-non-repeating-permutations-counter": {
+        "title": "Build a Non-Repeating Permutations Counter",
+        "intro": [
+          "In this lab, you will count string permutations that have no identical adjacent characters."
+        ]
+      },
       "review-recursion-python-v2": {
         "title": "Review Recursion",
         "intro": [
