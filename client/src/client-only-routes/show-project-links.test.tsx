@@ -35,6 +35,17 @@ const user = {
 const renderWithI18n = (ui: React.ReactElement) =>
   render(<I18nextProvider i18n={i18nTestConfig}>{ui}</I18nextProvider>);
 
+const expectTableHeaders = (labels: string[]) => {
+  const headers = screen.getAllByRole('columnheader');
+  expect(headers.map(header => header.textContent)).toEqual(labels);
+  expect(
+    screen
+      .getAllByRole('row')
+      .slice(1)
+      .every(row => row.children.length === headers.length)
+  ).toBe(true);
+};
+
 describe('<ShowProjectLinks />', () => {
   test('renders responsive web design project and policy links', () => {
     renderWithI18n(
@@ -46,6 +57,7 @@ describe('<ShowProjectLinks />', () => {
       />
     );
 
+    expectTableHeaders(['Project Name', 'Solution']);
     expect(
       screen.getByRole('link', { name: 'Build a Survey Form' })
     ).toHaveAttribute(
@@ -91,6 +103,19 @@ describe('<ShowProjectLinks />', () => {
     ).toHaveAttribute('href', '/user/certifieduser/report-user');
   });
 
+  test('renders a single legacy certification column', () => {
+    renderWithI18n(
+      <ShowProjectLinks
+        certSlug={Certification.LegacyFullStack}
+        name='Full Stack User'
+        openModal={vi.fn()}
+        user={user}
+      />
+    );
+
+    expectTableHeaders(['Legacy Certifications']);
+  });
+
   test('renders Microsoft certification exam link without the policy footnote', () => {
     renderWithI18n(
       <ShowProjectLinks
@@ -106,6 +131,7 @@ describe('<ShowProjectLinks />', () => {
         'As part of this certification, Full Stack User passed the following exam:'
       )
     ).toBeInTheDocument();
+    expectTableHeaders(['Exam', 'Exam Results']);
     expect(
       screen.getByRole('link', {
         name: 'Foundational C# with Microsoft Certification Exam'

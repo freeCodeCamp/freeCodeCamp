@@ -158,6 +158,12 @@ export const ShowProjectLinks = (props: ShowProjectLinksProps): JSX.Element => {
     name,
     user: { username }
   } = props;
+  const headers =
+    certSlug === Certification.LegacyFullStack
+      ? ['settings.headings.legacy-certs']
+      : currentCertifications.includes(certSlug)
+        ? ['learn.block-type.exam', 'learn.exam.results-header']
+        : ['settings.labels.project-name', 'certification.project.solution'];
   const { completedChallenge, showCode, projectTitle } = solutionState;
   const examResults = completedChallenge?.examResults;
 
@@ -189,9 +195,11 @@ export const ShowProjectLinks = (props: ShowProjectLinksProps): JSX.Element => {
       <Table striped>
         <thead>
           <tr>
-            <th>
-              <span className='sr-only'>{t('settings.headings.certs')}</span>
-            </th>
+            {headers.map(header => (
+              <th key={header} scope='col'>
+                {t(header, { title: t('learn.block-type.exam') })}
+              </th>
+            ))}
           </tr>
         </thead>
         <tbody>
