@@ -11134,6 +11134,12 @@
           "In this workshop, you'll use recursion and backtracking to build a program that solves Sudoku puzzles."
         ]
       },
+      "lab-n-queens-problem": {
+        "title": "Implement the N-Queens Algorithm",
+        "intro": [
+          "In this lab, you will implement a solution for the N-Queens problem."
+        ]
+      },
       "review-recursion-python-v2": {
         "title": "Review Recursion",
         "intro": [
@@ -11193,12 +11199,6 @@
         "title": "Implement the Shortest Path Algorithm",
         "intro": [
           "In this workshop you will implement an algorithm to find the shortest path between two nodes in a graph."
-        ]
-      },
-      "lab-n-queens-problem": {
-        "title": "Implement the N-Queens Algorithm",
-        "intro": [
-          "In this lab, you will implement a solution for the N-Queens problem."
         ]
       },
       "lecture-understanding-trees-and-tries": {
