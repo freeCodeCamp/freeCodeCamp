@@ -2,13 +2,29 @@ import React from 'react';
 import Loadable from '@loadable/component';
 import type * as monacoEditor from 'monaco-editor/esm/vs/editor/editor.api.js';
 import { useActiveCode, useSandpack } from '@codesandbox/sandpack-react';
+import { useTranslation } from 'react-i18next';
+import store from 'store';
 import './custom-monaco-editor.css';
 
 const MonacoEditor = Loadable(() => import('react-monaco-editor'));
 
+const accessibilityModeStorageKey = 'accessibilityMode';
+const accessibilityModeChangeEvent = 'fcc-accessibility-mode-change';
+
+const getAccessibilityMode = () =>
+  store.get(accessibilityModeStorageKey) !== false;
+
+const setAccessibilityMode = (enabled: boolean) => {
+  store.set(accessibilityModeStorageKey, enabled);
+  window.dispatchEvent(
+    new CustomEvent(accessibilityModeChangeEvent, { detail: enabled })
+  );
+};
+
 const CustomMonacoEditor = () => {
   const { code, updateCode } = useActiveCode();
   const { sandpack } = useSandpack();
+  const { t } = useTranslation();
 
   const getLanguage = (filePath: string): string => {
     const extension = filePath.split('.').pop();
@@ -72,6 +88,57 @@ const CustomMonacoEditor = () => {
     monaco.editor.defineTheme('fcc-dark', FCC_DARK_CUSTOM);
   };
 
+  const handleEditorDidMount = (
+    editor: monacoEditor.editor.IStandaloneCodeEditor,
+    monaco: typeof monacoEditor
+  ) => {
+    const isMacOS = navigator.userAgent.includes('Mac OS');
+    const editorName =
+      sandpack.activeFile.split('/').pop() ?? sandpack.activeFile;
+    const a11yOffText = isMacOS
+      ? t('aria.editor-a11y-off-macos', { editorName })
+      : t('aria.editor-a11y-off-non-macos', { editorName });
+    const a11yOnText = isMacOS
+      ? t('aria.editor-a11y-on-macos', { editorName })
+      : t('aria.editor-a11y-on-non-macos', { editorName });
+
+    const updateAccessibilityMode = (enabled: boolean) => {
+      editor.updateOptions({
+        accessibilitySupport: enabled ? 'on' : 'off',
+        ariaLabel: enabled ? a11yOnText : a11yOffText
+      });
+    };
+
+    const onAccessibilityModeChange = (event: Event) => {
+      updateAccessibilityMode((event as CustomEvent<boolean>).detail);
+    };
+
+    updateAccessibilityMode(getAccessibilityMode());
+    window.addEventListener(
+      accessibilityModeChangeEvent,
+      onAccessibilityModeChange
+    );
+    editor.onDidDispose(() => {
+      window.removeEventListener(
+        accessibilityModeChangeEvent,
+        onAccessibilityModeChange
+      );
+    });
+
+    editor.addAction({
+      id: 'toggle-accessibility',
+      label: 'Toggle Accessibility Mode',
+      keybindings: [
+        monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyE,
+        monaco.KeyMod.WinCtrl | monaco.KeyCode.KeyE
+      ],
+      run: () => {
+        setAccessibilityMode(!getAccessibilityMode());
+        editor.focus();
+      }
+    });
+  };
+
   return (
     <div className='monaco-editor-wrapper'>
       <MonacoEditor
@@ -80,6 +147,7 @@ const CustomMonacoEditor = () => {
         language={getLanguage(sandpack.activeFile)}
         theme='fcc-dark'
         editorWillMount={handleEditor}
+        editorDidMount={handleEditorDidMount}
         key={sandpack.activeFile}
         defaultValue={code}
         onChange={value => {

@@ -97,4 +97,66 @@ test.describe('Interactive Editor', () => {
       page.locator('[data-testid="sp-interactive-editor"]').first()
     ).toBeVisible();
   });
+
+  test('applies accessibility mode across interactive editors', async ({
+    page
+  }) => {
+    test.setTimeout(30_000);
+
+    await page.goto(
+      '/learn/responsive-web-design-v9/lecture-what-is-css/what-is-css'
+    );
+    await page.evaluate(() => localStorage.removeItem('accessibilityMode'));
+    await page.reload();
+
+    await page.getByRole('button', { name: /interactive editor/i }).click();
+
+    const interactiveEditors = page.locator(
+      '[data-testid="sp-interactive-editor"]'
+    );
+    await expect(interactiveEditors.first()).toBeVisible();
+
+    const screenReaderTextAreas = interactiveEditors.locator(
+      '.monaco-editor textarea.inputarea'
+    );
+    await expect(screenReaderTextAreas.first()).toBeAttached();
+
+    await interactiveEditors.locator('.monaco-editor').first().click();
+    await expect(screenReaderTextAreas.first()).toBeFocused();
+
+    const readScreenReaderContent = () =>
+      screenReaderTextAreas.evaluateAll(elements =>
+        elements.map(element => (element as HTMLTextAreaElement).value)
+      );
+
+    await expect
+      .poll(async () => (await readScreenReaderContent()).some(Boolean))
+      .toBe(true);
+
+    await page.keyboard.press('Control+E');
+
+    await expect
+      .poll(async () =>
+        (await readScreenReaderContent()).every(value => !value)
+      )
+      .toBe(true);
+    await expect
+      .poll(() =>
+        page.evaluate(() => localStorage.getItem('accessibilityMode'))
+      )
+      .toBe('false');
+    await expect(screenReaderTextAreas.first()).toBeFocused();
+
+    await page.keyboard.press('Control+E');
+
+    await expect
+      .poll(async () => (await readScreenReaderContent()).some(Boolean))
+      .toBe(true);
+    await expect
+      .poll(() =>
+        page.evaluate(() => localStorage.getItem('accessibilityMode'))
+      )
+      .toBe('true');
+    await expect(screenReaderTextAreas.first()).toBeFocused();
+  });
 });
