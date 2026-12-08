@@ -10526,14 +10526,6 @@
       "review-python-programming-fundamentals": "Python Review",
       "python-programming-fundamentals-certification-exam": "Python Programming Fundamentals Certification Exam"
     },
-    "module-intros": {
-      "python-programming-fundamentals-certification-exam": {
-        "note": "Under Development",
-        "intro": [
-          "Pass this exam to earn your Python Programming Fundamentals Certification."
-        ]
-      }
-    },
     "blocks": {
       "workshop-python-photo-gallery": {
         "title": "Build a Python Photo Gallery",
