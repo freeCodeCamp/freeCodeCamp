@@ -114,12 +114,14 @@ expect_no_offsite_redirect() {
 
 expect_failed_start() {
   local name="$1" reason="$2" got
+  local logs
   got="$(serving_or_exit_code "$name")"
   case "$got" in
   "exit 0" | serving | timeout) die "$name: expected a failed start, got $got" ;;
   esac
-  docker logs "$prefix-$name" 2>&1 | grep -Fq -- "$reason" || {
-    docker logs "$prefix-$name" >&2 || true
+  logs="$(docker logs "$prefix-$name" 2>&1)" || true
+  grep -Fq -- "$reason" <<<"$logs" || {
+    printf '%s\n' "$logs" >&2
     die "$name: the log does not say '$reason'"
   }
 }
