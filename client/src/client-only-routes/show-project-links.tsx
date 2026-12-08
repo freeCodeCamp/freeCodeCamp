@@ -188,7 +188,11 @@ export const ShowProjectLinks = (props: ShowProjectLinksProps): JSX.Element => {
         <thead>
           <tr>
             <th colSpan={certSlug === Certification.LegacyFullStack ? 1 : 2}>
-              {t('settings.headings.certs')}
+              {t(
+                certSlug === Certification.LegacyFullStack
+                  ? 'settings.headings.certs'
+                  : 'profile.projects'
+              )}
             </th>
           </tr>
         </thead>
