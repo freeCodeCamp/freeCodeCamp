@@ -2,8 +2,7 @@ name: GitHub - Label PRs
 on:
   - pull_request_target
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.event.workflow_run.head_branch || github.ref }}

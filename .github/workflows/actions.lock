@@ -52,18 +52,12 @@ workflows:
         - 'actions/setup-node@v7.1.0'
         - 'actions/upload-artifact@v7.0.1'
         - 'pnpm/action-setup@v6.0.10'
-    '.github/workflows/github-autoclose.yml':
-        - 'actions/github-script@v9.0.0'
     '.github/workflows/github-labeler.yaml':
         - 'actions/labeler@v7.0.0'
     '.github/workflows/github-lock-closed-prs.yml':
         - 'actions/github-script@v9.0.0'
-    '.github/workflows/github-no-i18n-via-prs.yml':
-        - 'actions/github-script@v9.0.0'
     '.github/workflows/github-pr-guidelines.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/github-script@v9.0.0'
-    '.github/workflows/github-spam.yml':
         - 'actions/github-script@v9.0.0'
     '.github/workflows/i18n-validate-builds.yml':
         - 'actions/checkout@v7.0.1'
