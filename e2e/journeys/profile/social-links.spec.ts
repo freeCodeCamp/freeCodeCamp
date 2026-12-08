@@ -1,5 +1,5 @@
-import { test, expect } from './fixtures/isolated-user';
-import translations from '../client/i18n/locales/english/translations.json';
+import { test, expect } from '../../fixtures/isolated-user';
+import translations from '../../../client/i18n/locales/english/translations.json';
 
 test.use({ userPreset: 'certified' });
 

@@ -50,7 +50,10 @@
             "lecture-understanding-divide-and-conquer",
             "workshop-merge-sort",
             "lab-quicksort",
+            "lecture-understanding-backtracking",
             "workshop-sudoku-solver",
+            "lab-non-repeating-permutations-counter",
+            "lab-n-queens-problem",
             "review-recursion-python-v2",
             "quiz-recursion-python-v2"
           ]
@@ -70,9 +73,9 @@
             "lab-incidence-matrix",
             "lab-depth-first-search",
             "workshop-shortest-path-algorithm",
-            "lab-n-queens-problem",
             "lecture-understanding-trees-and-tries",
             "workshop-binary-search-tree",
+            "lab-tree-traversal",
             "lecture-understanding-priority-queues-and-heaps",
             "review-non-linear-data-structures",
             "quiz-non-linear-data-structures"
@@ -105,6 +108,18 @@
           "moduleType": "review",
           "dashedName": "review-python-algorithms-and-data-structures",
           "blocks": ["review-python-algorithms-and-data-structures"]
+        }
+      ]
+    },
+    {
+      "chapterType": "exam",
+      "dashedName": "algorithms-and-data-structures-certification-exam",
+      "comingSoon": true,
+      "modules": [
+        {
+          "dashedName": "algorithms-and-data-structures-certification-exam",
+          "comingSoon": true,
+          "blocks": ["exam-algorithms-and-data-structures-certification"]
         }
       ]
     }

@@ -9,7 +9,7 @@
             "workshop-python-photo-gallery",
             "lecture-understanding-variables-and-data-types-v2",
             "workshop-report-card-printer",
-            "lecture-introduction-to-python-strings",
+            "lecture-introduction-to-python-strings-v2",
             "workshop-employee-profile-generator",
             "workshop-employee-profile-validator",
             "lecture-numbers-and-mathematical-operations",
@@ -51,6 +51,7 @@
           "dashedName": "python-dictionaries-and-sets",
           "blocks": [
             "lecture-working-with-dictionaries",
+            "workshop-contact-book",
             "lecture-working-with-sets",
             "review-dictionaries-and-sets-v2"
           ]
@@ -118,12 +119,24 @@
         {
           "moduleType": "cert-project",
           "dashedName": "lab-polygon-area-calculator",
-          "blocks": ["lab-polygon-area-calculator"]
+          "blocks": ["lab-polygon-area-calculator-v2"]
         },
         {
           "moduleType": "review",
           "dashedName": "review-python-programming-fundamentals",
           "blocks": ["review-python"]
+        }
+      ]
+    },
+    {
+      "chapterType": "exam",
+      "dashedName": "python-programming-fundamentals-certification-exam",
+      "comingSoon": true,
+      "modules": [
+        {
+          "dashedName": "python-programming-fundamentals-certification-exam",
+          "comingSoon": true,
+          "blocks": ["exam-python-programming-fundamentals-certification"]
         }
       ]
     }

@@ -89,8 +89,8 @@
     "lint-staged": "^16.4.0",
     "lodash": "4.18.1",
     "npm-run-all2": "5.0.2",
-    "oxlint": "1.94.0",
-    "oxlint-tsgolint": "7.0.2007",
+    "oxlint": "1.96.0",
+    "oxlint-tsgolint": "7.0.2009",
     "prettier": "3.10.1",
     "stylelint": "16.26.1",
     "tsx": "4.23.15",
@@ -98,5 +98,5 @@
     "typescript": "7.0.2",
     "yargs": "17.7.2"
   },
-  "packageManager": "pnpm@12.22.0"
+  "packageManager": "pnpm@12.25.1"
 }

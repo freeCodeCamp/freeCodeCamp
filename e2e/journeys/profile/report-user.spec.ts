@@ -1,10 +1,10 @@
-import { test, expect } from './fixtures/isolated-user';
+import { test, expect } from '../../fixtures/isolated-user';
 import {
   deleteEmailsForAddress,
   getEmailsForAddress,
   getFirstEmail,
   getSubject
-} from './utils/email';
+} from '../../utils/email';
 
 test.use({ userPreset: 'certified' });
 

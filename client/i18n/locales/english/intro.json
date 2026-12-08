@@ -6525,7 +6525,7 @@
       "workshop-report-card-printer": {
         "title": "Build a Report Card Printer",
         "intro": [
-          "In this workshop, you will practice working with primitive data types in Python by creating and printing data for a simple report card."
+          "In this workshop, you will practice working with built-in data types in Python by creating and printing data for a simple report card."
         ]
       },
       "lecture-introduction-to-python-strings": {
@@ -7646,7 +7646,7 @@
     },
     "module-intros": {
       "certified-full-stack-developer-exam": {
-        "note": "Coming Late 2026",
+        "note": "Under Development",
         "intro": [
           "This exam will test what you have learned throughout the previous six certifications."
         ]
@@ -10510,7 +10510,8 @@
       "Complete the required projects and pass the exam to earn the Python Programming Fundamentals Certification."
     ],
     "chapters": {
-      "python-programming-fundamentals": "Python Programming Fundamentals"
+      "python-programming-fundamentals": "Python Programming Fundamentals",
+      "python-programming-fundamentals-certification-exam": "Python Programming Fundamentals Certification Exam"
     },
     "modules": {
       "python-basics": "Python Basics",
@@ -10525,13 +10526,22 @@
       "lab-budget-app": "Build a Budget App",
       "python-object-oriented-programming": "Object-Oriented Programming (OOP)",
       "lab-polygon-area-calculator": "Build a Polygon Area Calculator",
-      "review-python-programming-fundamentals": "Python Review"
+      "review-python-programming-fundamentals": "Python Review",
+      "python-programming-fundamentals-certification-exam": "Python Programming Fundamentals Certification Exam"
+    },
+    "module-intros": {
+      "python-programming-fundamentals-certification-exam": {
+        "note": "Under Development",
+        "intro": [
+          "Pass this exam to earn your Python Programming Fundamentals Certification."
+        ]
+      }
     },
     "blocks": {
       "workshop-python-photo-gallery": {
         "title": "Build a Python Photo Gallery",
         "intro": [
-          "In this workshop, you will practice working with strings, variables, and the print function to display a photo gallery in the terminal using Python."
+          "In this workshop, you will practice working with strings, variables, and the <code>print</code> function to display a photo gallery in the terminal using Python."
         ]
       },
       "lecture-understanding-variables-and-data-types-v2": {
@@ -10543,10 +10553,10 @@
       "workshop-report-card-printer": {
         "title": "Build a Report Card Printer",
         "intro": [
-          "In this workshop, you will practice working with primitive data types in Python by creating and printing data for a simple report card."
+          "In this workshop, you will practice working with built-in data types in Python by creating and printing data for a simple report card."
         ]
       },
-      "lecture-introduction-to-python-strings": {
+      "lecture-introduction-to-python-strings-v2": {
         "title": "Introduction to Strings",
         "intro": ["In these lessons, you will learn about strings in Python."]
       },
@@ -10703,6 +10713,12 @@
       "lecture-working-with-dictionaries": {
         "title": "Working with Dictionaries",
         "intro": ["Learn about working with dictionaries in these lessons."]
+      },
+      "workshop-contact-book": {
+        "title": "Build a Contact Book",
+        "intro": [
+          "In this workshop, you'll practice working with dictionaries by building a contact book that can save, display, rename, search, and count contacts."
+        ]
       },
       "lecture-working-with-sets": {
         "title": "Working with Sets",
@@ -10880,7 +10896,7 @@
           "Test what you've learned about object-oriented programming in Python with this quiz."
         ]
       },
-      "lab-polygon-area-calculator": {
+      "lab-polygon-area-calculator-v2": {
         "title": "Build a Polygon Area Calculator",
         "intro": [
           "In this lab, you will use object-oriented programming to calculate the areas of different polygons like squares and rectangles."
@@ -10889,6 +10905,12 @@
       "review-python": {
         "title": "Python Programming Fundamentals Review",
         "intro": ["Review Python concepts to prepare for the upcoming exam."]
+      },
+      "exam-python-programming-fundamentals-certification": {
+        "title": "Python Programming Fundamentals Certification Exam",
+        "intro": [
+          "Pass this exam to earn your Python Programming Fundamentals Certification"
+        ]
       }
     }
   },
@@ -10899,7 +10921,8 @@
       "Complete the required projects and pass the exam to earn the Algorithms and Data Structures Certification."
     ],
     "chapters": {
-      "algorithms-and-data-structures": "Algorithms and Data Structures"
+      "algorithms-and-data-structures": "Algorithms and Data Structures",
+      "algorithms-and-data-structures-certification-exam": "Algorithms and Data Structures Certification Exam"
     },
     "modules": {
       "python-algorithms": "Algorithms",
@@ -10912,7 +10935,8 @@
       "lab-paint-bucket-tool": "Build a Paint Bucket Tool",
       "python-dynamic-programming": "Dynamic Programming",
       "lab-knapsack-algorithm": "Implement the Knapsack Algorithm",
-      "review-python-algorithms-and-data-structures": "Algorithms and Data Structures Review"
+      "review-python-algorithms-and-data-structures": "Algorithms and Data Structures Review",
+      "algorithms-and-data-structures-certification-exam": "Algorithms and Data Structures Certification Exam"
     },
     "module-intros": {
       "python-recursion": {
@@ -10930,6 +10954,12 @@
         "note": "Coming 2026",
         "intro": [
           "In this lab, you will use dynamic programming to solve the knapsack problem."
+        ]
+      },
+      "algorithms-and-data-structures-certification-exam": {
+        "note": "Under Development",
+        "intro": [
+          "Pass this exam to earn your Algorithms and Data Structures Certification"
         ]
       }
     },
@@ -11092,10 +11122,28 @@
           "In this lab you will implement the quicksort algorithm to sort a list of integers."
         ]
       },
+      "lecture-understanding-backtracking": {
+        "title": "Understanding Backtracking",
+        "intro": [
+          "In this lesson, you will learn about the backtracking algorithm and how it differs from the brute force approach."
+        ]
+      },
       "workshop-sudoku-solver": {
         "title": "Build a Sudoku Solver",
         "intro": [
           "In this workshop, you'll use recursion and backtracking to build a program that solves Sudoku puzzles."
+        ]
+      },
+      "lab-non-repeating-permutations-counter": {
+        "title": "Build a Non-Repeating Permutations Counter",
+        "intro": [
+          "In this lab, you will count string permutations that have no identical adjacent characters."
+        ]
+      },
+      "lab-n-queens-problem": {
+        "title": "Implement the N-Queens Algorithm",
+        "intro": [
+          "In this lab, you will implement a solution for the N-Queens problem."
         ]
       },
       "review-recursion-python-v2": {
@@ -11159,12 +11207,6 @@
           "In this workshop you will implement an algorithm to find the shortest path between two nodes in a graph."
         ]
       },
-      "lab-n-queens-problem": {
-        "title": "Implement the N-Queens Algorithm",
-        "intro": [
-          "In this lab, you will implement a solution for the N-Queens problem."
-        ]
-      },
       "lecture-understanding-trees-and-tries": {
         "title": "Understanding Trees and Tries",
         "intro": [
@@ -11175,6 +11217,12 @@
         "title": "Build a Binary Search Tree",
         "intro": [
           "In this workshop, you'll build a binary search tree, learn how to insert, search for, and delete values, and traverse it with inorder traversal."
+        ]
+      },
+      "lab-tree-traversal": {
+        "title": "Implement Tree Traversal Algorithms",
+        "intro": [
+          "In this lab, you will add preorder, postorder, and level-order traversal methods to a binary search tree."
         ]
       },
       "lecture-understanding-priority-queues-and-heaps": {
@@ -11247,6 +11295,12 @@
         "title": "Algorithms and Data Structures Review",
         "intro": [
           "Review algorithms and data structures concepts to prepare for the upcoming exam."
+        ]
+      },
+      "exam-algorithms-and-data-structures-certification": {
+        "title": "Algorithms and Data Structures Certification Exam",
+        "intro": [
+          "Pass this exam to earn your Algorithms and Data Structures Certification"
         ]
       }
     }
