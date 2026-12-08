@@ -51,6 +51,9 @@ jobs:
         with:
           node-version-file: .nvmrc
 
+      - name: Test PR triage scripts
+        run: node --test '.github/scripts/**/*.test.js'
+
       - name: Install pnpm
         uses: pnpm/action-setup@v6.0.10
         id: pnpm-install
