@@ -14,7 +14,6 @@ export enum Topic {
   Python = 'python',
   DataAnalysis = 'data-analysis',
   MachineLearning = 'machine-learning',
-  D3 = 'd3',
   Api = 'api',
   InformationSecurity = 'information-security',
   ComputerFundamentals = 'computer-fundamentals',
@@ -358,12 +357,6 @@ export const catalog: Catalog[] = [
     level: Levels.Intermediate,
     hours: 40,
     topic: Topic.Js
-  },
-  {
-    superBlock: SuperBlocks.LearnDataVisualizationWithD3,
-    level: Levels.Intermediate,
-    hours: 20,
-    topic: Topic.D3
   },
   {
     superBlock: SuperBlocks.LearnOOPWithPython,
