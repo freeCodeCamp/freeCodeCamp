@@ -10459,17 +10459,12 @@
     },
     "modules": {
       "python-basics": "Python Basics",
-      "lab-rpg-character": "Build an RPG Character",
       "python-loops-and-sequences": "Loops and Sequences",
       "python-dictionaries-and-sets": "Dictionaries and Sets",
       "python-modules-and-standard-library": "Modules and Standard Library",
-      "lab-user-configuration-manager": "Build a User Configuration Manager",
       "python-error-handling": "Error Handling",
-      "lab-order-processor": "Build an Order Processor",
       "python-classes-and-objects": "Classes and Objects",
-      "lab-budget-app": "Build a Budget App",
       "python-object-oriented-programming": "Object-Oriented Programming (OOP)",
-      "lab-polygon-area-calculator": "Build a Polygon Area Calculator",
       "review-python-programming-fundamentals": "Python Review",
       "python-programming-fundamentals-certification-exam": "Python Programming Fundamentals Certification Exam"
     },
