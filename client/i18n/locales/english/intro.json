@@ -11109,6 +11109,12 @@
           "In this lab, you will use recursion to generate a list of numbers within a specified range."
         ]
       },
+      "lab-permutation-generator-python": {
+        "title": "Build a Permutation Generator",
+        "intro": [
+          "In this lab, you will use recursion to generate all the possible permutations of a string."
+        ]
+      },
       "lecture-understanding-divide-and-conquer": {
         "title": "Understanding Divide and Conquer",
         "intro": [
