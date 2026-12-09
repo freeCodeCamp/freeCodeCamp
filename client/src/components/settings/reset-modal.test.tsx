@@ -64,6 +64,34 @@ describe('<ResetModal />', () => {
     expect(onHide).toHaveBeenCalled();
   });
 
+  it('clears the verification text when the cancel button is clicked', () => {
+    const { rerender } = renderResetModal();
+    fireEvent.change(screen.getByRole('textbox'), {
+      target: { value: verifyResetText }
+    });
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'settings.danger.nevermind-2' })
+    );
+    rerender(<ResetModal reset={vi.fn()} onHide={vi.fn()} show={true} />);
+
+    expect(screen.getByRole('textbox')).toHaveValue('');
+  });
+
+  it('clears the verification text after the action is confirmed', () => {
+    const { rerender } = renderResetModal();
+    fireEvent.change(screen.getByRole('textbox'), {
+      target: { value: verifyResetText }
+    });
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'settings.danger.reset-confirm' })
+    );
+    rerender(<ResetModal reset={vi.fn()} onHide={vi.fn()} show={true} />);
+
+    expect(screen.getByRole('textbox')).toHaveValue('');
+  });
+
   it('keeps the confirmation button disabled for incorrect verification text', () => {
     renderResetModal();
 

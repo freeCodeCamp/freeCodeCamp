@@ -17,7 +17,7 @@ type ResetModalProps = {
 
 function ResetModal(props: ResetModalProps): JSX.Element {
   const { t } = useTranslation();
-  const { show, onHide } = props;
+  const { show } = props;
   const [verifyText, setVerifyText] = useState('');
 
   const handleVerifyTextChange = (
@@ -26,13 +26,18 @@ function ResetModal(props: ResetModalProps): JSX.Element {
     setVerifyText(event.target.value);
   };
 
-  const handleReset = () => {
-    props.reset();
+  const handleHide = () => {
+    setVerifyText('');
     props.onHide();
   };
 
+  const handleReset = () => {
+    props.reset();
+    handleHide();
+  };
+
   return (
-    <Modal size='large' onClose={onHide} variant='danger' open={show}>
+    <Modal size='large' onClose={handleHide} variant='danger' open={show}>
       <Modal.Header showCloseButton={true} closeButtonClassNames='close'>
         {t('settings.danger.reset-heading')}
       </Modal.Header>
@@ -51,7 +56,7 @@ function ResetModal(props: ResetModalProps): JSX.Element {
           block={true}
           size='large'
           variant='primary'
-          onClick={props.onHide}
+          onClick={handleHide}
           type='button'
         >
           {t('settings.danger.nevermind-2')}
