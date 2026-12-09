@@ -64,8 +64,8 @@ function DailyCodingChallengeCalendarDay({
       to={`/learn/daily-coding-challenge/${toMonthDay(date)}`}
       className='calendar-day available'
       data-playwright-test-label='calendar-day'
-      aria-label={formatDisplayDate(date)}
     >
+      <span className='sr-only'>{formatDisplayDate(date)}, </span>
       <span className='calendar-day-number' aria-hidden='true'>
         {dayNumber}
       </span>
@@ -74,7 +74,10 @@ function DailyCodingChallengeCalendarDay({
 
       <div className='dc-info'>
         <div className='dc-title-wrap'>
-          <div className='dc-title'>{truncate(title)}</div>
+          <div className='dc-title' aria-hidden='true'>
+            {truncate(title)}
+          </div>
+          <span className='sr-only'>{title}</span>
         </div>
 
         <Checkmark isCompleted={completed} />
