@@ -10868,15 +10868,10 @@
     },
     "modules": {
       "python-algorithms": "Algorithms",
-      "lab-bisection-method": "Implement the Bisection Method",
       "python-linear-data-structures": "Linear Data Structures",
-      "lab-circular-queue": "Build a Circular Queue",
       "python-recursion": "Recursion",
-      "lab-tower-of-hanoi": "Implement the Tower of Hanoi Algorithm",
       "non-linear-data-structures": "Non-Linear Data Structures",
-      "lab-paint-bucket-tool": "Build a Paint Bucket Tool",
       "python-dynamic-programming": "Dynamic Programming",
-      "lab-knapsack-algorithm": "Implement the Knapsack Algorithm",
       "review-python-algorithms-and-data-structures": "Algorithms and Data Structures Review",
       "algorithms-and-data-structures-certification-exam": "Algorithms and Data Structures Certification Exam"
     },
