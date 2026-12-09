@@ -11295,7 +11295,7 @@
           "You will practice working with the <code>label</code>, <code>input</code>, <code>fieldset</code>, <code>legend</code>, <code>textarea</code>, and <code>button</code> elements."
         ]
       },
-      "lab-survey-form-v2": {
+      "lab-survey-form": {
         "title": "Build a Survey Form",
         "intro": [
           "In this lab, you'll review HTML forms by creating a survey form.",
@@ -11446,7 +11446,7 @@
           "In this workshop, you'll use Flexbox to build a responsive photo gallery webpage."
         ]
       },
-      "lab-page-of-playing-cards-v2": {
+      "lab-page-of-playing-cards": {
         "title": "Build a Page of Playing Cards",
         "intro": [
           "In this lab, you'll use flexbox to create a webpage of playing cards.",
@@ -11506,7 +11506,7 @@
           "In this workshop, you'll use CSS and responsive design to code a piano. You'll also practice media queries and pseudo-selectors."
         ]
       },
-      "lab-technical-documentation-page-v2": {
+      "lab-technical-documentation-page": {
         "title": "Build a Technical Documentation Page",
         "intro": [
           "In this lab, you'll build a technical documentation page to serve as instruction or reference for a topic.",
@@ -11732,7 +11732,7 @@
           "In this workshop, you will normalize nested data into independent, easy-to-use lookup tables."
         ]
       },
-      "lab-proofreading-tool-v2": {
+      "lab-proofreading-tool": {
         "title": "Build a Proofreading Tool",
         "intro": [
           "In this certification project, you will build a proofreading tool that analyzes arrays of words for palindromes and repeated phrases.",
@@ -11854,7 +11854,7 @@
           "In this workshop you will practice how to use the fetch method, dynamically update the DOM to display the fetched data and paginate your data so you can load results in batches."
         ]
       },
-      "lab-weather-app-v2": {
+      "lab-weather-app": {
         "title": "Build a Weather App",
         "intro": [
           "In this certification project, you'll build a Weather App using an API.",
