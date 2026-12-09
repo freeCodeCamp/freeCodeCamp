@@ -40,12 +40,12 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "@babel/plugin-proposal-export-default-from": "7.29.15",
-    "@babel/plugin-proposal-function-bind": "7.29.7",
-    "@babel/plugin-transform-runtime": "^7.23.7",
-    "@babel/preset-env": "7.29.14",
-    "@babel/preset-react": "7.29.7",
-    "@babel/preset-typescript": "7.29.16",
+    "@babel/plugin-proposal-export-default-from": "7.29.17",
+    "@babel/plugin-proposal-function-bind": "7.29.17",
+    "@babel/plugin-transform-runtime": "^7.29.7",
+    "@babel/preset-env": "7.29.17",
+    "@babel/preset-react": "7.29.17",
+    "@babel/preset-typescript": "7.29.17",
     "@codesandbox/sandpack-react": "2.20.0",
     "@codesandbox/sandpack-themes": "2.0.21",
     "@fortawesome/fontawesome-svg-core": "7.3.1",
