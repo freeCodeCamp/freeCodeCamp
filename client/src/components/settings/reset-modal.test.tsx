@@ -78,7 +78,8 @@ describe('<ResetModal />', () => {
 
   it('enables reset when the verification text matches', () => {
     const reset = vi.fn();
-    renderResetModal({ reset });
+    const onHide = vi.fn();
+    renderResetModal({ reset, onHide });
 
     fireEvent.change(screen.getByRole('textbox'), {
       target: { value: verifyResetText }
@@ -88,5 +89,6 @@ describe('<ResetModal />', () => {
     );
 
     expect(reset).toHaveBeenCalled();
+    expect(onHide).toHaveBeenCalled();
   });
 });
