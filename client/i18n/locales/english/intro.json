@@ -10830,7 +10830,7 @@
           "Open up this page to review concepts like how classes work, what objects are, methods, attributes, special methods, formatting output, and more."
         ]
       },
-      "quiz-classes-and-objects": {
+      "quiz-classes-and-objects-v2": {
         "title": "Classes and Objects Quiz",
         "intro": [
           "Test what you've learned about classes and objects in Python with this quiz."
