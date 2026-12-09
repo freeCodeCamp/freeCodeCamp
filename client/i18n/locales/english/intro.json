@@ -1748,6 +1748,12 @@
           "In this lab you will create a class that represents a planet."
         ]
       },
+      "lecture-formatting-python-output": {
+        "title": "Formatting Python Output",
+        "intro": [
+          "In this lesson, you'll learn how to align and pad text in f-strings, so you can display values in neat, readable columns."
+        ]
+      },
       "workshop-email-simulator": {
         "title": "Build an Email Simulator",
         "intro": [
