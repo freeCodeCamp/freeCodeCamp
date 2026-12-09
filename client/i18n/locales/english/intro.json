@@ -4512,10 +4512,7 @@
   "javascript-v9": {
     "title": "JavaScript Certification",
     "intro": [
-      "This course teaches you core JavaScript programming concepts such as working with variables, functions, objects, arrays, and control flow. You'll also learn how to manipulate the DOM, handle events, and apply techniques like asynchronous programming, functional programming, and accessibility best practices.",
-      "To earn your JavaScript Certification:",
-      "- Complete the five required projects to qualify for the certification exam.",
-      "- Pass the JavaScript Certification exam."
+      "This course teaches you core JavaScript programming concepts such as working with variables, functions, objects, arrays, and control flow. You'll also learn how to manipulate the DOM, handle events, and apply techniques like asynchronous programming, functional programming, and accessibility best practices."
     ],
     "chapters": {
       "javascript": "JavaScript",
@@ -6051,10 +6048,7 @@
   "front-end-development-libraries-v9": {
     "title": "Front-End Development Libraries Certification",
     "intro": [
-      "This course teaches you the libraries that developers use to build webpages: React, TypeScript, and more.",
-      "To earn your Front-End Development Libraries Certification:",
-      "- Complete the five required projects to qualify for the certification exam.",
-      "- Pass the Front-End Development Libraries Certification exam."
+      "This course teaches you the libraries that developers use to build webpages: React, TypeScript, and more."
     ],
     "note": "",
     "chapters": {
@@ -6443,10 +6437,7 @@
   "python-v9": {
     "title": "Python Certification",
     "intro": [
-      "This course teaches you the fundamentals of Python programming.",
-      "To earn your Python Certification:",
-      "- Complete the five required projects to qualify for the certification exam.",
-      "- Pass the Python Certification exam."
+      "This course teaches you the fundamentals of Python programming."
     ],
     "chapters": {
       "python": "Python",
@@ -7016,10 +7007,7 @@
   "relational-databases-v9": {
     "title": "Relational Databases Certification",
     "intro": [
-      "This course teaches you the fundamentals of relational databases.",
-      "To earn your Relational Databases Certification:",
-      "- Complete the five required projects to qualify for the certification exam.",
-      "- Pass the Relational Databases Certification exam."
+      "This course teaches you the fundamentals of relational databases."
     ],
     "chapters": {
       "relational-databases": "Relational Databases",
@@ -7242,10 +7230,7 @@
   "back-end-development-and-apis-v9": {
     "title": "Back-End Development and APIs Certification",
     "intro": [
-      "This course teaches you the fundamentals of back-end development and APIs.",
-      "To earn your Back-End Development and APIs Certification:",
-      "- Complete the five required projects to qualify for the certification exam.",
-      "- Pass the Back-End Development and APIs Certification exam."
+      "This course teaches you the fundamentals of back-end development and APIs."
     ],
     "note": "",
     "chapters": {
@@ -7967,10 +7952,7 @@
   "responsive-web-design-v9": {
     "title": "Responsive Web Design Certification",
     "intro": [
-      "This course teaches the fundamentals of HTML and CSS, including modern layout, design, accessibility, and responsive web development. You'll build practical projects and gain the skills to create professional, user-friendly webpages.",
-      "To earn your Responsive Web Design Certification:",
-      "- Complete the five required projects to qualify for the certification exam.",
-      "- Pass the Responsive Web Design Certification exam."
+      "This course teaches the fundamentals of HTML and CSS, including modern layout, design, accessibility, and responsive web development. You'll build practical projects and gain the skills to create professional, user-friendly webpages."
     ],
     "chapters": {
       "html": "HTML",
@@ -10475,10 +10457,7 @@
   },
   "python-programming-fundamentals": {
     "title": "Python Programming Fundamentals",
-    "intro": [
-      "This course teaches the fundamentals of Python programming.",
-      "Complete the required projects and pass the exam to earn the Python Programming Fundamentals Certification."
-    ],
+    "intro": ["This course teaches the fundamentals of Python programming."],
     "chapters": {
       "python-programming-fundamentals": "Python Programming Fundamentals",
       "python-programming-fundamentals-certification-exam": "Python Programming Fundamentals Certification Exam"
@@ -10892,10 +10871,7 @@
   },
   "algorithms-and-data-structures": {
     "title": "Algorithms and Data Structures Certification",
-    "intro": [
-      "This course covers data structures and algorithms in Python.",
-      "Complete the required projects and pass the exam to earn the Algorithms and Data Structures Certification."
-    ],
+    "intro": ["This course covers data structures and algorithms in Python."],
     "chapters": {
       "algorithms-and-data-structures": "Algorithms and Data Structures",
       "algorithms-and-data-structures-certification-exam": "Algorithms and Data Structures Certification Exam"
@@ -11284,7 +11260,7 @@
   "front-end-development": {
     "title": "Front-End Web Development with HTML, CSS, and Javascript Certification",
     "intro": [
-      "Complete the required projects and pass the exam to earn the Front-End Web Development with HTML, CSS, and JavaScript Certification."
+      "This course teaches the fundamentals of HTML, CSS, and JavaScript. You will learn how to build modern, responsive, and accessible websites while developing practical programming and interactive web development skills."
     ],
     "chapters": {
       "front-end-development": "Front-End Web Development with HTML, CSS, and JavaScript"
