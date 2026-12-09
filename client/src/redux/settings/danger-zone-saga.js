@@ -9,13 +9,20 @@ import { fetchUser, hardGoTo } from '../actions';
 import { userIdSelector } from '../selectors';
 import { deleteAccountError, resetProgressError } from './actions';
 
+function throwIfNotOk(response) {
+  if (!response.ok) {
+    throw new Error(`HTTP Error: ${response.status} ${response.statusText}`);
+  }
+}
+
 export function* deleteAccountSaga() {
   try {
     const userId = yield select(userIdSelector);
     if (!userId) {
       throw new Error('Unable to delete account: no user id found');
     }
-    yield call(postDeleteAccount, userId);
+    const { response } = yield call(postDeleteAccount, userId);
+    throwIfNotOk(response);
     yield put(
       createFlashMessage({
         type: 'info',
@@ -28,9 +35,10 @@ export function* deleteAccountSaga() {
   }
 }
 
-function* resetProgressSaga() {
+export function* resetProgressSaga() {
   try {
-    yield call(postResetProgress);
+    const { response } = yield call(postResetProgress);
+    throwIfNotOk(response);
     yield put(
       createFlashMessage({
         type: 'info',
