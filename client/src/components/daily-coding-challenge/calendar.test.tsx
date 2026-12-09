@@ -1,11 +1,15 @@
-import type { ReactElement } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import React, { type ReactElement } from 'react';
+import { render, screen } from '@testing-library/react';
+import { Provider } from 'react-redux';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import {
+import { createStore } from '../../redux/create-store';
+import DailyCodingChallengeCalendar, {
   getDaysInMonth,
   getMonthInfo,
   type DailyChallengeMap
 } from './calendar';
+import { getTodayUsCentral } from './helpers';
 
 vi.mock('../../utils/get-words', () => ({
   randomQuote: () => ({ quote: 'Test quote', author: 'Test author' })
@@ -83,4 +87,66 @@ describe('getMonthInfo', () => {
     expect(isAvailable(days, 5)).toBe(false);
     expect(isAvailable(days, 10)).toBe(true);
   });
+});
+
+describe('<DailyCodingChallengeCalendar /> fetching challenges', () => {
+  const renderCalendar = (response: Response) => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response));
+    render(
+      <Provider store={createStore()}>
+        <DailyCodingChallengeCalendar />
+      </Provider>
+    );
+  };
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it('renders the calendar when the request succeeds', async () => {
+    const today = getTodayUsCentral();
+    renderCalendar(
+      Response.json([
+        {
+          id: 'challenge-1',
+          date: `${today}T00:00:00.000Z`,
+          challengeNumber: 1,
+          title: 'Test title'
+        }
+      ])
+    );
+
+    expect(screen.getByTestId('fcc-loader')).toBeInTheDocument();
+    expect(await screen.findByText('Test title')).toBeInTheDocument();
+    expect(screen.queryByTestId('fcc-loader')).not.toBeInTheDocument();
+  });
+
+  it.each([
+    {
+      body: 'a plain-text body',
+      response: () => new Response('Internal Server Error', { status: 500 })
+    },
+    {
+      body: 'a JSON error body',
+      response: () => Response.json({ error: 'Server error' }, { status: 500 })
+    }
+  ])(
+    'shows the error page without parsing a non-OK response with $body',
+    async ({ response }) => {
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+      const errorResponse = response();
+      const parseBody = vi.spyOn(errorResponse, 'json');
+      renderCalendar(errorResponse);
+
+      expect(screen.getByTestId('fcc-loader')).toBeInTheDocument();
+      expect(
+        await screen.findByRole('heading', {
+          name: 'daily-coding-challenges.not-found'
+        })
+      ).toBeInTheDocument();
+      expect(screen.queryByTestId('fcc-loader')).not.toBeInTheDocument();
+      expect(parseBody).not.toHaveBeenCalled();
+    }
+  );
 });

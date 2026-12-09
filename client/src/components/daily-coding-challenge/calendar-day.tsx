@@ -58,13 +58,25 @@ function DailyCodingChallengeCalendarDay({
       </button>
     );
 
+  // aria-label replaces the link's content as its accessible name, so it must
+  // include everything the content shows, with the full (untruncated) title.
+  // Languages are listed in the same order as their icons.
+  const ariaLabel = [
+    formatDisplayDate(date),
+    `#${challengeNumber}`,
+    title,
+    completed ? t('learn.completed') : t('learn.not-completed'),
+    ...(completedLanguages.includes('javascript') ? ['JavaScript'] : []),
+    ...(completedLanguages.includes('python') ? ['Python'] : [])
+  ].join(', ');
+
   // isAvailable -> render link to challenge
   return (
     <Link
       to={`/learn/daily-coding-challenge/${toMonthDay(date)}`}
       className='calendar-day available'
       data-playwright-test-label='calendar-day'
-      aria-label={formatDisplayDate(date)}
+      aria-label={ariaLabel}
     >
       <span className='calendar-day-number' aria-hidden='true'>
         {dayNumber}
