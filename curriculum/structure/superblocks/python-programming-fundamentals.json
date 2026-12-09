@@ -9,7 +9,7 @@
             "workshop-python-photo-gallery",
             "lecture-understanding-variables-and-data-types-v2",
             "workshop-report-card-printer",
-            "lecture-introduction-to-python-strings",
+            "lecture-introduction-to-python-strings-v2",
             "workshop-employee-profile-generator",
             "workshop-employee-profile-validator",
             "lecture-numbers-and-mathematical-operations",
@@ -53,7 +53,8 @@
             "lecture-working-with-dictionaries",
             "workshop-contact-book",
             "lecture-working-with-sets",
-            "review-dictionaries-and-sets-v2"
+            "review-dictionaries-and-sets-v2",
+            "quiz-dictionaries-and-sets-v2"
           ]
         },
         {
