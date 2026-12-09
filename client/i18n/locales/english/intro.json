@@ -10823,11 +10823,11 @@
           "In this workshop you will implement classes and objects by building an email simulator that simulates sending, receiving, and managing emails between different users."
         ]
       },
-      "review-classes-and-objects": {
+      "review-classes-and-objects-v2": {
         "title": "Classes and Objects Review",
         "intro": [
           "Before you're quizzed on classes and objects, you should review what you've learned about them.",
-          "Open up this page to review concepts like how classes work, what objects are, methods, attributes, special methods, and more."
+          "Open up this page to review concepts like how classes work, what objects are, methods, attributes, special methods, formatting output, and more."
         ]
       },
       "quiz-classes-and-objects": {
