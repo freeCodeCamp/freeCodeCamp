@@ -599,7 +599,9 @@
     "chapters": {
       "learn-data-visualization-with-d3": "Learn Data Visualization with D3"
     },
-    "modules": { "introduction-to-d3": "Introduction to D3" },
+    "modules": {
+      "introduction-to-d3": "Introduction to D3"
+    },
     "module-intros": {
       "introduction-to-d3": {
         "note": "Coming Late 2026",
@@ -7762,7 +7764,10 @@
         "title": "Certification Introduction",
         "intro": ["", ""]
       },
-      "es-a1-learn-vowels": { "title": "Vowels", "intro": ["", ""] },
+      "es-a1-learn-vowels": {
+        "title": "Vowels",
+        "intro": ["", ""]
+      },
       "es-a1-learn-consonants-and-special-characters": {
         "title": "Consonants and Special Characters",
         "intro": ["", ""]
@@ -7783,7 +7788,10 @@
         "title": "Alphabet and Accents",
         "intro": ["", ""]
       },
-      "es-a1-learn-punctuation": { "title": "Punctuation", "intro": ["", ""] },
+      "es-a1-learn-punctuation": {
+        "title": "Punctuation",
+        "intro": ["", ""]
+      },
       "es-a1-review-spanish-fundamentals": {
         "title": "Spanish Fundamentals Review",
         "intro": ["", ""]
@@ -7816,8 +7824,14 @@
         "title": "Introducing Yourself Basics",
         "intro": ["", ""]
       },
-      "es-a1-learn-meet-luna": { "title": "Meet Luna", "intro": ["", ""] },
-      "es-a1-learn-meet-mateo": { "title": "Meet Mateo", "intro": ["", ""] },
+      "es-a1-learn-meet-luna": {
+        "title": "Meet Luna",
+        "intro": ["", ""]
+      },
+      "es-a1-learn-meet-mateo": {
+        "title": "Meet Mateo",
+        "intro": ["", ""]
+      },
       "es-a1-learn-meet-julieta": {
         "title": "Meet Julieta",
         "intro": ["", ""]
@@ -9119,7 +9133,10 @@
         "title": "Simple Finals",
         "intro": ["", ""]
       },
-      "zh-a1-learn-initials": { "title": "Initials", "intro": ["", ""] },
+      "zh-a1-learn-initials": {
+        "title": "Initials",
+        "intro": ["", ""]
+      },
       "zh-a1-learn-compound-finals": {
         "title": "Compound Finals",
         "intro": ["", ""]
@@ -9176,7 +9193,10 @@
         "title": "A New Colleague",
         "intro": ["", ""]
       },
-      "zh-a1-learn-my-family": { "title": "My Family", "intro": ["", ""] },
+      "zh-a1-learn-my-family": {
+        "title": "My Family",
+        "intro": ["", ""]
+      },
       "zh-a1-practice-introducing-others": {
         "title": "Introducing Others Practice",
         "intro": ["", ""]
@@ -10442,7 +10462,9 @@
       "part-12": "Containers",
       "part-13": "Using Relational Databases"
     },
-    "modules": { "basic-html": "Basic HTML" },
+    "modules": {
+      "basic-html": "Basic HTML"
+    },
     "module-intros": {
       "basic-html": {
         "title": "Basic HTML",
@@ -10455,7 +10477,9 @@
   "daily-coding-challenge": {
     "title": "Daily Coding Challenge",
     "blocks": {
-      "daily-coding-challenge": { "title": "Daily Coding Challenge" }
+      "daily-coding-challenge": {
+        "title": "Daily Coding Challenge"
+      }
     }
   },
   "misc-text": {
@@ -10735,6 +10759,12 @@
           "In this workshop, you'll practice working with dictionaries and sets while validating a collection of medical data."
         ]
       },
+      "quiz-python-modules-and-standard-library": {
+        "title": "Python Modules and Standard Library Quiz",
+        "intro": [
+          "Test what you've learned about Python modules and the standard library with this quiz."
+        ]
+      },
       "lab-user-configuration-manager": {
         "title": "Build a User Configuration Manager",
         "intro": [
@@ -10893,10 +10923,6 @@
         "intro": [
           "Pass this exam to earn your Python Programming Fundamentals Certification"
         ]
-      },
-      "quiz-python-modules-and-standard-library": {
-        "title": "Python Modules and Standard Library Quiz",
-        "intro": ["Python Modules and Standard Library Quiz", ""]
       }
     }
   },
@@ -11299,7 +11325,11 @@
     "chapters": {
       "front-end-development": "Front-End Web Development with HTML, CSS, and JavaScript"
     },
-    "modules": { "html": "HTML", "css": "CSS", "javascript": "JavaScript" },
+    "modules": {
+      "html": "HTML",
+      "css": "CSS",
+      "javascript": "JavaScript"
+    },
     "blocks": {
       "workshop-curriculum-outline": {
         "title": "Build a Curriculum Outline",
