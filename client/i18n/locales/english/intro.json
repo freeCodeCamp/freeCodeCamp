@@ -11013,7 +11013,7 @@
           "In this lab, you will implement the insertion sort algorithm in Python."
         ]
       },
-      "review-python-algorithms": {
+      "review-python-algorithms-v2": {
         "title": "Algorithms Review",
         "intro": [
           "Before you're quizzed on algorithms, you should review what you've learned about Big O notation, problem-solving techniques, and searching and sorting algorithms."
