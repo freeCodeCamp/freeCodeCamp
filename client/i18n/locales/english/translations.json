@@ -243,7 +243,7 @@
       {
         "question": "Is freeCodeCamp really free?",
         "answer": [
-          "Yes. Every aspect of freeCodeCamp is 100% free. The courses, the projects, and even the certifications."
+          "Yes. Every aspect of freeCodeCamp is 100% free. The courses, the projects, the exams, and even the certifications."
         ]
       },
       {
@@ -273,7 +273,7 @@
       {
         "question": "How do I earn the free verified certifications?",
         "answer": [
-          "For each certification, you need to build its 5 certification projects, and get all of the project tests to pass to be able to claim your certification."
+          "Pass the certification exam to be able to claim your certification."
         ]
       },
       {
