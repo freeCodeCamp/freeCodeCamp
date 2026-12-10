@@ -1,0 +1,14 @@
+{
+  "isUpcomingChange": false,
+  "dashedName": "lab-non-repeating-permutations-counter",
+  "helpCategory": "Python",
+  "challengeOrder": [
+    {
+      "id": "6b17292aec10d908a747c257",
+      "title": "Build a Non-Repeating Permutations Counter"
+    }
+  ],
+  "blockLabel": "lab",
+  "blockLayout": "link",
+  "usesMultifileEditor": true
+}

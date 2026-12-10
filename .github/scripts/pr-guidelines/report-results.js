@@ -23,6 +23,16 @@ const TEMPLATE_BLOCK = [
 ].join('\n');
 
 const MESSAGES = {
+  web_commits: [
+    '**Please do not add commits via the GitHub Web UI.**',
+    '',
+    'It generally means you have yet to test these changes in a development setup or complete any prerequisites. We need you to follow the guides mentioned in the checklist. Please revalidate these changes in a developer environment and confirm how you validated your changes.'
+  ].join('\n'),
+  main_branch: [
+    '**We recommend opening pull requests from a dedicated branch rather than your `main` branch.**',
+    '',
+    'Using a separate branch for each change lets you work on multiple things at the same time without them interfering with one another. Since this PR is opened from your `main` branch, any new commits you push to `main` will be added to this PR while it stays open. After it is merged, you will need to reset your `main` branch as described in the [basic Git workflow guide](https://contribute.freecodecamp.org/basic-git-workflow/) to keep it in sync with the upstream repository.'
+  ].join('\n'),
   incomplete_checklist: [
     '**Checklist:** The PR description is missing the required checklist or some of its items are not completed:',
     '',
@@ -36,48 +46,13 @@ const MESSAGES = {
   ].join('\n')
 };
 
-module.exports = async ({ github, context, templateResult, templateReason }) => {
-  const allPassed = templateResult === 'success';
-
-  if (allPassed) {
-    try {
-      await github.rest.issues.removeLabel({
-        owner: context.repo.owner,
-        repo: context.repo.repo,
-        issue_number: context.issue.number,
-        name: 'deprioritized'
-      });
-    } catch {
-      // Label may not exist — ignore.
-    }
-    return;
-  }
-
-  // On edit, don't re-comment — the original comment is already there.
-  if (context.payload.action === 'edited') return;
-
-  const sections = [];
-  if (templateResult === 'failure' && MESSAGES[templateReason]) {
-    sections.push(MESSAGES[templateReason]);
-  }
-
-  if (sections.length === 0) return;
-
-  const body =
-    [
-      'Hi there,',
-      '',
-      'Thanks for opening this pull request.',
-      '',
-      'The automated checks found some issues:',
-      '',
-      sections.join('\n\n')
-    ].join('\n') + FOOTER;
-
-  await github.rest.issues.createComment({
-    owner: context.repo.owner,
-    repo: context.repo.repo,
-    issue_number: context.issue.number,
-    body
-  });
-};
+module.exports = flags =>
+  [
+    'Hi there,',
+    '',
+    'Thanks for opening this pull request.',
+    '',
+    'The automated checks found some issues:',
+    '',
+    flags.map(flag => MESSAGES[flag]).join('\n\n')
+  ].join('\n') + FOOTER;
