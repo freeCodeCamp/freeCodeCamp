@@ -11019,7 +11019,7 @@
           "Before you're quizzed on algorithms, you should review what you've learned about Big O notation, problem-solving techniques, and searching and sorting algorithms."
         ]
       },
-      "quiz-python-algorithms": {
+      "quiz-python-algorithms-v2": {
         "title": "Algorithms Quiz",
         "intro": [
           "Test what you've learned about algorithms in Python with this quiz."
