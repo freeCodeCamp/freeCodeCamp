@@ -1,11 +1,13 @@
 import type { ReactElement } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
+  fetchAllDailyChallenges,
   getDaysInMonth,
   getMonthInfo,
   type DailyChallengeMap
 } from './calendar';
+import { buildCalendarDayLabel } from './helpers';
 
 vi.mock('../../utils/get-words', () => ({
   randomQuote: () => ({ quote: 'Test quote', author: 'Test author' })
@@ -82,5 +84,89 @@ describe('getMonthInfo', () => {
     const { days } = getMonthInfo(2026, 6, map, undefined, 5);
     expect(isAvailable(days, 5)).toBe(false);
     expect(isAvailable(days, 10)).toBe(true);
+  });
+});
+
+describe('buildCalendarDayLabel', () => {
+  const baseProps = {
+    date: '2026-12-01',
+    challengeNumber: 42,
+    title: 'A Very Long Challenge Title That Gets Truncated Visually',
+    completedLabel: 'Completed',
+    notCompletedLabel: 'Not completed'
+  };
+
+  it('includes the date, number, full title and status for incomplete challenges', () => {
+    expect(
+      buildCalendarDayLabel({ ...baseProps, completedLanguages: [] })
+    ).toBe(
+      'December 1, #42, A Very Long Challenge Title That Gets Truncated Visually, Not completed'
+    );
+  });
+
+  it('includes JavaScript for challenges completed in JavaScript', () => {
+    expect(
+      buildCalendarDayLabel({
+        ...baseProps,
+        completedLanguages: ['javascript']
+      })
+    ).toBe(
+      'December 1, #42, A Very Long Challenge Title That Gets Truncated Visually, Completed, JavaScript'
+    );
+  });
+
+  it('includes Python for challenges completed in Python', () => {
+    expect(
+      buildCalendarDayLabel({ ...baseProps, completedLanguages: ['python'] })
+    ).toBe(
+      'December 1, #42, A Very Long Challenge Title That Gets Truncated Visually, Completed, Python'
+    );
+  });
+
+  it('includes both languages for challenges completed in both', () => {
+    expect(
+      buildCalendarDayLabel({
+        ...baseProps,
+        completedLanguages: ['python', 'javascript']
+      })
+    ).toBe(
+      'December 1, #42, A Very Long Challenge Title That Gets Truncated Visually, Completed, JavaScript, Python'
+    );
+  });
+});
+
+describe('fetchAllDailyChallenges', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('returns the parsed challenges for an ok response', async () => {
+    const challenges = [
+      { id: '1', date: '2026-12-01', challengeNumber: 42, title: 'Title' }
+    ];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: vi.fn().mockResolvedValue(challenges)
+      })
+    );
+
+    await expect(
+      fetchAllDailyChallenges('https://api.example.com')
+    ).resolves.toEqual(challenges);
+    expect(fetch).toHaveBeenCalledWith(
+      'https://api.example.com/daily-coding-challenge/all'
+    );
+  });
+
+  it('throws for a non ok response without parsing the body', async () => {
+    const json = vi.fn();
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, json }));
+
+    await expect(
+      fetchAllDailyChallenges('https://api.example.com')
+    ).rejects.toThrow('Failed to fetch daily coding challenges');
+    expect(json).not.toHaveBeenCalled();
   });
 });

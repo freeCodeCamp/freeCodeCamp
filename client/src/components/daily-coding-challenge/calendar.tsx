@@ -111,6 +111,18 @@ export const getMonthInfo = (
   };
 };
 
+export const fetchAllDailyChallenges = async (
+  apiLocation: string
+): Promise<AllDailyChallengeFromDb[]> => {
+  const response = await fetch(`${apiLocation}/daily-coding-challenge/all`);
+
+  if (!response.ok) {
+    throw new Error('Failed to fetch daily coding challenges');
+  }
+
+  return (await response.json()) as AllDailyChallengeFromDb[];
+};
+
 function DailyCodingChallengeCalendar({
   completedDailyCodingChallenges,
   isSignedIn
@@ -135,8 +147,7 @@ function DailyCodingChallengeCalendar({
 
   const fetchChallenges = async () => {
     try {
-      const response = await fetch(`${apiLocation}/daily-coding-challenge/all`);
-      const challenges = (await response.json()) as AllDailyChallengeFromDb[];
+      const challenges = await fetchAllDailyChallenges(apiLocation);
 
       if (Array.isArray(challenges) && challenges.length > 0) {
         // Todo: validate shape of challenges
