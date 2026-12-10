@@ -807,6 +807,7 @@
       "practice": "Practice",
       "video": "Video"
     },
+    "bonus-project-prefix": "Bonus Project: {{title}}",
     "archive": {
       "title": "Archived Coursework",
       "content-not-updated": "The content in this section is not being updated, but is still available for you to further your learning. We recommend trying <0>our current curriculum</0>."
