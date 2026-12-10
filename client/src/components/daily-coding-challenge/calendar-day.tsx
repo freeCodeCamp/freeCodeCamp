@@ -77,8 +77,8 @@ function DailyCodingChallengeCalendarDay({
           <div className='dc-title' aria-hidden='true'>
             {truncate(title)}
           </div>
-          <span className='sr-only'>{title}</span>
         </div>
+        <span className='sr-only'>{title}</span>
 
         <Checkmark isCompleted={completed} />
 
