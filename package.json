@@ -77,7 +77,7 @@
   "devDependencies": {
     "@freecodecamp/oxlint-config": "workspace:*",
     "@freecodecamp/shared": "workspace:*",
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "6.9.1",
     "@types/lodash": "4.17.24",
@@ -98,5 +98,5 @@
     "typescript": "7.0.2",
     "yargs": "17.7.2"
   },
-  "packageManager": "pnpm@12.25.1"
+  "packageManager": "pnpm@12.26.0"
 }

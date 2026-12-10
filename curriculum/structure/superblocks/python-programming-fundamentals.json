@@ -21,7 +21,7 @@
             "workshop-kitchen-inventory-tracker",
             "lab-discount-calculator",
             "workshop-caesar-cipher",
-            "review-python-basics",
+            "review-python-basics-v2",
             "quiz-python-basics"
           ]
         },
@@ -94,8 +94,8 @@
             "lab-planet-class",
             "lecture-formatting-python-output",
             "workshop-email-simulator",
-            "review-classes-and-objects",
-            "quiz-classes-and-objects"
+            "review-classes-and-objects-v2",
+            "quiz-classes-and-objects-v2"
           ]
         },
         {
