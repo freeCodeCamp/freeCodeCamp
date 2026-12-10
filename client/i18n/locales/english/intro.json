@@ -3947,14 +3947,13 @@
     }
   },
   "a2-english-for-developers": {
-    "title": "A2 English for Developers Certification (Beta)",
+    "title": "A2 English for Developers Curriculum",
     "intro": [
       "In this English for Developers Curriculum, you'll learn the essentials of English communication. This will follow the A2 level of the Common European Framework of Reference (CEFR). And we've focused on vocabulary that is particularly useful for developers.",
       "The first half of the curriculum will help you get comfortable with English grammar and usage. It will give you tons of hands-on practice. You'll learn basics like introducing yourself, making small talk, and discussing your work.",
       "In the second half, you'll practice vocabulary specific to software development. You'll learn how to describe code, discuss tech trends, and participate in stand-up meetings.",
       "This entire A2-level curriculum includes 105 different dialogues. Each is designed to build your vocabulary and boost your confidence when speaking in a professional tech setting."
     ],
-    "note": "This certification is currently in beta.",
     "blocks": {
       "learn-greetings-in-your-first-day-at-the-office": {
         "title": "Learn Greetings in your First Day at the Office",
@@ -4235,14 +4234,13 @@
     }
   },
   "b1-english-for-developers": {
-    "title": "B1 English for Developers Certification (Beta)",
+    "title": "B1 English for Developers Curriculum",
     "intro": [
       "In this English for Developers Curriculum, you'll learn the essentials of English communication. This will follow the B1 level of the Common European Framework of Reference (CEFR). And we've focused on vocabulary that is particularly useful for developers.",
       "It will help you strengthen your foundational skills while introducing more complex grammar and usage. You'll learn how to describe places and things, share past experiences, and confidently use tenses like Present Perfect and Future. Practical communication strategies are included as well, such as managing conversations, expressing opinions, and building agreement or disagreement in discussions.",
       "You'll also focus on applying these skills in professional and technical settings. You'll practice vocabulary and phrases essential for developers, such as describing code, participating in stand-up meetings, and discussing tech trends. Advanced topics include conditionals, comparative structures, and conversation management, so you can prepare for real-world interactions in the tech industry.",
       "This entire B1-level curriculum includes 73 different dialogues. Each is designed to build your vocabulary and boost your confidence when speaking in a professional tech setting."
     ],
-    "note": "This certification is currently in beta.",
     "blocks": {
       "learn-how-to-describe-places-and-events": {
         "title": "Learn How to Describe Places and Events",
@@ -4510,7 +4508,7 @@
     }
   },
   "javascript-v9": {
-    "title": "JavaScript Certification",
+    "title": "JavaScript Curriculum",
     "intro": [
       "This course teaches you core JavaScript programming concepts such as working with variables, functions, objects, arrays, and control flow. You'll also learn how to manipulate the DOM, handle events, and apply techniques like asynchronous programming, functional programming, and accessibility best practices."
     ],
@@ -6041,7 +6039,7 @@
     }
   },
   "front-end-development-libraries-v9": {
-    "title": "Front-End Development Libraries Certification",
+    "title": "Front-End Development Libraries Curriculum",
     "intro": [
       "This course teaches you the libraries that developers use to build webpages: React, TypeScript, and more."
     ],
@@ -6425,7 +6423,7 @@
     }
   },
   "python-v9": {
-    "title": "Python Certification",
+    "title": "Python Curriculum",
     "intro": [
       "This course teaches you the fundamentals of Python programming."
     ],
@@ -6990,7 +6988,7 @@
     }
   },
   "relational-databases-v9": {
-    "title": "Relational Databases Certification",
+    "title": "Relational Databases Curriculum",
     "intro": [
       "This course teaches you the fundamentals of relational databases."
     ],
@@ -7208,7 +7206,7 @@
     }
   },
   "back-end-development-and-apis-v9": {
-    "title": "Back-End Development and APIs Certification",
+    "title": "Back-End Development and APIs Curriculum",
     "intro": [
       "This course teaches you the fundamentals of back-end development and APIs."
     ],
@@ -7661,8 +7659,7 @@
     }
   },
   "a1-professional-spanish": {
-    "title": "A1 Professional Spanish Certification (Beta)",
-    "note": "This certification is currently in active development. New content will be published as our instructional design team develops it. Once all content is available, we will release the certification exam.",
+    "title": "A1 Professional Spanish Curriculum",
     "intro": [
       "This course teaches you the fundamentals of Spanish at the A1 level of the Common European Framework of Reference (CEFR), with lessons focused on professional settings. Each module is broken down into sections:",
       "- A Warm-up section for quick review.",
@@ -7925,7 +7922,7 @@
     }
   },
   "responsive-web-design-v9": {
-    "title": "Responsive Web Design Certification",
+    "title": "Responsive Web Design Curriculum",
     "intro": [
       "This course teaches the fundamentals of HTML and CSS, including modern layout, design, accessibility, and responsive web development. You'll build practical projects and gain the skills to create professional, user-friendly webpages."
     ],
@@ -8964,8 +8961,7 @@
     }
   },
   "a2-professional-spanish": {
-    "title": "A2 Professional Spanish Certification (Beta)",
-    "note": "This certification is currently in active development. New content will be published as our instructional design team develops it. Once all content is available, we will release the certification exam.",
+    "title": "A2 Professional Spanish Curriculum",
     "intro": ["Placeholder intro"],
     "blocks": {
       "talk-about-who-you-are-by-using-key-verbs": {
@@ -8983,8 +8979,7 @@
     }
   },
   "a2-professional-chinese": {
-    "title": "A2 Professional Chinese Certification (Beta)",
-    "note": "This certification is currently in active development. New content will be published as our instructional design team develops it. Once all content is available, we will release the certification exam.",
+    "title": "A2 Professional Chinese Curriculum",
     "intro": ["Placeholder intro"],
     "blocks": {
       "talk-about-what-you-do-by-using-key-verbs": {
@@ -9002,8 +8997,7 @@
     }
   },
   "a1-professional-chinese": {
-    "title": "A1 Professional Chinese Certification (Beta)",
-    "note": "This certification is currently in active development. New content will be published as our instructional design team develops it. Once all content is available, we will release the certification exam.",
+    "title": "A1 Professional Chinese Curriculum",
     "intro": [
       "In this A1 Professional Chinese Curriculum, you'll learn the building blocks of the Chinese language. This will follow the A1 level of the Common European Framework of Reference (CEFR). And we've focused on vocabulary that is particularly useful for professional settings.",
       "The curriculum is broken down into several modules that include warm-up, learning, practice, review pages, and quizzes to make sure that you truly understand the material before moving on to the next module.",
@@ -10426,7 +10420,7 @@
     "exam-english-only": "Please note that the certification exam is currently available only in English. The rest of the courses are available in some languages."
   },
   "python-programming-fundamentals": {
-    "title": "Python Programming Fundamentals",
+    "title": "Python Programming Fundamentals Curriculum",
     "intro": ["This course teaches the fundamentals of Python programming."],
     "chapters": {
       "python-programming-fundamentals": "Python Programming Fundamentals",
@@ -10835,7 +10829,7 @@
     }
   },
   "algorithms-and-data-structures": {
-    "title": "Algorithms and Data Structures Certification",
+    "title": "Algorithms and Data Structures Curriculum",
     "intro": ["This course covers data structures and algorithms in Python."],
     "chapters": {
       "algorithms-and-data-structures": "Algorithms and Data Structures",
@@ -11218,7 +11212,7 @@
     }
   },
   "front-end-development": {
-    "title": "Front-End Web Development with HTML, CSS, and Javascript Certification",
+    "title": "Front-End Web Development with HTML, CSS, and Javascript Curriculum",
     "intro": [
       "This course teaches the fundamentals of HTML, CSS, and JavaScript. You will learn how to build modern, responsive, and accessible websites while developing practical programming and interactive web development skills."
     ],
