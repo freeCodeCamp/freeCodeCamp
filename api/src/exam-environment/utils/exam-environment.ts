@@ -21,21 +21,18 @@ import { ERRORS } from './errors.js';
 
 interface PartialUser {
   completedChallenges: { id: string }[];
-  isHonest: boolean | null;
 }
 
 /**
  * Checks if all exam prerequisites have been met by the user:
  * - completed challenges linked to exam
- * - user is required to have accepted the academic honesty policy
  */
 export function checkPrerequisites(
   user: PartialUser,
   prerequisites: ExamEnvironmentExam['prerequisites']
 ) {
-  return (
-    user.isHonest &&
-    prerequisites.every(p => user.completedChallenges.some(c => c.id === p))
+  return prerequisites.every(p =>
+    user.completedChallenges.some(c => c.id === p)
   );
 }
 

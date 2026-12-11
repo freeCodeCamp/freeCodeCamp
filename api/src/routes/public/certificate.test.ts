@@ -41,7 +41,6 @@ describe('certificate routes', () => {
           data: {
             username: 'foobar',
             name: 'foobar',
-            isHonest: true,
             isBanned: false,
             isCheater: false,
             profileUI: { isLocked: false, showCerts: true, showTimeLine: true }
@@ -140,28 +139,6 @@ describe('certificate routes', () => {
             {
               type: 'info',
               message: 'flash.not-eligible'
-            }
-          ]
-        });
-        expect(response.status).toBe(200);
-      });
-      test('should return not honest if user is not honest', async () => {
-        await fastifyTestInstance.prisma.user.update({
-          where: { id: defaultUserId },
-          data: { isHonest: false }
-        });
-        const response = await superRequest(
-          '/certificate/showCert/foobar/javascript-algorithms-and-data-structures',
-          {
-            method: 'GET'
-          }
-        );
-        expect(response.body).toEqual({
-          messages: [
-            {
-              type: 'info',
-              message: 'flash.not-honest',
-              variables: { username: 'foobar' }
             }
           ]
         });
