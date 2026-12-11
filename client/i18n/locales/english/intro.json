@@ -11191,6 +11191,12 @@
           "In this lab, you will add preorder, postorder, and level-order traversal methods to a binary search tree."
         ]
       },
+      "lab-binary-search-tree-inverter": {
+        "title": "Build a Binary Search Tree Inverter",
+        "intro": [
+          "In this lab, you will create a function that mirrors a binary tree by swapping the left and right children of every node."
+        ]
+      },
       "lecture-understanding-priority-queues-and-heaps": {
         "title": "Understanding Priority Queues and Heaps",
         "intro": [
