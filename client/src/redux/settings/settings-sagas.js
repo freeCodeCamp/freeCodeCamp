@@ -17,7 +17,6 @@ import {
   getUsernameExists,
   putUpdateMyAbout,
   putUpdateMyClassroomMode,
-  putUpdateMyHonesty,
   putUpdateMyKeyboardShortcuts,
   putUpdateMyPortfolio,
   putUpdateMyExperience,
@@ -40,8 +39,6 @@ import {
   submitProfileUIError,
   updateMyClassroomModeComplete,
   updateMyClassroomModeError,
-  updateMyHonestyComplete,
-  updateMyHonestyError,
   updateMyKeyboardShortcutsComplete,
   updateMyKeyboardShortcutsError,
   updateMyPortfolioComplete,
@@ -158,16 +155,6 @@ function* updateMyClassroomModeSaga({ payload: update }) {
   }
 }
 
-function* updateMyHonestySaga({ payload: update }) {
-  try {
-    const { data } = yield call(putUpdateMyHonesty, update);
-    yield put(updateMyHonestyComplete({ ...data, payload: update }));
-    yield put(createFlashMessage({ ...data }));
-  } catch {
-    yield put(updateMyHonestyError);
-  }
-}
-
 function* updateMyQuincyEmailSaga({ payload: update }) {
   try {
     const { data } = yield call(putUpdateMyQuincyEmail, update);
@@ -272,7 +259,6 @@ export function createSettingsSagas(types) {
   return [
     takeEvery(types.updateMySocials, updateMySocialsSaga),
     takeEvery(types.updateMyClassroomMode, updateMyClassroomModeSaga),
-    takeEvery(types.updateMyHonesty, updateMyHonestySaga),
     takeEvery(types.updateMySound, updateMySoundSaga),
     takeEvery(types.resetMyEditorLayout, resetMyEditorLayoutSaga),
     takeEvery(types.updateMyKeyboardShortcuts, updateMyKeyboardShortcutsSaga),
