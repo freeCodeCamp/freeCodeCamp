@@ -11197,6 +11197,12 @@
           "In this lesson, you will learn how priority queues and heaps work."
         ]
       },
+      "lab-max-heap": {
+        "title": "Build a Max Heap",
+        "intro": [
+          "In this lab, you will build a max heap with methods to insert values, remove the largest value, and peek at the root."
+        ]
+      },
       "review-non-linear-data-structures": {
         "title": "Non-Linear Data Structures Review",
         "intro": [
