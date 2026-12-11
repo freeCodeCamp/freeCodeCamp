@@ -219,15 +219,7 @@ export const ShowProjectLinks = (props: ShowProjectLinksProps): JSX.Element => {
 
       {certSlug !== Certification.FoundationalCSharp && (
         <Trans i18nKey='certification.project.footnote'>
-          If you suspect that any of these projects violate the{' '}
-          <a
-            href='https://www.freecodecamp.org/news/academic-honesty-policy/'
-            rel='noreferrer'
-            target='_blank'
-          >
-            academic honesty policy
-          </a>
-          , please{' '}
+          If you suspect that any of these projects were plagiarized, please{' '}
           <a
             href={`/user/${username}/report-user`}
             rel='noreferrer'
