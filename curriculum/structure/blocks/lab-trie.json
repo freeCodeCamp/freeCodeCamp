@@ -1,0 +1,13 @@
+{
+  "isUpcomingChange": true,
+  "dashedName": "lab-trie",
+  "helpCategory": "Python",
+  "challengeOrder": [
+    {
+      "id": "68fdf97a34fa47721463e3b6",
+      "title": "Build a Trie"
+    }
+  ],
+  "blockLayout": "link",
+  "blockLabel": "lab"
+}
