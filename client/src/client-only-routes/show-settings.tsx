@@ -14,7 +14,6 @@ import Certification from '../components/settings/certification';
 import Account from '../components/settings/account';
 import DangerZone from '../components/settings/danger-zone';
 import Email from '../components/settings/email';
-import Honesty from '../components/settings/honesty';
 import Privacy from '../components/settings/privacy';
 import UserToken from '../components/settings/user-token';
 import ExamToken from '../components/settings/exam-token';
@@ -32,7 +31,6 @@ import type { User } from '../redux/prop-types';
 import {
   submitNewAbout,
   updateMyClassroomMode,
-  updateMyHonesty,
   updateMyQuincyEmail,
   updateMySound,
   updateMyKeyboardShortcuts,
@@ -52,7 +50,6 @@ type ShowSettingsProps = {
   resetEditorLayout: () => void;
   toggleKeyboardShortcuts: (keyboardShortcuts: boolean) => void;
   updateIsClassroomAccount: () => void;
-  updateIsHonest: () => void;
   updateQuincyEmail: (isSendQuincyEmail: boolean) => void;
   user: User | null;
   verifyCert: typeof verifyCert;
@@ -79,7 +76,6 @@ const mapDispatchToProps = {
     updateMyKeyboardShortcuts({ keyboardShortcuts }),
   updateIsClassroomAccount: () =>
     updateMyClassroomMode({ isClassroomAccount: true }),
-  updateIsHonest: updateMyHonesty,
   updateQuincyEmail: (sendQuincyEmail: boolean) =>
     updateMyQuincyEmail({ sendQuincyEmail }),
   resetEditorLayout: () => resetMyEditorLayout(),
@@ -97,7 +93,6 @@ export function ShowSettings(props: ShowSettingsProps): JSX.Element {
     showLoading,
     updateQuincyEmail,
     updateIsClassroomAccount,
-    updateIsHonest,
     verifyCert,
     userToken
   } = props;
@@ -194,7 +189,6 @@ export function ShowSettings(props: ShowSettingsProps): JSX.Element {
     isA1ChineseCert,
     isEmailVerified,
     isClassroomAccount,
-    isHonest,
     sendQuincyEmail,
     username,
     keyboardShortcuts,
@@ -263,9 +257,6 @@ export function ShowSettings(props: ShowSettingsProps): JSX.Element {
             />
           </ScrollElement>
           <Spacer size='l' />
-          <ScrollElement name='honesty'>
-            <Honesty isHonest={isHonest} updateIsHonest={updateIsHonest} />
-          </ScrollElement>
           <ScrollElement name='classroom-mode'>
             <IfFeatureEnabled feature='classroom-mode'>
               <Spacer size='m' />
