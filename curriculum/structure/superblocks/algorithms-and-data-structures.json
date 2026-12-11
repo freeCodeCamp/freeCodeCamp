@@ -58,6 +58,7 @@
             "lecture-working-with-hash-maps-and-sets",
             "lab-hash-table",
             "lecture-understanding-graphs",
+            "workshop-breadth-first-search-py",
             "lab-adjacency-list-to-matrix-converter",
             "lab-incidence-matrix",
             "lab-depth-first-search",
@@ -66,6 +67,7 @@
             "workshop-binary-search-tree",
             "lab-tree-traversal",
             "lecture-understanding-priority-queues-and-heaps",
+            "lab-max-heap",
             "lab-paint-bucket-tool",
             "review-non-linear-data-structures",
             "quiz-non-linear-data-structures"
