@@ -97,11 +97,6 @@
           ]
         },
         {
-          "moduleType": "cert-project",
-          "dashedName": "lab-budget-app",
-          "blocks": ["lab-budget-app-v2"]
-        },
-        {
           "dashedName": "python-object-oriented-programming",
           "blocks": [
             "lecture-understanding-object-oriented-programming-and-encapsulation",
