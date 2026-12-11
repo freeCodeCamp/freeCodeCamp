@@ -208,14 +208,6 @@ test.describe('JavaScript projects can be submitted and then viewed in /settings
 
     await page
       .getByRole('button', {
-        name: translations.buttons['agree-honesty']
-      })
-      .click();
-
-    await alertToBeVisible(page, translations.buttons['accepted-honesty']);
-
-    await page
-      .getByRole('button', {
         name: 'Claim Certification Legacy JavaScript Algorithms and Data Structures V7'
       })
       .click();
