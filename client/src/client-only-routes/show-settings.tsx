@@ -9,7 +9,6 @@ import { IfFeatureEnabled } from '@growthbook/growthbook-react';
 import store from 'store';
 import { scroller, Element as ScrollElement } from 'react-scroll';
 import envData from '../../config/env.json';
-import { createFlashMessage } from '../components/Flash/redux';
 import { FullWidthRow, Loader } from '../components/helpers';
 import Certification from '../components/settings/certification';
 import Account from '../components/settings/account';
@@ -47,7 +46,6 @@ const { apiLocation } = envData;
 
 // TODO: update types for actions
 type ShowSettingsProps = {
-  createFlashMessage: typeof createFlashMessage;
   navigate: (location: string) => void;
   showLoading: boolean;
   toggleSoundMode: (sound: boolean) => void;
@@ -74,7 +72,6 @@ const mapStateToProps = createSelector(
 );
 
 const mapDispatchToProps = {
-  createFlashMessage,
   navigate,
   submitNewAbout,
   toggleSoundMode: (sound: boolean) => updateMySound({ sound }),
@@ -92,7 +89,6 @@ const mapDispatchToProps = {
 export function ShowSettings(props: ShowSettingsProps): JSX.Element {
   const { t } = useTranslation();
   const {
-    createFlashMessage,
     toggleSoundMode,
     toggleKeyboardShortcuts,
     resetEditorLayout,
@@ -287,7 +283,6 @@ export function ShowSettings(props: ShowSettingsProps): JSX.Element {
           <ScrollElement name='certifications'>
             <Certification
               completedChallenges={completedChallenges}
-              createFlashMessage={createFlashMessage}
               is2018DataVisCert={is2018DataVisCert}
               isA2EnglishCert={isA2EnglishCert}
               isApisMicroservicesCert={isApisMicroservicesCert}
@@ -300,7 +295,6 @@ export function ShowSettings(props: ShowSettingsProps): JSX.Element {
               isFrontEndLibsCert={isFrontEndLibsCert}
               isFullStackCert={isFullStackCert}
               isJavascriptCertV9={isJavascriptCertV9}
-              isHonest={isHonest}
               isInfosecCertV7={isInfosecCertV7}
               isInfosecQaCert={isInfosecQaCert}
               isJsAlgoDataStructCert={isJsAlgoDataStructCert}
