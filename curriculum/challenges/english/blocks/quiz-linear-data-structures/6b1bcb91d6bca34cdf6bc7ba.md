@@ -1,5 +1,5 @@
 ---
-id: 67f41341453c2247fb2828f7
+id: 6b1bcb91d6bca34cdf6bc7ba
 title: Linear Data Structures Quiz
 challengeType: 8
 dashedName: quiz-linear-data-structures
