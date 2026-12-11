@@ -81,12 +81,6 @@ describe('<ShowProjectLinks />', () => {
       '/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage'
     );
     expect(
-      screen.getByRole('link', { name: 'academic honesty policy' })
-    ).toHaveAttribute(
-      'href',
-      'https://www.freecodecamp.org/news/academic-honesty-policy/'
-    );
-    expect(
       screen.getByRole('link', { name: 'report this to our team' })
     ).toHaveAttribute('href', '/user/certifieduser/report-user');
   });
@@ -115,7 +109,7 @@ describe('<ShowProjectLinks />', () => {
       '/learn/foundational-c-sharp-with-microsoft/foundational-c-sharp-with-microsoft-certification-exam/foundational-c-sharp-with-microsoft-certification-exam'
     );
     expect(
-      screen.queryByRole('link', { name: 'academic honesty policy' })
+      screen.queryByRole('link', { name: 'report this to our team' })
     ).not.toBeInTheDocument();
   });
   test('renders table header with 1 colspan on legacy certification', () => {

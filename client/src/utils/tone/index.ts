@@ -31,7 +31,6 @@ const toneUrls = {
   [FlashMessages.DeleteTokenErr]: TRY_AGAIN,
   [FlashMessages.EmailValid]: CHAL_COMP,
   [FlashMessages.GenerateExamError]: TRY_AGAIN,
-  [FlashMessages.HonestFirst]: TRY_AGAIN,
   [FlashMessages.IncompleteSteps]: TRY_AGAIN,
   [FlashMessages.LocalCodeSaved]: CHAL_COMP,
   [FlashMessages.LocalCodeSaveError]: TRY_AGAIN,
