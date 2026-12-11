@@ -80,12 +80,9 @@ describe('<ShowProjectLinks />', () => {
       'href',
       '/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage'
     );
-    expect(
-      screen.getByRole('link', { name: 'report this to our team' })
-    ).toHaveAttribute('href', '/user/certifieduser/report-user');
   });
 
-  test('renders Microsoft certification exam link without the policy footnote', () => {
+  test('renders Microsoft certification exam link', () => {
     renderWithI18n(
       <ShowProjectLinks
         certSlug={Certification.FoundationalCSharp}
@@ -108,9 +105,6 @@ describe('<ShowProjectLinks />', () => {
       'href',
       '/learn/foundational-c-sharp-with-microsoft/foundational-c-sharp-with-microsoft-certification-exam/foundational-c-sharp-with-microsoft-certification-exam'
     );
-    expect(
-      screen.queryByRole('link', { name: 'report this to our team' })
-    ).not.toBeInTheDocument();
   });
   test('renders table header with 1 colspan on legacy certification', () => {
     renderWithI18n(

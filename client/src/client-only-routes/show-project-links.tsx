@@ -1,6 +1,6 @@
 import { find } from 'lodash-es';
 import React, { useState } from 'react';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
 import { Table, Spacer } from '@freecodecamp/ui';
 
@@ -216,20 +216,6 @@ export const ShowProjectLinks = (props: ShowProjectLinksProps): JSX.Element => {
         previewTitle={projectTitle}
       />
       <ExamResultsModal projectTitle={projectTitle} examResults={examResults} />
-
-      {certSlug !== Certification.FoundationalCSharp && (
-        <Trans i18nKey='certification.project.footnote'>
-          If you suspect that any of these projects were plagiarized, please{' '}
-          <a
-            href={`/user/${username}/report-user`}
-            rel='noreferrer'
-            target='_blank'
-          >
-            report this to our team
-          </a>
-          .
-        </Trans>
-      )}
     </div>
   );
 };
