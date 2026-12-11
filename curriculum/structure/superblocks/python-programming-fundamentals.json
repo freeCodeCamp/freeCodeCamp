@@ -66,11 +66,6 @@
           ]
         },
         {
-          "moduleType": "cert-project",
-          "dashedName": "lab-user-configuration-manager",
-          "blocks": ["lab-user-configuration-manager-v2"]
-        },
-        {
           "dashedName": "python-error-handling",
           "blocks": [
             "lecture-understanding-error-handling",
