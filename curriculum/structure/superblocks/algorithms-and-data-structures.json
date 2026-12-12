@@ -14,14 +14,10 @@
             "lab-bubble-sort",
             "lab-selection-sort",
             "lab-insertion-sort-py",
+            "lab-bisection-method",
             "review-python-algorithms",
             "quiz-python-algorithms"
           ]
-        },
-        {
-          "moduleType": "cert-project",
-          "dashedName": "lab-bisection-method",
-          "blocks": ["lab-bisection-method"]
         },
         {
           "dashedName": "python-linear-data-structures",
@@ -32,14 +28,10 @@
             "lab-doubly-linked-list",
             "lab-build-a-stack",
             "lab-queue-python",
+            "lab-circular-queue",
             "review-linear-data-structures",
             "quiz-linear-data-structures"
           ]
-        },
-        {
-          "moduleType": "cert-project",
-          "dashedName": "lab-circular-queue",
-          "blocks": ["lab-circular-queue"]
         },
         {
           "dashedName": "python-recursion",
@@ -55,14 +47,10 @@
             "workshop-sudoku-solver",
             "lab-non-repeating-permutations-counter",
             "lab-n-queens-problem",
+            "lab-tower-of-hanoi",
             "review-recursion-python-v2",
             "quiz-recursion-python-v2"
           ]
-        },
-        {
-          "moduleType": "cert-project",
-          "dashedName": "lab-tower-of-hanoi",
-          "blocks": ["lab-tower-of-hanoi"]
         },
         {
           "dashedName": "non-linear-data-structures",
@@ -80,15 +68,10 @@
             "lab-tree-traversal",
             "lecture-understanding-priority-queues-and-heaps",
             "lab-max-heap",
+            "lab-paint-bucket-tool",
             "review-non-linear-data-structures",
             "quiz-non-linear-data-structures"
           ]
-        },
-        {
-          "moduleType": "cert-project",
-          "dashedName": "lab-paint-bucket-tool",
-          "comingSoon": true,
-          "blocks": ["lab-paint-bucket-tool"]
         },
         {
           "dashedName": "python-dynamic-programming",
@@ -97,15 +80,10 @@
             "workshop-grid-path-counter",
             "lab-nth-fibonacci-number",
             "lab-shift-scheduler",
+            "lab-knapsack-algorithm",
             "review-dynamic-programming",
             "quiz-dynamic-programming"
           ]
-        },
-        {
-          "moduleType": "cert-project",
-          "dashedName": "lab-knapsack-algorithm",
-          "comingSoon": true,
-          "blocks": ["lab-knapsack-algorithm"]
         },
         {
           "moduleType": "review",

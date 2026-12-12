@@ -243,7 +243,7 @@
       {
         "question": "Is freeCodeCamp really free?",
         "answer": [
-          "Yes. Every aspect of freeCodeCamp is 100% free. The courses, the projects, and even the certifications."
+          "Yes. Every aspect of freeCodeCamp is 100% free. The courses, the projects, the exams, and even the certifications."
         ]
       },
       {
@@ -273,7 +273,7 @@
       {
         "question": "How do I earn the free verified certifications?",
         "answer": [
-          "For each certification, you need to build its 5 certification projects, and get all of the project tests to pass to be able to claim your certification."
+          "Pass the certification exam to be able to claim your certification."
         ]
       },
       {
@@ -807,6 +807,7 @@
       "practice": "Practice",
       "video": "Video"
     },
+    "bonus-project-prefix": "Bonus Project: {{title}}",
     "archive": {
       "title": "Archived Coursework",
       "content-not-updated": "The content in this section is not being updated, but is still available for you to further your learning. We recommend trying <0>our current curriculum</0>."
@@ -863,7 +864,6 @@
     "help-us-reach-20k": "Donate now to help our charity reach our goal of 20,000 monthly supporters this year.",
     "beta-certification": "This certification is currently in beta. Please consider donating to support the completion of its development.",
     "unfinished-certification": "This certification is currently in active development. While there isn't a claimable certification available at the moment, one will be available soon. In the meantime, you're welcome to explore the courses we have created below.",
-    "consider-donating": "Please consider donating to support the completion of its development.",
     "unfinished-certification-2": "This certification will take you a substantial amount of time and effort to complete. If you start now, you may be ready to take the final exam when we launch it in the coming months.",
     "consider-donating-2": "If you want to help us speed up development of this curriculum, please consider becoming a supporter of our charity.",
     "help-us-develop": "Help us develop free professional programming certifications for all.",
@@ -1402,10 +1402,10 @@
       "learn-rag-mcp-fundamentals": "Learn RAG and MCP Fundamentals",
       "introduction-to-precalculus": "Introduction to Precalculus",
       "learn-oop-with-python": "Learn OOP with Python",
-      "a2-english-for-developers": "A2 English for Developers (Beta)",
-      "a2-english-for-developers-cert": "A2 English for Developers Certification (Beta)",
-      "b1-english-for-developers": "B1 English for Developers (Beta)",
-      "b1-english-for-developers-cert": "B1 English for Developers Certification (Beta)",
+      "a2-english-for-developers": "A2 English for Developers",
+      "a2-english-for-developers-cert": "A2 English for Developers Certification",
+      "b1-english-for-developers": "B1 English for Developers",
+      "b1-english-for-developers-cert": "B1 English for Developers Certification",
       "responsive-web-design-v9": "Responsive Web Design",
       "responsive-web-design-v9-cert": "Responsive Web Design Certification",
       "javascript-v9": "JavaScript",

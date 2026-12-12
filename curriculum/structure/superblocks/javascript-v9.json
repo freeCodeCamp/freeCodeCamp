@@ -217,14 +217,10 @@
             "lab-spinal-case-converter",
             "lab-pig-latin",
             "lab-smart-word-replacement",
+            "lab-markdown-to-html-converter",
             "review-javascript-regular-expressions",
             "quiz-javascript-regular-expressions"
           ]
-        },
-        {
-          "moduleType": "cert-project",
-          "dashedName": "lab-markdown-to-html-converter",
-          "blocks": ["lab-markdown-to-html-converter"]
         },
         {
           "dashedName": "form-validation",
@@ -250,28 +246,20 @@
           "blocks": [
             "lecture-working-with-audio-and-video",
             "workshop-music-player",
+            "lab-drum-machine",
             "review-javascript-audio-and-video",
             "quiz-javascript-audio-and-video"
           ]
-        },
-        {
-          "moduleType": "cert-project",
-          "dashedName": "lab-drum-machine",
-          "blocks": ["lab-drum-machine"]
         },
         {
           "dashedName": "maps-and-sets",
           "blocks": [
             "lecture-working-with-maps-and-sets",
             "workshop-plant-nursery-catalog",
+            "lab-voting-system",
             "review-javascript-maps-and-sets",
             "quiz-javascript-maps-and-sets"
           ]
-        },
-        {
-          "moduleType": "cert-project",
-          "dashedName": "lab-voting-system",
-          "blocks": ["lab-voting-system"]
         },
         {
           "dashedName": "localstorage-and-crud-operations",
@@ -289,14 +277,10 @@
             "lecture-understanding-how-to-work-with-classes-in-javascript",
             "workshop-shopping-cart",
             "lab-project-idea-board",
+            "lab-bank-account-manager",
             "review-javascript-classes",
             "quiz-javascript-classes"
           ]
-        },
-        {
-          "moduleType": "cert-project",
-          "dashedName": "lab-bank-account-manager",
-          "blocks": ["lab-bank-account-manager"]
         },
         {
           "dashedName": "recursion",
@@ -377,14 +361,10 @@
             "lecture-understanding-asynchronous-programming",
             "workshop-fcc-authors-page",
             "lab-fcc-forum-leaderboard",
+            "lab-weather-app",
             "review-asynchronous-javascript",
             "quiz-asynchronous-javascript"
           ]
-        },
-        {
-          "moduleType": "cert-project",
-          "dashedName": "lab-weather-app",
-          "blocks": ["lab-weather-app"]
         },
         {
           "moduleType": "review",

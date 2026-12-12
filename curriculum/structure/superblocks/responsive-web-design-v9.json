@@ -55,14 +55,10 @@
             "workshop-final-exams-table",
             "lab-book-catalog-table",
             "lecture-working-with-html-tools",
+            "lab-survey-form",
             "review-html-tables-and-forms",
             "quiz-html-tables-and-forms"
           ]
-        },
-        {
-          "moduleType": "cert-project",
-          "dashedName": "lab-survey-form",
-          "blocks": ["lab-survey-form"]
         },
         {
           "dashedName": "html-and-accessibility",
@@ -193,14 +189,10 @@
             "workshop-flexbox-photo-gallery",
             "workshop-colorful-boxes",
             "lab-pricing-plans-layout",
+            "lab-page-of-playing-cards",
             "review-css-flexbox",
             "quiz-css-flexbox"
           ]
-        },
-        {
-          "moduleType": "cert-project",
-          "dashedName": "lab-page-of-playing-cards",
-          "blocks": ["lab-page-of-playing-cards"]
         },
         {
           "dashedName": "css-typography",
@@ -237,28 +229,20 @@
           "blocks": [
             "lecture-working-with-attribute-selectors",
             "workshop-balance-sheet",
+            "lab-book-inventory-app",
             "review-css-attribute-selectors",
             "quiz-css-attribute-selectors"
           ]
-        },
-        {
-          "moduleType": "cert-project",
-          "dashedName": "lab-book-inventory-app",
-          "blocks": ["lab-book-inventory-app"]
         },
         {
           "dashedName": "responsive-design",
           "blocks": [
             "lecture-best-practices-for-responsive-web-design",
             "workshop-piano",
+            "lab-technical-documentation-page",
             "review-responsive-web-design",
             "quiz-responsive-web-design"
           ]
-        },
-        {
-          "moduleType": "cert-project",
-          "dashedName": "lab-technical-documentation-page",
-          "blocks": ["lab-technical-documentation-page"]
         },
         {
           "dashedName": "css-variables",
@@ -277,14 +261,10 @@
             "workshop-magazine",
             "lab-newspaper-layout",
             "lecture-debugging-css",
+            "lab-product-landing-page",
             "review-css-grid",
             "quiz-css-grid"
           ]
-        },
-        {
-          "moduleType": "cert-project",
-          "dashedName": "lab-product-landing-page",
-          "blocks": ["lab-product-landing-page"]
         },
         {
           "dashedName": "css-animations",

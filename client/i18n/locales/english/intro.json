@@ -3947,14 +3947,13 @@
     }
   },
   "a2-english-for-developers": {
-    "title": "A2 English for Developers Certification (Beta)",
+    "title": "A2 English for Developers Curriculum",
     "intro": [
       "In this English for Developers Curriculum, you'll learn the essentials of English communication. This will follow the A2 level of the Common European Framework of Reference (CEFR). And we've focused on vocabulary that is particularly useful for developers.",
       "The first half of the curriculum will help you get comfortable with English grammar and usage. It will give you tons of hands-on practice. You'll learn basics like introducing yourself, making small talk, and discussing your work.",
       "In the second half, you'll practice vocabulary specific to software development. You'll learn how to describe code, discuss tech trends, and participate in stand-up meetings.",
       "This entire A2-level curriculum includes 105 different dialogues. Each is designed to build your vocabulary and boost your confidence when speaking in a professional tech setting."
     ],
-    "note": "This certification is currently in beta.",
     "blocks": {
       "learn-greetings-in-your-first-day-at-the-office": {
         "title": "Learn Greetings in your First Day at the Office",
@@ -4235,14 +4234,13 @@
     }
   },
   "b1-english-for-developers": {
-    "title": "B1 English for Developers Certification (Beta)",
+    "title": "B1 English for Developers Curriculum",
     "intro": [
       "In this English for Developers Curriculum, you'll learn the essentials of English communication. This will follow the B1 level of the Common European Framework of Reference (CEFR). And we've focused on vocabulary that is particularly useful for developers.",
       "It will help you strengthen your foundational skills while introducing more complex grammar and usage. You'll learn how to describe places and things, share past experiences, and confidently use tenses like Present Perfect and Future. Practical communication strategies are included as well, such as managing conversations, expressing opinions, and building agreement or disagreement in discussions.",
       "You'll also focus on applying these skills in professional and technical settings. You'll practice vocabulary and phrases essential for developers, such as describing code, participating in stand-up meetings, and discussing tech trends. Advanced topics include conditionals, comparative structures, and conversation management, so you can prepare for real-world interactions in the tech industry.",
       "This entire B1-level curriculum includes 73 different dialogues. Each is designed to build your vocabulary and boost your confidence when speaking in a professional tech setting."
     ],
-    "note": "This certification is currently in beta.",
     "blocks": {
       "learn-how-to-describe-places-and-events": {
         "title": "Learn How to Describe Places and Events",
@@ -4510,12 +4508,9 @@
     }
   },
   "javascript-v9": {
-    "title": "JavaScript Certification",
+    "title": "JavaScript Curriculum",
     "intro": [
-      "This course teaches you core JavaScript programming concepts such as working with variables, functions, objects, arrays, and control flow. You'll also learn how to manipulate the DOM, handle events, and apply techniques like asynchronous programming, functional programming, and accessibility best practices.",
-      "To earn your JavaScript Certification:",
-      "- Complete the five required projects to qualify for the certification exam.",
-      "- Pass the JavaScript Certification exam."
+      "This course teaches you core JavaScript programming concepts such as working with variables, functions, objects, arrays, and control flow. You'll also learn how to manipulate the DOM, handle events, and apply techniques like asynchronous programming, functional programming, and accessibility best practices."
     ],
     "chapters": {
       "javascript": "JavaScript",
@@ -4534,16 +4529,12 @@
       "js-a11y": "JavaScript and Accessibility",
       "debugging-javascript": "Debugging",
       "basic-regex": "Basic Regex",
-      "lab-markdown-to-html-converter": "Build a Markdown to HTML Converter",
       "form-validation": "Form Validation",
       "javascript-dates": "Dates",
       "audio-and-video-events": "Audio and Video Events",
-      "lab-drum-machine": "Build a Drum Machine",
       "maps-and-sets": "Maps and Sets",
-      "lab-voting-system": "Build a Voting System",
       "localstorage-and-crud-operations": "localStorage and CRUD Operations",
       "classes-and-the-this-keyword": "Classes",
-      "lab-bank-account-manager": "Build a Bank Account Management Program",
       "recursion": "Recursion",
       "data-structures": "Data Structures",
       "algorithms": "Algorithms",
@@ -4551,7 +4542,6 @@
       "dynamic-programming": "Dynamic Programming",
       "functional-programming": "Functional Programming",
       "asynchronous-javascript": "Asynchronous JavaScript",
-      "lab-weather-app": "Build a Weather App",
       "review-javascript": "JavaScript Review",
       "javascript-certification-exam": "JavaScript Certification Exam"
     },
@@ -6049,12 +6039,9 @@
     }
   },
   "front-end-development-libraries-v9": {
-    "title": "Front-End Development Libraries Certification",
+    "title": "Front-End Development Libraries Curriculum",
     "intro": [
-      "This course teaches you the libraries that developers use to build webpages: React, TypeScript, and more.",
-      "To earn your Front-End Development Libraries Certification:",
-      "- Complete the five required projects to qualify for the certification exam.",
-      "- Pass the Front-End Development Libraries Certification exam."
+      "This course teaches you the libraries that developers use to build webpages: React, TypeScript, and more."
     ],
     "note": "",
     "chapters": {
@@ -6064,15 +6051,10 @@
     "modules": {
       "react-fundamentals": "React Fundamentals",
       "react-state-hooks-and-routing": "React State, Hooks, and Routing",
-      "lab-currency-converter": "Build a Currency Converter",
-      "lab-tic-tac-toe": "Build a Tic-Tac-Toe Game",
       "performance": "Performance",
       "testing": "Testing",
       "css-libraries-and-frameworks": "CSS Libraries and Frameworks",
-      "lab-photography-exhibit": "Design a Photography Exhibit",
       "typescript-fundamentals": "TypeScript Fundamentals",
-      "lab-flashcard-quiz-app": "Build a Flashcard Quiz App",
-      "lab-digital-pet-game": "Build a Digital Pet Game",
       "review-front-end-libraries": "Front-End Libraries Review",
       "front-end-development-libraries-certification-exam": "Front-End Development Libraries Certification Exam"
     },
@@ -6441,12 +6423,9 @@
     }
   },
   "python-v9": {
-    "title": "Python Certification",
+    "title": "Python Curriculum",
     "intro": [
-      "This course teaches you the fundamentals of Python programming.",
-      "To earn your Python Certification:",
-      "- Complete the five required projects to qualify for the certification exam.",
-      "- Pass the Python Certification exam."
+      "This course teaches you the fundamentals of Python programming."
     ],
     "chapters": {
       "python": "Python",
@@ -6457,17 +6436,12 @@
       "python-installation": "Install Python",
       "python-loops-and-sequences": "Loops and Sequences",
       "python-dictionaries-and-sets": "Dictionaries and Sets",
-      "lab-user-configuration-manager": "Build a User Configuration Manager",
       "python-error-handling": "Error Handling",
       "python-classes-and-objects": "Classes and Objects",
-      "lab-budget-app": "Build a Budget App",
       "python-object-oriented-programming": "Object-Oriented Programming (OOP)",
-      "lab-polygon-area-calculator": "Build a Polygon Area Calculator",
       "python-linear-data-structures": "Linear Data Structures",
-      "lab-hash-table": "Build a Hash Table",
       "python-recursion": "Recursion",
       "python-algorithms": "Algorithms",
-      "lab-tower-of-hanoi": "Implement the Tower of Hanoi Algorithm",
       "python-graphs-and-trees": "Graphs and Trees",
       "python-dynamic-programming": "Dynamic Programming",
       "review-python": "Python Review",
@@ -7014,12 +6988,9 @@
     }
   },
   "relational-databases-v9": {
-    "title": "Relational Databases Certification",
+    "title": "Relational Databases Curriculum",
     "intro": [
-      "This course teaches you the fundamentals of relational databases.",
-      "To earn your Relational Databases Certification:",
-      "- Complete the five required projects to qualify for the certification exam.",
-      "- Pass the Relational Databases Certification exam."
+      "This course teaches you the fundamentals of relational databases."
     ],
     "chapters": {
       "relational-databases": "Relational Databases",
@@ -7029,14 +7000,9 @@
       "code-editors": "Code Editors",
       "bash-fundamentals": "Bash Fundamentals",
       "sql-and-postgresql": "SQL and PostgreSQL",
-      "lab-celestial-bodies-database": "Build a Celestial Bodies Database",
       "bash-scripting": "Bash Scripting",
       "sql-and-bash": "SQL and Bash",
-      "lab-world-cup-database": "Build a World Cup Database",
-      "lab-salon-appointment-scheduler": "Build a Salon Appointment Scheduler",
       "git": "Git",
-      "lab-periodic-table-database": "Build a Periodic Table Database",
-      "lab-number-guessing-game": "Build a Number Guessing Game",
       "review-relational-databases": "Relational Databases Review",
       "relational-databases-certification-exam": "Relational Databases Certification Exam"
     },
@@ -7240,12 +7206,9 @@
     }
   },
   "back-end-development-and-apis-v9": {
-    "title": "Back-End Development and APIs Certification",
+    "title": "Back-End Development and APIs Curriculum",
     "intro": [
-      "This course teaches you the fundamentals of back-end development and APIs.",
-      "To earn your Back-End Development and APIs Certification:",
-      "- Complete the five required projects to qualify for the certification exam.",
-      "- Pass the Back-End Development and APIs Certification exam."
+      "This course teaches you the fundamentals of back-end development and APIs."
     ],
     "note": "",
     "chapters": {
@@ -7256,19 +7219,14 @@
       "introduction-to-nodejs": "Introduction to Node.js",
       "nodejs-core-modules": "Node.js Core Modules",
       "node-package-manager": "Node Package Manager",
-      "lab-prime-number-checker-module": "Build a Prime Number Checker Module",
       "http-and-the-web-standards-model": "HTTP and the Web Standards Model",
       "introduction-to-express": "Introduction to Express",
-      "lab-personal-profile-app": "Build a Personal Profile App",
       "express-middleware": "Express Middleware",
       "rest-api-and-web-services": "REST API and Web Services",
-      "lab-timestamp-microservice": "Build a Timestamp Microservice",
       "error-handling-in-express": "Error Handling in Express",
       "websockets": "WebSockets",
-      "lab-chat-app": "Build a Chat App",
       "security-and-privacy": "Security and Privacy",
       "authentication": "Authentication",
-      "lab-family-movie-watchlist-api": "Build a Family Movie Watchlist API",
       "review-back-end-development-and-apis": "Back-End Development and APIs Review",
       "back-end-development-and-apis-certification-exam": "Back-End Development and APIs Certification Exam"
     },
@@ -7701,8 +7659,7 @@
     }
   },
   "a1-professional-spanish": {
-    "title": "A1 Professional Spanish Certification (Beta)",
-    "note": "This certification is currently in active development. New content will be published as our instructional design team develops it. Once all content is available, we will release the certification exam.",
+    "title": "A1 Professional Spanish Curriculum",
     "intro": [
       "This course teaches you the fundamentals of Spanish at the A1 level of the Common European Framework of Reference (CEFR), with lessons focused on professional settings. Each module is broken down into sections:",
       "- A Warm-up section for quick review.",
@@ -7953,12 +7910,9 @@
     }
   },
   "responsive-web-design-v9": {
-    "title": "Responsive Web Design Certification",
+    "title": "Responsive Web Design Curriculum",
     "intro": [
-      "This course teaches the fundamentals of HTML and CSS, including modern layout, design, accessibility, and responsive web development. You'll build practical projects and gain the skills to create professional, user-friendly webpages.",
-      "To earn your Responsive Web Design Certification:",
-      "- Complete the five required projects to qualify for the certification exam.",
-      "- Pass the Responsive Web Design Certification exam."
+      "This course teaches the fundamentals of HTML and CSS, including modern layout, design, accessibility, and responsive web development. You'll build practical projects and gain the skills to create professional, user-friendly webpages."
     ],
     "chapters": {
       "html": "HTML",
@@ -7970,7 +7924,6 @@
       "basic-html": "Basic HTML",
       "semantic-html": "Semantic HTML",
       "html-forms-and-tables": "Forms and Tables",
-      "lab-survey-form": "Build a Survey Form",
       "html-and-accessibility": "Accessibility",
       "review-html": "HTML Review",
       "computer-basics": "Computer Basics",
@@ -7982,17 +7935,13 @@
       "styling-forms": "Styling Forms",
       "css-box-model": "The Box Model",
       "css-flexbox": "Flexbox",
-      "lab-page-of-playing-cards": "Build a Page of Playing Cards",
       "css-typography": "Typography",
       "css-and-accessibility": "Accessibility",
       "css-positioning": "Positioning",
       "attribute-selectors": "Attribute Selectors",
-      "lab-book-inventory-app": "Build a Book Inventory App",
       "responsive-design": "Responsive Design",
-      "lab-technical-documentation-page": "Build a Technical Documentation Page",
       "css-variables": "Variables",
       "css-grid": "Grid",
-      "lab-product-landing-page": "Build a Product Landing Page",
       "css-animations": "Animations",
       "review-css": "CSS Review",
       "responsive-web-design-certification-exam": "Responsive Web Design Certification Exam"
@@ -9000,8 +8949,7 @@
     }
   },
   "a2-professional-spanish": {
-    "title": "A2 Professional Spanish Certification (Beta)",
-    "note": "This certification is currently in active development. New content will be published as our instructional design team develops it. Once all content is available, we will release the certification exam.",
+    "title": "A2 Professional Spanish Curriculum",
     "intro": ["Placeholder intro"],
     "blocks": {
       "talk-about-who-you-are-by-using-key-verbs": {
@@ -9019,8 +8967,7 @@
     }
   },
   "a2-professional-chinese": {
-    "title": "A2 Professional Chinese Certification (Beta)",
-    "note": "This certification is currently in active development. New content will be published as our instructional design team develops it. Once all content is available, we will release the certification exam.",
+    "title": "A2 Professional Chinese Curriculum",
     "intro": ["Placeholder intro"],
     "blocks": {
       "talk-about-what-you-do-by-using-key-verbs": {
@@ -9038,8 +8985,7 @@
     }
   },
   "a1-professional-chinese": {
-    "title": "A1 Professional Chinese Certification (Beta)",
-    "note": "This certification is currently in active development. New content will be published as our instructional design team develops it. Once all content is available, we will release the certification exam.",
+    "title": "A1 Professional Chinese Curriculum",
     "intro": [
       "In this A1 Professional Chinese Curriculum, you'll learn the building blocks of the Chinese language. This will follow the A1 level of the Common European Framework of Reference (CEFR). And we've focused on vocabulary that is particularly useful for professional settings.",
       "The curriculum is broken down into several modules that include warm-up, learning, practice, review pages, and quizzes to make sure that you truly understand the material before moving on to the next module.",
@@ -10452,28 +10398,20 @@
     "exam-english-only": "Please note that the certification exam is currently available only in English. The rest of the courses are available in some languages."
   },
   "python-programming-fundamentals": {
-    "title": "Python Programming Fundamentals",
-    "intro": [
-      "This course teaches the fundamentals of Python programming.",
-      "Complete the required projects and pass the exam to earn the Python Programming Fundamentals Certification."
-    ],
+    "title": "Python Programming Fundamentals Curriculum",
+    "intro": ["This course teaches the fundamentals of Python programming."],
     "chapters": {
       "python-programming-fundamentals": "Python Programming Fundamentals",
       "python-programming-fundamentals-certification-exam": "Python Programming Fundamentals Certification Exam"
     },
     "modules": {
       "python-basics": "Python Basics",
-      "lab-rpg-character": "Build an RPG Character",
       "python-loops-and-sequences": "Loops and Sequences",
       "python-dictionaries-and-sets": "Dictionaries and Sets",
       "python-modules-and-standard-library": "Modules and Standard Library",
-      "lab-user-configuration-manager": "Build a User Configuration Manager",
       "python-error-handling": "Error Handling",
-      "lab-order-processor": "Build an Order Processor",
       "python-classes-and-objects": "Classes and Objects",
-      "lab-budget-app": "Build a Budget App",
       "python-object-oriented-programming": "Object-Oriented Programming (OOP)",
-      "lab-polygon-area-calculator": "Build a Polygon Area Calculator",
       "review-python-programming-fundamentals": "Python Review",
       "python-programming-fundamentals-certification-exam": "Python Programming Fundamentals Certification Exam"
     },
@@ -10869,26 +10807,18 @@
     }
   },
   "algorithms-and-data-structures": {
-    "title": "Algorithms and Data Structures Certification",
-    "intro": [
-      "This course covers data structures and algorithms in Python.",
-      "Complete the required projects and pass the exam to earn the Algorithms and Data Structures Certification."
-    ],
+    "title": "Algorithms and Data Structures Curriculum",
+    "intro": ["This course covers data structures and algorithms in Python."],
     "chapters": {
       "algorithms-and-data-structures": "Algorithms and Data Structures",
       "algorithms-and-data-structures-certification-exam": "Algorithms and Data Structures Certification Exam"
     },
     "modules": {
       "python-algorithms": "Algorithms",
-      "lab-bisection-method": "Implement the Bisection Method",
       "python-linear-data-structures": "Linear Data Structures",
-      "lab-circular-queue": "Build a Circular Queue",
       "python-recursion": "Recursion",
-      "lab-tower-of-hanoi": "Implement the Tower of Hanoi Algorithm",
       "non-linear-data-structures": "Non-Linear Data Structures",
-      "lab-paint-bucket-tool": "Build a Paint Bucket Tool",
       "python-dynamic-programming": "Dynamic Programming",
-      "lab-knapsack-algorithm": "Implement the Knapsack Algorithm",
       "review-python-algorithms-and-data-structures": "Algorithms and Data Structures Review",
       "algorithms-and-data-structures-certification-exam": "Algorithms and Data Structures Certification Exam"
     },
@@ -11278,9 +11208,9 @@
     }
   },
   "front-end-development": {
-    "title": "Front-End Web Development with HTML, CSS, and Javascript Certification",
+    "title": "Front-End Web Development with HTML, CSS, and Javascript Curriculum",
     "intro": [
-      "Complete the required projects and pass the exam to earn the Front-End Web Development with HTML, CSS, and JavaScript Certification."
+      "This course teaches the fundamentals of HTML, CSS, and JavaScript. You will learn how to build modern, responsive, and accessible websites while developing practical programming and interactive web development skills."
     ],
     "chapters": {
       "front-end-development": "Front-End Web Development with HTML, CSS, and JavaScript"
@@ -11355,7 +11285,7 @@
           "You will practice working with the <code>label</code>, <code>input</code>, <code>fieldset</code>, <code>legend</code>, <code>textarea</code>, and <code>button</code> elements."
         ]
       },
-      "lab-survey-form-v2": {
+      "lab-survey-form": {
         "title": "Build a Survey Form",
         "intro": [
           "In this lab, you'll review HTML forms by creating a survey form.",
@@ -11506,7 +11436,7 @@
           "In this workshop, you'll use Flexbox to build a responsive photo gallery webpage."
         ]
       },
-      "lab-page-of-playing-cards-v2": {
+      "lab-page-of-playing-cards": {
         "title": "Build a Page of Playing Cards",
         "intro": [
           "In this lab, you'll use flexbox to create a webpage of playing cards.",
@@ -11566,7 +11496,7 @@
           "In this workshop, you'll use CSS and responsive design to code a piano. You'll also practice media queries and pseudo-selectors."
         ]
       },
-      "lab-technical-documentation-page-v2": {
+      "lab-technical-documentation-page": {
         "title": "Build a Technical Documentation Page",
         "intro": [
           "In this lab, you'll build a technical documentation page to serve as instruction or reference for a topic.",
@@ -11792,10 +11722,10 @@
           "In this workshop, you will normalize nested data into independent, easy-to-use lookup tables."
         ]
       },
-      "lab-proofreading-tool-v2": {
+      "lab-proofreading-tool": {
         "title": "Build a Proofreading Tool",
         "intro": [
-          "In this certification project, you will build a proofreading tool that analyzes arrays of words for palindromes and repeated phrases.",
+          "In this lab, you will build a proofreading tool that analyzes arrays of words for palindromes and repeated phrases.",
           "You will practice for loops and nested loops to check palindromes and find repeated word sequences."
         ]
       },
@@ -11914,10 +11844,10 @@
           "In this workshop you will practice how to use the fetch method, dynamically update the DOM to display the fetched data and paginate your data so you can load results in batches."
         ]
       },
-      "lab-weather-app-v2": {
+      "lab-weather-app": {
         "title": "Build a Weather App",
         "intro": [
-          "In this certification project, you'll build a Weather App using an API.",
+          "In this lab, you'll build a Weather App using an API.",
           "You'll practice how to fetch data from the API, store and display it on your app."
         ]
       }
