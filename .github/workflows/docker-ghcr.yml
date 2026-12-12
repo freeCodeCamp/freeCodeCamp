@@ -7,43 +7,114 @@ on:
       - main
     paths:
       - 'pnpm-lock.yaml'
+      - 'package.json'
       - 'docker/devcontainer/**'
       - '.github/workflows/docker-ghcr.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
   packages: write
 
+env:
+  IMAGE: ghcr.io/freecodecamp/devcontainer
+
 jobs:
-  build-and-push:
-    name: Build and Push Images
-    runs-on: ubuntu-24.04
+  build:
+    name: Build (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-26.04
+            cache-scope: buildkit
+          - arch: arm64
+            runner: ubuntu-26.04-arm
+            cache-scope: devcontainer-arm64
 
     steps:
       - name: Checkout
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        uses: actions/checkout@v7.0.1
         with:
           submodules: 'recursive'
 
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@96fe6ef7f33517b61c61be40b68a1882f3264fb8 # v4
-
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@bb05f3f5519dd87d3ba754cc423b652a5edd6d2c # v4
+        uses: docker/setup-buildx-action@v4.4.1
 
       - name: Log in to GHCR
-        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4
+        uses: docker/login-action@v4.6.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build and push images
-        uses: docker/bake-action@d3418bd7d0e9324001bca92fa8ba175ea7e6dc9b # v7
+      - name: Build and push by digest
+        id: bake
+        uses: docker/bake-action@v7.4.0
         with:
           files: docker/devcontainer/docker-bake.hcl
           targets: devcontainer
-          push: true
+          set: |
+            devcontainer.platform=linux/${{ matrix.arch }}
+            devcontainer.tags=
+            devcontainer.output=type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
+            devcontainer.cache-from=type=gha,scope=${{ matrix.cache-scope }}
+            devcontainer.cache-to=type=gha,mode=max,scope=${{ matrix.cache-scope }}
+
+      - name: Save the digest
         env:
-          TAG: ${{ github.sha }}
-          TAG_LATEST: ${{ github.ref_name == 'main' }}
+          DIGEST: ${{ fromJSON(steps.bake.outputs.metadata).devcontainer['containerimage.digest'] }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/digests"
+          touch "$RUNNER_TEMP/digests/${DIGEST#sha256:}"
+
+      - name: Upload the digest
+        uses: actions/upload-artifact@v7.0.1
+        with:
+          name: digest-${{ matrix.arch }}
+          path: ${{ runner.temp }}/digests/*
+          if-no-files-found: error
+
+  merge:
+    name: Push the multi-arch tags
+    needs: build
+    runs-on: ubuntu-26.04
+
+    steps:
+      - name: Download the digests
+        uses: actions/download-artifact@v8.0.1
+        with:
+          path: ${{ runner.temp }}/digests
+          pattern: digest-*
+          merge-multiple: true
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4.4.1
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v4.6.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create the tags
+        working-directory: ${{ runner.temp }}/digests
+        env:
+          SHA: ${{ github.sha }}
+          LATEST: ${{ github.ref == 'refs/heads/main' }}
+        run: |
+          tags=(-t "$IMAGE:$SHA")
+          if [ "$LATEST" = 'true' ]; then
+            tags+=(-t "$IMAGE:latest")
+          fi
+          sources=()
+          for digest in *; do
+            sources+=("$IMAGE@sha256:$digest")
+          done
+          docker buildx imagetools create "${tags[@]}" "${sources[@]}"
+          docker buildx imagetools inspect "$IMAGE:$SHA"

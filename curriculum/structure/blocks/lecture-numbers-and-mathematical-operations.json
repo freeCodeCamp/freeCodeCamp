@@ -6,11 +6,15 @@
   "challengeOrder": [
     {
       "id": "67fe859e9d3b3635197781c8",
-      "title": "How Do You Work With Integers and Floating Point Numbers?"
+      "title": "How Do You Work with Integers and Floating Point Numbers?"
     },
     {
       "id": "6839b3295323f563efc68f5c",
       "title": "How Do Augmented Assignments Work?"
+    },
+    {
+      "id": "6af196de6a069516a251eb48",
+      "title": "How Do You Format Numbers in an F-String?"
     }
   ],
   "blockLabel": "lecture"

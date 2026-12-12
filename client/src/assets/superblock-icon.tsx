@@ -82,6 +82,8 @@ const iconMap = {
   [SuperBlocks.JsV9]: JavaScriptIcon,
   [SuperBlocks.FrontEndDevLibsV9]: ReactIcon,
   [SuperBlocks.PythonV9]: PythonIcon,
+  [SuperBlocks.PythonProgrammingFundamentals]: PythonIcon,
+  [SuperBlocks.AlgorithmsAndDataStructures]: Algorithm,
   [SuperBlocks.RelationalDbV9]: DatabaseIcon,
   [SuperBlocks.BackEndDevApisV9]: APIIcon,
   [SuperBlocks.FullStackDeveloperV9]: Code,
@@ -114,7 +116,6 @@ const iconMap = {
   [SuperBlocks.LearnRecursionWithJS]: JavaScriptIcon,
   [SuperBlocks.IntroductionToFunctionalProgrammingWithJS]: JavaScriptIcon,
   [SuperBlocks.IntroductionToAsynchronousJS]: JavaScriptIcon,
-  [SuperBlocks.LearnDataVisualizationWithD3]: D3Icon,
   [SuperBlocks.IntroductionToPythonBasics]: PythonIcon,
   [SuperBlocks.LearnPythonLoopsAndSequences]: PythonIcon,
   [SuperBlocks.LearnPythonDictionariesAndSets]: PythonIcon,
@@ -124,7 +125,8 @@ const iconMap = {
   [SuperBlocks.IntroductionToLinearDataStructuresInPython]: PythonIcon,
   [SuperBlocks.LearnAlgorithmsInPython]: PythonIcon,
   [SuperBlocks.LearnGraphsAndTreesInPython]: PythonIcon,
-  [SuperBlocks.LearnDynamicProgrammingInPython]: PythonIcon
+  [SuperBlocks.LearnDynamicProgrammingInPython]: PythonIcon,
+  [SuperBlocks.FrontEndDevelopment]: ResponsiveDesign
 };
 
 type SuperBlockIconProps = {

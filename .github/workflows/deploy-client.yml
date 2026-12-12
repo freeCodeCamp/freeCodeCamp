@@ -19,6 +19,7 @@ on:
           - german
           - swahili
           - korean
+          - arabic
         default: all
       show_upcoming_changes:
         description: 'Show upcoming changes (enables upcoming certifications and challenges)'
@@ -32,7 +33,7 @@ concurrency:
 jobs:
   setup-jobs:
     name: Setup Jobs
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     outputs:
       site_tld: ${{ steps.setup.outputs.site_tld }} # org, dev
       tgt_env_short: ${{ steps.setup.outputs.tgt_env_short }} # prd, stg
@@ -70,22 +71,33 @@ jobs:
               ;;
           esac
 
+  client-image:
+    name: Client image - Build & Push
+    needs: setup-jobs
+    uses: ./.github/workflows/docker-docr.yml
+    with:
+      site_tld: ${{ needs.setup-jobs.outputs.site_tld }}
+      app: client
+    secrets:
+      DIGITALOCEAN_ACCESS_TOKEN: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
+      DOCR_NAME: ${{ secrets.DOCR_NAME }}
+
   setup-matrix:
     name: Setup Matrix
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     needs: setup-jobs
     outputs:
       matrix: ${{ steps.matrix.outputs.matrix }}
     steps:
       - name: Setup Matrix
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        uses: actions/github-script@v9.0.0
         id: matrix
         env:
           TARGET_LANG: ${{ inputs.target_language }}
         with:
           script: |
             // Constants
-            const NODE_VERSION = 24;
+            const NODE_VERSION = 26;
 
             // Input sanitization and validation
             const rawTargetLang = process.env.TARGET_LANG || 'all';
@@ -104,7 +116,8 @@ jobs:
               'japanese': 'jpn',
               'german': 'ger',
               'swahili': 'swa',
-              'korean': 'kor'
+              'korean': 'kor',
+              'arabic': 'ara'
             };
 
             const allLanguages = Object.keys(languageMap);
@@ -164,7 +177,7 @@ jobs:
   client:
     name: Clients - [${{ needs.setup-jobs.outputs.tgt_env_short }}] [${{ matrix.lang-name-short }}]
     needs: [setup-jobs, setup-matrix]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix: ${{ fromJson(needs.setup-matrix.outputs.matrix) }}
@@ -176,20 +189,21 @@ jobs:
     env:
       TS_USERNAME: ${{ secrets.TS_USERNAME }}
       TS_MACHINE_NAME_PREFIX: ${{ secrets.TS_MACHINE_NAME_PREFIX }}
+      TS_MACHINE_NAME_PREFIX_2: ${{ secrets.TS_MACHINE_NAME_PREFIX_2 }}
 
     steps:
       - name: Checkout
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        uses: actions/checkout@v7.0.1
         with:
           submodules: 'recursive'
 
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: ${{ matrix.node-version }}
 
       - name: Install pnpm
-        uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6
+        uses: pnpm/action-setup@v6.0.10
         id: pnpm-install
         with:
           run_install: false
@@ -239,7 +253,7 @@ jobs:
         run: tar -czf client-${{ matrix.lang-name-short }}.tar client/public
 
       - name: Setup and connect to Tailscale network
-        uses: tailscale/github-action@306e68a486fd2350f2bfc3b19fcd143891a4a2d8 # v4
+        uses: tailscale/github-action@v4.2.0
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
@@ -275,16 +289,22 @@ jobs:
             StrictHostKeyChecking no" > ~/.ssh/config
           chmod 644 ~/.ssh/config
 
+          scrub_ips() {
+            sed -E 's/100(\.[0-9]{1,3}){3}/100.x.x.x/g'
+          }
+
           validate_connection() {
             local machine_name=$1
             local max_retries=3
             local retry_delay=5
+            local ping_output ssh_output
             
             for attempt in $(seq 1 $max_retries); do
               echo "Connection attempt $attempt/$max_retries to $machine_name"
               
-              if ! tailscale status | grep -q "$machine_name"; then
-                echo "Machine $machine_name not found in Tailscale network"
+              if ! ping_output=$(tailscale ping -c 1 --until-direct=false --timeout=5s "$machine_name" 2>&1); then
+                ping_output=$(printf '%s' "$ping_output" | scrub_ips)
+                echo "No Tailscale data path to $machine_name: $ping_output"
                 if [ $attempt -eq $max_retries ]; then
                   return 1
                 fi
@@ -293,12 +313,13 @@ jobs:
               fi
               
               MACHINE_IP=$(tailscale ip -4 $machine_name)
-              if ssh -o ConnectTimeout=10 -o BatchMode=yes $TS_USERNAME@$MACHINE_IP "echo 'Connection test'; uptime" > /dev/null 2>&1; then
+              if ssh_output=$(ssh -o ConnectTimeout=10 -o BatchMode=yes $TS_USERNAME@$MACHINE_IP "echo 'Connection test'; uptime" 2>&1); then
                 echo "Successfully validated connection to $machine_name"
                 return 0
               fi
               
-              echo "SSH validation failed for $machine_name"
+              ssh_output=$(printf '%s' "$ssh_output" | scrub_ips)
+              echo "SSH validation failed for $machine_name: $ssh_output"
               if [ $attempt -lt $max_retries ]; then
                 sleep $retry_delay
               fi
@@ -308,77 +329,148 @@ jobs:
             return 1
           }
 
+          if [[ -z "$TS_MACHINE_NAME_PREFIX" ]]; then
+            echo "::error::TS_MACHINE_NAME_PREFIX is not set"
+            exit 1
+          fi
+          PREFIXES=("$TS_MACHINE_NAME_PREFIX")
+          if [[ -n "$TS_MACHINE_NAME_PREFIX_2" ]]; then
+            PREFIXES+=("$TS_MACHINE_NAME_PREFIX_2")
+          fi
+
           echo -e "\nLOG:Validating connections to all machines..."
-          for i in {0..1}; do
-            TS_MACHINE_NAME=${TS_MACHINE_NAME_PREFIX}-${{ matrix.lang-name-short }}-${i}
-            echo "Validating connection to $TS_MACHINE_NAME"
-            if ! validate_connection "$TS_MACHINE_NAME"; then
-              echo "Error: Failed to establish reliable connection to $TS_MACHINE_NAME"
-              exit 1
-            fi
+          FAILED=()
+          for p in "${!PREFIXES[@]}"; do
+            for i in {0..1}; do
+              TS_MACHINE_NAME=${PREFIXES[$p]}-${{ matrix.lang-name-short }}-${i}
+              echo "Validating connection to target $((p + 1)) of ${#PREFIXES[@]}, machine ${i}"
+              if ! validate_connection "$TS_MACHINE_NAME"; then
+                FAILED+=("$((p + 1))/${i}")
+              fi
+            done
           done
+          if [[ ${#FAILED[@]} -gt 0 ]]; then
+            echo "::error::No connection to target/machine ${FAILED[*]} (target 1 = TS_MACHINE_NAME_PREFIX, 2 = TS_MACHINE_NAME_PREFIX_2)"
+            exit 1
+          fi
           echo "All machine connections validated successfully"
 
       - name: Upload and Deploy
         run: |
-          for i in {0..1}; do
-            TS_MACHINE_NAME=${TS_MACHINE_NAME_PREFIX}-${{ matrix.lang-name-short }}-${i}
-            CURRENT_DATE=$(date +%Y%m%d)
-            CLIENT_SRC=client-${{ matrix.lang-name-short }}.tar
-            CLIENT_DST=/tmp/client-${{ matrix.lang-name-short }}-${CURRENT_DATE}-${{ github.run_id }}.tar
-            CLIENT_BINARIES=${{needs.setup-jobs.outputs.tgt_env_short}}-release-$CURRENT_DATE-${{ github.run_id }}
+          PREFIXES=("$TS_MACHINE_NAME_PREFIX")
+          if [[ -n "$TS_MACHINE_NAME_PREFIX_2" ]]; then
+            PREFIXES+=("$TS_MACHINE_NAME_PREFIX_2")
+          fi
+          CURRENT_DATE=$(date +%Y%m%d)
+          FAILED=()
+          for p in "${!PREFIXES[@]}"; do
+            for i in {0..1}; do
+              TS_MACHINE_NAME=${PREFIXES[$p]}-${{ matrix.lang-name-short }}-${i}
+              CLIENT_SRC=client-${{ matrix.lang-name-short }}.tar
+              CLIENT_DST=/tmp/client-${{ matrix.lang-name-short }}-${CURRENT_DATE}-${{ github.run_id }}.tar
+              CLIENT_BINARIES=${{needs.setup-jobs.outputs.tgt_env_short}}-release-$CURRENT_DATE-${{ github.run_id }}
 
-            echo -e "\nLOG:Uploading client archive to $TS_MACHINE_NAME..."
-            MACHINE_IP=$(tailscale ip -4 $TS_MACHINE_NAME)
-            scp $CLIENT_SRC $TS_USERNAME@$MACHINE_IP:$CLIENT_DST
+              echo -e "\nLOG:Uploading client archive to target $((p + 1)) of ${#PREFIXES[@]}, machine ${i}..."
+              if ! { MACHINE_IP=$(tailscale ip -4 "$TS_MACHINE_NAME") && scp "$CLIENT_SRC" "$TS_USERNAME@$MACHINE_IP:$CLIENT_DST"; }; then
+                FAILED+=("$((p + 1))/${i}")
+                continue
+              fi
 
-            REMOTE_SCRIPT="
-              set -e
-              echo -e '\nLOG: Deploying client - $CLIENT_BINARIES to $TS_MACHINE_NAME...'
+              REMOTE_SCRIPT="
+                set -e
+                echo -e '\nLOG: Deploying client - $CLIENT_BINARIES to $TS_MACHINE_NAME...'
 
-              echo -e '\nLOG:Extracting client archive...'
-              mkdir -p /home/$TS_USERNAME/client/releases/$CLIENT_BINARIES
-              tar -xzf $CLIENT_DST -C /home/$TS_USERNAME/client/releases/$CLIENT_BINARIES --strip-components=2
+                echo -e '\nLOG:Extracting client archive...'
+                mkdir -p /home/$TS_USERNAME/client/releases/$CLIENT_BINARIES
+                tar -xzf $CLIENT_DST -C /home/$TS_USERNAME/client/releases/$CLIENT_BINARIES --strip-components=2
 
-              echo -e '\nLOG:Cleaning up client archive...'
-              rm $CLIENT_DST
+                echo -e '\nLOG:Cleaning up client archive...'
+                rm $CLIENT_DST
 
-              echo -e '\nLOG:Checking client archive size...'
-              du -sh /home/$TS_USERNAME/client/releases/$CLIENT_BINARIES
+                echo -e '\nLOG:Checking client archive size...'
+                du -sh /home/$TS_USERNAME/client/releases/$CLIENT_BINARIES
 
-              echo -e '\nLOG:Environment setup...'
-              cd /home/$TS_USERNAME/client
-              export NVM_DIR=\$HOME/.nvm && [ -s "\$NVM_DIR/nvm.sh" ] && source "\$NVM_DIR/nvm.sh"
-              echo -e '\nLOG:Checking available Node.js versions...'
-              nvm ls | grep 'default'
-              echo -e '\nLOG:Checking Node.js version...'
-              node --version
+                echo -e '\nLOG:Environment setup...'
+                cd /home/$TS_USERNAME/client
+                export NVM_DIR=\$HOME/.nvm && [ -s "\$NVM_DIR/nvm.sh" ] && source "\$NVM_DIR/nvm.sh"
+                echo -e '\nLOG:Checking available Node.js versions...'
+                nvm ls | grep 'default'
+                echo -e '\nLOG:Checking Node.js version...'
+                node --version
 
-              echo -e '\nLOG:Installing serve...'
-              npm install -g serve@13
+                echo -e '\nLOG:Installing serve...'
+                npm install -g serve@13
 
-              echo -e '\nLOG:Primary client setup...'
-              rm -f client-start-primary.sh
-              echo \"serve -c ../../serve.json releases/$CLIENT_BINARIES -p 50505\" >> client-start-primary.sh
-              chmod +x client-start-primary.sh
-              pm2 delete client-primary || true
-              pm2 start ./client-start-primary.sh --name client-primary
-              echo -e '\nLOG:Primary client setup completed.'
+                echo -e '\nLOG:Primary client setup...'
+                rm -f client-start-primary.sh
+                echo \"serve -c ../../serve.json releases/$CLIENT_BINARIES -p 50505\" >> client-start-primary.sh
+                chmod +x client-start-primary.sh
+                pm2 delete client-primary || true
+                pm2 start ./client-start-primary.sh --name client-primary
+                echo -e '\nLOG:Primary client setup completed.'
 
-              pm2 ls
+                pm2 ls
 
-              echo -e '\nLOG:Secondary client setup...'
-              rm -f client-start-secondary.sh
-              echo \"serve -c ../../serve.json releases/$CLIENT_BINARIES -p 52525\" >> client-start-secondary.sh
-              chmod +x client-start-secondary.sh
-              pm2 delete client-secondary || true
-              pm2 start ./client-start-secondary.sh --name client-secondary
-              echo -e '\nLOG:Secondary client setup completed.'
+                echo -e '\nLOG:Secondary client setup...'
+                rm -f client-start-secondary.sh
+                echo \"serve -c ../../serve.json releases/$CLIENT_BINARIES -p 52525\" >> client-start-secondary.sh
+                chmod +x client-start-secondary.sh
+                pm2 delete client-secondary || true
+                pm2 start ./client-start-secondary.sh --name client-secondary
+                echo -e '\nLOG:Secondary client setup completed.'
 
-              pm2 ls
-              pm2 save
+                pm2 ls
+                pm2 save
 
-              echo -e '\nLOG:Finished deployment.'
-            "
-            ssh $TS_USERNAME@$MACHINE_IP "$REMOTE_SCRIPT"
+                echo -e '\nLOG:Finished deployment.'
+              "
+              if ! ssh "$TS_USERNAME@$MACHINE_IP" "$REMOTE_SCRIPT"; then
+                FAILED+=("$((p + 1))/${i}")
+              fi
+            done
           done
+          if [[ ${#FAILED[@]} -gt 0 ]]; then
+            echo "::error::Deploy failed on target/machine ${FAILED[*]} (target 1 = TS_MACHINE_NAME_PREFIX, 2 = TS_MACHINE_NAME_PREFIX_2)"
+            exit 1
+          fi
+
+      - name: Upload the release to R2
+        id: r2
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          RCLONE_CONFIG_R2_TYPE: s3
+          RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+          RCLONE_CONFIG_R2_ENDPOINT: ${{ secrets.CLIENT_R2_ENDPOINT }}
+          RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.CLIENT_R2_ACCESS_KEY_ID }}
+          RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.CLIENT_R2_SECRET_ACCESS_KEY }}
+          BUCKET: ${{ vars.CLIENT_R2_BUCKET }}
+          TGT_ENV_SHORT: ${{ needs.setup-jobs.outputs.tgt_env_short }}
+          LANG_SHORT: ${{ matrix.lang-name-short }}
+        run: |
+          if [[ -z "$BUCKET" ]]; then
+            echo "::error::CLIENT_R2_BUCKET is not set for this environment"
+            exit 1
+          fi
+          RELEASE="$TGT_ENV_SHORT-release-${{ github.run_id }}-${{ github.run_attempt }}"
+          ARCHIVE="$RELEASE.tar.gz"
+          SHA256="$(sha256sum "client-$LANG_SHORT.tar" | cut -d ' ' -f 1)"
+          SUMS="$RUNNER_TEMP/r2"
+          mkdir -p "$SUMS"
+          echo "$SHA256  $ARCHIVE" > "$SUMS/$ARCHIVE.sha256"
+          RCLONE=(docker run --rm
+            -e RCLONE_CONFIG_R2_TYPE -e RCLONE_CONFIG_R2_PROVIDER
+            -e RCLONE_CONFIG_R2_ENDPOINT -e RCLONE_CONFIG_R2_ACCESS_KEY_ID
+            -e RCLONE_CONFIG_R2_SECRET_ACCESS_KEY
+            -v "$PWD:/workspace:ro" -v "$SUMS:/sums:ro"
+            rclone/rclone:1.76.0@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466
+            copyto --immutable --s3-no-check-bucket)
+          "${RCLONE[@]}" "/workspace/client-$LANG_SHORT.tar" "r2:$BUCKET/$LANG_SHORT/$ARCHIVE"
+          "${RCLONE[@]}" "/sums/$ARCHIVE.sha256" "r2:$BUCKET/$LANG_SHORT/$ARCHIVE.sha256"
+          echo "release=$RELEASE" >> "$GITHUB_OUTPUT"
+          echo "sha256=$SHA256" >> "$GITHUB_OUTPUT"
+          {
+            echo "### R2 release ($LANG_SHORT)"
+            echo "- object: \`$BUCKET/$LANG_SHORT/$ARCHIVE\`"
+            echo "- sha256: \`$SHA256\`"
+          } >> "$GITHUB_STEP_SUMMARY"
