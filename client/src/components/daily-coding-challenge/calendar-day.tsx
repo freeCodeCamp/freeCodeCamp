@@ -5,7 +5,12 @@ import GreenPass from '../../assets/icons/green-pass';
 import GreenNotCompleted from '../../assets/icons/green-not-completed';
 import JavaScriptIcon from '../../assets/icons/javascript';
 import PythonIcon from '../../assets/icons/python';
-import { formatDisplayDate, toMonthDay, truncate } from './helpers';
+import {
+  buildCalendarDayLabel,
+  formatDisplayDate,
+  toMonthDay,
+  truncate
+} from './helpers';
 
 interface CalendarDayProps {
   dayNumber: number;
@@ -64,17 +69,28 @@ function DailyCodingChallengeCalendarDay({
       to={`/learn/daily-coding-challenge/${toMonthDay(date)}`}
       className='calendar-day available'
       data-playwright-test-label='calendar-day'
-      aria-label={formatDisplayDate(date)}
+      aria-label={buildCalendarDayLabel({
+        date,
+        challengeNumber,
+        title,
+        completedLanguages,
+        completedLabel: t('learn.completed'),
+        notCompletedLabel: t('learn.not-completed')
+      })}
     >
       <span className='calendar-day-number' aria-hidden='true'>
         {dayNumber}
       </span>
 
-      <span className='dc-number'>#{challengeNumber}</span>
+      <span className='dc-number' aria-hidden='true'>
+        #{challengeNumber}
+      </span>
 
       <div className='dc-info'>
         <div className='dc-title-wrap'>
-          <div className='dc-title'>{truncate(title)}</div>
+          <div className='dc-title' aria-hidden='true'>
+            {truncate(title)}
+          </div>
         </div>
 
         <Checkmark isCompleted={completed} />
