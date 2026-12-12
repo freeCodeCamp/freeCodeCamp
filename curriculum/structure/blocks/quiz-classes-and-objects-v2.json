@@ -1,0 +1,10 @@
+{
+  "blockLabel": "quiz",
+  "blockLayout": "link",
+  "isUpcomingChange": true,
+  "dashedName": "quiz-classes-and-objects-v2",
+  "challengeOrder": [
+    { "id": "6b1bcab1cf2fdd066541f68e", "title": "Classes and Objects Quiz" }
+  ],
+  "helpCategory": "Python"
+}

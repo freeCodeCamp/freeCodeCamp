@@ -1,0 +1,13 @@
+{
+  "isUpcomingChange": true,
+  "dashedName": "lab-max-heap",
+  "helpCategory": "Python",
+  "challengeOrder": [
+    {
+      "id": "801f703339b144c0fddcffcc",
+      "title": "Build a Max Heap"
+    }
+  ],
+  "blockLayout": "link",
+  "blockLabel": "lab"
+}
