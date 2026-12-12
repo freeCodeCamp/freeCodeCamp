@@ -10498,7 +10498,7 @@
           "In these lessons, you will learn about variables and data types in Python."
         ]
       },
-      "workshop-report-card-printer": {
+      "workshop-report-card-printer-v2": {
         "title": "Build a Report Card Printer",
         "intro": [
           "In this workshop, you will practice working with built-in data types in Python by creating and printing data for a simple report card."
