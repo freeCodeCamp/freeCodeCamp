@@ -1,12 +1,15 @@
 import React from 'react';
 import Loadable from '@loadable/component';
+import { useTranslation } from 'react-i18next';
 import type * as monacoEditor from 'monaco-editor/esm/vs/editor/editor.api.js';
 import { useActiveCode, useSandpack } from '@codesandbox/sandpack-react';
+import { initializeMonacoAccessibility } from '../utils/monaco-accessibility';
 import './custom-monaco-editor.css';
 
 const MonacoEditor = Loadable(() => import('react-monaco-editor'));
 
 const CustomMonacoEditor = () => {
+  const { t } = useTranslation();
   const { code, updateCode } = useActiveCode();
   const { sandpack } = useSandpack();
 
@@ -72,6 +75,18 @@ const CustomMonacoEditor = () => {
     monaco.editor.defineTheme('fcc-dark', FCC_DARK_CUSTOM);
   };
 
+  const editorDidMount = (
+    editor: monacoEditor.editor.IStandaloneCodeEditor,
+    monaco: typeof monacoEditor
+  ) => {
+    initializeMonacoAccessibility(
+      editor,
+      monaco,
+      t,
+      sandpack.activeFile.replace(/^\//, '')
+    );
+  };
+
   return (
     <div className='monaco-editor-wrapper'>
       <MonacoEditor
@@ -80,6 +95,7 @@ const CustomMonacoEditor = () => {
         language={getLanguage(sandpack.activeFile)}
         theme='fcc-dark'
         editorWillMount={handleEditor}
+        editorDidMount={editorDidMount}
         key={sandpack.activeFile}
         defaultValue={code}
         onChange={value => {
@@ -89,7 +105,8 @@ const CustomMonacoEditor = () => {
           lineNumbersMinChars: 2,
           minimap: { enabled: false },
           scrollBeyondLastLine: false,
-          automaticLayout: true
+          automaticLayout: true,
+          editContext: false
         }}
       />
     </div>
