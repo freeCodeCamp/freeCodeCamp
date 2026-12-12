@@ -11203,6 +11203,12 @@
           "In this lab, you will build a max heap with methods to insert values, remove the largest value, and peek at the root."
         ]
       },
+      "lab-heap-sort": {
+        "title": "Implement the Heap Sort Algorithm",
+        "intro": [
+          "In this lab, you will implement heap sort to sort a list in place using a max heap."
+        ]
+      },
       "review-non-linear-data-structures": {
         "title": "Non-Linear Data Structures Review",
         "intro": [
