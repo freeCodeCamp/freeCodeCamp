@@ -17,6 +17,7 @@ import { connect } from 'react-redux';
 
 import LearnLayout from '../../../components/layouts/learn';
 import ChallengeTitle from '../components/challenge-title';
+import PrismFormatted from '../components/prism-formatted';
 import useDetectOS, { type UserOSState } from '../utils/use-detect-os';
 import type {
   ChallengeNode,
@@ -254,7 +255,7 @@ export function handleDownloadLink(
 function ShowExamDownload({
   data: {
     challengeNode: {
-      challenge: { id, title, translationPending }
+      challenge: { id, title, translationPending, instructions }
     },
     allChallengeNode: { nodes }
   },
@@ -413,6 +414,12 @@ function ShowExamDownload({
               support@freecodecamp.org
             </a>
             <Spacer size='l' />
+            {instructions && (
+              <>
+                <PrismFormatted text={instructions} />
+                <Spacer size='l' />
+              </>
+            )}
           </Col>
         </Row>
       </Container>
@@ -481,6 +488,7 @@ export const query = graphql`
         id
         title
         translationPending
+        instructions
       }
     }
     allChallengeNode(
