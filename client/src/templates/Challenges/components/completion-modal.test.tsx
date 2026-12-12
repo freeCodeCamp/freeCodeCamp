@@ -151,9 +151,27 @@ describe('<CompletionModal />', () => {
       expect(
         screen.queryByRole('link', { name: 'learn.sign-in-save' })
       ).not.toBeInTheDocument();
+      expect(screen.queryByTestId('quiz-score')).not.toBeInTheDocument();
       expect(
         screen.getByRole('button', { name: 'buttons.submit-and-go-ctrl' })
       ).toBeInTheDocument();
+    });
+
+    it('renders the quiz score once in the visible, accessible header when provided', () => {
+      renderCompletionModal({
+        score: 'You have 19 out of 20 questions correct.'
+      });
+
+      expect(
+        screen.getByRole('heading', {
+          name: 'Great job You have 19 out of 20 questions correct.'
+        })
+      ).toBeInTheDocument();
+      expect(
+        screen.getByText('You have 19 out of 20 questions correct.', {
+          exact: true
+        })
+      ).toBeVisible();
     });
 
     it('uses mobile button text when signed out on small screens', () => {
