@@ -1,16 +1,7 @@
-import { execSync } from 'child_process';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures/isolated-user';
 
 test.describe('Super Block Page - Authenticated User', () => {
-  test.use({ storageState: 'playwright/.auth/development-user.json' });
-
-  test.beforeEach(() => {
-    execSync('node ../tools/scripts/seed/seed-demo-user');
-  });
-
-  test.afterAll(() => {
-    execSync('node ../tools/scripts/seed/seed-demo-user --certified-user');
-  });
+  test.use({ userPreset: 'development' });
 
   test.describe('Super Block in List View', () => {
     test('should expand the correct block when user goes to the page from breadcrumb click', async ({
@@ -217,7 +208,7 @@ test.describe('Super Block Page - Search Lessons', () => {
     await page.goto('/learn/javascript-v9/');
 
     await expect(
-      page.getByRole('button', { name: /^Booleans and Numbers$/ })
+      page.getByRole('button', { name: /^Booleans and Numbers/i })
     ).toBeVisible();
 
     await page
@@ -228,7 +219,7 @@ test.describe('Super Block Page - Search Lessons', () => {
       page.getByRole('heading', { name: 'Build a Greeting Bot' })
     ).toBeVisible();
     await expect(
-      page.getByRole('button', { name: /^Booleans and Numbers$/ })
+      page.getByRole('button', { name: /^Booleans and Numbers/i })
     ).not.toBeVisible();
     await expect(
       page.getByText(
@@ -239,7 +230,7 @@ test.describe('Super Block Page - Search Lessons', () => {
     await page.getByRole('button', { name: 'Clear search terms' }).click();
 
     await expect(
-      page.getByRole('button', { name: /^Booleans and Numbers$/ })
+      page.getByRole('button', { name: /^Booleans and Numbers/i })
     ).toBeVisible();
   });
 });

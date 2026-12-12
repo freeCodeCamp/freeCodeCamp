@@ -1,7 +1,9 @@
 import fs from 'fs';
 import path from 'path';
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures/isolated-user';
 import { allowTrailingSlash } from './utils/url';
+
+test.use({ userPreset: 'certified' });
 
 interface QuizQuestion {
   distractors: string[];
@@ -46,6 +48,15 @@ test.describe('Quiz challenge', () => {
     });
 
     await page.goto(quizPath);
+  });
+
+  test('should not repeat the title in the page title when block and challenge titles match', async ({
+    page
+  }) => {
+    // Block title and challenge title are both "Basic HTML Quiz"
+    await expect(page).toHaveTitle(
+      'Basic HTML Quiz | Learn | freeCodeCamp.org'
+    );
   });
 
   test('should display a list of unanswered questions if user has not answered all questions', async ({

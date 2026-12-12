@@ -1,0 +1,13 @@
+{
+  "isUpcomingChange": true,
+  "dashedName": "review-dictionaries-and-sets-v2",
+  "challengeOrder": [
+    {
+      "id": "6b1bce156255380669c318fe",
+      "title": "Dictionaries and Sets Review"
+    }
+  ],
+  "helpCategory": "Python",
+  "blockLabel": "review",
+  "blockLayout": "link"
+}

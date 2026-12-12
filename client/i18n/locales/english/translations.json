@@ -728,8 +728,8 @@
     "challenges-completed": "{{completedCount}} of {{totalChallenges}} challenges completed",
     "season-greetings-fcc": "Season's Greetings from the freeCodeCamp community 🎉",
     "if-getting-value": "If you're getting a lot out of freeCodeCamp, now is a great time to donate to support our charity's mission.",
-    "building-a-university": "We're Building a Free Computer Science University Degree Program 🎉",
-    "if-help-university": "We've already made a ton of progress. Donate now to help our charity with the road ahead.",
+    "building-a-curriculum": "We are building a free math and science curriculum 🎉",
+    "if-help-curriculum": "Help us build the world's best free math and science curriculum, created by humans, for curious minds everywhere.",
     "preview-external-window": "Preview currently showing in external window.",
     "fill-in-the-blank": {
       "heading": "Fill in the blank",
@@ -748,6 +748,12 @@
       "exit-modal-body": "Are you sure you want to leave the quiz? You will lose any progress you have made.",
       "exit-modal-yes": "Yes, I want to leave the quiz",
       "exit-modal-no": "No, I would like to continue the quiz"
+    },
+    "exit-project-modal": {
+      "header": "Leave this project?",
+      "body": "Before leaving, make sure you've saved your code. Do you want to leave this project?",
+      "yes": "Leave",
+      "no": "Stay"
     },
     "exam": {
       "qualified": "Congratulations, you have completed all the requirements to qualify for the exam.",
@@ -814,6 +820,8 @@
   "donate": {
     "title": "Support our charity",
     "processing": "We are processing your donation.",
+    "confirming": "Confirming Your Donation",
+    "confirming-body": "Thank you for your donation. We are waiting for PayPal to confirm your payment. Refresh your browser shortly to see your donor status.",
     "redirecting": "Redirecting...",
     "thanks": "Thanks for donating",
     "thank-you": "Thank You for Being a Supporter",
@@ -1010,7 +1018,7 @@
     "brand-new-account": "Welcome to your brand new freeCodeCamp account. Let's get started.",
     "duplicate-account-warning": "If you meant to sign into an existing account instead of creating this account, <0>click here to delete this account</0> and try another email address.",
     "quincy": "- Quincy Larson, the teacher who founded freeCodeCamp.org",
-    "email-blast": "Each Friday I send an email with 5 links about programming and computer science. I send these to about 6 million people. Would you like me to send this to you, too?",
+    "email-blast": "Each Friday I send an email with useful tutorials, articles, and resources about programming and computer science. I send these to about 6 million people. Would you like me to send this to you, too?",
     "update-email-1": "Update your email address",
     "update-email-2": "Update your email address here:",
     "email": "Email",
@@ -1456,7 +1464,6 @@
       "learn-recursion-with-javascript": "Learn Recursion with JavaScript",
       "introduction-to-functional-programming-with-javascript": "Introduction to Functional Programming with JavaScript",
       "introduction-to-asynchronous-javascript": "Introduction to Asynchronous JavaScript",
-      "learn-data-visualization-with-d3": "Learn Data Visualization with D3",
       "introduction-to-python-basics": "Introduction to Python Basics",
       "learn-python-loops-and-sequences": "Learn Python Loops and Sequences",
       "learn-python-dictionaries-and-sets": "Learn Python Dictionaries and Sets",
@@ -1616,7 +1623,6 @@
         "python": "Python",
         "data-analysis": "Data Analysis",
         "machine-learning": "Machine Learning",
-        "d3": "D3",
         "api": "APIs",
         "information-security": "Information Security",
         "computer-fundamentals": "Computer Fundamentals",

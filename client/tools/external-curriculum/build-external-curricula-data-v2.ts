@@ -27,8 +27,7 @@ import {
 } from '../../src/templates/Challenges/components/scene/scene-assets.js';
 
 export type CurriculumIntros =
-  | BlockBasedCurriculumIntros
-  | ChapterBasedCurriculumIntros;
+  BlockBasedCurriculumIntros | ChapterBasedCurriculumIntros;
 
 type BlockBasedCurriculumIntros = {
   [keyValue in SuperBlocks]: {
@@ -69,8 +68,7 @@ interface Block<T> {
 }
 
 export type GeneratedCurriculumProps =
-  | GeneratedBlockBasedCurriculumProps
-  | GeneratedChapterBasedCurriculumProps;
+  GeneratedBlockBasedCurriculumProps | GeneratedChapterBasedCurriculumProps;
 
 export interface GeneratedBlockBasedCurriculumProps {
   intro: string[];
@@ -132,9 +130,12 @@ export interface CatalogCourse {
 
 const ver = 'v2';
 
-const staticFolderPath = resolve(__dirname, '../../../client/static');
-const dataPath = `${staticFolderPath}/curriculum-data/`;
-const intros = readCurriculumIntros(getCurriculumLocale());
+export interface BuildOptions {
+  /** Directory to write output into (default: client/static/curriculum-data) */
+  dataPath?: string;
+  /** Pre-loaded intro data (default: read from disk for current locale) */
+  intros?: CurriculumIntros;
+}
 
 export function getCurriculumLocale(): Languages {
   const { CURRICULUM_LOCALE } = process.env;
@@ -437,9 +438,31 @@ export const superBlockDashedNames = (() => {
 
 export const catalogDashedNames = catalog.map(({ superBlock }) => superBlock);
 
+function withChallengeTitles(
+  meta: Record<string, unknown>,
+  challenges: ChallengeNode['challenge'][]
+): Record<string, unknown> {
+  const titles = new Map(challenges.map(({ id, title }) => [id, title]));
+  const challengeOrder = meta.challengeOrder as { id: string }[];
+
+  return {
+    ...meta,
+    challengeOrder: challengeOrder.map(({ id }) => ({
+      id,
+      title: titles.get(id)
+    }))
+  };
+}
+
 export function buildExtCurriculumDataV2(
-  curriculum: Curriculum<CurriculumProps>
+  curriculum: Curriculum<CurriculumProps>,
+  options: BuildOptions = {}
 ): void {
+  const dataPath =
+    options.dataPath ??
+    resolve(__dirname, '../../../client/static/curriculum-data/');
+  const intros = options.intros ?? readCurriculumIntros(getCurriculumLocale());
+
   mkdirSync(dataPath, { recursive: true });
 
   parseCurriculumData();
@@ -509,7 +532,13 @@ export function buildExtCurriculumDataV2(
                       // Keep `meta.name` for backward compatibility with
                       // consumers that have not migrated to intro-based titles.
                       meta: {
-                        ...omit(blockData.meta, ['chapter', 'module']),
+                        ...omit(
+                          withChallengeTitles(
+                            blockData.meta,
+                            blockData.challenges
+                          ),
+                          ['chapter', 'module']
+                        ),
                         name: blockIntro.title
                       }
                     };
@@ -537,7 +566,10 @@ export function buildExtCurriculumDataV2(
         intro: blockIntro.intro,
         // Keep `meta.name` for backward compatibility with
         // consumers that have not migrated to intro-based titles.
-        meta: { ...blockData.meta, name: blockIntro.title }
+        meta: {
+          ...withChallengeTitles(blockData.meta, blockData.challenges),
+          name: blockIntro.title
+        }
       };
     });
 
