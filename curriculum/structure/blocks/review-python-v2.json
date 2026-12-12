@@ -1,0 +1,10 @@
+{
+  "isUpcomingChange": false,
+  "dashedName": "review-python-v2",
+  "challengeOrder": [
+    { "id": "6b1dbb254dda7431c7bc2ef4", "title": "Python Review" }
+  ],
+  "helpCategory": "Python",
+  "blockLabel": "review",
+  "blockLayout": "link"
+}
