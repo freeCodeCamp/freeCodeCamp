@@ -63,13 +63,9 @@
             "lecture-working-with-modules-v2",
             "lecture-copying-nested-collections",
             "lecture-working-with-regular-expressions-python",
-            "workshop-medical-data-validator"
+            "workshop-medical-data-validator",
+            "lab-user-configuration-manager-v2"
           ]
-        },
-        {
-          "moduleType": "cert-project",
-          "dashedName": "lab-user-configuration-manager",
-          "blocks": ["lab-user-configuration-manager"]
         },
         {
           "dashedName": "python-error-handling",
