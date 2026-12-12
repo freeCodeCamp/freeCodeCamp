@@ -8,7 +8,7 @@
           "blocks": [
             "workshop-python-photo-gallery",
             "lecture-understanding-variables-and-data-types-v2",
-            "workshop-report-card-printer",
+            "workshop-report-card-printer-v2",
             "lecture-introduction-to-python-strings-v2",
             "workshop-employee-profile-generator",
             "workshop-employee-profile-validator",
@@ -21,7 +21,7 @@
             "workshop-kitchen-inventory-tracker",
             "lab-discount-calculator",
             "workshop-caesar-cipher",
-            "review-python-basics",
+            "review-python-basics-v2",
             "quiz-python-basics"
           ]
         },

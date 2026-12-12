@@ -1,5 +1,5 @@
 ---
-id: 6839e4d62ae09d1661e4cf9b
+id: 6b1bcefbe87dce612528a8cb
 title: What Are List Comprehensions and What Are Some Useful Functions to Work with Lists?
 challengeType: 19
 dashedName: what-are-list-comprehensions-and-what-are-some-useful-functions-to-work-with-lists

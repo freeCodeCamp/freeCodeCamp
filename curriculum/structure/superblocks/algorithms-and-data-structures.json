@@ -47,6 +47,7 @@
             "lecture-understanding-recursion-and-the-call-stack-python",
             "workshop-countup-python",
             "lab-range-of-numbers-python",
+            "lab-permutation-generator-python",
             "lecture-understanding-divide-and-conquer",
             "workshop-merge-sort",
             "lab-quicksort",
@@ -69,6 +70,7 @@
             "lecture-working-with-hash-maps-and-sets",
             "lab-hash-table",
             "lecture-understanding-graphs",
+            "workshop-breadth-first-search-py",
             "lab-adjacency-list-to-matrix-converter",
             "lab-incidence-matrix",
             "lab-depth-first-search",
@@ -77,6 +79,7 @@
             "workshop-binary-search-tree",
             "lab-tree-traversal",
             "lecture-understanding-priority-queues-and-heaps",
+            "lab-max-heap",
             "review-non-linear-data-structures",
             "quiz-non-linear-data-structures"
           ]

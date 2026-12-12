@@ -1,0 +1,14 @@
+{
+  "isUpcomingChange": false,
+  "dashedName": "lab-permutation-generator-python",
+  "helpCategory": "Python",
+  "challengeOrder": [
+    {
+      "id": "6b196711db4c87ee36bf2559",
+      "title": "Build a Permutation Generator"
+    }
+  ],
+  "blockLabel": "lab",
+  "blockLayout": "link",
+  "usesMultifileEditor": true
+}
