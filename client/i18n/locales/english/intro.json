@@ -11221,10 +11221,10 @@
           "In this lab, you will build a paint bucket tool that uses graph traversal to fill connected regions of a grid."
         ]
       },
-      "lecture-understanding-dynamic-programming": {
+      "lecture-understanding-dynamic-programming-v2": {
         "title": "Understanding Dynamic Programming",
         "intro": [
-          "In this lesson, you will learn about dynamic programming, an algorithmic technique used to solve complex problems efficiently by breaking them down into simpler subproblems."
+          "In these lessons, you will learn how dynamic programming solves overlapping subproblems using top-down memoization and bottom-up tabulation."
         ]
       },
       "workshop-grid-path-counter": {

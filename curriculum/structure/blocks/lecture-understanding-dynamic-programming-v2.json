@@ -1,0 +1,17 @@
+{
+  "isUpcomingChange": false,
+  "dashedName": "lecture-understanding-dynamic-programming-v2",
+  "blockLabel": "lecture",
+  "blockLayout": "challenge-list",
+  "challengeOrder": [
+    {
+      "id": "6b1c4a802abc45e1cf448040",
+      "title": "What Is Dynamic Programming and How Does Memoization Work?"
+    },
+    {
+      "id": "6b1c4a80871e301f2a5fa78e",
+      "title": "How Does Tabulation Work in Dynamic Programming?"
+    }
+  ],
+  "helpCategory": "Python"
+}
