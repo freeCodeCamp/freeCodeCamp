@@ -10707,6 +10707,12 @@
           "In this workshop, you'll practice working with dictionaries and sets while validating a collection of medical data."
         ]
       },
+      "quiz-python-modules-and-standard-library": {
+        "title": "Python Modules and Standard Library Quiz",
+        "intro": [
+          "Test what you've learned about Python modules and the standard library with this quiz."
+        ]
+      },
       "lab-user-configuration-manager": {
         "title": "Build a User Configuration Manager",
         "intro": [
