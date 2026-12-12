@@ -11,7 +11,6 @@ import ProjectPreviewModal from '../../templates/Challenges/components/project-p
 import ExamResultsModal from '../SolutionViewer/exam-results-modal';
 import { openModal } from '../../templates/Challenges/redux/actions';
 import { certsToProjects } from '../../../config/cert-and-project-map';
-import { FlashMessages } from '../Flash/redux/flash-messages';
 import ProjectModal from '../SolutionViewer/project-modal';
 import { FullWidthRow, Link } from '../helpers';
 import { SolutionDisplayWidget } from '../solution-display-widget';
@@ -31,7 +30,6 @@ import type {
   GeneratedExamResults,
   User
 } from '../../redux/prop-types';
-import { createFlashMessage } from '../Flash/redux';
 import { verifyCert } from '../../redux/settings/actions';
 import SectionHeader from './section-header';
 
@@ -43,25 +41,17 @@ const mapDispatchToProps = {
   openModal
 };
 
-const honestyInfoMessage = {
-  type: 'info',
-  message: FlashMessages.HonestFirst
-};
-
 type CertificationSettingsProps = {
-  createFlashMessage: typeof createFlashMessage;
   t: TFunction;
   verifyCert: typeof verifyCert;
   openModal: typeof openModal;
 } & CertificationFlags &
-  Pick<User, 'completedChallenges' | 'isHonest' | 'username'>;
+  Pick<User, 'completedChallenges' | 'username'>;
 
 const LegacyFullStack = (props: CertificationSettingsProps) => {
   const {
     isFullStackCert,
     username,
-    isHonest,
-    createFlashMessage,
     verifyCert,
     is2018DataVisCert,
     isApisMicroservicesCert,
@@ -87,9 +77,7 @@ const LegacyFullStack = (props: CertificationSettingsProps) => {
     (certSlug: Certification) => (e: MouseEvent<HTMLButtonElement>) => {
       e.preventDefault();
 
-      return isHonest
-        ? verifyCert(certSlug)
-        : createFlashMessage(honestyInfoMessage);
+      return verifyCert(certSlug);
     };
 
   return (
@@ -271,15 +259,13 @@ function CertificationSettings(props: CertificationSettingsProps) {
     certSlug: Exclude<Certification, Certification.LegacyFullStack>;
     isCert: boolean;
   }) {
-    const { username, isHonest, createFlashMessage, t, verifyCert } = props;
+    const { username, t, verifyCert } = props;
     const certLocation = `/certification/${username}/${certSlug}`;
 
     const handleClaim = (e: MouseEvent<HTMLButtonElement>) => {
       e.preventDefault();
 
-      return isHonest
-        ? verifyCert(certSlug)
-        : createFlashMessage(honestyInfoMessage);
+      return verifyCert(certSlug);
     };
 
     return (

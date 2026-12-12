@@ -91,21 +91,6 @@ function SettingsSidebarNav({
             {t('settings.email.heading')}
           </ScrollLink>
         </SidebarPanel.Item>
-        <SidebarPanel.Item>
-          <ScrollLink
-            to='honesty'
-            href='#honesty'
-            className='sidebar-nav-section-heading'
-            smooth={true}
-            offset={scrollOffset}
-            duration={300}
-            spy={true}
-            hashSpy={true}
-            activeClass='active'
-          >
-            {t('settings.headings.honesty')}
-          </ScrollLink>
-        </SidebarPanel.Item>
         <IfFeatureEnabled feature='classroom-mode'>
           <SidebarPanel.Item>
             <ScrollLink

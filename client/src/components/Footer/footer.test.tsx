@@ -30,10 +30,6 @@ const bottomLinks = [
     href: 'links:footer.sponsors-url'
   },
   {
-    title: 'footer.links.honesty',
-    href: 'links:footer.honesty-url'
-  },
-  {
     title: 'footer.links.coc',
     href: 'links:footer.coc-url'
   },

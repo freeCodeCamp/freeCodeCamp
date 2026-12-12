@@ -18,7 +18,6 @@ export enum FlashMessages {
   EmailValid = 'flash.email-valid',
   UserFetchError = 'flash.user-fetch-error',
   GenerateExamError = 'flash.generate-exam-error',
-  HonestFirst = 'flash.honest-first',
   IncompleteSteps = 'flash.incomplete-steps',
   LocalCodeSaved = 'flash.local-code-saved',
   LocalCodeSaveError = 'flash.local-code-save-error',

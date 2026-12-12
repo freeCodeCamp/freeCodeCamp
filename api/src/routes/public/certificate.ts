@@ -93,7 +93,6 @@ export const unprotectedCertificateRoutes: FastifyPluginCallbackTypebox = (
           isA2SpanishCert: true,
           isA2ChineseCert: true,
           isA1ChineseCert: true,
-          isHonest: true,
           username: true,
           name: true,
           completedChallenges: true,
@@ -127,22 +126,6 @@ export const unprotectedCertificateRoutes: FastifyPluginCallbackTypebox = (
             {
               type: 'info',
               message: 'flash.not-eligible'
-            }
-          ]
-        });
-      }
-
-      if (!user.isHonest) {
-        fastify.Sentry?.metrics?.count('certificate.public_view_blocked', 1, {
-          attributes: { reason: 'not_honest' }
-        });
-        req.log.debug({ username }, 'User has not accepted honesty policy');
-        return reply.send({
-          messages: [
-            {
-              type: 'info',
-              message: 'flash.not-honest',
-              variables: { username }
             }
           ]
         });

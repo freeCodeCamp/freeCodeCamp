@@ -327,9 +327,6 @@ function Footer(): JSX.Element {
           <Link external={false} to={t('links:footer.sponsors-url')}>
             {t('footer.links.sponsors')}
           </Link>
-          <Link external={false} to={t('links:footer.honesty-url')}>
-            {t('footer.links.honesty')}
-          </Link>
           <Link external={false} to={t('links:footer.coc-url')}>
             {t('footer.links.coc')}
           </Link>
