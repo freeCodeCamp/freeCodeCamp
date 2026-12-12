@@ -2,7 +2,12 @@ import React from 'react';
 import type { TFunction } from 'i18next';
 import { runSaga } from 'redux-saga';
 import { describe, test, it, expect, beforeEach, vi, type Mock } from 'vitest';
-import { fireEvent, render, screen } from '../../../../utils/test-utils';
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor
+} from '../../../../utils/test-utils';
 
 import { getCompletedPercentage } from '../../../utils/get-completion-percentage';
 import { fireConfetti } from '../../../utils/fire-confetti';
@@ -143,6 +148,25 @@ describe('<CompletionModal />', () => {
       expect(
         screen.getByRole('button', { name: 'buttons.go-to-next-ctrl' })
       ).toBeInTheDocument();
+    });
+
+    it('does not render a quiz result by default', () => {
+      renderCompletionModal();
+
+      expect(
+        screen.queryByText('You have 19 out of 20 questions correct.')
+      ).not.toBeInTheDocument();
+    });
+
+    it('renders and focuses the quiz result when provided', async () => {
+      renderCompletionModal({
+        quizResult: 'You have 19 out of 20 questions correct.'
+      });
+
+      const result = screen.getByText(
+        'You have 19 out of 20 questions correct.'
+      );
+      await waitFor(() => expect(result).toHaveFocus());
     });
 
     it('renders the signed-in completion state', () => {
