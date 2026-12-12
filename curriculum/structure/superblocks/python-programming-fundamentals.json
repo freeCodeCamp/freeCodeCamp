@@ -8,8 +8,8 @@
           "blocks": [
             "workshop-python-photo-gallery",
             "lecture-understanding-variables-and-data-types-v2",
-            "workshop-report-card-printer",
-            "lecture-introduction-to-python-strings",
+            "workshop-report-card-printer-v2",
+            "lecture-introduction-to-python-strings-v2",
             "workshop-employee-profile-generator",
             "workshop-employee-profile-validator",
             "lecture-numbers-and-mathematical-operations",
@@ -21,7 +21,7 @@
             "workshop-kitchen-inventory-tracker",
             "lab-discount-calculator",
             "workshop-caesar-cipher",
-            "review-python-basics",
+            "review-python-basics-v2",
             "quiz-python-basics"
           ]
         },
@@ -53,7 +53,8 @@
             "lecture-working-with-dictionaries",
             "workshop-contact-book",
             "lecture-working-with-sets",
-            "review-dictionaries-and-sets-v2"
+            "review-dictionaries-and-sets-v2",
+            "quiz-dictionaries-and-sets-v2"
           ]
         },
         {
@@ -93,8 +94,8 @@
             "lecture-formatting-python-output",
             "workshop-email-simulator",
             "lab-budget-app-v2",
-            "review-classes-and-objects",
-            "quiz-classes-and-objects"
+            "review-classes-and-objects-v2",
+            "quiz-classes-and-objects-v2"
           ]
         },
         {
@@ -121,6 +122,18 @@
           "moduleType": "review",
           "dashedName": "review-python-programming-fundamentals",
           "blocks": ["review-python"]
+        }
+      ]
+    },
+    {
+      "chapterType": "exam",
+      "dashedName": "python-programming-fundamentals-certification-exam",
+      "comingSoon": true,
+      "modules": [
+        {
+          "dashedName": "python-programming-fundamentals-certification-exam",
+          "comingSoon": true,
+          "blocks": ["exam-python-programming-fundamentals-certification"]
         }
       ]
     }
