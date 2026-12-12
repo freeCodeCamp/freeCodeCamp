@@ -839,6 +839,7 @@ export const userGetRoutes: FastifyPluginCallbackTypebox = (
           isJsAlgoDataStructCert: true,
           isJsAlgoDataStructCertV8: true,
           isMachineLearningPyCertV7: true,
+          isPyFundamentalsCert: true,
           isPythonCertV9: true,
           isQaCertV7: true,
           isRelationalDatabaseCertV8: true,

@@ -26,6 +26,7 @@ export enum Certification {
   CollegeAlgebraPy = 'college-algebra-with-python-v8',
   FoundationalCSharp = 'foundational-c-sharp-with-microsoft',
   PythonV9 = 'python-v9',
+  PythonProgrammingFundamentals = 'python-programming-fundamentals',
   RelationalDbV9 = 'relational-databases-v9',
   // Upcoming certifications
   RespWebDesignV9 = 'responsive-web-design-v9',
@@ -57,10 +58,10 @@ export const currentCertifications = [
   Certification.A2English,
   Certification.B1English,
   Certification.FoundationalCSharp,
+  Certification.PythonProgrammingFundamentals,
   Certification.RespWebDesignV9,
   Certification.JsV9,
   Certification.FrontEndDevLibsV9,
-  Certification.PythonV9,
   Certification.RelationalDbV9,
   Certification.BackEndDevApisV9
 ] as const;
@@ -68,6 +69,7 @@ export const currentCertifications = [
 // "Legacy" certifications are another class of standard certifications. They're
 // still live and claimable, but some parts of the UI handle them differently.
 export const legacyCertifications = [
+  Certification.PythonV9,
   Certification.RespWebDesign,
   Certification.JsAlgoDataStruct,
   Certification.FrontEndDevLibs,
@@ -138,7 +140,8 @@ export const certToIdMap: Record<Certification, string> = {
   [Certification.B1English]: '66607e53317411dd5e8aae21',
   [Certification.A2Spanish]: '681a6b22e5a782fe3459984a',
   [Certification.A2Chinese]: '682c3153086dd7cabe7f48bc',
-  [Certification.A1Chinese]: '68f1268149f045a650d4229e'
+  [Certification.A1Chinese]: '68f1268149f045a650d4229e',
+  [Certification.PythonProgrammingFundamentals]: '6b0dad51c000a5bde3a561cb'
 };
 
 export const completionHours: Record<Certification, number> = {
@@ -165,6 +168,7 @@ export const completionHours: Record<Certification, number> = {
   [Certification.RespWebDesignV9]: 300,
   [Certification.JsV9]: 300,
   [Certification.FrontEndDevLibsV9]: 300,
+  [Certification.PythonProgrammingFundamentals]: 300,
   [Certification.PythonV9]: 300,
   [Certification.RelationalDbV9]: 300,
   [Certification.BackEndDevApisV9]: 300,
@@ -206,7 +210,8 @@ type UserCertFlag =
   | 'isB1EnglishCert'
   | 'isA2SpanishCert'
   | 'isA2ChineseCert'
-  | 'isA1ChineseCert';
+  | 'isA1ChineseCert'
+  | 'isPyFundamentalsCert';
 
 export const certSlugTypeMap: Record<Certification, UserCertFlag> = {
   // legacy
@@ -238,6 +243,7 @@ export const certSlugTypeMap: Record<Certification, UserCertFlag> = {
   [Certification.JsV9]: 'isJavascriptCertV9',
   [Certification.FrontEndDevLibsV9]: 'isFrontEndLibsCertV9',
   [Certification.BackEndDevApisV9]: 'isBackEndDevApisCertV9',
+  [Certification.PythonProgrammingFundamentals]: 'isPyFundamentalsCert',
 
   // upcoming
   [Certification.FullStackDeveloperV9]: 'isFullStackDeveloperCertV9',
@@ -287,6 +293,8 @@ export const certToTitleMap: Record<Certification, string> = {
   [Certification.CollegeAlgebraPy]: 'College Algebra with Python',
   [Certification.FoundationalCSharp]: 'Foundational C# with Microsoft',
   [Certification.A2English]: 'A2 English for Developers',
+  [Certification.PythonProgrammingFundamentals]:
+    'Python Programming Fundamentals',
 
   // Upcoming certifications
   [Certification.RespWebDesignV9]: 'Responsive Web Design',
@@ -324,7 +332,8 @@ export const superBlockToCertMap: {
   [SuperBlocks.JsV9]: Certification.JsV9,
   [SuperBlocks.FrontEndDevLibsV9]: Certification.FrontEndDevLibsV9,
   [SuperBlocks.PythonV9]: Certification.PythonV9,
-  [SuperBlocks.PythonProgrammingFundamentals]: null,
+  [SuperBlocks.PythonProgrammingFundamentals]:
+    Certification.PythonProgrammingFundamentals,
   [SuperBlocks.FrontEndDevelopment]: null,
   [SuperBlocks.AlgorithmsAndDataStructures]: null,
   [SuperBlocks.RelationalDbV9]: Certification.RelationalDbV9,
@@ -411,10 +420,10 @@ export const certificationRequirements: Partial<
   Record<Certification, SuperBlocks[]>
 > = {
   [Certification.FullStackDeveloperV9]: [
+    SuperBlocks.PythonProgrammingFundamentals,
     SuperBlocks.RespWebDesignV9,
     SuperBlocks.JsV9,
     SuperBlocks.FrontEndDevLibsV9,
-    SuperBlocks.PythonV9,
     SuperBlocks.RelationalDbV9,
     SuperBlocks.BackEndDevApisV9
   ]
@@ -453,7 +462,8 @@ export const linkedInCredentialIds = {
   [Certification.B1English]: 'b1efd',
   [Certification.A2Spanish]: 'a2ps',
   [Certification.A2Chinese]: 'a2pc',
-  [Certification.A1Chinese]: 'a1pc'
+  [Certification.A1Chinese]: 'a1pc',
+  [Certification.PythonProgrammingFundamentals]: 'ppf'
 };
 
 export const oldDataVizId = '561add10cb82ac38a17513b3';

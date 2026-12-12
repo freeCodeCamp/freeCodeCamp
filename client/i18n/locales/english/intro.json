@@ -6441,12 +6441,9 @@
     }
   },
   "python-v9": {
-    "title": "Python Certification",
+    "title": "Python V9",
     "intro": [
-      "This course teaches you the fundamentals of Python programming.",
-      "To earn your Python Certification:",
-      "- Complete the five required projects to qualify for the certification exam.",
-      "- Pass the Python Certification exam."
+      "This course teaches you the fundamentals of Python programming."
     ],
     "chapters": {
       "python": "Python",
@@ -10476,14 +10473,6 @@
       "lab-polygon-area-calculator": "Build a Polygon Area Calculator",
       "review-python-programming-fundamentals": "Python Review",
       "python-programming-fundamentals-certification-exam": "Python Programming Fundamentals Certification Exam"
-    },
-    "module-intros": {
-      "python-programming-fundamentals-certification-exam": {
-        "note": "Under Development",
-        "intro": [
-          "Pass this exam to earn your Python Programming Fundamentals Certification."
-        ]
-      }
     },
     "blocks": {
       "workshop-python-photo-gallery": {

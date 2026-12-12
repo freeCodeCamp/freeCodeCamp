@@ -80,6 +80,7 @@ const certifiedUser: User = {
   isRespWebDesignCertV9: false,
   isJavascriptCertV9: false,
   isFrontEndLibsCertV9: false,
+  isPyFundamentalsCert: false,
   isPythonCertV9: false,
   isRelationalDatabaseCertV9: false,
   isBackEndDevApisCertV9: false,

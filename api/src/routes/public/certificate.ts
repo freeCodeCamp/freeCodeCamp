@@ -76,6 +76,7 @@ export const unprotectedCertificateRoutes: FastifyPluginCallbackTypebox = (
           is2018DataVisCert: true,
           isApisMicroservicesCert: true,
           isInfosecQaCert: true,
+          isPyFundamentalsCert: true,
           isPythonCertV9: true,
           isQaCertV7: true,
           isInfosecCertV7: true,

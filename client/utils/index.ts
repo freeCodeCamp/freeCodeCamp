@@ -20,6 +20,7 @@ const idToPath = new Map(
     '68db314d3c11a8bff07c7535': Certification.RespWebDesignV9,
     '68c4069c1ef859270e17c495': Certification.JsV9,
     '68e008aa5f80c6099d47b3a2': Certification.FrontEndDevLibsV9,
+    '6b0dad51c000a5bde3a561cb': Certification.PythonProgrammingFundamentals,
     '68e6bd5020effa1586e79855': Certification.PythonV9,
     '68e6bd5120effa1586e79856': Certification.RelationalDbV9,
     '68e6bd5120effa1586e79857': Certification.BackEndDevApisV9,

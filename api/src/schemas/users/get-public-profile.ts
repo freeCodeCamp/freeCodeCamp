@@ -76,6 +76,7 @@ export const getPublicProfile = {
               isJsAlgoDataStructCert: Type.Boolean(),
               isJsAlgoDataStructCertV8: Type.Boolean(),
               isMachineLearningPyCertV7: Type.Boolean(),
+              isPyFundamentalsCert: Type.Boolean(),
               isPythonCertV9: Type.Boolean(),
               isQaCertV7: Type.Boolean(),
               isRelationalDatabaseCertV8: Type.Boolean(),

@@ -15,6 +15,7 @@ export const getCertifications = (user: User) => {
     isJsAlgoDataStructCert,
     isApisMicroservicesCert,
     isInfosecQaCert,
+    isPyFundamentalsCert,
     isPythonCertV9,
     isQaCertV7,
     isInfosecCertV7,
@@ -36,11 +37,11 @@ export const getCertifications = (user: User) => {
     hasModernCert:
       isA2EnglishCert ||
       isB1EnglishCert ||
+      isPyFundamentalsCert ||
       isRespWebDesignCertV9 ||
       isJavascriptCertV9 ||
       isFrontEndLibsCertV9 ||
       isFoundationalCSharpCertV8 ||
-      isPythonCertV9 ||
       isRelationalDatabaseCertV9 ||
       isBackEndDevApisCertV9,
     hasLegacyCert:
@@ -53,6 +54,7 @@ export const getCertifications = (user: User) => {
       is2018DataVisCert ||
       isFrontEndLibsCert ||
       isApisMicroservicesCert ||
+      isPythonCertV9 ||
       isQaCertV7 ||
       isInfosecCertV7 ||
       isFullStackCert ||
@@ -95,9 +97,9 @@ export const getCertifications = (user: User) => {
         certSlug: Certification.FoundationalCSharp
       },
       {
-        show: isPythonCertV9,
-        title: 'Python Certification',
-        certSlug: Certification.PythonV9
+        show: isPyFundamentalsCert,
+        title: 'Python Programming Fundamentals Certification',
+        certSlug: Certification.PythonProgrammingFundamentals
       },
       {
         show: isRelationalDatabaseCertV9,
@@ -111,6 +113,11 @@ export const getCertifications = (user: User) => {
       }
     ],
     legacyCerts: [
+      {
+        show: isPythonCertV9,
+        title: 'Python Certification',
+        certSlug: Certification.PythonV9
+      },
       {
         show: isRespWebDesignCert,
         title: 'Legacy Responsive Web Design V8 Certification',
