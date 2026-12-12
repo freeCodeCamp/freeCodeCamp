@@ -93,14 +93,10 @@
             "lab-planet-class",
             "lecture-formatting-python-output",
             "workshop-email-simulator",
+            "lab-budget-app-v2",
             "review-classes-and-objects-v2",
             "quiz-classes-and-objects-v2"
           ]
-        },
-        {
-          "moduleType": "cert-project",
-          "dashedName": "lab-budget-app",
-          "blocks": ["lab-budget-app"]
         },
         {
           "dashedName": "python-object-oriented-programming",
