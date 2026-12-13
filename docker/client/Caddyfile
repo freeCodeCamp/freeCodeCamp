@@ -5,7 +5,8 @@
 }
 
 (gzip) {
-	encode gzip {
+	@compress_{args[0]} not path *.woff
+	encode @compress_{args[0]} gzip {
 		minimum_length 1024
 	}
 }
@@ -23,15 +24,17 @@
 	header @h4 Cache-Control "public, max-age=86400, stale-while-revalidate=86400, must-revalidate"
 	@js path *.js
 	header @js Content-Type "application/javascript; charset=utf-8"
-	@json path *.json
+	@json path *.json *.map
 	header @json Content-Type "application/json; charset=utf-8"
+	@woff path *.woff
+	header @woff Content-Type "application/font-woff"
 	@wm path *.webmanifest
 	header @wm Content-Type "application/manifest+json; charset=utf-8"
 }
 
 :8080 {
 	root * /cache/{$CLIENT_RELEASE}
-	import gzip
+	import gzip site
 
 	route {
 		@offsite path_regexp offsite ^/[\\\x00-\x20\x7f]
@@ -291,7 +294,7 @@
 	}
 
 	handle_errors 404 {
-		import gzip
+		import gzip error
 		rewrite * /404.html
 		route {
 			header Content-Type "text/html; charset=utf-8"

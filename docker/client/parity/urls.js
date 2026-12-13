@@ -85,6 +85,8 @@ const fixed = [
   '/settings/x',
   '/certification/x/y',
   '/no-such-path-parity',
+  '/no-such-path-parity.map',
+  '/no-such-path-parity.woff',
   `/${'a'.repeat(255)}`,
   '//example.com/',
   '/%2F%2Fexample.com/',
