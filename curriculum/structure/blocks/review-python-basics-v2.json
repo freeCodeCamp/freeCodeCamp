@@ -1,0 +1,10 @@
+{
+  "isUpcomingChange": true,
+  "dashedName": "review-python-basics-v2",
+  "helpCategory": "Python",
+  "blockLayout": "link",
+  "challengeOrder": [
+    { "id": "6b164e4d2e482e2932a7b398", "title": "Python Basics Review" }
+  ],
+  "blockLabel": "review"
+}
