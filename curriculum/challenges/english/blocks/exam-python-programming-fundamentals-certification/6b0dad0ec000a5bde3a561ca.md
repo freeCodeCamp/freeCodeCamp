@@ -10,11 +10,11 @@ dashedName: exam-python-programming-fundamentals-certification
 
 Start your exam in the exam environment app.
 
-# --instructions--
+# --instructions-- 
 
-Before you take the exam, please note that you can only attempt one exam per 30 day period. 
+This exam is quite challenging. So, while not required, we still recommend you complete the [Python Programming Fundamentals Curriculum](https://www.freecodecamp.org/learn/python-programming-fundamentals/). 
 
-This exam is quite challenging. So, while not required, we still recommend you complete the [Python Programming Fundamentals](https://www.freecodecamp.org/learn/python-programming-fundamentals/) course. You can also practice your skills to really reinforce them by building the following bonus projects:
+You can also practice your skills to really reinforce them by building the following bonus projects:
 
 - [Build an RPG Character](https://www.freecodecamp.org/learn/python-programming-fundamentals/lab-rpg-character/build-an-rpg-character)
 - [Build a User Configuration Manager](https://www.freecodecamp.org/learn/python-programming-fundamentals/lab-user-configuration-manager/build-a-user-configuration-manager)
