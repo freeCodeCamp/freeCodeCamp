@@ -10714,6 +10714,12 @@
           "Open up this page to review concepts like import statements, creating your own modules, the standard library, copying nested collections, regular expressions, and more."
         ]
       },
+      "quiz-python-modules-and-standard-library": {
+        "title": "Python Modules and Standard Library Quiz",
+        "intro": [
+          "Test what you've learned about Python modules and the standard library with this quiz."
+        ]
+      },
       "lab-user-configuration-manager": {
         "title": "Build a User Configuration Manager",
         "intro": [
