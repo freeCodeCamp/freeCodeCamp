@@ -29,23 +29,13 @@ jobs:
           persist-credentials: false
 
       - name: Download Client Artifact
-        uses: actions/download-artifact@v8.0.1
+        uses: actions/download-artifact@v8.0.2
         with:
           name: client-artifact
           path: client/public
 
-      - name: Checkout client-config
-        uses: actions/checkout@v7.0.1
-        with:
-          repository: freeCodeCamp/client-config
-          path: client-config
-          persist-credentials: false
-
-      - name: Move serve.json to Public Folder
-        run: cp client-config/serve.json client/public/serve.json
-
       - name: Download Api Artifact
-        uses: actions/download-artifact@v8.0.1
+        uses: actions/download-artifact@v8.0.2
         with:
           name: api-artifact
           path: api-artifact
@@ -56,12 +46,12 @@ jobs:
           rm api-artifact/api-artifact.tar
 
       - name: Use Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .nvmrc
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v6.0.10
+        uses: pnpm/action-setup@v6.1.1
         id: pnpm-install
         with:
           run_install: false
@@ -83,7 +73,11 @@ jobs:
       - name: Start apps
         run: |
           docker compose -f docker/docker-compose.yml -f docker/docker-compose.ports.yml -f docker/docker-compose.e2e.yml up -d
-          pnpm run serve:client-ci &
+          docker build -f docker/client/Dockerfile -t client-e2e .
+          docker run -d --name client -p 8000:8080 -e CLIENT_RELEASE=e2e \
+            -v "$PWD/client/public:/cache/e2e:ro" --entrypoint caddy client-e2e \
+            run --config /etc/caddy/Caddyfile --adapter caddyfile
+          curl -sf --retry 15 --retry-all-errors --retry-delay 1 -o /dev/null http://127.0.0.1:8000/
           sleep 10
 
       - name: Seed Exam Data
@@ -92,7 +86,7 @@ jobs:
       - name: Run playwright tests
         run: pnpm run playwright:run --project=${{ matrix.browsers }}
 
-      - uses: actions/upload-artifact@v7.0.1
+      - uses: actions/upload-artifact@v7.0.2
         if: ${{ !cancelled() }}
         with:
           name: playwright-report-${{ matrix.browsers }}

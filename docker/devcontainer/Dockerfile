@@ -1,7 +1,7 @@
 # =============================================================================
 # BASE - System dependencies, pnpm, mongosh
 # =============================================================================
-FROM node:26.13.1-bookworm@sha256:b7087bc4d973034b30854b378ba107f9fab622b47514cb7e2592e41b8bab8d49 AS base
+FROM node:26.14.0-bookworm@sha256:9f86aa4ebc43c4d83c6c53ed61ec5b969a5204c6c59af9ff36a1d566b9b6218f AS base
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git \

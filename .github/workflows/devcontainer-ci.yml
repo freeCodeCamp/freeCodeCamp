@@ -37,7 +37,7 @@ jobs:
           cleanup: false
 
       - name: Build the devcontainer image from this branch
-        uses: docker/bake-action@v7.4.0
+        uses: docker/bake-action@v7.5.0
         with:
           source: .
           files: docker/devcontainer/docker-bake.hcl
@@ -65,7 +65,7 @@ jobs:
         run: npm install -g @devcontainers/cli@0.83.0
 
       - name: Build the devcontainer image from this branch
-        uses: docker/bake-action@v7.4.0
+        uses: docker/bake-action@v7.5.0
         with:
           source: .
           files: docker/devcontainer/docker-bake.hcl
