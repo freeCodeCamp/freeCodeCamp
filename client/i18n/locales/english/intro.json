@@ -10399,7 +10399,9 @@
   },
   "python-programming-fundamentals": {
     "title": "Python Programming Fundamentals Curriculum",
-    "intro": ["This course teaches you the fundamentals of Python programming including working with variables, data types, functions, loops, dictionaries, classes, and more."],
+    "intro": [
+      "This course teaches you the fundamentals of Python programming including working with variables, data types, functions, loops, dictionaries, classes, and more."
+    ],
     "chapters": {
       "python-programming-fundamentals": "Python Programming Fundamentals",
       "python-programming-fundamentals-certification-exam": "Python Programming Fundamentals Certification Exam"
@@ -10815,7 +10817,9 @@
   },
   "algorithms-and-data-structures": {
     "title": "Algorithms and Data Structures Curriculum",
-    "intro": ["This course covers data structures, algorithms, and dynamic programing in Python."],
+    "intro": [
+      "This course covers data structures, algorithms, and dynamic programing in Python."
+    ],
     "chapters": {
       "algorithms-and-data-structures": "Algorithms and Data Structures",
       "algorithms-and-data-structures-certification-exam": "Algorithms and Data Structures Certification Exam"
