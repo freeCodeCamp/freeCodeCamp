@@ -19,16 +19,17 @@ test.describe('Module reset', () => {
     const blockTitle = 'Learn HTML by Building a Cat Photo App';
     const otherBlockTitle = 'Learn Basic CSS by Building a Cafe Menu';
     const completedBlock = page.getByRole('button', {
-      name: `${blockTitle}, ${translations.learn.completed}`,
-      exact: true
+      name: new RegExp(`^${blockTitle}\\s*, ${translations.learn.completed}$`)
     });
     const otherCompletedBlock = page.getByRole('button', {
-      name: `${otherBlockTitle}, ${translations.learn.completed}`,
-      exact: true
+      name: new RegExp(
+        `^${otherBlockTitle}\\s*, ${translations.learn.completed}$`
+      )
     });
     const resetBlock = page.getByRole('button', {
-      name: `${blockTitle}, ${translations.learn['not-started']}`,
-      exact: true
+      name: new RegExp(
+        `^${blockTitle}\\s*, ${translations.learn['not-started']}$`
+      )
     });
 
     await expect(completedBlock).toBeVisible();
