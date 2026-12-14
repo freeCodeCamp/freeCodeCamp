@@ -10707,7 +10707,7 @@
           "In this workshop, you'll practice working with dictionaries and sets while validating a collection of medical data."
         ]
       },
-       "review-python-modules-and-standard-library": {
+      "review-python-modules-and-standard-library": {
         "title": "Python Modules and Standard Library Review",
         "intro": [
           "Before you're quizzed on modules and the standard library, you should review what you've learned about them.",
