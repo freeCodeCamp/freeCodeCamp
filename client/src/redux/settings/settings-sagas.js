@@ -89,8 +89,8 @@ function* submitProfileUISaga({ payload }) {
     const { data } = yield call(putUpdateMyProfileUI, payload);
     yield put(submitProfileUIComplete({ ...data, payload }));
     yield put(createFlashMessage(data));
-  } catch {
-    yield put(submitProfileUIError);
+  } catch (e) {
+    yield put(submitProfileUIError(e));
   }
 }
 
@@ -99,8 +99,8 @@ function* updateMySocialsSaga({ payload: update }) {
     const { data } = yield call(putUpdateMySocials, update);
     yield put(updateMySocialsComplete({ ...data, payload: update }));
     yield put(createFlashMessage({ ...data }));
-  } catch {
-    yield put(updateMySocialsError);
+  } catch (e) {
+    yield put(updateMySocialsError(e));
   }
 }
 
@@ -113,8 +113,8 @@ function* updateMySoundSaga({ payload: update }) {
     };
     yield put(updateMySoundComplete({ ...data, payload: update }));
     yield put(createFlashMessage({ ...data }));
-  } catch {
-    yield put(updateMySoundError);
+  } catch (e) {
+    yield put(updateMySoundError(e));
   }
 }
 
@@ -132,8 +132,8 @@ function* resetMyEditorLayoutSaga() {
 
       yield put(createFlashMessage({ ...data }));
       yield put(resetMyEditorLayoutComplete({ ...data }));
-    } catch {
-      yield put(resetMyEditorLayoutError);
+    } catch (e) {
+      yield put(resetMyEditorLayoutError(e));
     }
   }
 }
@@ -143,8 +143,8 @@ function* updateMyKeyboardShortcutsSaga({ payload: update }) {
     const { data } = yield call(putUpdateMyKeyboardShortcuts, update);
     yield put(updateMyKeyboardShortcutsComplete({ ...data, payload: update }));
     yield put(createFlashMessage({ ...data }));
-  } catch {
-    yield put(updateMyKeyboardShortcutsError);
+  } catch (e) {
+    yield put(updateMyKeyboardShortcutsError(e));
   }
 }
 
@@ -153,8 +153,8 @@ function* updateMyClassroomModeSaga({ payload: update }) {
     const { data } = yield call(putUpdateMyClassroomMode, update);
     yield put(updateMyClassroomModeComplete({ ...data, payload: update }));
     yield put(createFlashMessage({ ...data }));
-  } catch {
-    yield put(updateMyClassroomModeError);
+  } catch (e) {
+    yield put(updateMyClassroomModeError(e));
   }
 }
 
@@ -163,8 +163,8 @@ function* updateMyHonestySaga({ payload: update }) {
     const { data } = yield call(putUpdateMyHonesty, update);
     yield put(updateMyHonestyComplete({ ...data, payload: update }));
     yield put(createFlashMessage({ ...data }));
-  } catch {
-    yield put(updateMyHonestyError);
+  } catch (e) {
+    yield put(updateMyHonestyError(e));
   }
 }
 
@@ -173,8 +173,8 @@ function* updateMyQuincyEmailSaga({ payload: update }) {
     const { data } = yield call(putUpdateMyQuincyEmail, update);
     yield put(updateMyQuincyEmailComplete({ ...data, payload: update }));
     yield put(createFlashMessage({ ...data }));
-  } catch {
-    yield put(updateMyQuincyEmailError);
+  } catch (e) {
+    yield put(updateMyQuincyEmailError(e));
   }
 }
 
@@ -183,8 +183,8 @@ function* updateMySocratesSaga({ payload: update }) {
     const { data } = yield call(putUpdateMySocrates, update);
     yield put(updateMySocratesComplete({ ...data, payload: update }));
     yield put(createFlashMessage({ ...data }));
-  } catch {
-    yield put(updateMySocratesError);
+  } catch (e) {
+    yield put(updateMySocratesError(e));
   }
 }
 
@@ -193,8 +193,8 @@ function* updateMyPortfolioSaga({ payload: update }) {
     const { data } = yield call(putUpdateMyPortfolio, update);
     yield put(updateMyPortfolioComplete({ ...data, payload: update }));
     yield put(createFlashMessage({ ...data }));
-  } catch {
-    yield put(updateMyPortfolioError);
+  } catch (e) {
+    yield put(updateMyPortfolioError(e));
   }
 }
 
@@ -203,8 +203,8 @@ function* updateMyExperienceSaga({ payload: update }) {
     const { data } = yield call(putUpdateMyExperience, update);
     yield put(updateMyExperienceComplete({ ...data, payload: update }));
     yield put(createFlashMessage({ ...data }));
-  } catch {
-    yield put(updateMyExperienceError);
+  } catch (e) {
+    yield put(updateMyExperienceError(e));
   }
 }
 
