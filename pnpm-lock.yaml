@@ -280,7 +280,7 @@ importers:
         version: 5.2.6
       '@fastify/type-provider-typebox':
         specifier: 6.1.0
-        version: 6.1.0(typebox@1.4.3)
+        version: 6.1.0(typebox@1.4.8)
       '@freecodecamp/shared':
         specifier: workspace:*
         version: link:../packages/shared
@@ -357,8 +357,8 @@ importers:
         specifier: 16.12.0
         version: 16.12.0
       typebox:
-        specifier: 1.4.3
-        version: 1.4.3
+        specifier: 1.4.8
+        version: 1.4.8
       validator:
         specifier: 13.15.35
         version: 13.15.35
@@ -11739,8 +11739,8 @@ packages:
   type@2.7.3:
     resolution: {integrity: sha512-8j+1QmAbPvLZow5Qpi6NCaN8FB60p/6x8/vfNqOk/hC+HuvFZhL4+WfekuhQLiqFZXOgQdrs3B+XxEmCc6b3FQ==}
 
-  typebox@1.4.3:
-    resolution: {integrity: sha512-u3nyf7ZciAv1GOijVpI0TDt9At5wmEi7lSHSlRrnjuThv1DcB7fgGBqqrz+fGZ54jAfTpOOX0JXwxSIg3pnxQA==}
+  typebox@1.4.8:
+    resolution: {integrity: sha512-f+JRzrqPeTFAPWt7V8GA5T42MZHOIpjLVAqZYo/wQ4Wze/hjd3xz4Vul2ps53Bky1Ko+fees1Pe7CWH121Rhaw==}
 
   typed-array-buffer@1.0.3:
     resolution: {integrity: sha512-nAYYwfY3qnzX30IkA6AQZjVbtK6duGontcQm1WSG1MD94YLqK0515GNApXkoxKOWMusVssAHWLh9SeaoefYFGw==}
@@ -14317,9 +14317,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@fastify/type-provider-typebox@6.1.0(typebox@1.4.3)':
+  '@fastify/type-provider-typebox@6.1.0(typebox@1.4.8)':
     dependencies:
-      typebox: 1.4.3
+      typebox: 1.4.8
 
   '@fortawesome/fontawesome-common-types@7.2.0': {}
 
@@ -25055,7 +25055,7 @@ snapshots:
 
   type@2.7.3: {}
 
-  typebox@1.4.3: {}
+  typebox@1.4.8: {}
 
   typed-array-buffer@1.0.3:
     dependencies:
