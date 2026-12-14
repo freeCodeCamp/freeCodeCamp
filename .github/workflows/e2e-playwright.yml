@@ -34,16 +34,6 @@ jobs:
           name: client-artifact
           path: client/public
 
-      - name: Checkout client-config
-        uses: actions/checkout@v7.0.1
-        with:
-          repository: freeCodeCamp/client-config
-          path: client-config
-          persist-credentials: false
-
-      - name: Move serve.json to Public Folder
-        run: cp client-config/serve.json client/public/serve.json
-
       - name: Download Api Artifact
         uses: actions/download-artifact@v8.0.2
         with:
@@ -83,7 +73,11 @@ jobs:
       - name: Start apps
         run: |
           docker compose -f docker/docker-compose.yml -f docker/docker-compose.ports.yml -f docker/docker-compose.e2e.yml up -d
-          pnpm run serve:client-ci &
+          docker build -f docker/client/Dockerfile -t client-e2e .
+          docker run -d --name client -p 8000:8080 -e CLIENT_RELEASE=e2e \
+            -v "$PWD/client/public:/cache/e2e:ro" --entrypoint caddy client-e2e \
+            run --config /etc/caddy/Caddyfile --adapter caddyfile
+          curl -sf --retry 15 --retry-all-errors --retry-delay 1 -o /dev/null http://127.0.0.1:8000/
           sleep 10
 
       - name: Seed Exam Data
