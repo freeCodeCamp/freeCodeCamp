@@ -10707,6 +10707,13 @@
           "In this workshop, you'll practice working with dictionaries and sets while validating a collection of medical data."
         ]
       },
+      "review-python-modules-and-standard-library": {
+        "title": "Python Modules and Standard Library Review",
+        "intro": [
+          "Before you're quizzed on modules and the standard library, you should review what you've learned about them.",
+          "Open up this page to review concepts like import statements, creating your own modules, the standard library, copying nested collections, regular expressions, and more."
+        ]
+      },
       "lab-user-configuration-manager": {
         "title": "Build a User Configuration Manager",
         "intro": [
@@ -11285,11 +11292,7 @@
     "chapters": {
       "front-end-development": "Front-End Web Development with HTML, CSS, and JavaScript"
     },
-    "modules": {
-      "html": "HTML",
-      "css": "CSS",
-      "javascript": "JavaScript"
-    },
+    "modules": { "html": "HTML", "css": "CSS", "javascript": "JavaScript" },
     "blocks": {
       "workshop-curriculum-outline": {
         "title": "Build a Curriculum Outline",
