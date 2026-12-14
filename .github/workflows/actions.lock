@@ -17,19 +17,19 @@ workflows:
         - 'freecodecamp/crowdin-action@36a78cbf92f5a6c05a3a32dc8bf434a19a7c59e2'
     '.github/workflows/curriculum-i18n-submodule.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
-        - 'pnpm/action-setup@v6.0.10'
+        - 'actions/setup-node@v7.2.0'
+        - 'pnpm/action-setup@v6.1.1'
     '.github/workflows/deploy-api.yml':
-        - 'tailscale/github-action@v4.2.0'
+        - 'tailscale/github-action@v4.4.0'
     '.github/workflows/deploy-client.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/github-script@v9.0.0'
-        - 'actions/setup-node@v7.1.0'
-        - 'pnpm/action-setup@v6.0.10'
-        - 'tailscale/github-action@v4.2.0'
+        - 'actions/setup-node@v7.2.0'
+        - 'pnpm/action-setup@v6.1.1'
+        - 'tailscale/github-action@v4.4.0'
     '.github/workflows/devcontainer-ci.yml':
         - 'actions/checkout@v7.0.1'
-        - 'docker/bake-action@v7.4.0'
+        - 'docker/bake-action@v7.5.0'
         - 'docker/setup-buildx-action@v4.4.1'
     '.github/workflows/docker-docr-cleanup.yml':
         - 'digitalocean/action-doctl@v2.5.2'
@@ -41,17 +41,17 @@ workflows:
         - 'docker/setup-buildx-action@v4.4.1'
     '.github/workflows/docker-ghcr.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/download-artifact@v8.0.1'
-        - 'actions/upload-artifact@v7.0.1'
-        - 'docker/bake-action@v7.4.0'
-        - 'docker/login-action@v4.6.0'
+        - 'actions/download-artifact@v8.0.2'
+        - 'actions/upload-artifact@v7.0.2'
+        - 'docker/bake-action@v7.5.0'
+        - 'docker/login-action@v4.8.0'
         - 'docker/setup-buildx-action@v4.4.1'
     '.github/workflows/e2e-playwright.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/download-artifact@v8.0.1'
-        - 'actions/setup-node@v7.1.0'
-        - 'actions/upload-artifact@v7.0.1'
-        - 'pnpm/action-setup@v6.0.10'
+        - 'actions/download-artifact@v8.0.2'
+        - 'actions/setup-node@v7.2.0'
+        - 'actions/upload-artifact@v7.0.2'
+        - 'pnpm/action-setup@v6.1.1'
     '.github/workflows/github-labeler.yaml':
         - 'actions/labeler@v7.0.0'
     '.github/workflows/github-lock-closed-prs.yml':
@@ -61,19 +61,19 @@ workflows:
         - 'actions/github-script@v9.0.0'
     '.github/workflows/i18n-validate-builds.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
-        - 'pnpm/action-setup@v6.0.10'
+        - 'actions/setup-node@v7.2.0'
+        - 'pnpm/action-setup@v6.1.1'
     '.github/workflows/i18n-validate-prs.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/github-script@v9.0.0'
-        - 'actions/setup-node@v7.1.0'
-        - 'pnpm/action-setup@v6.0.10'
+        - 'actions/setup-node@v7.2.0'
+        - 'pnpm/action-setup@v6.1.1'
     '.github/workflows/node.js-tests.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
-        - 'actions/upload-artifact@v7.0.1'
-        - 'pnpm/action-setup@v6.0.10'
+        - 'actions/setup-node@v7.2.0'
+        - 'actions/upload-artifact@v7.0.2'
+        - 'pnpm/action-setup@v6.1.1'
 dependencies:
     'actions/cache@v6.1.0':
         ref: 'v6.1.0'
@@ -85,9 +85,9 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
-    'actions/download-artifact@v8.0.1':
-        ref: 'v8.0.1'
-        commit: 'sha1-3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c'
+    'actions/download-artifact@v8.0.2':
+        ref: 'v8.0.2'
+        commit: 'sha1-9000827ccba6bdab643e8b6fd33ac0654aef8333'
         owner_id: 44036562
         repo_id: 192626254
     'actions/github-script@v9.0.0':
@@ -100,14 +100,14 @@ dependencies:
         commit: 'sha1-bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13'
         owner_id: 44036562
         repo_id: 177139928
-    'actions/setup-node@v7.1.0':
-        ref: 'v7.1.0'
-        commit: 'sha1-949feb2413d6458794dcd2491c4babbbce0c15c1'
+    'actions/setup-node@v7.2.0':
+        ref: 'v7.2.0'
+        commit: 'sha1-8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
         owner_id: 44036562
         repo_id: 189476904
-    'actions/upload-artifact@v7.0.1':
-        ref: 'v7.0.1'
-        commit: 'sha1-043fb46d1a93c77aae656e7c1c64a875d1fc6a0a'
+    'actions/upload-artifact@v7.0.2':
+        ref: 'v7.0.2'
+        commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
     'crowdin/github-action@v2.17.1':
@@ -120,9 +120,9 @@ dependencies:
         commit: 'sha1-3cb3953159719656269e044e0e24ca16dd2a690f'
         owner_id: 4650108
         repo_id: 155735131
-    'docker/bake-action@v7.4.0':
-        ref: 'v7.4.0'
-        commit: 'sha1-018cb6412ab401ebaa809aa5f85966b74628600f'
+    'docker/bake-action@v7.5.0':
+        ref: 'v7.5.0'
+        commit: 'sha1-59cb1203cd42bcefd40a1b6d73b589e48c86040e'
         owner_id: 5429470
         repo_id: 301684204
     'docker/build-push-action@v7.4.0':
@@ -130,9 +130,9 @@ dependencies:
         commit: 'sha1-c3c9e263c25d99ce0380d002d59b67737d91b0dc'
         owner_id: 5429470
         repo_id: 241092383
-    'docker/login-action@v4.6.0':
-        ref: 'v4.6.0'
-        commit: 'sha1-dbcb813823bdd20940b903addbd779551569679f'
+    'docker/login-action@v4.8.0':
+        ref: 'v4.8.0'
+        commit: 'sha1-8aa5831fb8d48d8f76594c7ddde61ae58019f550'
         owner_id: 5429470
         repo_id: 287743349
     'docker/setup-buildx-action@v4.4.1':
@@ -145,9 +145,9 @@ dependencies:
         commit: 'sha1-36a78cbf92f5a6c05a3a32dc8bf434a19a7c59e2'
         owner_id: 9892522
         repo_id: 437017785
-    'pnpm/action-setup@v6.0.10':
-        ref: 'v6.0.10'
-        commit: 'sha1-0977fd99725f1db4007ccb2928dbb4e90d06cc86'
+    'pnpm/action-setup@v6.1.1':
+        ref: 'v6.1.1'
+        commit: 'sha1-73e46992e05b19abd31f2f3c20e0e7370d762115'
         owner_id: 21320719
         repo_id: 262289747
     'raisedadead/action-docr-cleanup@v1.1.1':
@@ -155,8 +155,8 @@ dependencies:
         commit: 'sha1-1c7d87369bccfdf5da03a9ae3b00eacc3f2a9b51'
         owner_id: 1884376
         repo_id: 691307147
-    'tailscale/github-action@v4.2.0':
-        ref: 'v4.2.0'
-        commit: 'sha1-d1b6cd204f8dceda5b3eaad7f1f767be390056cd'
+    'tailscale/github-action@v4.4.0':
+        ref: 'v4.4.0'
+        commit: 'sha1-064b10558093f38325e838ddea35486bdc6b1d5c'
         owner_id: 48932923
         repo_id: 360548653

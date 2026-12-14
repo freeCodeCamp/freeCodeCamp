@@ -27,7 +27,7 @@ on:
         default: false
 
 concurrency:
-  group: deploy-client-${{ github.ref_name }}
+  group: deploy-client-${{ github.ref_name == 'prod-current' && 'prd' || 'stg' }}
   cancel-in-progress: false
 
 jobs:
@@ -176,7 +176,8 @@ jobs:
 
   client:
     name: Clients - [${{ needs.setup-jobs.outputs.tgt_env_short }}] [${{ matrix.lang-name-short }}]
-    needs: [setup-jobs, setup-matrix]
+    needs: [setup-jobs, setup-matrix, client-image]
+    if: ${{ !cancelled() && needs.setup-jobs.result == 'success' && needs.setup-matrix.result == 'success' }}
     runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
@@ -188,8 +189,7 @@ jobs:
       name: ${{ needs.setup-jobs.outputs.tgt_env_short }}-clients
     env:
       TS_USERNAME: ${{ secrets.TS_USERNAME }}
-      TS_MACHINE_NAME_PREFIX: ${{ secrets.TS_MACHINE_NAME_PREFIX }}
-      TS_MACHINE_NAME_PREFIX_2: ${{ secrets.TS_MACHINE_NAME_PREFIX_2 }}
+      TS_MACHINE_NAME: ${{ secrets.TS_MACHINE_NAME }}
 
     steps:
       - name: Checkout
@@ -198,12 +198,12 @@ jobs:
           submodules: 'recursive'
 
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ matrix.node-version }}
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v6.0.10
+        uses: pnpm/action-setup@v6.1.1
         id: pnpm-install
         with:
           run_install: false
@@ -253,7 +253,7 @@ jobs:
         run: tar -czf client-${{ matrix.lang-name-short }}.tar client/public
 
       - name: Setup and connect to Tailscale network
-        uses: tailscale/github-action@v4.2.0
+        uses: tailscale/github-action@v4.4.0
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
@@ -329,114 +329,17 @@ jobs:
             return 1
           }
 
-          if [[ -z "$TS_MACHINE_NAME_PREFIX" ]]; then
-            echo "::error::TS_MACHINE_NAME_PREFIX is not set"
+          if [[ -z "$TS_MACHINE_NAME" ]]; then
+            echo "::error::TS_MACHINE_NAME is not set"
             exit 1
           fi
-          PREFIXES=("$TS_MACHINE_NAME_PREFIX")
-          if [[ -n "$TS_MACHINE_NAME_PREFIX_2" ]]; then
-            PREFIXES+=("$TS_MACHINE_NAME_PREFIX_2")
-          fi
-
-          echo -e "\nLOG:Validating connections to all machines..."
-          FAILED=()
-          for p in "${!PREFIXES[@]}"; do
-            for i in {0..1}; do
-              TS_MACHINE_NAME=${PREFIXES[$p]}-${{ matrix.lang-name-short }}-${i}
-              echo "Validating connection to target $((p + 1)) of ${#PREFIXES[@]}, machine ${i}"
-              if ! validate_connection "$TS_MACHINE_NAME"; then
-                FAILED+=("$((p + 1))/${i}")
-              fi
-            done
-          done
-          if [[ ${#FAILED[@]} -gt 0 ]]; then
-            echo "::error::No connection to target/machine ${FAILED[*]} (target 1 = TS_MACHINE_NAME_PREFIX, 2 = TS_MACHINE_NAME_PREFIX_2)"
-            exit 1
-          fi
-          echo "All machine connections validated successfully"
-
-      - name: Upload and Deploy
-        run: |
-          PREFIXES=("$TS_MACHINE_NAME_PREFIX")
-          if [[ -n "$TS_MACHINE_NAME_PREFIX_2" ]]; then
-            PREFIXES+=("$TS_MACHINE_NAME_PREFIX_2")
-          fi
-          CURRENT_DATE=$(date +%Y%m%d)
-          FAILED=()
-          for p in "${!PREFIXES[@]}"; do
-            for i in {0..1}; do
-              TS_MACHINE_NAME=${PREFIXES[$p]}-${{ matrix.lang-name-short }}-${i}
-              CLIENT_SRC=client-${{ matrix.lang-name-short }}.tar
-              CLIENT_DST=/tmp/client-${{ matrix.lang-name-short }}-${CURRENT_DATE}-${{ github.run_id }}.tar
-              CLIENT_BINARIES=${{needs.setup-jobs.outputs.tgt_env_short}}-release-$CURRENT_DATE-${{ github.run_id }}
-
-              echo -e "\nLOG:Uploading client archive to target $((p + 1)) of ${#PREFIXES[@]}, machine ${i}..."
-              if ! { MACHINE_IP=$(tailscale ip -4 "$TS_MACHINE_NAME") && scp "$CLIENT_SRC" "$TS_USERNAME@$MACHINE_IP:$CLIENT_DST"; }; then
-                FAILED+=("$((p + 1))/${i}")
-                continue
-              fi
-
-              REMOTE_SCRIPT="
-                set -e
-                echo -e '\nLOG: Deploying client - $CLIENT_BINARIES to $TS_MACHINE_NAME...'
-
-                echo -e '\nLOG:Extracting client archive...'
-                mkdir -p /home/$TS_USERNAME/client/releases/$CLIENT_BINARIES
-                tar -xzf $CLIENT_DST -C /home/$TS_USERNAME/client/releases/$CLIENT_BINARIES --strip-components=2
-
-                echo -e '\nLOG:Cleaning up client archive...'
-                rm $CLIENT_DST
-
-                echo -e '\nLOG:Checking client archive size...'
-                du -sh /home/$TS_USERNAME/client/releases/$CLIENT_BINARIES
-
-                echo -e '\nLOG:Environment setup...'
-                cd /home/$TS_USERNAME/client
-                export NVM_DIR=\$HOME/.nvm && [ -s "\$NVM_DIR/nvm.sh" ] && source "\$NVM_DIR/nvm.sh"
-                echo -e '\nLOG:Checking available Node.js versions...'
-                nvm ls | grep 'default'
-                echo -e '\nLOG:Checking Node.js version...'
-                node --version
-
-                echo -e '\nLOG:Installing serve...'
-                npm install -g serve@13
-
-                echo -e '\nLOG:Primary client setup...'
-                rm -f client-start-primary.sh
-                echo \"serve -c ../../serve.json releases/$CLIENT_BINARIES -p 50505\" >> client-start-primary.sh
-                chmod +x client-start-primary.sh
-                pm2 delete client-primary || true
-                pm2 start ./client-start-primary.sh --name client-primary
-                echo -e '\nLOG:Primary client setup completed.'
-
-                pm2 ls
-
-                echo -e '\nLOG:Secondary client setup...'
-                rm -f client-start-secondary.sh
-                echo \"serve -c ../../serve.json releases/$CLIENT_BINARIES -p 52525\" >> client-start-secondary.sh
-                chmod +x client-start-secondary.sh
-                pm2 delete client-secondary || true
-                pm2 start ./client-start-secondary.sh --name client-secondary
-                echo -e '\nLOG:Secondary client setup completed.'
-
-                pm2 ls
-                pm2 save
-
-                echo -e '\nLOG:Finished deployment.'
-              "
-              if ! ssh "$TS_USERNAME@$MACHINE_IP" "$REMOTE_SCRIPT"; then
-                FAILED+=("$((p + 1))/${i}")
-              fi
-            done
-          done
-          if [[ ${#FAILED[@]} -gt 0 ]]; then
-            echo "::error::Deploy failed on target/machine ${FAILED[*]} (target 1 = TS_MACHINE_NAME_PREFIX, 2 = TS_MACHINE_NAME_PREFIX_2)"
+          if ! validate_connection "$TS_MACHINE_NAME"; then
+            echo "::error::No connection to TS_MACHINE_NAME"
             exit 1
           fi
 
       - name: Upload the release to R2
         id: r2
-        continue-on-error: true
         timeout-minutes: 10
         env:
           RCLONE_CONFIG_R2_TYPE: s3
@@ -474,3 +377,93 @@ jobs:
             echo "- object: \`$BUCKET/$LANG_SHORT/$ARCHIVE\`"
             echo "- sha256: \`$SHA256\`"
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Refuse the housekeeping window
+        run: |
+          day=$(date -u +%u)
+          hour=$(date -u +%H)
+          if [[ "$day" == 3 || "$day" == 6 ]] && (( 10#$hour < 6 )); then
+            echo "::error::Wed and Sat 00:00-06:00 UTC is the housekeeping window. R2 has this release. Run the workflow again after 06:00 UTC to deploy the stack."
+            exit 1
+          fi
+
+      - name: Deploy the client stack
+        timeout-minutes: 30
+        env:
+          CLIENT_R2_ENDPOINT: ${{ secrets.CLIENT_R2_ENDPOINT }}
+          CLIENT_R2_READ_ACCESS_KEY_ID: ${{ secrets.CLIENT_R2_READ_ACCESS_KEY_ID }}
+          CLIENT_R2_READ_SECRET_ACCESS_KEY: ${{ secrets.CLIENT_R2_READ_SECRET_ACCESS_KEY }}
+          STACK_NAME: ${{ needs.setup-jobs.outputs.tgt_env_short }}-client-${{ matrix.lang-name-short }}
+          CLIENT_ENV: ${{ needs.setup-jobs.outputs.tgt_env_short }}
+          CLIENT_LANG: ${{ matrix.lang-name-short }}
+          CLIENT_RELEASE: ${{ steps.r2.outputs.release }}
+          CLIENT_RELEASE_SHA256: ${{ steps.r2.outputs.sha256 }}
+          CLIENT_BUCKET: ${{ vars.CLIENT_R2_BUCKET }}
+          DOCKER_REGISTRY: registry.digitalocean.com/${{ secrets.DOCR_NAME }}
+          DEPLOYMENT_TLD: ${{ needs.setup-jobs.outputs.site_tld }}
+          DEPLOYMENT_VERSION: ${{ needs.client-image.outputs.tagname }}
+          IMAGE_RESULT: ${{ needs.client-image.result }}
+        run: |
+          if [[ "$IMAGE_RESULT" != success ]]; then
+            echo "::error::The client image job ended '$IMAGE_RESULT', so its tag may not be in the registry. Fix the image job, then run the workflow again."
+            exit 1
+          fi
+          VARS=(CLIENT_R2_ENDPOINT CLIENT_R2_READ_ACCESS_KEY_ID CLIENT_R2_READ_SECRET_ACCESS_KEY STACK_NAME
+            CLIENT_ENV CLIENT_LANG CLIENT_RELEASE CLIENT_RELEASE_SHA256 CLIENT_BUCKET DOCKER_REGISTRY
+            DEPLOYMENT_TLD DEPLOYMENT_VERSION)
+          for v in "${VARS[@]}"; do
+            if [[ -z "${!v}" ]]; then
+              echo "::error::$v is empty"
+              exit 1
+            fi
+          done
+          if [[ -z "$TS_MACHINE_NAME" ]]; then
+            echo "::error::TS_MACHINE_NAME is not set"
+            exit 1
+          fi
+          MACHINE_IP=$(tailscale ip -4 "$TS_MACHINE_NAME")
+          if ! {
+            for v in "${VARS[@]}"; do
+              printf 'export %s=%q\n' "$v" "${!v}"
+            done
+            cat <<'REMOTE'
+          set -euo pipefail
+          cd "$HOME/docker-swarm-config/stacks/client"
+          export CLIENT_R2_ACCESS_KEY_ID="$CLIENT_R2_READ_ACCESS_KEY_ID"
+          export CLIENT_R2_SECRET_ACCESS_KEY="$CLIENT_R2_READ_SECRET_ACCESS_KEY"
+          CLIENT_PORT=$(python3 -c 'import sys, yaml; print(yaml.safe_load(open(sys.argv[1]))["vultr_maps_web_ports"][sys.argv[2]])' \
+            "$HOME/infra/ansible/vars/vultr-maps.yml" "$CLIENT_LANG")
+          export CLIENT_PORT
+          echo "$STACK_NAME: release $CLIENT_RELEASE, image $DEPLOYMENT_VERSION, port $CLIENT_PORT"
+          declare -A before=()
+          for svc in $(docker stack services --format '{{.Name}}' "$STACK_NAME"); do
+            before[$svc]=$(docker service inspect --format '{{.Version.Index}}' "$svc")
+          done
+          docker stack deploy -c stack-client.yml --prune --with-registry-auth --detach=false "$STACK_NAME"
+          services=$(docker stack services --format '{{.Name}}' "$STACK_NAME")
+          if [[ -z "$services" ]]; then
+            echo "ERROR: no services in $STACK_NAME after the deploy" >&2
+            exit 1
+          fi
+          bad=0
+          for svc in $services; do
+            after=$(docker service inspect --format '{{.Version.Index}}' "$svc")
+            state=$(docker service inspect --format '{{if .UpdateStatus}}{{.UpdateStatus.State}}{{end}}' "$svc")
+            if [[ "${before[$svc]:-}" == "$after" ]]; then
+              echo "$svc: not changed by this deploy"
+              continue
+            fi
+            echo "$svc: update state ${state:-none}"
+            case "$state" in
+              rollback_*|paused)
+                echo "ERROR: $svc ended in update state $state" >&2
+                bad=1
+                ;;
+            esac
+          done
+          exit "$bad"
+          REMOTE
+          } | ssh "$TS_USERNAME@$MACHINE_IP" bash -s; then
+            echo "::error::Stack deploy failed on TS_MACHINE_NAME"
+            exit 1
+          fi
