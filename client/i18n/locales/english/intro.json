@@ -10816,13 +10816,13 @@
     }
   },
   "algorithms-and-data-structures": {
-    "title": "Algorithms and Data Structures Curriculum",
+    "title": "Data Structures and Algorithms with Python Curriculum",
     "intro": [
       "This course covers data structures, algorithms, and dynamic programing in Python."
     ],
     "chapters": {
-      "algorithms-and-data-structures": "Algorithms and Data Structures",
-      "algorithms-and-data-structures-certification-exam": "Algorithms and Data Structures Certification Exam"
+      "algorithms-and-data-structures": "Data Structures and Algorithms with Python",
+      "algorithms-and-data-structures-certification-exam": "Data Structures and Algorithms with Python Certification Exam"
     },
     "modules": {
       "python-algorithms": "Algorithms",
@@ -10830,8 +10830,8 @@
       "python-recursion": "Recursion",
       "non-linear-data-structures": "Non-Linear Data Structures",
       "python-dynamic-programming": "Dynamic Programming",
-      "review-python-algorithms-and-data-structures": "Algorithms and Data Structures Review",
-      "algorithms-and-data-structures-certification-exam": "Algorithms and Data Structures Certification Exam"
+      "review-python-algorithms-and-data-structures": "Data Structures and Algorithms Review",
+      "algorithms-and-data-structures-certification-exam": "Data Structures and Algorithms with Python Certification Exam"
     },
     "module-intros": {
       "python-recursion": {
@@ -10854,7 +10854,7 @@
       "algorithms-and-data-structures-certification-exam": {
         "note": "Under Development",
         "intro": [
-          "Pass this exam to earn your Algorithms and Data Structures Certification"
+          "Pass this exam to earn your Data Structures and Algorithms with Python Certification"
         ]
       }
     },
@@ -11205,26 +11205,26 @@
         ]
       },
       "review-python-algorithms-and-data-structures": {
-        "title": "Algorithms and Data Structures Review",
+        "title": "Data Structures and Algorithms Review",
         "intro": [
           "Review algorithms and data structures concepts to prepare for the upcoming exam."
         ]
       },
       "exam-algorithms-and-data-structures-certification": {
-        "title": "Algorithms and Data Structures Certification Exam",
+        "title": "Data Structures and Algorithms with Python Certification Exam",
         "intro": [
-          "Pass this exam to earn your Algorithms and Data Structures Certification"
+          "Pass this exam to earn your Data Structures and Algorithms with Python Certification"
         ]
       }
     }
   },
   "front-end-development": {
-    "title": "Front-End Web Development with HTML, CSS, and Javascript Curriculum",
+    "title": "Web Design with HTML, CSS, and JavaScript Curriculum",
     "intro": [
       "This course teaches the fundamentals of HTML, CSS, and JavaScript. You will learn how to build modern, responsive, and accessible websites while developing practical programming and interactive web development skills."
     ],
     "chapters": {
-      "front-end-development": "Front-End Web Development with HTML, CSS, and JavaScript"
+      "front-end-development": "Web Design with HTML, CSS, and JavaScript"
     },
     "modules": { "html": "HTML", "css": "CSS", "javascript": "JavaScript" },
     "blocks": {
