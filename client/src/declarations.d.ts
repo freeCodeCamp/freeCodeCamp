@@ -38,3 +38,9 @@ declare var MathJax: {
 };
 
 declare module 'monaco-editor/esm/vs/base/common/platform.js';
+declare module 'monaco-editor/esm/vs/editor/common/core/selection.js' {
+  export { Selection } from 'monaco-editor/esm/vs/editor/editor.api.js';
+}
+declare module 'monaco-editor/esm/vs/editor/common/standalone/standaloneEnums.js' {
+  export { SelectionDirection } from 'monaco-editor/esm/vs/editor/editor.api.js';
+}

@@ -64,6 +64,7 @@ import { initializeMathJax, isMathJaxAllowed } from '../../../utils/math-jax';
 import { getScrollbarWidth } from '../../../utils/scrollbar-width';
 import { isProjectBased } from '../../../utils/curriculum-layout';
 import { attachContentWidgetEvents } from './content-widget-events';
+import { fixReversedSelectionOnType } from './selection-direction';
 // Direct from npm, license in react-types-licence
 import reactTypes from './react-types.json';
 
@@ -712,6 +713,10 @@ const Editor = (props: EditorProps): JSX.Element => {
       }
     });
     editor.onDidFocusEditorWidget(() => props.setEditorFocusability(true));
+
+    // Prevents the first key typed after a right-to-left keyboard selection
+    // from being dropped.
+    fixReversedSelectionOnType(editor, monaco);
 
     // aria-roledescription is on (true) by default, check if it needs
     // to be removed.
