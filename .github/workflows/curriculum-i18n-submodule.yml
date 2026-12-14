@@ -35,12 +35,12 @@ jobs:
           submodules: 'recursive'
 
       - name: Use Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .nvmrc
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v6.0.10
+        uses: pnpm/action-setup@v6.1.1
         id: pnpm-install
         with:
           run_install: false
