@@ -11941,7 +11941,8 @@
     "chapters": {
       "html": "HTML",
       "css": "CSS",
-      "javascript": "JavaScript"
+      "javascript": "JavaScript",
+      "html-css-javascript-certification-exam": "Web Design with HTML, CSS, and JavaScript Certification Exam"
     },
     "modules": {
       "basic-html": "Basic HTML",
@@ -11993,7 +11994,8 @@
       "dynamic-programming": "Dynamic Programming",
       "functional-programming": "Functional Programming",
       "asynchronous-javascript": "Asynchronous JavaScript",
-      "review-javascript": "JavaScript Review"
+      "review-javascript": "JavaScript Review",
+      "html-css-javascript-certification-exam": "Web Design with HTML, CSS, and JavaScript Certification Exam"
     },
     "blocks": {
       "workshop-curriculum-outline": {
@@ -14473,6 +14475,12 @@
         "intro": [
           "Before you take the JavaScript prep exam, you should review everything you've learned about JavaScript.",
           "Open up this page to review all of the concepts taught including variables, strings, booleans, functions, objects, arrays, debugging, working with the DOM and more."
+        ]
+      },
+      "exam-html-css-javascript-certification": {
+        "title": "Web Design with HTML, CSS, and JavaScript Certification Exam",
+        "intro": [
+          "Pass this exam to earn your Web Design with HTML, CSS, and JavaScript Certification"
         ]
       }
     }
