@@ -103,7 +103,8 @@ export enum SuperBlocks {
   LearnAlgorithmsInPython = 'learn-algorithms-in-python',
   LearnGraphsAndTreesInPython = 'learn-graphs-and-trees-in-python',
   LearnDynamicProgrammingInPython = 'learn-dynamic-programming-in-python',
-  FrontEndDevelopment = 'front-end-development'
+  FrontEndDevelopment = 'front-end-development',
+  HtmlCssJavascript = 'html-css-javascript'
 }
 
 export const languageSuperBlocks = [
@@ -227,7 +228,8 @@ export const superBlockStages: StageMap = {
     SuperBlocks.DevPlayground,
     SuperBlocks.PythonProgrammingFundamentals,
     SuperBlocks.AlgorithmsAndDataStructures,
-    SuperBlocks.FrontEndDevelopment
+    SuperBlocks.FrontEndDevelopment,
+    SuperBlocks.HtmlCssJavascript
   ],
   // Catalog is treated like upcoming for now
   // Add catalog superBlocks to catalog.ts when adding new superBlocks
@@ -334,6 +336,7 @@ export const chapterBasedSuperBlocks = [
   SuperBlocks.PythonProgrammingFundamentals,
   SuperBlocks.AlgorithmsAndDataStructures,
   SuperBlocks.FrontEndDevelopment,
+  SuperBlocks.HtmlCssJavascript,
   SuperBlocks.RelationalDbV9,
   SuperBlocks.BackEndDevApisV9,
   SuperBlocks.FullStackDeveloperV9,
