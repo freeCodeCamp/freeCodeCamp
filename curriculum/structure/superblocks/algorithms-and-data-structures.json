@@ -93,7 +93,7 @@
         {
           "dashedName": "python-dynamic-programming",
           "blocks": [
-            "lecture-understanding-dynamic-programming",
+            "lecture-understanding-dynamic-programming-v2",
             "workshop-grid-path-counter",
             "lab-nth-fibonacci-number",
             "lab-shift-scheduler",
