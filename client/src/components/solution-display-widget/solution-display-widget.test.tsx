@@ -1,6 +1,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { challengeTypes } from '@freecodecamp/shared/config/challenge-types';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { CompletedChallenge } from '../../redux/prop-types';
@@ -103,5 +104,33 @@ describe('<SolutionDisplayWidget />', () => {
       'https://github.com/camper/metric-imperial-converter'
     );
     expect(sourceLink).toHaveAttribute('target', '_blank');
+  });
+  it('checks if pass text is visible', () => {
+    const user = userEvent.setup();
+    const userWithPassedCSharpExam = {
+      ...user,
+      completedChallenges: [
+        {
+          id: '647e22d18acb466c97ccbef8',
+          challengeType: challengeTypes.exam,
+          completedDate: Date.now(),
+          challengeFiles: null,
+          examResults: {
+            numberOfCorrectAnswers: 70,
+            numberOfQuestionsInExam: 80,
+            percentCorrect: 87.5,
+            passingPercent: 70,
+            passed: true,
+            examTimeInSeconds: 3600
+          }
+        }
+      ]
+    };
+
+    renderWidget({
+      completedChallenge: userWithPassedCSharpExam['completedChallenges'][0]
+    });
+    const passText = screen.getByText('Pass');
+    expect(passText).toBeInTheDocument();
   });
 });

@@ -7,6 +7,7 @@ import {
   multifileSolution,
   onlyGithubLink,
   onlySolution,
+  passedCSharpExam,
   withChallenges
 } from './__fixtures__/completed-challenges';
 import { getSolutionDisplayType } from './solution-display-type';
@@ -33,5 +34,18 @@ describe('getSolutionDisplayType', () => {
   });
   it('should handle solutions with both links', () => {
     expect(getSolutionDisplayType(bothLinks)).toBe('showProjectAndGithubLinks');
+  });
+  it('should show Pass for a passed Foundational C# exam', () => {
+    expect(getSolutionDisplayType(passedCSharpExam)).toBe(
+      'foundationalCSharpPass'
+    );
+  });
+  it('should show no solution for an exam without results', () => {
+    expect(
+      getSolutionDisplayType({
+        ...passedCSharpExam,
+        examResults: undefined
+      })
+    ).toBe('none');
   });
 });
