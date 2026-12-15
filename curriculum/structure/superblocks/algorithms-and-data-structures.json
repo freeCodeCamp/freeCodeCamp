@@ -68,7 +68,6 @@
             "lab-tree-traversal",
             "lecture-understanding-priority-queues-and-heaps",
             "lab-max-heap",
-            "lab-paint-bucket-tool",
             "review-non-linear-data-structures",
             "quiz-non-linear-data-structures"
           ]
@@ -80,6 +79,7 @@
             "workshop-grid-path-counter",
             "lab-nth-fibonacci-number",
             "lab-shift-scheduler",
+            "lab-paint-bucket-tool",
             "lab-knapsack-algorithm",
             "review-dynamic-programming",
             "quiz-dynamic-programming"
