@@ -10626,7 +10626,7 @@
       "workshop-elevator-simulator": {
         "title": "Build an Elevator Simulator",
         "intro": [
-          "In this workshop, you'll practice working with while loops by building a function that simulates an elevator moving between floors."
+          "In this workshop, you'll practice working with <code>while</code> loops by building a function that simulates an elevator moving between floors."
         ]
       },
       "lab-number-pattern-generator": {
@@ -10869,7 +10869,7 @@
           "In this lab, you will use object-oriented programming to calculate the areas of different polygons like squares and rectangles."
         ]
       },
-      "review-python": {
+      "review-python-programming-fundamentals": {
         "title": "Python Programming Fundamentals Review",
         "intro": ["Review Python concepts to prepare for the upcoming exam."]
       },
@@ -11234,10 +11234,10 @@
           "In this lab, you will build a paint bucket tool that uses graph traversal to fill connected regions of a grid."
         ]
       },
-      "lecture-understanding-dynamic-programming": {
+      "lecture-understanding-dynamic-programming-v2": {
         "title": "Understanding Dynamic Programming",
         "intro": [
-          "In this lesson, you will learn about dynamic programming, an algorithmic technique used to solve complex problems efficiently by breaking them down into simpler subproblems."
+          "In these lessons, you will learn how dynamic programming solves overlapping subproblems using top-down memoization and bottom-up tabulation."
         ]
       },
       "workshop-grid-path-counter": {
