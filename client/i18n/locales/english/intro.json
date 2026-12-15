@@ -10626,7 +10626,7 @@
       "workshop-elevator-simulator": {
         "title": "Build an Elevator Simulator",
         "intro": [
-          "In this workshop, you'll practice working with while loops by building a function that simulates an elevator moving between floors."
+          "In this workshop, you'll practice working with <code>while</code> loops by building a function that simulates an elevator moving between floors."
         ]
       },
       "lab-number-pattern-generator": {
