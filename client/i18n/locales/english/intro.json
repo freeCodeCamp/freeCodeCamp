@@ -865,7 +865,7 @@
       "learn-tree-traversal-by-building-a-binary-search-tree": {
         "title": "Learn Tree Traversal by Building a Binary Search Tree",
         "intro": [
-          "A Binary Search Tree (BST) is an common data structure where data is sorted hierarchically.",
+          "A Binary Search Tree (BST) is a common data structure where data is sorted hierarchically.",
           "In this project, you'll learn how to construct your own BST and perform an in-order traversal. You'll also learn key operations like insertion, search, and deletion."
         ]
       },
