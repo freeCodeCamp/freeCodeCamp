@@ -68,4 +68,25 @@ describe('Timeline buttons test', () => {
       screen.getByRole('navigation', { name: 'aria.timeline-pagination-nav' })
     ).toBeInTheDocument();
   });
+
+  it('exposes the pagination buttons to assistive technology', () => {
+    render(
+      <Provider store={createStore()}>
+        <Timeline
+          completedMap={completedChallenges}
+          username='CeritifedUser'
+          onPress={() => {}}
+        />
+      </Provider>
+    );
+
+    expect(
+      screen.getByRole('button', { name: 'aria.next-page' })
+    ).toBeInTheDocument();
+    // On the first page the "previous" button is visually hidden, so it
+    // should not be announced either.
+    expect(
+      screen.queryByRole('button', { name: 'aria.previous-page' })
+    ).not.toBeInTheDocument();
+  });
 });
