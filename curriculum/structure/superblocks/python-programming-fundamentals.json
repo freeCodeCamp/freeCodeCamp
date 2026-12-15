@@ -127,7 +127,7 @@
         {
           "moduleType": "review",
           "dashedName": "review-python-programming-fundamentals",
-          "blocks": ["review-python"]
+          "blocks": ["review-python-programming-fundamentals"]
         }
       ]
     },
