@@ -1,0 +1,13 @@
+{
+  "isUpcomingChange": true,
+  "dashedName": "quiz-python-modules-and-standard-library",
+  "helpCategory": "Python",
+  "blockLayout": "link",
+  "challengeOrder": [
+    {
+      "id": "6b19416e3e4dc31ea5523f52",
+      "title": "Python Modules and Standard Library Quiz"
+    }
+  ],
+  "blockLabel": "quiz"
+}

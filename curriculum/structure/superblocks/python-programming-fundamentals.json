@@ -61,7 +61,8 @@
             "lecture-working-with-regular-expressions-python",
             "workshop-medical-data-validator",
             "lab-user-configuration-manager",
-            "review-python-modules-and-standard-library"
+            "review-python-modules-and-standard-library",
+            "quiz-python-modules-and-standard-library"
           ]
         },
         {
@@ -106,7 +107,7 @@
         {
           "moduleType": "review",
           "dashedName": "review-python-programming-fundamentals",
-          "blocks": ["review-python"]
+          "blocks": ["review-python-programming-fundamentals"]
         }
       ]
     },
