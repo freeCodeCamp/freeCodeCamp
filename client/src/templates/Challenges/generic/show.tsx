@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
 import { Container, Col, Row, Spacer } from '@freecodecamp/ui';
 import { challengeTypes } from '@freecodecamp/shared/config/challenge-types';
+import { SuperBlocks } from '@freecodecamp/shared/config/curriculum';
 import { isEqual } from 'lodash';
 import store from 'store';
 import { ObserveKeys } from 'react-hotkeys';
@@ -31,6 +32,7 @@ import {
 } from '../redux/actions';
 import { isChallengeCompletedSelector } from '../redux/selectors';
 import { getChallengePaths } from '../utils/challenge-paths';
+import { getChallengeContentLangProps } from '../../../utils/challenge-content-lang';
 import Scene from '../components/scene/scene';
 import MultipleChoiceQuestions from '../components/multiple-choice-questions';
 import ChallengeExplanation from '../components/challenge-explanation';
@@ -40,6 +42,7 @@ import MobileAppModal from '../components/mobile-app-modal';
 import { SceneSubject } from '../components/scene/scene-subject';
 import GenericChallengeButtons from './challenge-buttons';
 import ContentOutline from './content-outline';
+import { getBlockNameTitle } from '../utils';
 
 // Styles
 import './show.css';
@@ -63,7 +66,6 @@ const mapDispatchToProps = {
 interface ShowQuizProps {
   challengeMounted: (arg0: string) => void;
   data: { challengeNode: ChallengeNode };
-  description: string;
   initTests: (xs: Test[]) => void;
   isChallengeCompleted: boolean;
   openCompletionModal: () => void;
@@ -77,13 +79,17 @@ interface ShowQuizProps {
 
 function renderNodule(
   nodule: ChallengeNode['challenge']['nodules'][number],
-  showInteractiveEditor: boolean
+  showInteractiveEditor: boolean,
+  superBlock: SuperBlocks
 ) {
   switch (nodule.type) {
     case 'paragraph':
       return (
         <Col xs={12} md={10} mdOffset={1} lg={8} lgOffset={2}>
-          <PrismFormatted text={nodule.contents} />
+          <PrismFormatted
+            text={nodule.contents}
+            {...getChallengeContentLangProps(superBlock)}
+          />
         </Col>
       );
     case 'interactiveEditor':
@@ -145,9 +151,11 @@ const ShowGeneric = ({
   const { t } = useTranslation();
   const container = useRef<HTMLElement | null>(null);
 
-  const blockNameTitle = `${t(
-    `intro:${superBlock}.blocks.${block}.title`
-  )} - ${title}`;
+  const blockNameTitle = getBlockNameTitle(
+    t(`intro:${superBlock}.blocks.${block}.title`),
+    title,
+    ' - '
+  );
 
   useEffect(() => {
     initTests(tests);
@@ -167,7 +175,7 @@ const ShowGeneric = ({
     // and Gatsby doesn't interfere with the focus.
     requestAnimationFrame(() => container.current?.focus());
     // This effect should be run once on mount
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, []);
 
   // video
@@ -175,9 +183,9 @@ const ShowGeneric = ({
 
   const handleVideoIsLoaded = (e: YouTubeEvent) => {
     const playbackRate = Number(store.get('fcc-yt-playback-rate')) || 1;
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+    // oxlint-disable-next-line typescript/no-unsafe-assignment
     const player = e.target;
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
+    // oxlint-disable-next-line typescript/no-unsafe-call, typescript/no-unsafe-member-access
     player.setPlaybackRate(playbackRate);
 
     setVideoIsLoaded(true);
@@ -309,7 +317,7 @@ const ShowGeneric = ({
       {nodules?.map((nodule, i) => {
         return (
           <React.Fragment key={i}>
-            {renderNodule(nodule, showInteractiveEditor)}
+            {renderNodule(nodule, showInteractiveEditor, superBlock)}
           </React.Fragment>
         );
       })}
@@ -330,10 +338,21 @@ const ShowGeneric = ({
         )}
       </Col>
 
-      {scene && <Scene scene={scene} sceneSubject={sceneSubject} />}
+      {scene && (
+        <Scene
+          scene={scene}
+          sceneSubject={sceneSubject}
+          superBlock={superBlock}
+        />
+      )}
 
       <Col md={8} mdOffset={2} sm={10} smOffset={1} xs={12}>
-        {transcript && <ChallengeTranscript transcript={transcript} />}
+        {transcript && (
+          <ChallengeTranscript
+            transcript={transcript}
+            superBlock={superBlock}
+          />
+        )}
 
         {instructions && (
           <>
@@ -353,6 +372,7 @@ const ShowGeneric = ({
               assignments={assignments}
               allAssignmentsCompleted={allAssignmentsCompleted}
               handleAssignmentChange={handleAssignmentChange}
+              superBlock={superBlock}
             />
           </ObserveKeys>
         )}
@@ -371,7 +391,10 @@ const ShowGeneric = ({
         )}
 
         {explanation ? (
-          <ChallengeExplanation explanation={explanation} />
+          <ChallengeExplanation
+            explanation={explanation}
+            superBlock={superBlock}
+          />
         ) : null}
 
         {!hasAnsweredMcqCorrectly && (

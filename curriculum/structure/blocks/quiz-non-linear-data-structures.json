@@ -1,0 +1,13 @@
+{
+  "blockLabel": "quiz",
+  "blockLayout": "link",
+  "isUpcomingChange": false,
+  "dashedName": "quiz-non-linear-data-structures",
+  "challengeOrder": [
+    {
+      "id": "6b1f4a5e2774dfba082972d1",
+      "title": "Non-Linear Data Structures Quiz"
+    }
+  ],
+  "helpCategory": "Python"
+}

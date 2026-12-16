@@ -32,13 +32,40 @@ vi.mock('./reset-progress-modal', () => ({
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
-    t: (key: string, options?: Record<string, string>) => {
+    t: (
+      key: string,
+      options?: {
+        chapterLabel?: string;
+        moduleLabel?: string;
+        returnObjects?: boolean;
+      }
+    ) => {
+      if (
+        options?.returnObjects &&
+        key ===
+          'intro:full-stack-developer-v9.module-intros.certified-full-stack-developer-exam'
+      ) {
+        return {
+          note: 'Coming Late 2026',
+          intro: [
+            'This exam will test what you have learned throughout the previous six certifications.'
+          ]
+        };
+      }
       // Only translate aria labels for reset buttons, return key for everything else
       if (key === 'learn.reset-progress-aria-chapter') {
         return `Reset progress for ${options?.chapterLabel || ''}`;
       }
       if (key === 'learn.reset-progress-aria-module') {
         return `Reset progress for ${options?.moduleLabel || ''}`;
+      }
+      if (
+        key ===
+          'intro:full-stack-developer-v9.chapters.certified-full-stack-developer-exam' ||
+        key ===
+          'intro:full-stack-developer-v9.modules.certified-full-stack-developer-exam'
+      ) {
+        return 'Certified Full-Stack Developer Exam';
       }
       if (key.startsWith('intro:')) {
         return key.split('.').pop() || key;
@@ -93,7 +120,61 @@ const mockChallenge = {
   superBlock: SuperBlocks.RespWebDesign
 };
 
+const fullStackExamSlug =
+  '/learn/full-stack-developer-v9/exam-certified-full-stack-developer/exam-certified-full-stack-developer';
+
+const fullStackExamChallenge = {
+  ...mockChallenge,
+  id: 'full-stack-exam-id',
+  block: 'exam-certified-full-stack-developer',
+  blockLabel: BlockLabel.exam,
+  title: 'Certified Full-Stack Developer Exam',
+  fields: {
+    slug: fullStackExamSlug
+  },
+  dashedName: 'exam-certified-full-stack-developer',
+  challengeType: 30,
+  superBlock: SuperBlocks.FullStackDeveloperV9
+};
+
+const fullStackExamStructure = {
+  superBlock: SuperBlocks.FullStackDeveloperV9,
+  chapters: [
+    {
+      chapterType: 'exam',
+      dashedName: 'certified-full-stack-developer-exam',
+      comingSoon: true,
+      modules: [
+        {
+          dashedName: 'certified-full-stack-developer-exam',
+          comingSoon: true,
+          blocks: ['exam-certified-full-stack-developer']
+        }
+      ]
+    }
+  ]
+};
+
 describe('SuperBlockAccordion', () => {
+  it('should include the progress steps in the accessible name of the chapter button', () => {
+    renderWithProvider(
+      <SuperBlockAccordion
+        challenges={[mockChallenge]}
+        superBlock={SuperBlocks.RespWebDesign}
+        structure={mockStructure}
+        chosenBlock={''}
+        completedChallengeIds={[]}
+      />
+    );
+
+    const chapterButtons = screen.getAllByRole('button', {
+      name: /^test-chapter/i
+    });
+
+    expect(chapterButtons).toHaveLength(1);
+    expect(chapterButtons[0]).toHaveAccessibleName(/learn\.steps-completed/);
+  });
+
   it('does not show completed checkmark when there are zero challenges in a chapter', () => {
     renderWithProvider(
       <SuperBlockAccordion
@@ -145,9 +226,9 @@ describe('SuperBlockAccordion', () => {
       />
     );
 
-    // The module-button-right is now a separate toggle button with the testid
-    const moduleRight = screen.getByTestId('module-button-right');
-    const moduleSteps = within(moduleRight).getByText(
+    // The module-button now contains the progress steps inline
+    const moduleButton = screen.getByTestId('module-button');
+    const moduleSteps = within(moduleButton).getByText(
       /learn\.steps-completed/i
     );
     expect(moduleSteps).toBeInTheDocument();
@@ -184,9 +265,8 @@ describe('SuperBlockAccordion', () => {
       />
     );
 
-    // The module-button-right is now a separate toggle button with the testid
-    const moduleRight = screen.getByTestId('module-button-right');
-    expect(within(moduleRight).queryByText(/steps/i)).not.toBeInTheDocument();
+    const moduleButton = screen.getByTestId('module-button');
+    expect(within(moduleButton).queryByText(/steps/i)).not.toBeInTheDocument();
   });
 
   // Modules with zero total steps should not display any progress text.
@@ -219,9 +299,8 @@ describe('SuperBlockAccordion', () => {
       />
     );
 
-    // The module-button-right is now a separate toggle button with the testid
-    const moduleRight = screen.getByTestId('module-button-right');
-    expect(within(moduleRight).queryByText(/steps/i)).not.toBeInTheDocument();
+    const moduleButton = screen.getByTestId('module-button');
+    expect(within(moduleButton).queryByText(/steps/i)).not.toBeInTheDocument();
   });
 
   describe('Reset Button', () => {
@@ -548,8 +627,12 @@ describe('SuperBlockAccordion', () => {
     );
 
     // When expandAll=true, both chapters are open so their module main buttons are visible
-    expect(screen.getByRole('button', { name: 'mod-one' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'mod-two' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /^mod-one/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /^mod-two/i })
+    ).toBeInTheDocument();
   });
 
   it('should not render a module when all its challenges are filtered out', () => {
@@ -577,11 +660,95 @@ describe('SuperBlockAccordion', () => {
     );
 
     // mod-one has a challenge — its main module button should render
-    expect(screen.getByRole('button', { name: 'mod-one' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /^mod-one/i })
+    ).toBeInTheDocument();
 
     // mod-two has no challenges — its main module button should not render
     expect(
-      screen.queryByRole('button', { name: 'mod-two' })
+      screen.queryByRole('button', { name: /^mod-two/i })
     ).not.toBeInTheDocument();
+  });
+
+  it('should expand only the chapter and module containing the chosen block', () => {
+    const multiChapterStructure = {
+      superBlock: SuperBlocks.RespWebDesign,
+      chapters: [
+        {
+          dashedName: 'chapter-one',
+          modules: [{ dashedName: 'mod-one', blocks: ['block-one'] }]
+        },
+        {
+          dashedName: 'chapter-two',
+          modules: [{ dashedName: 'mod-two', blocks: ['block-two'] }]
+        }
+      ]
+    };
+
+    renderWithProvider(
+      <SuperBlockAccordion
+        challenges={[
+          { ...mockChallenge, block: 'block-one', id: 'id-1' },
+          { ...mockChallenge, block: 'block-two', id: 'id-2' }
+        ]}
+        superBlock={SuperBlocks.RespWebDesign}
+        structure={multiChapterStructure}
+        chosenBlock={'block-two'}
+        completedChallengeIds={[]}
+      />
+    );
+
+    expect(
+      screen.getByRole('button', { name: /^chapter-one/i })
+    ).toHaveAttribute('aria-expanded', 'false');
+    expect(
+      screen.getByRole('button', { name: /^chapter-two/i })
+    ).toHaveAttribute('aria-expanded', 'true');
+
+    // The collapsed chapter's module is not rendered; the expanded chapter
+    // reveals its module, which is expanded as well
+    expect(
+      screen.queryByRole('button', { name: 'mod-one learn.steps-completed' })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'mod-two learn.steps-completed' })
+    ).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('links directly to the full-stack exam when the exam challenge is available', () => {
+    renderWithProvider(
+      <SuperBlockAccordion
+        challenges={[fullStackExamChallenge]}
+        superBlock={SuperBlocks.FullStackDeveloperV9}
+        structure={fullStackExamStructure}
+        chosenBlock=''
+        completedChallengeIds={[]}
+      />
+    );
+
+    expect(
+      screen.getByRole('link', {
+        name: /Certified Full-Stack Developer Exam/i
+      })
+    ).toHaveAttribute('href', fullStackExamSlug);
+  });
+
+  it('shows the full-stack exam coming soon intro when the exam challenge is unavailable', () => {
+    renderWithProvider(
+      <SuperBlockAccordion
+        challenges={[]}
+        superBlock={SuperBlocks.FullStackDeveloperV9}
+        structure={fullStackExamStructure}
+        chosenBlock='exam-certified-full-stack-developer'
+        completedChallengeIds={[]}
+      />
+    );
+
+    expect(screen.getByText('Coming Late 2026')).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'This exam will test what you have learned throughout the previous six certifications.'
+      )
+    ).toBeInTheDocument();
   });
 });

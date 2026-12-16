@@ -1,0 +1,13 @@
+{
+  "isUpcomingChange": true,
+  "dashedName": "review-python-modules-and-standard-library",
+  "helpCategory": "Python",
+  "blockLayout": "link",
+  "challengeOrder": [
+    {
+      "id": "6b18f5dabd60900be2d6bc1f",
+      "title": "Python Modules and Standard Library Review"
+    }
+  ],
+  "blockLabel": "review"
+}

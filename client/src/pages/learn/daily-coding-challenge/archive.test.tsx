@@ -1,5 +1,13 @@
 import React from 'react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+  afterAll,
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi
+} from 'vitest';
 
 import { createStore } from '../../../redux/create-store';
 import { initialState } from '../../../redux';
@@ -12,7 +20,8 @@ import {
 } from '../../../../utils/test-utils';
 import {
   formatDate,
-  getTodayUsCentral
+  getTodayUsCentral,
+  toMonthDay
 } from '../../../components/daily-coding-challenge/helpers';
 import Archive from './archive';
 
@@ -23,15 +32,18 @@ vi.mock('../../../utils/get-words', () => ({
   randomQuote: () => ({ quote: 'Test quote', author: 'Test author' })
 }));
 
+vi.useFakeTimers({ toFake: ['Date'] });
+vi.setSystemTime(new Date('2026-09-15T12:00:00.000Z'));
+
 const todayUsCentral = getTodayUsCentral();
 const [year, month, day] = todayUsCentral.split('-').map(Number);
 const todayMidnight = `${todayUsCentral}T00:00:00.000Z`;
-const adjacentDate = formatDate({
-  year,
-  month,
-  day: day === 1 ? day + 1 : day - 1
-});
+const previousDate = formatDate({ year, month, day: day - 1 });
 const daysInMonth = new Date(year, month, 0).getDate();
+
+afterAll(() => {
+  vi.useRealTimers();
+});
 
 function renderArchive() {
   const store = createStore({
@@ -75,9 +87,9 @@ describe('<DailyCodingChallengeArchive />', () => {
         },
         {
           id: 'not-completed-challenge-id',
-          date: `${adjacentDate}T00:00:00.000Z`,
+          date: `${previousDate}T00:00:00.000Z`,
           challengeNumber: 2,
-          title: 'Adjacent challenge'
+          title: 'Previous challenge'
         }
       ])
     } as unknown as Response);
@@ -100,7 +112,7 @@ describe('<DailyCodingChallengeArchive />', () => {
       screen.getByRole('link', { name: 'buttons.go-to-dcc-today' })
     ).toHaveAttribute(
       'href',
-      `/learn/daily-coding-challenge/${todayUsCentral}`
+      `/learn/daily-coding-challenge/${toMonthDay(todayUsCentral)}`
     );
 
     await waitFor(() => {
@@ -113,6 +125,20 @@ describe('<DailyCodingChallengeArchive />', () => {
   it('renders the not found page when the API response is invalid', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue({
       json: vi.fn().mockResolvedValue({ invalid: 'data structure' })
+    } as unknown as Response);
+
+    renderArchive();
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'daily-coding-challenges.not-found'
+      })
+    ).toBeInTheDocument();
+  });
+
+  it('renders the not found page when there are no challenges', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      json: vi.fn().mockResolvedValue([])
     } as unknown as Response);
 
     renderArchive();

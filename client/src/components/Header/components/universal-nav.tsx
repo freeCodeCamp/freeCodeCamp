@@ -59,9 +59,8 @@ const UniversalNav = ({
       aria-label={t('aria.primary-nav')}
       className='universal-nav'
       id='universal-nav'
-      data-playwright-test-label='header-universal-nav'
     >
-      {isSearchExposedWidth && (
+      {isSearchExposedWidth && !pending && (
         <div className='universal-nav-left'>{search}</div>
       )}
       <Link

@@ -138,10 +138,13 @@ exports[`challenge schema > should not be changed without informing the mobile t
               "javascript-v9",
               "front-end-development-libraries-v9",
               "python-v9",
+              "python-programming-fundamentals",
+              "algorithms-and-data-structures",
+              "front-end-development",
+              "html-css-javascript",
               "relational-databases-v9",
               "back-end-development-and-apis-v9",
               "full-stack-developer-v9",
-              "learn-data-visualization-with-d3",
               "a1-professional-chinese",
             ],
             "flags": {
@@ -163,6 +166,7 @@ exports[`challenge schema > should not be changed without informing the mobile t
           },
           "then": {
             "allow": [
+              "cert-project",
               "workshop",
               "lab",
               "lecture",
@@ -294,7 +298,7 @@ exports[`challenge schema > should not be changed without informing the mobile t
         },
         {
           "args": {
-            "limit": 31,
+            "limit": 33,
           },
           "name": "max",
         },
@@ -316,10 +320,13 @@ exports[`challenge schema > should not be changed without informing the mobile t
               "javascript-v9",
               "front-end-development-libraries-v9",
               "python-v9",
+              "python-programming-fundamentals",
+              "algorithms-and-data-structures",
+              "front-end-development",
+              "html-css-javascript",
               "relational-databases-v9",
               "back-end-development-and-apis-v9",
               "full-stack-developer-v9",
-              "learn-data-visualization-with-d3",
               "a1-professional-chinese",
             ],
             "flags": {
@@ -641,6 +648,7 @@ exports[`challenge schema > should not be changed without informing the mobile t
               },
               10,
               13,
+              33,
             ],
             "flags": {
               "only": true,
@@ -748,10 +756,13 @@ exports[`challenge schema > should not be changed without informing the mobile t
               "javascript-v9",
               "front-end-development-libraries-v9",
               "python-v9",
+              "python-programming-fundamentals",
+              "algorithms-and-data-structures",
+              "front-end-development",
+              "html-css-javascript",
               "relational-databases-v9",
               "back-end-development-and-apis-v9",
               "full-stack-developer-v9",
-              "learn-data-visualization-with-d3",
               "a1-professional-chinese",
             ],
             "flags": {
@@ -2207,6 +2218,8 @@ exports[`challenge schema > should not be changed without informing the mobile t
               },
               12,
               13,
+              32,
+              33,
             ],
             "flags": {
               "only": true,

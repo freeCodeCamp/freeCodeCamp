@@ -1,6 +1,6 @@
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/no-unsafe-argument */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+/* oxlint-disable typescript/no-unsafe-member-access */
+/* oxlint-disable typescript/no-unsafe-argument */
+/* oxlint-disable typescript/no-unsafe-assignment */
 import {
   describe,
   test,
@@ -26,7 +26,8 @@ import {
   superRequest,
   createSuperRequest,
   defaultUsername,
-  resetDefaultUser
+  resetDefaultUser,
+  getSetCookies
 } from '../../../vitest.utils.js';
 import { JWT_SECRET } from '../../utils/env.js';
 import {
@@ -346,6 +347,7 @@ const baseProgressData = {
   isRespWebDesignCert: false,
   is2018DataVisCert: false,
   isFrontEndLibsCert: false,
+  isFrontEndLibsCertV9: false,
   isJsAlgoDataStructCert: false,
   isApisMicroservicesCert: false,
   isInfosecQaCert: false,
@@ -354,6 +356,7 @@ const baseProgressData = {
   is2018FullStackCert: false,
   isFrontEndCert: false,
   isBackEndCert: false,
+  isBackEndDevApisCertV9: false,
   isDataVisCert: false,
   isFullStackCert: false,
   isJavascriptCertV9: false,
@@ -439,6 +442,13 @@ describe('userRoutes', () => {
       });
 
       test('POST returns 200 status code with empty object', async () => {
+        const count = vi.fn();
+        const originalSentry = fastifyTestInstance.Sentry;
+        fastifyTestInstance.Sentry = {
+          ...originalSentry,
+          metrics: { ...originalSentry.metrics, count }
+        };
+
         const initialCount = await fastifyTestInstance.prisma.user.count();
         const response = await superPost('/account/delete');
         const finalCount = await fastifyTestInstance.prisma.user.count();
@@ -450,6 +460,36 @@ describe('userRoutes', () => {
         expect(response.status).toBe(200);
         expect(finalCount).toBe(initialCount - 1);
         expect(deletedUser).toBeNull();
+        expect(count).toHaveBeenCalledWith('account.deleted', 1, {
+          attributes: { endpoint: '/account/delete' }
+        });
+
+        fastifyTestInstance.Sentry = originalSentry;
+      });
+
+      test('POST emits account.deleted_while_donating when a donating user is deleted', async () => {
+        const count = vi.fn();
+        const originalSentry = fastifyTestInstance.Sentry;
+        fastifyTestInstance.Sentry = {
+          ...originalSentry,
+          metrics: { ...originalSentry.metrics, count }
+        };
+
+        await fastifyTestInstance.prisma.user.updateMany({
+          where: { email: testUserData.email },
+          data: { isDonating: true }
+        });
+
+        const response = await superPost('/account/delete');
+
+        expect(response.status).toBe(200);
+        expect(count).toHaveBeenCalledWith(
+          'account.deleted_while_donating',
+          1,
+          { attributes: { endpoint: '/account/delete' } }
+        );
+
+        fastifyTestInstance.Sentry = originalSentry;
       });
 
       test('POST deletes Microsoft usernames associated with the user', async () => {
@@ -477,7 +517,7 @@ describe('userRoutes', () => {
       test("POST deletes all the user's cookies", async () => {
         const res = await superPost('/account/delete');
 
-        const setCookie = res.headers['set-cookie'] as string[];
+        const setCookie = getSetCookies(res);
         expect(setCookie).toEqual(
           expect.arrayContaining([
             expect.stringMatching(
@@ -575,11 +615,9 @@ describe('userRoutes', () => {
           superPost('/account/delete')
         );
         await Promise.all(deletePromises);
-        const messages: string[] = spy.mock.calls.map(call =>
-          call.map(part => String(part)).join(' ')
-        );
-        const found = messages.some(m =>
-          m.includes(`User with id ${defaultUserId} not found for deletion.`)
+        // userId is auto-bound onto req.log by the auth plugin, not passed explicitly.
+        const found = spy.mock.calls.some(
+          ([firstArg]) => firstArg === 'User not found for deletion'
         );
         expect(found).toBe(true);
       });
@@ -597,6 +635,13 @@ describe('userRoutes', () => {
       });
 
       test('DELETE returns 204 status code with empty object', async () => {
+        const count = vi.fn();
+        const originalSentry = fastifyTestInstance.Sentry;
+        fastifyTestInstance.Sentry = {
+          ...originalSentry,
+          metrics: { ...originalSentry.metrics, count }
+        };
+
         const response = await superDelete(`/users/${defaultUserId}`);
         const userCount = await fastifyTestInstance.prisma.user.count({
           where: { email: testUserData.email }
@@ -605,6 +650,36 @@ describe('userRoutes', () => {
         expect(response.body).toStrictEqual({});
         expect(response.status).toBe(204);
         expect(userCount).toBe(0);
+        expect(count).toHaveBeenCalledWith('account.deleted', 1, {
+          attributes: { endpoint: '/users/:userId' }
+        });
+
+        fastifyTestInstance.Sentry = originalSentry;
+      });
+
+      test('DELETE emits account.deleted_while_donating when a donating user is deleted', async () => {
+        const count = vi.fn();
+        const originalSentry = fastifyTestInstance.Sentry;
+        fastifyTestInstance.Sentry = {
+          ...originalSentry,
+          metrics: { ...originalSentry.metrics, count }
+        };
+
+        await fastifyTestInstance.prisma.user.updateMany({
+          where: { email: testUserData.email },
+          data: { isDonating: true }
+        });
+
+        const response = await superDelete(`/users/${defaultUserId}`);
+
+        expect(response.status).toBe(204);
+        expect(count).toHaveBeenCalledWith(
+          'account.deleted_while_donating',
+          1,
+          { attributes: { endpoint: '/users/:userId' } }
+        );
+
+        fastifyTestInstance.Sentry = originalSentry;
       });
 
       test('DELETE deletes Microsoft usernames associated with the user', async () => {
@@ -632,7 +707,7 @@ describe('userRoutes', () => {
       test("DELETE deletes all the user's cookies", async () => {
         const res = await superDelete(`/users/${defaultUserId}`);
 
-        const setCookie = res.headers['set-cookie'] as string[];
+        const setCookie = getSetCookies(res);
         expect(setCookie).toEqual(
           expect.arrayContaining([
             expect.stringMatching(
@@ -680,10 +755,11 @@ describe('userRoutes', () => {
 
       test("only deletes the logged in user's data", async () => {
         const initialCount = await fastifyTestInstance.prisma.user.count();
+        const otherEmail = 'an.random@user';
         await fastifyTestInstance.prisma.user.create({
           data: {
             ...testUserData,
-            email: 'an.random@user'
+            email: otherEmail
           }
         });
         expect(await fastifyTestInstance.prisma.user.count()).toBe(
@@ -694,6 +770,29 @@ describe('userRoutes', () => {
 
         const userCount = await fastifyTestInstance.prisma.user.count();
         expect(userCount).toBe(initialCount);
+        const remaining = await fastifyTestInstance.prisma.user.findFirst({
+          where: { email: otherEmail }
+        });
+        expect(remaining).not.toBeNull();
+      });
+
+      test('handles concurrent requests to delete the same user', async () => {
+        const deletePromises = Array.from({ length: 2 }, () =>
+          superDelete(`/users/${defaultUserId}`)
+        );
+
+        const responses = await Promise.all(deletePromises);
+
+        const userCount = await fastifyTestInstance.prisma.user.count({
+          where: { email: testUserData.email }
+        });
+        // Both requests race: one deletes the user and returns 204. The other
+        // gets a 401 if the auth middleware queries the DB after the delete, or
+        // a 404 if it clears auth but finds no user left to delete.
+        responses.forEach(response => {
+          expect([204, 401, 404]).toContain(response.status);
+        });
+        expect(userCount).toBe(0);
       });
 
       test('logs if it is asked to delete a non-existent user', async () => {
@@ -705,12 +804,39 @@ describe('userRoutes', () => {
 
         await Promise.all(deletePromises);
 
-        const messages = spy.mock.calls.flat().map(String);
-        expect(
-          messages.some(m =>
-            m.includes(`User with id ${defaultUserId} not found for deletion.`)
-          )
-        ).toBe(true);
+        // userId is auto-bound onto req.log by the auth plugin, not passed explicitly.
+        const found = spy.mock.calls.some(
+          ([firstArg]) => firstArg === 'User not found for deletion'
+        );
+        expect(found).toBe(true);
+      });
+
+      // Pins the P2025 check itself: without it the handler would report every
+      // database failure as a 404, silently leaving the account in place.
+      test('rethrows if the delete fails for any other reason', async () => {
+        const errorLog = vi.spyOn(fastifyTestInstance.log, 'error');
+        const spy = vi
+          .spyOn(fastifyTestInstance.prisma.user, 'delete')
+          .mockRejectedValueOnce(new Error('connection reset'));
+
+        try {
+          const res = await superDelete(`/users/${defaultUserId}`);
+
+          expect(res.status).toBe(500);
+          expect(res.body).not.toStrictEqual({
+            type: 'error',
+            message: 'not found'
+          });
+          expect(errorLog).toHaveBeenCalled();
+          // The account must survive a failure the handler does not understand.
+          const stillThere = await fastifyTestInstance.prisma.user.findFirst({
+            where: { email: testUserData.email }
+          });
+          expect(stillThere).not.toBeNull();
+        } finally {
+          spy.mockRestore();
+          errorLog.mockRestore();
+        }
       });
 
       test('returns 403 if attempting to delete a different user', async () => {
@@ -745,6 +871,21 @@ describe('userRoutes', () => {
 
         expect(user?.progressTimestamps).toHaveLength(1);
         expect(user).toMatchObject(baseProgressData);
+      });
+
+      test('POST emits account.progress_reset metric', async () => {
+        const count = vi.fn();
+        const originalSentry = fastifyTestInstance.Sentry;
+        fastifyTestInstance.Sentry = {
+          ...originalSentry,
+          metrics: { ...originalSentry.metrics, count }
+        };
+
+        await superPost('/account/reset-progress');
+
+        expect(count).toHaveBeenCalledWith('account.progress_reset', 1);
+
+        fastifyTestInstance.Sentry = originalSentry;
       });
 
       test('POST deletes Microsoft usernames associated with the user', async () => {
@@ -924,9 +1065,7 @@ describe('userRoutes', () => {
         });
 
         expect(user?.completedChallenges).toHaveLength(2);
-        const challengeIds = (
-          user?.completedChallenges as { id: string }[]
-        ).map(c => c.id);
+        const challengeIds = user?.completedChallenges.map(c => c.id);
         expect(challengeIds).toContain('block-two-challenge-1');
         expect(challengeIds).toContain('block-two-challenge-2');
         expect(challengeIds).not.toContain('block-one-challenge-1');
@@ -1241,6 +1380,47 @@ describe('userRoutes', () => {
         expect(response.statusCode).toBe(500);
       });
 
+      test('GET captures an exception if the username is missing', async () => {
+        const originalSentry = fastifyTestInstance.Sentry;
+        const captureException = vi.fn();
+        fastifyTestInstance.Sentry = {
+          ...originalSentry,
+          captureException
+        };
+
+        await fastifyTestInstance.prisma.user.updateMany({
+          where: { email: testUserData.email },
+          data: { username: '' }
+        });
+
+        const response = await superGet('/user/session-user');
+
+        expect(response.statusCode).toBe(500);
+        expect(captureException).toHaveBeenCalledOnce();
+
+        fastifyTestInstance.Sentry = originalSentry;
+      });
+
+      test('GET captures unexpected errors', async () => {
+        const originalSentry = fastifyTestInstance.Sentry;
+        const captureException = vi.fn();
+        fastifyTestInstance.Sentry = {
+          ...originalSentry,
+          captureException
+        };
+        const spy = vi
+          .spyOn(fastifyTestInstance.prisma.survey, 'findMany')
+          .mockRejectedValueOnce(new Error('DB error'));
+
+        const response = await superGet('/user/session-user');
+
+        expect(response.statusCode).toBe(500);
+        expect(captureException).toHaveBeenCalledOnce();
+
+        spy.mockRestore();
+        fastifyTestInstance.Sentry = originalSentry;
+      });
+
       // This should help debugging, since this the route returns this if
       // anything throws in the handler.
       test('GET does not return the error response if the request is valid', async () => {
@@ -1337,7 +1517,7 @@ describe('userRoutes', () => {
 
         // devLogin must not be used here since it overrides the user
         const res = await superRequest('/signin', { method: 'GET' });
-        const setCookies = res.get('Set-Cookie');
+        const setCookies = getSetCookies(res);
 
         const publicUser = {
           ...omit(minimalUserData, ['externalId', 'unsubscribeId']),
@@ -1428,6 +1608,13 @@ describe('userRoutes', () => {
       });
 
       test('POST returns 400 for empty username', async () => {
+        const count = vi.fn();
+        const originalSentry = fastifyTestInstance.Sentry;
+        fastifyTestInstance.Sentry = {
+          ...originalSentry,
+          metrics: { ...originalSentry.metrics, count }
+        };
+
         const response = await superPost('/user/report-user').send({
           username: '',
           reportDescription: 'Test Report'
@@ -1438,6 +1625,11 @@ describe('userRoutes', () => {
           type: 'danger',
           message: 'flash.report-error'
         });
+        expect(count).toHaveBeenCalledWith('user.report_submitted', 1, {
+          attributes: { result: 'not_found' }
+        });
+
+        fastifyTestInstance.Sentry = originalSentry;
       });
 
       test('POST returns 400 for empty report', async () => {
@@ -1449,7 +1641,42 @@ describe('userRoutes', () => {
         expect(response.statusCode).toBe(400);
       });
 
-      test('POST returns 403 for users with no email', async () => {
+      test('POST captures unexpected errors when looking up the reported user', async () => {
+        const originalSentry = fastifyTestInstance.Sentry;
+        const captureException = vi.fn();
+        const count = vi.fn();
+        fastifyTestInstance.Sentry = {
+          ...originalSentry,
+          captureException,
+          metrics: { ...originalSentry.metrics, count }
+        };
+        const spy = vi
+          .spyOn(fastifyTestInstance.prisma.user, 'findMany')
+          .mockRejectedValueOnce(new Error('DB error'));
+
+        const response = await superPost('/user/report-user').send({
+          username: testUserData.username,
+          reportDescription: 'Test Report'
+        });
+
+        expect(response.statusCode).toBe(500);
+        expect(captureException).toHaveBeenCalledOnce();
+        expect(count).toHaveBeenCalledWith('user.report_submitted', 1, {
+          attributes: { result: 'lookup_error' }
+        });
+
+        spy.mockRestore();
+        fastifyTestInstance.Sentry = originalSentry;
+      });
+
+      test('POST returns 400 for users with no email', async () => {
+        const count = vi.fn();
+        const originalSentry = fastifyTestInstance.Sentry;
+        fastifyTestInstance.Sentry = {
+          ...originalSentry,
+          metrics: { ...originalSentry.metrics, count }
+        };
+
         await fastifyTestInstance.prisma.user.updateMany({
           where: { email: testUserData.email },
           data: { email: null }
@@ -1460,11 +1687,16 @@ describe('userRoutes', () => {
           reportDescription: 'Test Report'
         });
 
-        expect(response.statusCode).toBe(403);
+        expect(response.statusCode).toBe(400);
         expect(response.body).toStrictEqual({
           type: 'danger',
           message: 'flash.report-error'
         });
+        expect(count).toHaveBeenCalledWith('user.report_submitted', 1, {
+          attributes: { result: 'no_email' }
+        });
+
+        fastifyTestInstance.Sentry = originalSentry;
       });
 
       test('POST sanitises report description', async () => {
@@ -1485,6 +1717,13 @@ describe('userRoutes', () => {
       });
 
       test('POST returns 200 status code with "success" message', async () => {
+        const count = vi.fn();
+        const originalSentry = fastifyTestInstance.Sentry;
+        fastifyTestInstance.Sentry = {
+          ...originalSentry,
+          metrics: { ...originalSentry.metrics, count }
+        };
+
         const testUser = await fastifyTestInstance.prisma.user.findFirstOrThrow(
           {
             where: { email: testUserData.email }
@@ -1527,6 +1766,11 @@ Thanks and regards,
           message: 'flash.report-sent',
           variables: { email: 'foo@bar.com' }
         });
+        expect(count).toHaveBeenCalledWith('user.report_submitted', 1, {
+          attributes: { result: 'success' }
+        });
+
+        fastifyTestInstance.Sentry = originalSentry;
       });
     });
 
@@ -1571,6 +1815,26 @@ Thanks and regards,
 
           expect(msUsernames).toBe(1);
         });
+
+        test('captures unexpected errors', async () => {
+          const originalSentry = fastifyTestInstance.Sentry;
+          const captureException = vi.fn();
+          fastifyTestInstance.Sentry = {
+            ...originalSentry,
+            captureException
+          };
+          const spy = vi
+            .spyOn(fastifyTestInstance.prisma.msUsername, 'deleteMany')
+            .mockRejectedValueOnce(new Error('DB error'));
+
+          const response = await superDelete('/user/ms-username');
+
+          expect(response.statusCode).toBe(500);
+          expect(captureException).toHaveBeenCalledOnce();
+
+          spy.mockRestore();
+          fastifyTestInstance.Sentry = originalSentry;
+        });
       });
 
       describe('POST', () => {
@@ -1599,6 +1863,13 @@ Thanks and regards,
         });
 
         test('handles invalid transcript urls', async () => {
+          const count = vi.fn();
+          const originalSentry = fastifyTestInstance.Sentry;
+          fastifyTestInstance.Sentry = {
+            ...originalSentry,
+            metrics: { ...originalSentry.metrics, count }
+          };
+
           const response = await superPost('/user/ms-username').send({
             msTranscriptUrl: 'https://www.example.com'
           });
@@ -1608,9 +1879,77 @@ Thanks and regards,
             message: 'flash.ms.transcript.link-err-1'
           });
           expect(response.statusCode).toBe(400);
+          expect(count).toHaveBeenCalledWith('ms_username.link_completed', 1, {
+            attributes: { result: 'invalid_url' }
+          });
+
+          fastifyTestInstance.Sentry = originalSentry;
+        });
+
+        test('emits ms_username.link_completed with result fetch_failed when the Microsoft API request fails', async () => {
+          const count = vi.fn();
+          const originalSentry = fastifyTestInstance.Sentry;
+          fastifyTestInstance.Sentry = {
+            ...originalSentry,
+            metrics: { ...originalSentry.metrics, count }
+          };
+          mockedFetch.mockImplementationOnce(() =>
+            Promise.resolve({
+              ok: false,
+              status: 404
+            })
+          );
+
+          const response = await superPost('/user/ms-username').send({
+            msTranscriptUrl:
+              'https://learn.microsoft.com/en-us/users/mot01/transcript/8u6awert43q1plo'
+          });
+
+          expect(response.body).toStrictEqual({
+            type: 'error',
+            message: 'flash.ms.transcript.link-err-2'
+          });
+          expect(response.statusCode).toBe(404);
+          expect(count).toHaveBeenCalledWith('ms_username.link_completed', 1, {
+            attributes: { result: 'fetch_failed' }
+          });
+
+          fastifyTestInstance.Sentry = originalSentry;
+        });
+
+        test('emits ms_username.transcript_fetch_latency_ms distribution when the Microsoft API request throws', async () => {
+          const distribution = vi.fn();
+          const originalSentry = fastifyTestInstance.Sentry;
+          fastifyTestInstance.Sentry = {
+            ...originalSentry,
+            metrics: { ...originalSentry.metrics, distribution }
+          };
+          mockedFetch.mockImplementationOnce(() =>
+            Promise.reject(new Error('network error'))
+          );
+
+          const response = await superPost('/user/ms-username').send({
+            msTranscriptUrl:
+              'https://learn.microsoft.com/en-us/users/mot01/transcript/8u6awert43q1plo'
+          });
+
+          expect(response.statusCode).toBe(500);
+          expect(distribution).toHaveBeenCalledWith(
+            'ms_username.transcript_fetch_latency_ms',
+            expect.any(Number),
+            { unit: 'millisecond' }
+          );
+
+          fastifyTestInstance.Sentry = originalSentry;
         });
 
         test('handles the case that MS does not return a username', async () => {
+          const count = vi.fn();
+          const originalSentry = fastifyTestInstance.Sentry;
+          fastifyTestInstance.Sentry = {
+            ...originalSentry,
+            metrics: { ...originalSentry.metrics, count }
+          };
           mockedFetch.mockImplementationOnce(() =>
             Promise.resolve({
               ok: true,
@@ -1628,9 +1967,20 @@ Thanks and regards,
             message: 'flash.ms.transcript.link-err-3'
           });
           expect(response.statusCode).toBe(500);
+          expect(count).toHaveBeenCalledWith('ms_username.link_completed', 1, {
+            attributes: { result: 'missing_username' }
+          });
+
+          fastifyTestInstance.Sentry = originalSentry;
         });
 
         test('handles duplicate Microsoft usernames', async () => {
+          const count = vi.fn();
+          const originalSentry = fastifyTestInstance.Sentry;
+          fastifyTestInstance.Sentry = {
+            ...originalSentry,
+            metrics: { ...originalSentry.metrics, count }
+          };
           mockedFetch.mockImplementationOnce(() =>
             Promise.resolve({
               ok: true,
@@ -1659,10 +2009,22 @@ Thanks and regards,
             message: 'flash.ms.transcript.link-err-4'
           });
 
-          expect(response.statusCode).toBe(403);
+          expect(response.statusCode).toBe(409);
+          expect(count).toHaveBeenCalledWith('ms_username.link_completed', 1, {
+            attributes: { result: 'username_taken' }
+          });
+
+          fastifyTestInstance.Sentry = originalSentry;
         });
 
         test('returns the username on success', async () => {
+          const count = vi.fn();
+          const distribution = vi.fn();
+          const originalSentry = fastifyTestInstance.Sentry;
+          fastifyTestInstance.Sentry = {
+            ...originalSentry,
+            metrics: { ...originalSentry.metrics, count, distribution }
+          };
           const msUsername = 'ms-user';
           mockedFetch.mockImplementationOnce(() =>
             Promise.resolve({
@@ -1682,6 +2044,16 @@ Thanks and regards,
             msUsername
           });
           expect(response.statusCode).toBe(200);
+          expect(count).toHaveBeenCalledWith('ms_username.link_completed', 1, {
+            attributes: { result: 'success' }
+          });
+          expect(distribution).toHaveBeenCalledWith(
+            'ms_username.transcript_fetch_latency_ms',
+            expect.any(Number),
+            { unit: 'millisecond' }
+          );
+
+          fastifyTestInstance.Sentry = originalSentry;
         });
 
         test('creates a record of the linked account', async () => {
@@ -1774,6 +2146,40 @@ Thanks and regards,
 
           expect(mockedFetch).toHaveBeenCalledWith(msTranscriptApiUrl);
         });
+
+        test('captures unexpected errors', async () => {
+          const originalSentry = fastifyTestInstance.Sentry;
+          const captureException = vi.fn();
+          const count = vi.fn();
+          fastifyTestInstance.Sentry = {
+            ...originalSentry,
+            captureException,
+            metrics: { ...originalSentry.metrics, count }
+          };
+          mockedFetch.mockImplementationOnce(() =>
+            Promise.resolve({
+              ok: true,
+              json: () => Promise.resolve({ userName: 'super-user' })
+            })
+          );
+          const spy = vi
+            .spyOn(fastifyTestInstance.prisma.msUsername, 'create')
+            .mockRejectedValueOnce(new Error('DB error'));
+
+          const response = await superPost('/user/ms-username').send({
+            msTranscriptUrl:
+              'https://learn.microsoft.com/en-us/users/mot01/transcript/12345'
+          });
+
+          expect(response.statusCode).toBe(500);
+          expect(captureException).toHaveBeenCalledOnce();
+          expect(count).toHaveBeenCalledWith('ms_username.link_completed', 1, {
+            attributes: { result: 'error' }
+          });
+
+          spy.mockRestore();
+          fastifyTestInstance.Sentry = originalSentry;
+        });
       });
     });
 
@@ -1796,7 +2202,7 @@ Thanks and regards,
         });
       });
 
-      test('POST returns 400 if user already submitted survey', async () => {
+      test('POST returns 409 if user already submitted survey', async () => {
         // Submit survey for first time
         await superPost('/user/submit-survey').send({
           surveyResults: mockSurveyResults
@@ -1807,7 +2213,7 @@ Thanks and regards,
           surveyResults: mockSurveyResults
         });
 
-        expect(response.statusCode).toBe(400);
+        expect(response.statusCode).toBe(409);
         expect(response.body).toStrictEqual({
           type: 'error',
           message: 'flash.survey.err-2'
@@ -1815,6 +2221,13 @@ Thanks and regards,
       });
 
       test('POST returns 200 status code with "success" message', async () => {
+        const count = vi.fn();
+        const originalSentry = fastifyTestInstance.Sentry;
+        fastifyTestInstance.Sentry = {
+          ...originalSentry,
+          metrics: { ...originalSentry.metrics, count }
+        };
+
         const response = await superPost('/user/submit-survey').send({
           surveyResults: mockSurveyResults
         });
@@ -1824,6 +2237,33 @@ Thanks and regards,
           type: 'success',
           message: 'flash.survey.success'
         });
+        expect(count).toHaveBeenCalledWith('survey.submitted', 1, {
+          attributes: { surveyTitle: mockSurveyResults.title }
+        });
+
+        fastifyTestInstance.Sentry = originalSentry;
+      });
+
+      test('POST captures unexpected errors', async () => {
+        const originalSentry = fastifyTestInstance.Sentry;
+        const captureException = vi.fn();
+        fastifyTestInstance.Sentry = {
+          ...originalSentry,
+          captureException
+        };
+        const spy = vi
+          .spyOn(fastifyTestInstance.prisma.survey, 'create')
+          .mockRejectedValueOnce(new Error('DB error'));
+
+        const response = await superPost('/user/submit-survey').send({
+          surveyResults: mockSurveyResults
+        });
+
+        expect(response.statusCode).toBe(500);
+        expect(captureException).toHaveBeenCalledOnce();
+
+        spy.mockRestore();
+        fastifyTestInstance.Sentry = originalSentry;
       });
     });
 
@@ -1845,6 +2285,13 @@ Thanks and regards,
       });
 
       test('POST generates a new token if one does not exist', async () => {
+        const count = vi.fn();
+        const originalSentry = fastifyTestInstance.Sentry;
+        fastifyTestInstance.Sentry = {
+          ...originalSentry,
+          metrics: { ...originalSentry.metrics, count }
+        };
+
         mockDeploymentEnv = 'production';
         const response = await superPost('/user/exam-environment/token');
         const { examEnvironmentAuthorizationToken } = response.body;
@@ -1865,6 +2312,9 @@ Thanks and regards,
         ).not.toThrow();
 
         expect(response.status).toBe(201);
+        expect(count).toHaveBeenCalledWith('exam.token_minted', 1);
+
+        fastifyTestInstance.Sentry = originalSentry;
       });
 
       test('POST only allows for one token per user id', async () => {
@@ -1946,7 +2396,7 @@ Thanks and regards,
     // Get the CSRF cookies from an unprotected route
     beforeAll(async () => {
       const res = await superRequest('/status/ping', { method: 'GET' });
-      setCookies = res.get('Set-Cookie');
+      setCookies = getSetCookies(res);
     });
 
     const endpoints: { path: string; method: 'GET' | 'POST' | 'DELETE' }[] = [

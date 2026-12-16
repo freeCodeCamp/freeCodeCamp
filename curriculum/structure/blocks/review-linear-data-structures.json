@@ -1,0 +1,13 @@
+{
+  "isUpcomingChange": false,
+  "dashedName": "review-linear-data-structures",
+  "challengeOrder": [
+    {
+      "id": "6b1bcb90d6bca34cdf6bc7b9",
+      "title": "Linear Data Structures Review"
+    }
+  ],
+  "helpCategory": "Python",
+  "blockLabel": "review",
+  "blockLayout": "link"
+}

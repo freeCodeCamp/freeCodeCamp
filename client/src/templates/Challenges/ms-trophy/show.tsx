@@ -33,6 +33,7 @@ import {
 import LinkMsUser from './link-ms-user';
 import TrophyButtons from './trophy-buttons';
 import { useSubmit } from '../utils/fetch-all-curriculum-data';
+import { getBlockNameTitle } from '../utils';
 
 // Redux Setup
 const mapStateToProps = createSelector(
@@ -123,7 +124,7 @@ function MsTrophy(props: MsTrophyProps) {
     // and Gatsby doesn't interfere with the focus.
     requestAnimationFrame(() => container.current?.focus());
     // This effect should be run once on mount
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, []);
 
   const handleSubmit = () => {
@@ -153,9 +154,11 @@ function MsTrophy(props: MsTrophyProps) {
     t
   } = props;
 
-  const blockNameTitle = `${t(
-    `intro:${superBlock}.blocks.${block}.title`
-  )} - ${title}`;
+  const blockNameTitle = getBlockNameTitle(
+    t(`intro:${superBlock}.blocks.${block}.title`),
+    title,
+    ' - '
+  );
 
   return (
     <Hotkeys containerRef={container}>

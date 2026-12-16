@@ -6,13 +6,42 @@ const { forumLocation } = envData;
 interface GuideData {
   forumTopicId?: number;
   title?: string;
+  block?: string;
+  superBlock?: string;
 }
 
-export function getGuideUrl({ forumTopicId, title = '' }: GuideData): string {
-  title = encodeURIComponent(title);
-  return forumTopicId
-    ? `https://forum.freecodecamp.org/t/${forumTopicId}`
-    : `${forumLocation}/search?q=${title}%20in%3Atitle%20order%3Aviews`;
+export function getGuideUrl({
+  forumTopicId,
+  title = '',
+  block,
+  superBlock
+}: GuideData): string {
+  if (forumTopicId) {
+    return `https://forum.freecodecamp.org/t/${forumTopicId}`;
+  }
+
+  const blockTitle =
+    block && superBlock
+      ? i18next.t(`intro:${superBlock}.blocks.${block}.title`)
+      : '';
+  const query = blockTitle ? `${blockTitle} - ${title}` : title;
+
+  return `${forumLocation}/search?q=${encodeURIComponent(
+    query
+  )}%20in%3Atitle%20order%3Aviews`;
+}
+
+/**
+ * Builds the "block title + challenge title" part of a challenge page title.
+ * When both titles are the same (e.g. a quiz whose name matches its block),
+ * the title is shown only once instead of being repeated.
+ */
+export function getBlockNameTitle(
+  blockTitle: string,
+  title: string,
+  separator: ': ' | ' - '
+): string {
+  return blockTitle === title ? title : `${blockTitle}${separator}${title}`;
 }
 
 export function isGoodXHRStatus(status?: string): boolean {

@@ -1,10 +1,11 @@
-/* eslint-disable vitest/expect-expect */
+/* oxlint-disable vitest/expect-expect */
 import { expectSaga } from 'redux-saga-test-plan';
 import * as matchers from 'redux-saga-test-plan/matchers';
 import { throwError } from 'redux-saga-test-plan/providers';
 import { describe, it, vi, expect } from 'vitest';
 
-import { askSocratesSaga } from './ask-socrates-saga';
+import { askSocratesSaga, createAskSocratesSaga } from './ask-socrates-saga';
+import { actionTypes } from './action-types';
 import callGA from '../../../analytics/call-ga';
 
 vi.mock('i18next', async () => ({
@@ -55,6 +56,12 @@ function reducer(state = baseState) {
 }
 
 describe('askSocratesSaga', () => {
+  it('watches askSocrates actions', () => {
+    expect(createAskSocratesSaga(actionTypes)[0].payload.args[0]).toBe(
+      actionTypes.askSocrates
+    );
+  });
+
   it('dispatches error when socrates is not enabled', () => {
     const state = {
       ...baseState,
@@ -117,6 +124,27 @@ describe('askSocratesSaga', () => {
         type: 'challenge.askSocratesError',
         payload: {
           error: 'learn.socrates-code-passes'
+        }
+      })
+      .silentRun();
+  });
+
+  it('dispatches error when buildChallenge returns a blank seed', async () => {
+    const { buildChallenge } =
+      await import('@freecodecamp/challenge-builder/build');
+
+    return expectSaga(askSocratesSaga)
+      .withReducer(reducer)
+      .provide([
+        [
+          matchers.call.fn(buildChallenge),
+          { sources: { editableContents: 'Hello world' }, build: '  \n ' }
+        ]
+      ])
+      .put({
+        type: 'challenge.askSocratesError',
+        payload: {
+          error: 'learn.socrates-write-code-first'
         }
       })
       .silentRun();
@@ -202,7 +230,7 @@ describe('askSocratesSaga', () => {
       .silentRun();
 
     expect(callGA).toHaveBeenCalledWith({
-      event: 'call_socrates',
+      event: 'send_socrates',
       action: 'Socrates Request Sent',
       is_donating: false,
       attempts: null,

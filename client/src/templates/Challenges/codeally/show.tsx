@@ -51,11 +51,11 @@ import { postUserToken } from '../../../utils/ajax';
 import RdbStep1Instructions from './rdb-step-1-instructions';
 import RdbStep2Instructions from './rdb-step-2-instructions';
 import { LocalInstructions } from './local-instructions';
-import { OnaInstructions } from './ona-instructions';
 
 import './codeally.css';
 import { CodespacesInstructions } from './codespaces-instructions';
 import { isCodeAllyProjectCompleted } from './project-submit';
+import { getBlockNameTitle } from '../utils';
 
 // Redux
 const mapStateToProps = createSelector(
@@ -151,9 +151,11 @@ function ShowCodeAlly({
       }
     }
   } = data;
-  const blockNameTitle = `${t(
-    `intro:${superBlock}.blocks.${block}.title`
-  )}: ${title}`;
+  const blockNameTitle = getBlockNameTitle(
+    t(`intro:${superBlock}.blocks.${block}.title`),
+    title,
+    ': '
+  );
   const windowTitle = `${blockNameTitle} | freeCodeCamp.org`;
 
   const isPartiallyCompleted = partiallyCompletedChallenges.some(
@@ -182,7 +184,7 @@ function ShowCodeAlly({
     // and Gatsby doesn't interfere with the focus.
     requestAnimationFrame(() => container.current?.focus());
     // This effect should be run once on mount
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, []);
 
   const handleSubmit = ({
@@ -208,7 +210,6 @@ function ShowCodeAlly({
 
   const rdbLocalInstructions = useFeature('rdb-local-instructions');
   const rdbCodespacesInstructions = useFeature('rdb-codespaces-instructions');
-  const rdbOnaInstructions = useFeature('rdb-ona-instructions');
 
   const coderoadTutorial = `https://raw.githubusercontent.com/${url}/main/tutorial.json`;
 
@@ -274,11 +275,6 @@ function ShowCodeAlly({
       name: t('learn.local.summary'),
       component: LocalInstructions,
       on: rdbLocalInstructions.on
-    },
-    {
-      name: t('learn.ona.summary'),
-      component: OnaInstructions,
-      on: rdbOnaInstructions.on
     }
   ];
 

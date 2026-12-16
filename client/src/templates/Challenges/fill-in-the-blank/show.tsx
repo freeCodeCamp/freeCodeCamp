@@ -26,6 +26,7 @@ import HelpModal from '../components/help-modal';
 import FillInTheBlanks from '../components/fill-in-the-blanks';
 import ChallengeTranscript from '../components/challenge-transcript';
 import PrismFormatted from '../components/prism-formatted';
+import { getChallengeContentLangProps } from '../../../utils/challenge-content-lang';
 import {
   challengeMounted,
   updateChallengeMeta,
@@ -39,6 +40,7 @@ import { getChallengePaths } from '../utils/challenge-paths';
 import { isChallengeCompletedSelector } from '../redux/selectors';
 import { replaceAppleQuotes } from '../../../utils/replace-apple-quotes';
 import { parseHanziPinyinPairs } from './parse-blanks';
+import { getBlockNameTitle } from '../utils';
 
 import './show.css';
 
@@ -137,7 +139,7 @@ const ShowFillInTheBlank = ({
     // and Gatsby doesn't interfere with the focus.
     requestAnimationFrame(() => container.current?.focus());
     // This effect should be run once on mount
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, []);
 
   const handleSubmitNonChinese = () => {
@@ -250,9 +252,11 @@ const ShowFillInTheBlank = ({
     sceneSubject.notify('play');
   };
 
-  const blockNameTitle = `${t(
-    `intro:${superBlock}.blocks.${block}.title`
-  )} - ${title}`;
+  const blockNameTitle = getBlockNameTitle(
+    t(`intro:${superBlock}.blocks.${block}.title`),
+    title,
+    ' - '
+  );
 
   const sceneSubject = new SceneSubject();
 
@@ -277,23 +281,36 @@ const ShowFillInTheBlank = ({
             </ChallengeTitle>
 
             <Col md={8} mdOffset={2} sm={10} smOffset={1} xs={12}>
-              <PrismFormatted text={description} />
+              <PrismFormatted
+                text={description}
+                {...getChallengeContentLangProps(superBlock)}
+              />
               <Spacer size='m' />
             </Col>
 
-            {scene && <Scene scene={scene} sceneSubject={sceneSubject} />}
+            {scene && (
+              <Scene
+                scene={scene}
+                sceneSubject={sceneSubject}
+                superBlock={superBlock}
+              />
+            )}
 
             <Col md={8} mdOffset={2} sm={10} smOffset={1} xs={12}>
               {transcript && (
                 <ChallengeTranscript
                   transcript={transcript}
                   isDialogue={true}
+                  superBlock={superBlock}
                 />
               )}
 
               {instructions && (
                 <>
-                  <PrismFormatted text={instructions} />
+                  <PrismFormatted
+                    text={instructions}
+                    {...getChallengeContentLangProps(superBlock)}
+                  />
                   <Spacer size='xs' />
                 </>
               )}
@@ -309,11 +326,15 @@ const ShowFillInTheBlank = ({
                   feedback={feedback}
                   showWrong={showWrong}
                   handleInputChange={handleInputChange}
+                  superBlock={superBlock}
                 />
               </ObserveKeys>
 
               {explanation ? (
-                <ChallegeExplanation explanation={explanation} />
+                <ChallegeExplanation
+                  explanation={explanation}
+                  superBlock={superBlock}
+                />
               ) : (
                 <Spacer size='m' />
               )}
