@@ -75,6 +75,66 @@ jobs:
       DOCR_NAME: ${{ secrets.DOCR_NAME }}
       SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
 
+  notify-approval:
+    name: Notify - approval wait
+    needs: [setup-jobs, build]
+    if: ${{ !cancelled() && needs.setup-jobs.outputs.tgt_env_short == 'prd' && needs.build.result == 'success' }}
+    runs-on: ubuntu-26.04
+    permissions: {}
+    steps:
+      - name: Name the commit
+        id: card
+        run: echo "subject=prd api ${GITHUB_SHA::10}" >> "$GITHUB_OUTPUT"
+
+      - name: Post the approval wait
+        uses: freeCodeCamp/infra/.github/actions/notify-chat@62701daf148687c57f2eff0df08b6d2dce0fb025
+        with:
+          webhook: ${{ secrets.GOOGLE_CHAT_WEBHOOK }}
+          status: warn
+          source: deploy
+          subject: ${{ steps.card.outputs.subject }}
+          summary: 'WAITING: approve the deploy'
+
+  notify-end:
+    name: Notify - result
+    needs: [setup-jobs, build, deploy, notify-approval]
+    if: ${{ always() }}
+    runs-on: ubuntu-26.04
+    permissions: {}
+    steps:
+      - name: Sum up the deploy
+        id: card
+        env:
+          ENV_SHORT: ${{ needs.setup-jobs.outputs.tgt_env_short || 'unknown' }}
+          SETUP_RESULT: ${{ needs.setup-jobs.result }}
+          BUILD_RESULT: ${{ needs.build.result }}
+          DEPLOY_RESULT: ${{ needs.deploy.result }}
+        run: |
+          if [[ "$DEPLOY_RESULT" == success ]]; then
+            status=ok
+            summary="Deployed"
+          elif [[ " $SETUP_RESULT $BUILD_RESULT $DEPLOY_RESULT " == *" cancelled "* ]]; then
+            status=warn
+            summary="Run cancelled before the deploy finished"
+          else
+            status=fail
+            summary="Not deployed: setup $SETUP_RESULT, build $BUILD_RESULT, deploy $DEPLOY_RESULT"
+          fi
+          {
+            echo "status=$status"
+            echo "subject=$ENV_SHORT api ${GITHUB_SHA::10}"
+            echo "summary=$summary"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Post the result
+        uses: freeCodeCamp/infra/.github/actions/notify-chat@62701daf148687c57f2eff0df08b6d2dce0fb025
+        with:
+          webhook: ${{ secrets.GOOGLE_CHAT_WEBHOOK }}
+          status: ${{ steps.card.outputs.status }}
+          source: deploy
+          subject: ${{ steps.card.outputs.subject }}
+          summary: ${{ steps.card.outputs.summary }}
+
   deploy:
     name: Deploy to Docker Swarm -- ${{ needs.setup-jobs.outputs.tgt_env_short }}
     runs-on: ubuntu-26.04
