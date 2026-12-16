@@ -328,7 +328,7 @@ jobs:
           fi
 
       - name: Deploy through the hook
-        timeout-minutes: 17
+        timeout-minutes: 27
         env:
           WEBHOOK_HOST: ${{ secrets.WEBHOOK_HOST }}
           DEPLOY_HOOK_SECRET: ${{ secrets.DEPLOY_HOOK_SECRET }}
@@ -354,15 +354,32 @@ jobs:
             fi
           done
           SERVICE="$TGT_ENV-client-${CLIENT_LANG}_web"
+          echo "### Client deploy ($TGT_ENV)" >> "$GITHUB_STEP_SUMMARY"
           body=$(jq -n --arg service "$SERVICE" \
             --arg image "registry.digitalocean.com/$DOCR_NAME/$SITE_TLD/learn-client@$DIGEST" \
             --arg version "$VERSION" --arg release "$CLIENT_RELEASE" --arg release_sha256 "$CLIENT_RELEASE_SHA256" \
             '{service: $service, image: $image, version: $version, log_level: "", release: $release, release_sha256: $release_sha256}')
           # No --retry: curl retries an HTTP 500, which is a refused or failed deploy.
-          if ! curl --fail-with-body -sS --max-time 960 -X POST "https://$WEBHOOK_HOST/hooks/deploy-$TGT_ENV" \
+          rc=0
+          answer_file=$(mktemp)
+          code=$(curl --fail-with-body -sS --max-time 1560 -o "$answer_file" -w '%{http_code}' \
+            -X POST "https://$WEBHOOK_HOST/hooks/deploy-$TGT_ENV" \
             -H 'Content-Type: application/json' \
             -H @<(printf 'X-Webhook-Secret: %s\n' "$DEPLOY_HOOK_SECRET") \
-            --data "$body"; then
-            echo "::error::The hook did not deploy $SERVICE"
-            exit 1
+            --data "$body") || rc=$?
+          answer=$(cat "$answer_file")
+          printf '%s\n' "$answer"
+          if [[ $rc -eq 0 ]]; then
+            if [[ "$answer" == *"already running"* ]]; then outcome="already running"; else outcome=deployed; fi
+            echo "- \`$SERVICE\`: $outcome" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
           fi
+          if [[ " 18 28 52 56 92 " == *" $rc "* || " 502 503 504 " == *" $code "* ||
+            "$answer" == *"result unknown"* || "$answer" == *"still runs"* ]]; then
+            echo "- \`$SERVICE\`: unknown, the rollout may still run" >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::The result for $SERVICE is unknown; the rollout may still run. Check the service before a rerun."
+          else
+            echo "- \`$SERVICE\`: failed" >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::The hook did not deploy $SERVICE"
+          fi
+          exit 1

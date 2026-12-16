@@ -17,7 +17,7 @@ on:
         default: false
 
 concurrency:
-  group: deploy-api-${{ github.ref_name }}
+  group: deploy-api-${{ github.ref_name == 'prod-current' && 'prd' || 'stg' }}
   cancel-in-progress: false
 
 jobs:
@@ -115,7 +115,7 @@ jobs:
           fi
 
       - name: Deploy through the hook
-        timeout-minutes: 34
+        timeout-minutes: 53
         env:
           WEBHOOK_HOST: ${{ secrets.WEBHOOK_HOST }}
           DEPLOY_HOOK_SECRET: ${{ secrets.DEPLOY_HOOK_SECRET }}
@@ -133,22 +133,45 @@ jobs:
             fi
           done
           IMAGE="registry.digitalocean.com/$DOCR_NAME/$SITE_TLD/learn-api@$DIGEST"
+          echo "### API deploy ($TGT_ENV)" >> "$GITHUB_STEP_SUMMARY"
+          deployed=()
+          answer_file=$(mktemp)
           # The hook updates one service per call. Stop at the first failure;
           # a rerun is safe, as the hook answers 200 for a service that already
           # runs the request.
           for svc in alpha bravo; do
-            body=$(jq -n --arg service "$TGT_ENV-api_svc-api-$svc" --arg image "$IMAGE" \
+            service="$TGT_ENV-api_svc-api-$svc"
+            body=$(jq -n --arg service "$service" --arg image "$IMAGE" \
               --arg version "$VERSION" --arg log_level "$LOG_LEVEL" \
               '{service: $service, image: $image, version: $version, log_level: $log_level, release: "", release_sha256: ""}')
             # No --retry: curl retries an HTTP 500, which is a refused or failed deploy.
-            if ! curl --fail-with-body -sS --max-time 960 -X POST "https://$WEBHOOK_HOST/hooks/deploy-$TGT_ENV" \
+            rc=0
+            : > "$answer_file"
+            code=$(curl --fail-with-body -sS --max-time 1560 -o "$answer_file" -w '%{http_code}' \
+              -X POST "https://$WEBHOOK_HOST/hooks/deploy-$TGT_ENV" \
               -H 'Content-Type: application/json' \
               -H @<(printf 'X-Webhook-Secret: %s\n' "$DEPLOY_HOOK_SECRET") \
-              --data "$body"; then
-              echo "::error::The hook did not deploy $TGT_ENV-api_svc-api-$svc"
-              exit 1
+              --data "$body") || rc=$?
+            answer=$(cat "$answer_file")
+            printf '%s\n' "$answer"
+            if [[ $rc -eq 0 ]]; then
+              if [[ "$answer" == *"already running"* ]]; then outcome="already running"; else outcome=deployed; fi
+              echo "- \`$service\`: $outcome" >> "$GITHUB_STEP_SUMMARY"
+              deployed+=("$service")
+              continue
             fi
-            echo
+            if [[ " 18 28 52 56 92 " == *" $rc "* || " 502 503 504 " == *" $code "* ||
+              "$answer" == *"result unknown"* || "$answer" == *"still runs"* ]]; then
+              echo "- \`$service\`: unknown, the rollout may still run" >> "$GITHUB_STEP_SUMMARY"
+              echo "::error::The result for $service is unknown; the rollout may still run. Check the service before a rerun."
+            else
+              echo "- \`$service\`: failed" >> "$GITHUB_STEP_SUMMARY"
+              echo "::error::The hook did not deploy $service"
+            fi
+            if [[ ${#deployed[@]} -gt 0 ]]; then
+              echo "::warning::${deployed[*]} runs the new image; $service may not. Once $service is not updating, use \"Re-run failed jobs\" to finish."
+            fi
+            exit 1
           done
 
       # TODO(o11y): Sentry release finalize disabled pending a follow-up PR with
