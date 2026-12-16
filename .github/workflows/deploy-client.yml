@@ -445,3 +445,104 @@ jobs:
             echo "::error::The hook did not deploy $SERVICE"
           fi
           exit 1
+
+  notify-approval:
+    name: Notify - approval wait
+    needs: [setup-jobs, build]
+    if: ${{ !cancelled() && needs.setup-jobs.outputs.tgt_env_short == 'prd' && needs.build.result != 'cancelled' && needs.build.result != 'skipped' }}
+    runs-on: ubuntu-26.04
+    permissions:
+      actions: read
+    steps:
+      - name: List the failed build legs
+        id: card
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          failed=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/attempts/$RUN_ATTEMPT/jobs" \
+            --jq '.jobs[] | select(.name | startswith("Build - ")) | select(.conclusion != "success") | "\(.name): \(.conclusion // "none")"')
+          {
+            echo "subject=prd clients ${GITHUB_SHA::10}"
+            echo "details<<DETAILS"
+            if [[ -n "$failed" ]]; then
+              echo "These builds failed and will not deploy:"
+              echo "$failed"
+            fi
+            echo "DETAILS"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Post the approval wait
+        uses: freeCodeCamp/infra/.github/actions/notify-chat@62701daf148687c57f2eff0df08b6d2dce0fb025
+        with:
+          webhook: ${{ secrets.GOOGLE_CHAT_WEBHOOK }}
+          status: warn
+          source: deploy
+          subject: ${{ steps.card.outputs.subject }}
+          summary: 'WAITING: approve the deploy'
+          details: ${{ steps.card.outputs.details }}
+
+  notify-end:
+    name: Notify - result
+    needs: [setup-jobs, client-image, setup-matrix, build, deploy, notify-approval]
+    if: ${{ always() }}
+    runs-on: ubuntu-26.04
+    permissions:
+      actions: read
+    steps:
+      - name: Sum up the deploy legs
+        id: card
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          ENV_SHORT: ${{ needs.setup-jobs.outputs.tgt_env_short || 'unknown' }}
+          SETUP_RESULT: ${{ needs.setup-jobs.result }}
+          MATRIX_RESULT: ${{ needs.setup-matrix.result }}
+          IMAGE_RESULT: ${{ needs.client-image.result }}
+          BUILD_RESULT: ${{ needs.build.result }}
+          DEPLOY_RESULT: ${{ needs.deploy.result }}
+        run: |
+          legs=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/attempts/$RUN_ATTEMPT/jobs" \
+            --jq '.jobs[] | select(.name | startswith("Deploy - ")) | {name, conclusion}' | jq -s '.')
+          total=$(jq 'length' <<< "$legs")
+          good=$(jq '[.[] | select(.conclusion == "success")] | length' <<< "$legs")
+          details=$(jq -r '.[] | select(.conclusion != "success") | "\(.name): \(.conclusion // "none")"' <<< "$legs")
+          upstream=""
+          for pair in "setup:$SETUP_RESULT" "matrix:$MATRIX_RESULT" "image:$IMAGE_RESULT" "build:$BUILD_RESULT"; do
+            if [[ "${pair#*:}" == failure ]]; then
+              upstream="$upstream ${pair%%:*}"
+            fi
+          done
+          if [[ -n "$upstream" || "$good" -eq 0 ]]; then
+            status=fail
+            summary="Deployed $good of $total languages; failed:${upstream:- no deploy succeeded}"
+          elif [[ " $SETUP_RESULT $MATRIX_RESULT $IMAGE_RESULT $BUILD_RESULT $DEPLOY_RESULT " == *" cancelled "* ]]; then
+            status=warn
+            summary="Run cancelled; deployed $good of $total languages"
+          elif [[ "$good" -lt "$total" ]]; then
+            status=warn
+            summary="Deployed $good of $total languages"
+          else
+            status=ok
+            summary="Deployed $good of $total languages"
+          fi
+          {
+            echo "status=$status"
+            echo "subject=$ENV_SHORT clients ${GITHUB_SHA::10}"
+            echo "summary=$summary"
+            echo "details<<DETAILS"
+            echo "$details"
+            echo "DETAILS"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Post the result
+        uses: freeCodeCamp/infra/.github/actions/notify-chat@62701daf148687c57f2eff0df08b6d2dce0fb025
+        with:
+          webhook: ${{ secrets.GOOGLE_CHAT_WEBHOOK }}
+          status: ${{ steps.card.outputs.status }}
+          source: deploy
+          subject: ${{ steps.card.outputs.subject }}
+          summary: ${{ steps.card.outputs.summary }}
+          details: ${{ steps.card.outputs.details }}

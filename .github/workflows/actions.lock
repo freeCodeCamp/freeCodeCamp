@@ -20,6 +20,7 @@ workflows:
         - 'actions/setup-node@v7.2.0'
         - 'pnpm/action-setup@v6.1.1'
     '.github/workflows/deploy-api.yml':
+        - 'freecodecamp/infra@62701daf148687c57f2eff0df08b6d2dce0fb025'
         - 'tailscale/github-action@v4.4.0'
     '.github/workflows/deploy-client.yml':
         - 'actions/checkout@v7.0.1'
@@ -27,6 +28,7 @@ workflows:
         - 'actions/github-script@v9.0.0'
         - 'actions/setup-node@v7.2.0'
         - 'actions/upload-artifact@v7.0.2'
+        - 'freecodecamp/infra@62701daf148687c57f2eff0df08b6d2dce0fb025'
         - 'pnpm/action-setup@v6.1.1'
         - 'tailscale/github-action@v4.4.0'
     '.github/workflows/devcontainer-ci.yml':
@@ -147,6 +149,11 @@ dependencies:
         commit: 'sha1-36a78cbf92f5a6c05a3a32dc8bf434a19a7c59e2'
         owner_id: 9892522
         repo_id: 437017785
+    'freecodecamp/infra@62701daf148687c57f2eff0df08b6d2dce0fb025':
+        ref: 'main'
+        commit: 'sha1-62701daf148687c57f2eff0df08b6d2dce0fb025'
+        owner_id: 9892522
+        repo_id: 279588064
     'pnpm/action-setup@v6.1.1':
         ref: 'v6.1.1'
         commit: 'sha1-73e46992e05b19abd31f2f3c20e0e7370d762115'
