@@ -117,6 +117,7 @@ describe('<ShowProjectLinks />', () => {
     expect(
       screen.queryByRole('link', { name: 'academic honesty policy' })
     ).not.toBeInTheDocument();
+    expect(screen.queryByText('Pass')).not.toBeInTheDocument();
   });
   test('renders table header with 1 colspan on legacy certification', () => {
     renderWithI18n(
