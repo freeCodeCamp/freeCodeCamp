@@ -8,7 +8,7 @@
           "blocks": [
             "workshop-python-photo-gallery",
             "lecture-understanding-variables-and-data-types-v2",
-            "workshop-report-card-printer",
+            "workshop-report-card-printer-v2",
             "lecture-introduction-to-python-strings-v2",
             "workshop-employee-profile-generator",
             "workshop-employee-profile-validator",
@@ -63,7 +63,9 @@
             "lecture-working-with-modules-v2",
             "lecture-copying-nested-collections",
             "lecture-working-with-regular-expressions-python",
-            "workshop-medical-data-validator"
+            "workshop-medical-data-validator",
+            "review-python-modules-and-standard-library",
+            "quiz-python-modules-and-standard-library"
           ]
         },
         {
@@ -125,7 +127,7 @@
         {
           "moduleType": "review",
           "dashedName": "review-python-programming-fundamentals",
-          "blocks": ["review-python"]
+          "blocks": ["review-python-programming-fundamentals"]
         }
       ]
     },
