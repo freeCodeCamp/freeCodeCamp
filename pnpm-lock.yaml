@@ -939,8 +939,8 @@ importers:
   packages/challenge-builder:
     dependencies:
       '@babel/standalone':
-        specifier: 7.29.17
-        version: 7.29.17
+        specifier: 7.29.18
+        version: 7.29.18
       '@freecodecamp/browser-scripts':
         specifier: workspace:*
         version: link:../../tools/client-plugins/browser-scripts
@@ -1207,8 +1207,8 @@ importers:
         specifier: 7.8.3
         version: 7.8.3(@babel/core@7.29.17(supports-color@8.1.1))
       '@babel/plugin-transform-runtime':
-        specifier: 7.29.17
-        version: 7.29.17(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: 7.29.18
+        version: 7.29.18(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
       '@babel/preset-env':
         specifier: 7.29.17
         version: 7.29.17(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)
@@ -2187,8 +2187,8 @@ packages:
     peerDependencies:
       '@babel/core': ^7.0.0-0
 
-  '@babel/plugin-transform-runtime@7.29.17':
-    resolution: {integrity: sha512-HK58VCV1C2SUxn6nVUCELHpZ8wsy7w4pSoZ4TkmFLeN1P4HzZpRdoq9v9DMRYBZD4+tyDoTqkyvU+sVbaiMrEA==}
+  '@babel/plugin-transform-runtime@7.29.18':
+    resolution: {integrity: sha512-MsRKalJa0xhBeHw9zVK9+zb005q01K4b97t2cGP7cii6pA63XAM4ioy46w+qWYuHXACLvYqtM/STDYib4SLHSQ==}
     engines: {node: '>=6.9.0'}
     peerDependencies:
       '@babel/core': ^7.0.0-0
@@ -2310,8 +2310,8 @@ packages:
     resolution: {integrity: sha512-NpugTzbKgGrNe45Ui32cN8vCFFMxVtP/9rtfwv0nP5FRDAjvYBxJcLVpYA9mr1jxP6cnIT7x9LUzuDTbWYYNRA==}
     engines: {node: '>=6.9.0'}
 
-  '@babel/standalone@7.29.17':
-    resolution: {integrity: sha512-PLJypvxUX7OwFVf69uCAdl7+fmnA3s4ddMzm6NDOXM+24Mk5Ytwq1wmZYxSMRGXyJHqHg712g+egHb4s5TP1AQ==}
+  '@babel/standalone@7.29.18':
+    resolution: {integrity: sha512-v2miilfdSRJfVHn+1FgcKX+HG1BBedCqP8aa/b/CAI/iQFxcFa0ub9uKbCjS7KQeoMRbKAn6D8bsIjBbR7BUUw==}
     engines: {node: '>=6.9.0'}
 
   '@babel/template@7.29.17':
@@ -13576,7 +13576,7 @@ snapshots:
       '@babel/core': 7.29.17(supports-color@8.1.1)
       '@babel/helper-plugin-utils': 7.29.17
 
-  '@babel/plugin-transform-runtime@7.29.17(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)':
+  '@babel/plugin-transform-runtime@7.29.18(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1)':
     dependencies:
       '@babel/core': 7.29.17(supports-color@8.1.1)
       '@babel/helper-module-imports': 7.29.17(supports-color@8.1.1)
@@ -13798,7 +13798,7 @@ snapshots:
 
   '@babel/runtime@7.29.10': {}
 
-  '@babel/standalone@7.29.17': {}
+  '@babel/standalone@7.29.18': {}
 
   '@babel/template@7.29.17':
     dependencies:

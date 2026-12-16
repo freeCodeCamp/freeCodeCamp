@@ -37,7 +37,7 @@
   "keywords": [],
   "devDependencies": {
     "@babel/plugin-syntax-dynamic-import": "7.8.3",
-    "@babel/plugin-transform-runtime": "7.29.17",
+    "@babel/plugin-transform-runtime": "7.29.18",
     "@babel/preset-env": "7.29.17",
     "@babel/preset-typescript": "7.29.17",
     "@freecodecamp/oxlint-config": "workspace:*",
