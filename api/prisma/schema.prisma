@@ -148,10 +148,10 @@ model user {
   isFrontEndLibsCertV9           Boolean? // Undefined
   isBackEndDevApisCertV9         Boolean? // Undefined
   isFullStackDeveloperCertV9     Boolean? // Undefined
-  isB1EnglishCert              Boolean? // Undefined
-  isA2SpanishCert              Boolean? // Undefined
-  isA2ChineseCert              Boolean? // Undefined
-  isA1ChineseCert              Boolean? // Undefined
+  isB1EnglishCert                Boolean? // Undefined
+  isA2SpanishCert                Boolean? // Undefined
+  isA2ChineseCert                Boolean? // Undefined
+  isA1ChineseCert                Boolean? // Undefined
   // isUpcomingPythonCertV8         Boolean? // Undefined. It is in the db but has never been used.
   keyboardShortcuts              Boolean? // Undefined
   linkedin                       String? // Null | Undefined
@@ -384,4 +384,15 @@ model DripCampaign {
 
   @@index([userId], map: "userId_1")
   @@index([email], map: "email_1")
+}
+
+// ---------------------
+
+/// Primarily used by the Exam Platform as a ledger of account deletions needing made.
+model DeletionRequest {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String   @db.ObjectId
+  createdAt DateTime @default(now()) @db.Date
+
+  @@index([userId], map: "userId_1")
 }
