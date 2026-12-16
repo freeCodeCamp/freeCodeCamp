@@ -174,21 +174,42 @@ jobs:
             // Set output for GitHub Actions
             core.setOutput('matrix', JSON.stringify(matrix));
 
-  client:
-    name: Clients - [${{ needs.setup-jobs.outputs.tgt_env_short }}] [${{ matrix.lang-name-short }}]
-    needs: [setup-jobs, setup-matrix, client-image]
-    if: ${{ !cancelled() && needs.setup-jobs.result == 'success' && needs.setup-matrix.result == 'success' }}
+  build:
+    name: Build - [${{ needs.setup-jobs.outputs.tgt_env_short }}] [${{ matrix.lang-name-short }}]
+    needs: [setup-jobs, setup-matrix]
     runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix: ${{ fromJson(needs.setup-matrix.outputs.matrix) }}
     permissions:
-      deployments: write
       contents: read
     environment:
-      name: ${{ needs.setup-jobs.outputs.tgt_env_short }}-clients
+      name: ${{ needs.setup-jobs.outputs.tgt_env_short }}-clients-build
 
     steps:
+      - name: Refuse an empty build value
+        env:
+          ALGOLIA_API_KEY: ${{ secrets.ALGOLIA_API_KEY }}
+          ALGOLIA_APP_ID: ${{ secrets.ALGOLIA_APP_ID }}
+          GROWTHBOOK_URI: ${{ secrets.GROWTHBOOK_URI }}
+          PATREON_CLIENT_ID: ${{ secrets.PATREON_CLIENT_ID }}
+          PAYPAL_CLIENT_ID: ${{ secrets.PAYPAL_CLIENT_ID }}
+          STRIPE_PUBLIC_KEY: ${{ secrets.STRIPE_PUBLIC_KEY }}
+          CLIENT_R2_ENDPOINT: ${{ secrets.CLIENT_R2_ENDPOINT }}
+          CLIENT_R2_ACCESS_KEY_ID: ${{ secrets.CLIENT_R2_ACCESS_KEY_ID }}
+          CLIENT_R2_SECRET_ACCESS_KEY: ${{ secrets.CLIENT_R2_SECRET_ACCESS_KEY }}
+          CLIENT_R2_BUCKET: ${{ vars.CLIENT_R2_BUCKET }}
+        run: |
+          VARS=(ALGOLIA_API_KEY ALGOLIA_APP_ID GROWTHBOOK_URI PATREON_CLIENT_ID PAYPAL_CLIENT_ID
+            STRIPE_PUBLIC_KEY CLIENT_R2_ENDPOINT CLIENT_R2_ACCESS_KEY_ID CLIENT_R2_SECRET_ACCESS_KEY
+            CLIENT_R2_BUCKET)
+          for v in "${VARS[@]}"; do
+            if [[ -z "${!v}" ]]; then
+              echo "::error::$v is empty in this build environment"
+              exit 1
+            fi
+          done
+
       - name: Checkout
         uses: actions/checkout@v7.0.1
         with:
@@ -236,9 +257,7 @@ jobs:
           STRIPE_PUBLIC_KEY: ${{ secrets.STRIPE_PUBLIC_KEY }}
           SHOW_UPCOMING_CHANGES: ${{ needs.setup-jobs.outputs.show_upcoming_changes }}
           FREECODECAMP_NODE_ENV: production
-          # The below is used in ecosystem.config.js file for the API -- to be removed later
           DEPLOYMENT_ENV: ${{ needs.setup-jobs.outputs.tgt_env_long }}
-          # The above is used in ecosystem.config.js file for the API -- to be removed later
         run: |
           pnpm install
           pnpm run build
@@ -248,6 +267,99 @@ jobs:
 
       - name: Tar Files
         run: tar -czf client-${{ matrix.lang-name-short }}.tar client/public
+
+      - name: Upload the release to R2
+        timeout-minutes: 10
+        env:
+          RCLONE_CONFIG_R2_TYPE: s3
+          RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+          RCLONE_CONFIG_R2_ENDPOINT: ${{ secrets.CLIENT_R2_ENDPOINT }}
+          RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.CLIENT_R2_ACCESS_KEY_ID }}
+          RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.CLIENT_R2_SECRET_ACCESS_KEY }}
+          BUCKET: ${{ vars.CLIENT_R2_BUCKET }}
+          TGT_ENV_SHORT: ${{ needs.setup-jobs.outputs.tgt_env_short }}
+          LANG_SHORT: ${{ matrix.lang-name-short }}
+        run: |
+          RELEASE="$TGT_ENV_SHORT-release-${{ github.run_id }}-${{ github.run_attempt }}"
+          ARCHIVE="$RELEASE.tar.gz"
+          SHA256="$(sha256sum "client-$LANG_SHORT.tar" | cut -d ' ' -f 1)"
+          SUMS="$RUNNER_TEMP/r2"
+          mkdir -p "$SUMS"
+          echo "$SHA256  $ARCHIVE" > "$SUMS/$ARCHIVE.sha256"
+          RCLONE=(docker run --rm
+            -e RCLONE_CONFIG_R2_TYPE -e RCLONE_CONFIG_R2_PROVIDER
+            -e RCLONE_CONFIG_R2_ENDPOINT -e RCLONE_CONFIG_R2_ACCESS_KEY_ID
+            -e RCLONE_CONFIG_R2_SECRET_ACCESS_KEY
+            -v "$PWD:/workspace:ro" -v "$SUMS:/sums:ro"
+            rclone/rclone:1.76.0@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466
+            copyto --immutable --s3-no-check-bucket)
+          "${RCLONE[@]}" "/workspace/client-$LANG_SHORT.tar" "r2:$BUCKET/$LANG_SHORT/$ARCHIVE"
+          "${RCLONE[@]}" "/sums/$ARCHIVE.sha256" "r2:$BUCKET/$LANG_SHORT/$ARCHIVE.sha256"
+          mkdir -p "$RUNNER_TEMP/handoff"
+          printf 'release=%s\nsha256=%s\n' "$RELEASE" "$SHA256" > "$RUNNER_TEMP/handoff/release.env"
+          {
+            echo "### R2 release ($LANG_SHORT)"
+            echo "- object: \`$BUCKET/$LANG_SHORT/$ARCHIVE\`"
+            echo "- sha256: \`$SHA256\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Hand the release to the deploy job
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: release-${{ matrix.lang-name-short }}
+          path: ${{ runner.temp }}/handoff/release.env
+          overwrite: true
+          retention-days: 7
+
+  deploy:
+    name: Deploy - [${{ needs.setup-jobs.outputs.tgt_env_short }}] [${{ matrix.lang-name-short }}]
+    needs: [setup-jobs, setup-matrix, client-image, build]
+    if: ${{ !cancelled() && needs.setup-jobs.result == 'success' && needs.setup-matrix.result == 'success' }}
+    runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.setup-matrix.outputs.matrix) }}
+    permissions:
+      deployments: write
+      contents: read
+    environment:
+      name: ${{ needs.setup-jobs.outputs.tgt_env_short }}-clients
+
+    steps:
+      - name: Refuse the housekeeping window
+        run: |
+          day=$(date -u +%u)
+          hour=$(date -u +%H)
+          if [[ "$day" == 3 || "$day" == 6 ]] && (( 10#$hour < 6 )); then
+            echo "::error::Wed and Sat 00:00-06:00 UTC is the housekeeping window. R2 has this release. Re-run the failed jobs after 06:00 UTC to deploy it."
+            exit 1
+          fi
+
+      - name: Fetch the release handoff
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: release-${{ matrix.lang-name-short }}
+          path: ${{ runner.temp }}/handoff
+
+      - name: Read the release handoff
+        id: release
+        env:
+          LANG_SHORT: ${{ matrix.lang-name-short }}
+          TGT_ENV_SHORT: ${{ needs.setup-jobs.outputs.tgt_env_short }}
+        run: |
+          FILE="$RUNNER_TEMP/handoff/release.env"
+          RELEASE=$(sed -n 's/^release=//p' "$FILE")
+          SHA256=$(sed -n 's/^sha256=//p' "$FILE")
+          if [[ ! "$RELEASE" =~ ^${TGT_ENV_SHORT}-release-${GITHUB_RUN_ID}-[0-9]+$ ]]; then
+            echo "::error::The $LANG_SHORT handoff has no valid release name"
+            exit 1
+          fi
+          if [[ ! "$SHA256" =~ ^[0-9a-f]{64}$ ]]; then
+            echo "::error::The $LANG_SHORT handoff has no valid sha256"
+            exit 1
+          fi
+          echo "release=$RELEASE" >> "$GITHUB_OUTPUT"
+          echo "sha256=$SHA256" >> "$GITHUB_OUTPUT"
 
       - name: Setup and connect to Tailscale network
         uses: tailscale/github-action@v4.4.0
@@ -278,55 +390,6 @@ jobs:
             exit 1
           fi
 
-      - name: Upload the release to R2
-        id: r2
-        timeout-minutes: 10
-        env:
-          RCLONE_CONFIG_R2_TYPE: s3
-          RCLONE_CONFIG_R2_PROVIDER: Cloudflare
-          RCLONE_CONFIG_R2_ENDPOINT: ${{ secrets.CLIENT_R2_ENDPOINT }}
-          RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.CLIENT_R2_ACCESS_KEY_ID }}
-          RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.CLIENT_R2_SECRET_ACCESS_KEY }}
-          BUCKET: ${{ vars.CLIENT_R2_BUCKET }}
-          TGT_ENV_SHORT: ${{ needs.setup-jobs.outputs.tgt_env_short }}
-          LANG_SHORT: ${{ matrix.lang-name-short }}
-        run: |
-          if [[ -z "$BUCKET" ]]; then
-            echo "::error::CLIENT_R2_BUCKET is not set for this environment"
-            exit 1
-          fi
-          RELEASE="$TGT_ENV_SHORT-release-${{ github.run_id }}-${{ github.run_attempt }}"
-          ARCHIVE="$RELEASE.tar.gz"
-          SHA256="$(sha256sum "client-$LANG_SHORT.tar" | cut -d ' ' -f 1)"
-          SUMS="$RUNNER_TEMP/r2"
-          mkdir -p "$SUMS"
-          echo "$SHA256  $ARCHIVE" > "$SUMS/$ARCHIVE.sha256"
-          RCLONE=(docker run --rm
-            -e RCLONE_CONFIG_R2_TYPE -e RCLONE_CONFIG_R2_PROVIDER
-            -e RCLONE_CONFIG_R2_ENDPOINT -e RCLONE_CONFIG_R2_ACCESS_KEY_ID
-            -e RCLONE_CONFIG_R2_SECRET_ACCESS_KEY
-            -v "$PWD:/workspace:ro" -v "$SUMS:/sums:ro"
-            rclone/rclone:1.76.0@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466
-            copyto --immutable --s3-no-check-bucket)
-          "${RCLONE[@]}" "/workspace/client-$LANG_SHORT.tar" "r2:$BUCKET/$LANG_SHORT/$ARCHIVE"
-          "${RCLONE[@]}" "/sums/$ARCHIVE.sha256" "r2:$BUCKET/$LANG_SHORT/$ARCHIVE.sha256"
-          echo "release=$RELEASE" >> "$GITHUB_OUTPUT"
-          echo "sha256=$SHA256" >> "$GITHUB_OUTPUT"
-          {
-            echo "### R2 release ($LANG_SHORT)"
-            echo "- object: \`$BUCKET/$LANG_SHORT/$ARCHIVE\`"
-            echo "- sha256: \`$SHA256\`"
-          } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Refuse the housekeeping window
-        run: |
-          day=$(date -u +%u)
-          hour=$(date -u +%H)
-          if [[ "$day" == 3 || "$day" == 6 ]] && (( 10#$hour < 6 )); then
-            echo "::error::Wed and Sat 00:00-06:00 UTC is the housekeeping window. R2 has this release. Run the workflow again after 06:00 UTC to deploy the stack."
-            exit 1
-          fi
-
       - name: Deploy through the hook
         timeout-minutes: 27
         env:
@@ -338,8 +401,8 @@ jobs:
           CLIENT_LANG: ${{ matrix.lang-name-short }}
           DIGEST: ${{ needs.client-image.outputs.digest }}
           VERSION: ${{ needs.client-image.outputs.tagname }}
-          CLIENT_RELEASE: ${{ steps.r2.outputs.release }}
-          CLIENT_RELEASE_SHA256: ${{ steps.r2.outputs.sha256 }}
+          CLIENT_RELEASE: ${{ steps.release.outputs.release }}
+          CLIENT_RELEASE_SHA256: ${{ steps.release.outputs.sha256 }}
           IMAGE_RESULT: ${{ needs.client-image.result }}
         run: |
           if [[ "$IMAGE_RESULT" != success ]]; then
@@ -359,7 +422,6 @@ jobs:
             --arg image "registry.digitalocean.com/$DOCR_NAME/$SITE_TLD/learn-client@$DIGEST" \
             --arg version "$VERSION" --arg release "$CLIENT_RELEASE" --arg release_sha256 "$CLIENT_RELEASE_SHA256" \
             '{service: $service, image: $image, version: $version, log_level: "", release: $release, release_sha256: $release_sha256}')
-          # No --retry: curl retries an HTTP 500, which is a refused or failed deploy.
           rc=0
           answer_file=$(mktemp)
           code=$(curl --fail-with-body -sS --max-time 1560 -o "$answer_file" -w '%{http_code}' \
