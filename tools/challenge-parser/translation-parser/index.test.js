@@ -264,6 +264,49 @@ describe('translation parser', () => {
       ).toThrow();
     });
 
+    it('replaces python comments with their translations', () => {
+      const seed = `# Add your code below this line
+x = 1  # Add your code above this line`;
+      const transSeed = `# (Chinese) Add your code below this line (Chinese)
+x = 1  # (Chinese) Add your code above this line (Chinese)`;
+      expect(
+        translateComments(seed, 'chinese', SIMPLE_TRANSLATION, 'py').text
+      ).toBe(transSeed);
+    });
+
+    it('throws for untranslated python comments', () => {
+      expect.assertions(1);
+      expect(() =>
+        translateComments(
+          '# this is not a comment',
+          'chinese',
+          SIMPLE_TRANSLATION,
+          'py'
+        )
+      ).toThrow();
+    });
+
+    it('replaces css file comments with their translations', () => {
+      const seed = `/* Add your code below this line */`;
+      const transSeed = `/* (Chinese) Add your code below this line (Chinese) */`;
+      expect(
+        translateComments(seed, 'chinese', SIMPLE_TRANSLATION, 'css').text
+      ).toBe(transSeed);
+    });
+
+    it('replaces ts and tsx comments with their translations', () => {
+      const seed = `// Add your code below this line
+const x = 1; /* Add your code above this line */`;
+      const transSeed = `// (Chinese) Add your code below this line (Chinese)
+const x = 1; /* (Chinese) Add your code above this line (Chinese) */`;
+      expect(
+        translateComments(seed, 'chinese', SIMPLE_TRANSLATION, 'ts').text
+      ).toBe(transSeed);
+      expect(
+        translateComments(seed, 'chinese', SIMPLE_TRANSLATION, 'tsx').text
+      ).toBe(transSeed);
+    });
+
     it('only replaces exact matches (jsx)', () => {
       expect.assertions(1);
       const seedMulti = `{ /*  Add your code below this line
