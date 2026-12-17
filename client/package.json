@@ -31,7 +31,6 @@
     "lint": "oxlint --deny-warnings",
     "setup": "pnpm clean && pnpm create:env && pnpm create:i18n && pnpm create:trending && pnpm create:search-placeholder && pnpm create:external-curriculum && pnpm copy:scripts",
     "serve": "gatsby serve -p 8000",
-    "serve-ci": "serve -l 8000 -c serve.json public",
     "prestand-alone": "pnpm run prebuild",
     "stand-alone": "gatsby develop",
     "test": "vitest run",
@@ -175,7 +174,6 @@
     "react-test-renderer": "18.3.1",
     "readdirp": "3.6.0",
     "redux-saga-test-plan": "4.0.6",
-    "serve": "13.0.4",
     "url": "0.11.4",
     "vitest": "4.1.12"
   }

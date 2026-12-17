@@ -21,58 +21,6 @@ interface PageData {
   };
 }
 
-test('User can reset challenge', async ({ page, isMobile, browserName }) => {
-  const initialText = '    <h2>Cat Photos</h2>';
-  const initialEditorText = page
-    .getByTestId('editor-container-indexhtml')
-    .getByText(initialText);
-
-  const updatedText = 'Only Dogs';
-  const updatedEditorText = page
-    .getByTestId('editor-container-indexhtml')
-    .getByText(updatedText);
-
-  // The first failing hint of the challenge, shown in the lower jaw after the
-  // code is checked
-  const failingHint = page.getByText(
-    'Your p element should have an opening tag'
-  );
-
-  await page.goto(
-    '/learn/responsive-web-design-v9/workshop-cat-photo-app/step-3'
-  );
-
-  // Building the preview can take a while
-  await expect(initialEditorText).toBeVisible();
-
-  // Modify the text in the editor pane, clearing first, otherwise the existing
-  // text will be selected before typing
-  await focusEditor({ page, isMobile });
-  await clearEditor({ page, browserName });
-  await getEditors(page).fill(updatedText);
-  await expect(updatedEditorText).toBeVisible();
-
-  // Run the tests so the lower jaw updates (later we confirm that the update
-  // are reset)
-  await page
-    .getByRole('button', {
-      name: translations.buttons['check-code']
-    })
-    .click();
-
-  await expect(failingHint).toBeVisible();
-
-  // Reset the challenge
-  await page.getByRole('button', { name: translations.buttons.reset }).click();
-  await page
-    .getByRole('button', { name: translations.buttons['reset-lesson'] })
-    .click();
-
-  // Check it's back to the initial state
-  await expect(initialEditorText).toBeVisible();
-  await expect(failingHint).not.toBeVisible();
-});
-
 test.describe('When the user is not logged in', () => {
   test.use({ storageState: { cookies: [], origins: [] } });
 

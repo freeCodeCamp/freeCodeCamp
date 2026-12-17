@@ -174,24 +174,42 @@ jobs:
             // Set output for GitHub Actions
             core.setOutput('matrix', JSON.stringify(matrix));
 
-  client:
-    name: Clients - [${{ needs.setup-jobs.outputs.tgt_env_short }}] [${{ matrix.lang-name-short }}]
-    needs: [setup-jobs, setup-matrix, client-image]
-    if: ${{ !cancelled() && needs.setup-jobs.result == 'success' && needs.setup-matrix.result == 'success' }}
+  build:
+    name: Build - [${{ needs.setup-jobs.outputs.tgt_env_short }}] [${{ matrix.lang-name-short }}]
+    needs: [setup-jobs, setup-matrix]
     runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix: ${{ fromJson(needs.setup-matrix.outputs.matrix) }}
     permissions:
-      deployments: write
       contents: read
     environment:
-      name: ${{ needs.setup-jobs.outputs.tgt_env_short }}-clients
-    env:
-      TS_USERNAME: ${{ secrets.TS_USERNAME }}
-      TS_MACHINE_NAME: ${{ secrets.TS_MACHINE_NAME }}
+      name: ${{ needs.setup-jobs.outputs.tgt_env_short }}-clients-build
 
     steps:
+      - name: Refuse an empty build value
+        env:
+          ALGOLIA_API_KEY: ${{ secrets.ALGOLIA_API_KEY }}
+          ALGOLIA_APP_ID: ${{ secrets.ALGOLIA_APP_ID }}
+          GROWTHBOOK_URI: ${{ secrets.GROWTHBOOK_URI }}
+          PATREON_CLIENT_ID: ${{ secrets.PATREON_CLIENT_ID }}
+          PAYPAL_CLIENT_ID: ${{ secrets.PAYPAL_CLIENT_ID }}
+          STRIPE_PUBLIC_KEY: ${{ secrets.STRIPE_PUBLIC_KEY }}
+          CLIENT_R2_ENDPOINT: ${{ secrets.CLIENT_R2_ENDPOINT }}
+          CLIENT_R2_ACCESS_KEY_ID: ${{ secrets.CLIENT_R2_ACCESS_KEY_ID }}
+          CLIENT_R2_SECRET_ACCESS_KEY: ${{ secrets.CLIENT_R2_SECRET_ACCESS_KEY }}
+          CLIENT_R2_BUCKET: ${{ vars.CLIENT_R2_BUCKET }}
+        run: |
+          VARS=(ALGOLIA_API_KEY ALGOLIA_APP_ID GROWTHBOOK_URI PATREON_CLIENT_ID PAYPAL_CLIENT_ID
+            STRIPE_PUBLIC_KEY CLIENT_R2_ENDPOINT CLIENT_R2_ACCESS_KEY_ID CLIENT_R2_SECRET_ACCESS_KEY
+            CLIENT_R2_BUCKET)
+          for v in "${VARS[@]}"; do
+            if [[ -z "${!v}" ]]; then
+              echo "::error::$v is empty in this build environment"
+              exit 1
+            fi
+          done
+
       - name: Checkout
         uses: actions/checkout@v7.0.1
         with:
@@ -239,9 +257,7 @@ jobs:
           STRIPE_PUBLIC_KEY: ${{ secrets.STRIPE_PUBLIC_KEY }}
           SHOW_UPCOMING_CHANGES: ${{ needs.setup-jobs.outputs.show_upcoming_changes }}
           FREECODECAMP_NODE_ENV: production
-          # The below is used in ecosystem.config.js file for the API -- to be removed later
           DEPLOYMENT_ENV: ${{ needs.setup-jobs.outputs.tgt_env_long }}
-          # The above is used in ecosystem.config.js file for the API -- to be removed later
         run: |
           pnpm install
           pnpm run build
@@ -251,6 +267,99 @@ jobs:
 
       - name: Tar Files
         run: tar -czf client-${{ matrix.lang-name-short }}.tar client/public
+
+      - name: Upload the release to R2
+        timeout-minutes: 10
+        env:
+          RCLONE_CONFIG_R2_TYPE: s3
+          RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+          RCLONE_CONFIG_R2_ENDPOINT: ${{ secrets.CLIENT_R2_ENDPOINT }}
+          RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.CLIENT_R2_ACCESS_KEY_ID }}
+          RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.CLIENT_R2_SECRET_ACCESS_KEY }}
+          BUCKET: ${{ vars.CLIENT_R2_BUCKET }}
+          TGT_ENV_SHORT: ${{ needs.setup-jobs.outputs.tgt_env_short }}
+          LANG_SHORT: ${{ matrix.lang-name-short }}
+        run: |
+          RELEASE="$TGT_ENV_SHORT-release-${{ github.run_id }}-${{ github.run_attempt }}"
+          ARCHIVE="$RELEASE.tar.gz"
+          SHA256="$(sha256sum "client-$LANG_SHORT.tar" | cut -d ' ' -f 1)"
+          SUMS="$RUNNER_TEMP/r2"
+          mkdir -p "$SUMS"
+          echo "$SHA256  $ARCHIVE" > "$SUMS/$ARCHIVE.sha256"
+          RCLONE=(docker run --rm
+            -e RCLONE_CONFIG_R2_TYPE -e RCLONE_CONFIG_R2_PROVIDER
+            -e RCLONE_CONFIG_R2_ENDPOINT -e RCLONE_CONFIG_R2_ACCESS_KEY_ID
+            -e RCLONE_CONFIG_R2_SECRET_ACCESS_KEY
+            -v "$PWD:/workspace:ro" -v "$SUMS:/sums:ro"
+            rclone/rclone:1.76.0@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466
+            copyto --immutable --s3-no-check-bucket)
+          "${RCLONE[@]}" "/workspace/client-$LANG_SHORT.tar" "r2:$BUCKET/$LANG_SHORT/$ARCHIVE"
+          "${RCLONE[@]}" "/sums/$ARCHIVE.sha256" "r2:$BUCKET/$LANG_SHORT/$ARCHIVE.sha256"
+          mkdir -p "$RUNNER_TEMP/handoff"
+          printf 'release=%s\nsha256=%s\n' "$RELEASE" "$SHA256" > "$RUNNER_TEMP/handoff/release.env"
+          {
+            echo "### R2 release ($LANG_SHORT)"
+            echo "- object: \`$BUCKET/$LANG_SHORT/$ARCHIVE\`"
+            echo "- sha256: \`$SHA256\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Hand the release to the deploy job
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: release-${{ matrix.lang-name-short }}
+          path: ${{ runner.temp }}/handoff/release.env
+          overwrite: true
+          retention-days: 7
+
+  deploy:
+    name: Deploy - [${{ needs.setup-jobs.outputs.tgt_env_short }}] [${{ matrix.lang-name-short }}]
+    needs: [setup-jobs, setup-matrix, client-image, build]
+    if: ${{ !cancelled() && needs.setup-jobs.result == 'success' && needs.setup-matrix.result == 'success' }}
+    runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.setup-matrix.outputs.matrix) }}
+    permissions:
+      deployments: write
+      contents: read
+    environment:
+      name: ${{ needs.setup-jobs.outputs.tgt_env_short }}-clients
+
+    steps:
+      - name: Refuse the housekeeping window
+        run: |
+          day=$(date -u +%u)
+          hour=$(date -u +%H)
+          if [[ "$day" == 3 || "$day" == 6 ]] && (( 10#$hour < 6 )); then
+            echo "::error::Wed and Sat 00:00-06:00 UTC is the housekeeping window. R2 has this release. Re-run the failed jobs after 06:00 UTC to deploy it."
+            exit 1
+          fi
+
+      - name: Fetch the release handoff
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: release-${{ matrix.lang-name-short }}
+          path: ${{ runner.temp }}/handoff
+
+      - name: Read the release handoff
+        id: release
+        env:
+          LANG_SHORT: ${{ matrix.lang-name-short }}
+          TGT_ENV_SHORT: ${{ needs.setup-jobs.outputs.tgt_env_short }}
+        run: |
+          FILE="$RUNNER_TEMP/handoff/release.env"
+          RELEASE=$(sed -n 's/^release=//p' "$FILE")
+          SHA256=$(sed -n 's/^sha256=//p' "$FILE")
+          if [[ ! "$RELEASE" =~ ^${TGT_ENV_SHORT}-release-${GITHUB_RUN_ID}-[0-9]+$ ]]; then
+            echo "::error::The $LANG_SHORT handoff has no valid release name"
+            exit 1
+          fi
+          if [[ ! "$SHA256" =~ ^[0-9a-f]{64}$ ]]; then
+            echo "::error::The $LANG_SHORT handoff has no valid sha256"
+            exit 1
+          fi
+          echo "release=$RELEASE" >> "$GITHUB_OUTPUT"
+          echo "sha256=$SHA256" >> "$GITHUB_OUTPUT"
 
       - name: Setup and connect to Tailscale network
         uses: tailscale/github-action@v4.4.0
@@ -281,189 +390,159 @@ jobs:
             exit 1
           fi
 
-      - name: Configure SSH & Check Connection
-        run: |
-          mkdir -p ~/.ssh
-          echo "Host *
-            UserKnownHostsFile=/dev/null
-            StrictHostKeyChecking no" > ~/.ssh/config
-          chmod 644 ~/.ssh/config
-
-          scrub_ips() {
-            sed -E 's/100(\.[0-9]{1,3}){3}/100.x.x.x/g'
-          }
-
-          validate_connection() {
-            local machine_name=$1
-            local max_retries=3
-            local retry_delay=5
-            local ping_output ssh_output
-            
-            for attempt in $(seq 1 $max_retries); do
-              echo "Connection attempt $attempt/$max_retries to $machine_name"
-              
-              if ! ping_output=$(tailscale ping -c 1 --until-direct=false --timeout=5s "$machine_name" 2>&1); then
-                ping_output=$(printf '%s' "$ping_output" | scrub_ips)
-                echo "No Tailscale data path to $machine_name: $ping_output"
-                if [ $attempt -eq $max_retries ]; then
-                  return 1
-                fi
-                sleep $retry_delay
-                continue
-              fi
-              
-              MACHINE_IP=$(tailscale ip -4 $machine_name)
-              if ssh_output=$(ssh -o ConnectTimeout=10 -o BatchMode=yes $TS_USERNAME@$MACHINE_IP "echo 'Connection test'; uptime" 2>&1); then
-                echo "Successfully validated connection to $machine_name"
-                return 0
-              fi
-              
-              ssh_output=$(printf '%s' "$ssh_output" | scrub_ips)
-              echo "SSH validation failed for $machine_name: $ssh_output"
-              if [ $attempt -lt $max_retries ]; then
-                sleep $retry_delay
-              fi
-            done
-            
-            echo "Failed to establish connection to $machine_name after $max_retries attempts"
-            return 1
-          }
-
-          if [[ -z "$TS_MACHINE_NAME" ]]; then
-            echo "::error::TS_MACHINE_NAME is not set"
-            exit 1
-          fi
-          if ! validate_connection "$TS_MACHINE_NAME"; then
-            echo "::error::No connection to TS_MACHINE_NAME"
-            exit 1
-          fi
-
-      - name: Upload the release to R2
-        id: r2
-        timeout-minutes: 10
+      - name: Deploy through the hook
+        timeout-minutes: 27
         env:
-          RCLONE_CONFIG_R2_TYPE: s3
-          RCLONE_CONFIG_R2_PROVIDER: Cloudflare
-          RCLONE_CONFIG_R2_ENDPOINT: ${{ secrets.CLIENT_R2_ENDPOINT }}
-          RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.CLIENT_R2_ACCESS_KEY_ID }}
-          RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.CLIENT_R2_SECRET_ACCESS_KEY }}
-          BUCKET: ${{ vars.CLIENT_R2_BUCKET }}
-          TGT_ENV_SHORT: ${{ needs.setup-jobs.outputs.tgt_env_short }}
-          LANG_SHORT: ${{ matrix.lang-name-short }}
-        run: |
-          if [[ -z "$BUCKET" ]]; then
-            echo "::error::CLIENT_R2_BUCKET is not set for this environment"
-            exit 1
-          fi
-          RELEASE="$TGT_ENV_SHORT-release-${{ github.run_id }}-${{ github.run_attempt }}"
-          ARCHIVE="$RELEASE.tar.gz"
-          SHA256="$(sha256sum "client-$LANG_SHORT.tar" | cut -d ' ' -f 1)"
-          SUMS="$RUNNER_TEMP/r2"
-          mkdir -p "$SUMS"
-          echo "$SHA256  $ARCHIVE" > "$SUMS/$ARCHIVE.sha256"
-          RCLONE=(docker run --rm
-            -e RCLONE_CONFIG_R2_TYPE -e RCLONE_CONFIG_R2_PROVIDER
-            -e RCLONE_CONFIG_R2_ENDPOINT -e RCLONE_CONFIG_R2_ACCESS_KEY_ID
-            -e RCLONE_CONFIG_R2_SECRET_ACCESS_KEY
-            -v "$PWD:/workspace:ro" -v "$SUMS:/sums:ro"
-            rclone/rclone:1.76.0@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466
-            copyto --immutable --s3-no-check-bucket)
-          "${RCLONE[@]}" "/workspace/client-$LANG_SHORT.tar" "r2:$BUCKET/$LANG_SHORT/$ARCHIVE"
-          "${RCLONE[@]}" "/sums/$ARCHIVE.sha256" "r2:$BUCKET/$LANG_SHORT/$ARCHIVE.sha256"
-          echo "release=$RELEASE" >> "$GITHUB_OUTPUT"
-          echo "sha256=$SHA256" >> "$GITHUB_OUTPUT"
-          {
-            echo "### R2 release ($LANG_SHORT)"
-            echo "- object: \`$BUCKET/$LANG_SHORT/$ARCHIVE\`"
-            echo "- sha256: \`$SHA256\`"
-          } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Refuse the housekeeping window
-        run: |
-          day=$(date -u +%u)
-          hour=$(date -u +%H)
-          if [[ "$day" == 3 || "$day" == 6 ]] && (( 10#$hour < 6 )); then
-            echo "::error::Wed and Sat 00:00-06:00 UTC is the housekeeping window. R2 has this release. Run the workflow again after 06:00 UTC to deploy the stack."
-            exit 1
-          fi
-
-      - name: Deploy the client stack
-        timeout-minutes: 30
-        env:
-          CLIENT_R2_ENDPOINT: ${{ secrets.CLIENT_R2_ENDPOINT }}
-          CLIENT_R2_READ_ACCESS_KEY_ID: ${{ secrets.CLIENT_R2_READ_ACCESS_KEY_ID }}
-          CLIENT_R2_READ_SECRET_ACCESS_KEY: ${{ secrets.CLIENT_R2_READ_SECRET_ACCESS_KEY }}
-          STACK_NAME: ${{ needs.setup-jobs.outputs.tgt_env_short }}-client-${{ matrix.lang-name-short }}
-          CLIENT_ENV: ${{ needs.setup-jobs.outputs.tgt_env_short }}
+          WEBHOOK_HOST: ${{ secrets.WEBHOOK_HOST }}
+          DEPLOY_HOOK_SECRET: ${{ secrets.DEPLOY_HOOK_SECRET }}
+          DOCR_NAME: ${{ secrets.DOCR_NAME }}
+          TGT_ENV: ${{ needs.setup-jobs.outputs.tgt_env_short }}
+          SITE_TLD: ${{ needs.setup-jobs.outputs.site_tld }}
           CLIENT_LANG: ${{ matrix.lang-name-short }}
-          CLIENT_RELEASE: ${{ steps.r2.outputs.release }}
-          CLIENT_RELEASE_SHA256: ${{ steps.r2.outputs.sha256 }}
-          CLIENT_BUCKET: ${{ vars.CLIENT_R2_BUCKET }}
-          DOCKER_REGISTRY: registry.digitalocean.com/${{ secrets.DOCR_NAME }}
-          DEPLOYMENT_TLD: ${{ needs.setup-jobs.outputs.site_tld }}
-          DEPLOYMENT_VERSION: ${{ needs.client-image.outputs.tagname }}
+          DIGEST: ${{ needs.client-image.outputs.digest }}
+          VERSION: ${{ needs.client-image.outputs.tagname }}
+          CLIENT_RELEASE: ${{ steps.release.outputs.release }}
+          CLIENT_RELEASE_SHA256: ${{ steps.release.outputs.sha256 }}
           IMAGE_RESULT: ${{ needs.client-image.result }}
         run: |
           if [[ "$IMAGE_RESULT" != success ]]; then
-            echo "::error::The client image job ended '$IMAGE_RESULT', so its tag may not be in the registry. Fix the image job, then run the workflow again."
+            echo "::error::The client image job ended '$IMAGE_RESULT', so its image may not be in the registry. Fix the image job, then run the workflow again."
             exit 1
           fi
-          VARS=(CLIENT_R2_ENDPOINT CLIENT_R2_READ_ACCESS_KEY_ID CLIENT_R2_READ_SECRET_ACCESS_KEY STACK_NAME
-            CLIENT_ENV CLIENT_LANG CLIENT_RELEASE CLIENT_RELEASE_SHA256 CLIENT_BUCKET DOCKER_REGISTRY
-            DEPLOYMENT_TLD DEPLOYMENT_VERSION)
-          for v in "${VARS[@]}"; do
+          for v in WEBHOOK_HOST DEPLOY_HOOK_SECRET DOCR_NAME TGT_ENV SITE_TLD CLIENT_LANG DIGEST VERSION \
+            CLIENT_RELEASE CLIENT_RELEASE_SHA256; do
             if [[ -z "${!v}" ]]; then
               echo "::error::$v is empty"
               exit 1
             fi
           done
-          if [[ -z "$TS_MACHINE_NAME" ]]; then
-            echo "::error::TS_MACHINE_NAME is not set"
-            exit 1
+          SERVICE="$TGT_ENV-client-${CLIENT_LANG}_web"
+          echo "### Client deploy ($TGT_ENV)" >> "$GITHUB_STEP_SUMMARY"
+          body=$(jq -n --arg service "$SERVICE" \
+            --arg image "registry.digitalocean.com/$DOCR_NAME/$SITE_TLD/learn-client@$DIGEST" \
+            --arg version "$VERSION" --arg release "$CLIENT_RELEASE" --arg release_sha256 "$CLIENT_RELEASE_SHA256" \
+            '{service: $service, image: $image, version: $version, log_level: "", release: $release, release_sha256: $release_sha256}')
+          rc=0
+          answer_file=$(mktemp)
+          code=$(curl --fail-with-body -sS --max-time 1560 -o "$answer_file" -w '%{http_code}' \
+            -X POST "https://$WEBHOOK_HOST/hooks/deploy-$TGT_ENV" \
+            -H 'Content-Type: application/json' \
+            -H @<(printf 'X-Webhook-Secret: %s\n' "$DEPLOY_HOOK_SECRET") \
+            --data "$body") || rc=$?
+          answer=$(cat "$answer_file")
+          printf '%s\n' "$answer"
+          if [[ $rc -eq 0 ]]; then
+            if [[ "$answer" == *"already running"* ]]; then outcome="already running"; else outcome=deployed; fi
+            echo "- \`$SERVICE\`: $outcome" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
           fi
-          MACHINE_IP=$(tailscale ip -4 "$TS_MACHINE_NAME")
-          if ! {
-            for v in "${VARS[@]}"; do
-              printf 'export %s=%q\n' "$v" "${!v}"
-            done
-            cat <<'REMOTE'
-          set -euo pipefail
-          cd "$HOME/docker-swarm-config/stacks/client"
-          export CLIENT_R2_ACCESS_KEY_ID="$CLIENT_R2_READ_ACCESS_KEY_ID"
-          export CLIENT_R2_SECRET_ACCESS_KEY="$CLIENT_R2_READ_SECRET_ACCESS_KEY"
-          CLIENT_PORT=$(python3 -c 'import sys, yaml; print(yaml.safe_load(open(sys.argv[1]))["vultr_maps_web_ports"][sys.argv[2]])' \
-            "$HOME/infra/ansible/vars/vultr-maps.yml" "$CLIENT_LANG")
-          export CLIENT_PORT
-          echo "$STACK_NAME: release $CLIENT_RELEASE, image $DEPLOYMENT_VERSION, port $CLIENT_PORT"
-          declare -A before=()
-          for svc in $(docker stack services --format '{{.Name}}' "$STACK_NAME"); do
-            before[$svc]=$(docker service inspect --format '{{.Version.Index}}' "$svc")
-          done
-          docker stack deploy -c stack-client.yml --prune --with-registry-auth --detach=false "$STACK_NAME"
-          services=$(docker stack services --format '{{.Name}}' "$STACK_NAME")
-          if [[ -z "$services" ]]; then
-            echo "ERROR: no services in $STACK_NAME after the deploy" >&2
-            exit 1
+          if [[ " 18 28 52 56 92 " == *" $rc "* || " 502 503 504 " == *" $code "* ||
+            "$answer" == *"result unknown"* || "$answer" == *"still runs"* ]]; then
+            echo "- \`$SERVICE\`: unknown, the rollout may still run" >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::The result for $SERVICE is unknown; the rollout may still run. Check the service before a rerun."
+          else
+            echo "- \`$SERVICE\`: failed" >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::The hook did not deploy $SERVICE"
           fi
-          bad=0
-          for svc in $services; do
-            after=$(docker service inspect --format '{{.Version.Index}}' "$svc")
-            state=$(docker service inspect --format '{{if .UpdateStatus}}{{.UpdateStatus.State}}{{end}}' "$svc")
-            if [[ "${before[$svc]:-}" == "$after" ]]; then
-              echo "$svc: not changed by this deploy"
-              continue
+          exit 1
+
+  notify-approval:
+    name: Notify - approval wait
+    needs: [setup-jobs, build]
+    if: ${{ !cancelled() && needs.setup-jobs.outputs.tgt_env_short == 'prd' && needs.build.result != 'cancelled' && needs.build.result != 'skipped' }}
+    runs-on: ubuntu-26.04
+    permissions:
+      actions: read
+    steps:
+      - name: List the failed build legs
+        id: card
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          failed=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/attempts/$RUN_ATTEMPT/jobs" \
+            --jq '.jobs[] | select(.name | startswith("Build - ")) | select(.conclusion != "success") | "\(.name): \(.conclusion // "none")"')
+          {
+            echo "subject=prd clients ${GITHUB_SHA::10}"
+            echo "details<<DETAILS"
+            if [[ -n "$failed" ]]; then
+              echo "These builds failed and will not deploy:"
+              echo "$failed"
             fi
-            echo "$svc: update state ${state:-none}"
-            case "$state" in
-              rollback_*|paused)
-                echo "ERROR: $svc ended in update state $state" >&2
-                bad=1
-                ;;
-            esac
+            echo "DETAILS"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Post the approval wait
+        uses: freeCodeCamp/infra/.github/actions/notify-chat@62701daf148687c57f2eff0df08b6d2dce0fb025
+        with:
+          webhook: ${{ secrets.GOOGLE_CHAT_WEBHOOK }}
+          status: warn
+          source: deploy
+          subject: ${{ steps.card.outputs.subject }}
+          summary: 'WAITING: approve the deploy'
+          details: ${{ steps.card.outputs.details }}
+
+  notify-end:
+    name: Notify - result
+    needs: [setup-jobs, client-image, setup-matrix, build, deploy, notify-approval]
+    if: ${{ always() }}
+    runs-on: ubuntu-26.04
+    permissions:
+      actions: read
+    steps:
+      - name: Sum up the deploy legs
+        id: card
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          ENV_SHORT: ${{ needs.setup-jobs.outputs.tgt_env_short || 'unknown' }}
+          SETUP_RESULT: ${{ needs.setup-jobs.result }}
+          MATRIX_RESULT: ${{ needs.setup-matrix.result }}
+          IMAGE_RESULT: ${{ needs.client-image.result }}
+          BUILD_RESULT: ${{ needs.build.result }}
+          DEPLOY_RESULT: ${{ needs.deploy.result }}
+        run: |
+          legs=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/attempts/$RUN_ATTEMPT/jobs" \
+            --jq '.jobs[] | select(.name | startswith("Deploy - ")) | {name, conclusion}' | jq -s '.')
+          total=$(jq 'length' <<< "$legs")
+          good=$(jq '[.[] | select(.conclusion == "success")] | length' <<< "$legs")
+          details=$(jq -r '.[] | select(.conclusion != "success") | "\(.name): \(.conclusion // "none")"' <<< "$legs")
+          upstream=""
+          for pair in "setup:$SETUP_RESULT" "matrix:$MATRIX_RESULT" "image:$IMAGE_RESULT" "build:$BUILD_RESULT"; do
+            if [[ "${pair#*:}" == failure ]]; then
+              upstream="$upstream ${pair%%:*}"
+            fi
           done
-          exit "$bad"
-          REMOTE
-          } | ssh "$TS_USERNAME@$MACHINE_IP" bash -s; then
-            echo "::error::Stack deploy failed on TS_MACHINE_NAME"
-            exit 1
+          if [[ -n "$upstream" || "$good" -eq 0 ]]; then
+            status=fail
+            summary="Deployed $good of $total languages; failed:${upstream:- no deploy succeeded}"
+          elif [[ " $SETUP_RESULT $MATRIX_RESULT $IMAGE_RESULT $BUILD_RESULT $DEPLOY_RESULT " == *" cancelled "* ]]; then
+            status=warn
+            summary="Run cancelled; deployed $good of $total languages"
+          elif [[ "$good" -lt "$total" ]]; then
+            status=warn
+            summary="Deployed $good of $total languages"
+          else
+            status=ok
+            summary="Deployed $good of $total languages"
           fi
+          {
+            echo "status=$status"
+            echo "subject=$ENV_SHORT clients ${GITHUB_SHA::10}"
+            echo "summary=$summary"
+            echo "details<<DETAILS"
+            echo "$details"
+            echo "DETAILS"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Post the result
+        uses: freeCodeCamp/infra/.github/actions/notify-chat@62701daf148687c57f2eff0df08b6d2dce0fb025
+        with:
+          webhook: ${{ secrets.GOOGLE_CHAT_WEBHOOK }}
+          status: ${{ steps.card.outputs.status }}
+          source: deploy
+          subject: ${{ steps.card.outputs.subject }}
+          summary: ${{ steps.card.outputs.summary }}
+          details: ${{ steps.card.outputs.details }}

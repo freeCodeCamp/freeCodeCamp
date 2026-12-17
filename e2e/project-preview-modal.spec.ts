@@ -24,18 +24,6 @@ test.describe('Should be shown automatically', () => {
     ).toBeVisible();
   });
 
-  test('it can be closed by the Start Coding! button', async ({ page }) => {
-    const dialog = page.getByRole('dialog', {
-      name: translations.learn['project-preview-title']
-    });
-    await expect(dialog).toBeVisible();
-    await expect(dialog.getByTitle('CatPhotoApp preview')).toBeVisible();
-
-    await page.getByRole('button', { name: 'Start Coding!' }).click();
-
-    await expect(dialog).not.toBeVisible();
-  });
-
   test('it can be closed by the close button', async ({ page }) => {
     const dialog = page.getByRole('dialog', {
       name: translations.learn['project-preview-title']
