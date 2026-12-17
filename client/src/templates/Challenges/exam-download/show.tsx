@@ -3,7 +3,6 @@ import { graphql } from 'gatsby';
 import Helmet from 'react-helmet';
 import {
   Button,
-  Callout,
   Dropdown,
   MenuItem,
   Spacer,
