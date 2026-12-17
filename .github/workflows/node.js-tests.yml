@@ -35,6 +35,18 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Turbo Local Cache
+        uses: actions/cache@v6.1.0
+        # prod branches should not use any caching
+        if: ${{ ! startsWith(github.ref_name, 'prod') }}
+        with:
+          path: .turbo
+          key: turbo-lint-${{ github.ref_name }}-${{ github.sha }}
+          restore-keys: |
+            turbo-lint-${{ github.ref_name }}-
+            turbo-lint-${{ github.base_ref || 'main' }}-
+            turbo-lint-main-
+
       - name: Check number of lockfiles
         run: |
           if [ $(find . -name 'package-lock.json' | grep -vc -e 'node_modules') -gt 0 ]
@@ -111,11 +123,13 @@ jobs:
         if: ${{ ! startsWith(github.ref_name, 'prod') }}
         with:
           path: .turbo
-          # The purpose is to cache within the action and share between jobs, so the
-          # key should reflect that.
-          key: turbo-${{ github.ref_name }}-${{ github.sha }}
+          # Scope keys per job to prevent Build from blocking Test cache writes,
+          # and fall back to base branch / main so PRs start warm on Run 1.
+          key: turbo-build-${{ github.ref_name }}-${{ github.sha }}
           restore-keys: |
-            turbo-${{ github.ref_name }}-
+            turbo-build-${{ github.ref_name }}-
+            turbo-build-${{ github.base_ref || 'main' }}-
+            turbo-build-main-
 
       - name: Use Node.js
         uses: actions/setup-node@v7.2.0
@@ -202,11 +216,13 @@ jobs:
         if: ${{ ! startsWith(github.ref_name, 'prod') }}
         with:
           path: .turbo
-          # The purpose is to cache within the action and share between jobs, so the
-          # key should reflect that.
-          key: turbo-${{ github.ref_name }}-${{ github.sha }}
+          # Scope keys per job and fall back only to this job's base/main cache
+          # (cross-job build fallbacks match on the PR ref before checking main).
+          key: turbo-test-${{ github.ref_name }}-${{ github.sha }}
           restore-keys: |
-            turbo-${{ github.ref_name }}-
+            turbo-test-${{ github.ref_name }}-
+            turbo-test-${{ github.base_ref || 'main' }}-
+            turbo-test-main-
 
       - name: Use Node.js
         uses: actions/setup-node@v7.2.0
@@ -261,11 +277,13 @@ jobs:
         if: ${{ ! startsWith(github.ref_name, 'prod') }}
         with:
           path: .turbo
-          # The purpose is to cache within the action and share between jobs, so the
-          # key should reflect that.
-          key: turbo-${{ github.ref_name }}-${{ github.sha }}
+          # Scope keys per job and fall back only to this job's base/main cache
+          # (cross-job build fallbacks match on the PR ref before checking main).
+          key: turbo-test-upcoming-${{ github.ref_name }}-${{ github.sha }}
           restore-keys: |
-            turbo-${{ github.ref_name }}-
+            turbo-test-upcoming-${{ github.ref_name }}-
+            turbo-test-upcoming-${{ github.base_ref || 'main' }}-
+            turbo-test-upcoming-main-
 
       - name: Use Node.js
         uses: actions/setup-node@v7.2.0
@@ -327,11 +345,11 @@ jobs:
         if: ${{ ! startsWith(github.ref_name, 'prod') }}
         with:
           path: .turbo
-          # The purpose is to cache within the action and share between jobs, so the
-          # key should reflect that.
-          key: turbo-${{ github.ref_name }}-${{ github.sha }}
+          key: turbo-test-i18n-${{ matrix.locale }}-${{ github.ref_name }}-${{ github.sha }}
           restore-keys: |
-            turbo-${{ github.ref_name }}-
+            turbo-test-i18n-${{ matrix.locale }}-${{ github.ref_name }}-
+            turbo-test-i18n-${{ matrix.locale }}-${{ github.base_ref || 'main' }}-
+            turbo-test-i18n-${{ matrix.locale }}-main-
 
       - name: Use Node.js
         uses: actions/setup-node@v7.2.0
