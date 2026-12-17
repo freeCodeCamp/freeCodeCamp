@@ -56,6 +56,10 @@ RUN pnpm install --prod --ignore-scripts -F=api -F=packages/shared --frozen-lock
 RUN cd api && pnpm dlx prisma@$(jq -r '.devDependencies.prisma' < package.json) generate
 
 FROM node:26.14.0-bookworm@sha256:9f86aa4ebc43c4d83c6c53ed61ec5b969a5204c6c59af9ff36a1d566b9b6218f
+# The api reads this flag at runtime too (api/src/utils/env.ts), and ENV does
+# not carry over from the builder stage.
+ARG SHOW_UPCOMING_CHANGES=false
+ENV SHOW_UPCOMING_CHANGES=$SHOW_UPCOMING_CHANGES
 USER node
 WORKDIR /home/node/fcc
 COPY --from=builder --chown=node:node /home/node/build/api/dist/ ./
