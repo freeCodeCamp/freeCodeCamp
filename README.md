@@ -30,14 +30,14 @@ freeCodeCamp.org offers several free developer certifications that make up the [
 - [Relational Databases](https://www.freecodecamp.org/learn/relational-databases-v9/)
 - [Back-End Development and APIs](https://www.freecodecamp.org/learn/back-end-development-and-apis-v9/)
 
-Each of these certifications involves completing interactive lessons, workshops, labs, reviews, and quizzes. Throughout the certification, you'll need to complete 5 required projects to qualify for the exam. Once you pass the exam, then you can claim the certification.
+Once you pass the exam for each of these courses, you can claim the certification.
 
 freeCodeCamp.org also offers free language certifications designed around internationally recognized proficiency levels:
 
-- [A2 English for Developers (Beta)](https://www.freecodecamp.org/learn/a2-english-for-developers/)
-- [B1 English for Developers (Beta)](https://www.freecodecamp.org/learn/b1-english-for-developers/)
-- [A1 Professional Spanish (Beta)](https://www.freecodecamp.org/learn/a1-professional-spanish/)
-- [A1 Professional Chinese (Beta)](https://www.freecodecamp.org/learn/a1-professional-chinese/)
+- [A2 English for Developers](https://www.freecodecamp.org/learn/a2-english-for-developers/)
+- [B1 English for Developers](https://www.freecodecamp.org/learn/b1-english-for-developers/)
+- [A1 Professional Spanish](https://www.freecodecamp.org/learn/a1-professional-spanish/)
+- [A1 Professional Chinese](https://www.freecodecamp.org/learn/a1-professional-chinese/)
 
 Each of these certifications is organized into modules, with sections for warm-ups, lessons, practice exercises, review pages, and quizzes to ensure you fully grasp the material before progressing to the next module. You'll need to complete all of the quizzes in order to qualify for the exam at the end of the certification.
 

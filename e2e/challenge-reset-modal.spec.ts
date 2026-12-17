@@ -112,7 +112,7 @@ test('User can reset on a multi-file project', async ({
   const sampleText = 'function palindrome() { return true; }';
 
   await page.goto(
-    '/learn/javascript-v9/lab-palindrome-checker/build-a-palindrome-checker'
+    '/learn/javascript-algorithms-and-data-structures-v8/build-a-palindrome-checker-project/build-a-palindrome-checker'
   );
 
   await focusEditor({ page, isMobile });
@@ -151,7 +151,7 @@ test.describe('Signed in user', () => {
     const updatedText = 'function palindrome() { return false; }';
 
     await page.goto(
-      '/learn/javascript-v9/lab-palindrome-checker/build-a-palindrome-checker'
+      '/learn/javascript-algorithms-and-data-structures-v8/build-a-palindrome-checker-project/build-a-palindrome-checker'
     );
 
     // This first edit should reappear after the reset
@@ -192,7 +192,7 @@ test.describe('Signed in user', () => {
     const updatedText = 'function palindrome() { return false; }';
 
     await page.goto(
-      '/learn/javascript-v9/lab-palindrome-checker/build-a-palindrome-checker'
+      '/learn/javascript-algorithms-and-data-structures-v8/build-a-palindrome-checker-project/build-a-palindrome-checker'
     );
 
     // This first edit should reappear after the reset

@@ -171,7 +171,11 @@ export class Block extends Component<BlockProps, BlockState> {
 
     const isAudited = isAuditedSuperBlock(curriculumLocale, superBlock);
 
-    const blockTitle = t(`intro:${superBlock}.blocks.${block}.title`);
+    const baseBlockTitle = t(`intro:${superBlock}.blocks.${block}.title`);
+    const blockTitle =
+      blockLabel === BlockLabelType.lab
+        ? t('learn.bonus-project-prefix', { title: baseBlockTitle })
+        : baseBlockTitle;
     const blockIntroArr = t(`intro:${superBlock}.blocks.${block}.intro`, {
       returnObjects: true
     }) as string[];
