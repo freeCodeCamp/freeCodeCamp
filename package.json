@@ -61,7 +61,6 @@
     "seed:surveys": "DEBUG=fcc:* node ./tools/scripts/seed/seed-surveys",
     "seed:ms-username": "DEBUG=fcc:* node ./tools/scripts/seed/seed-ms-username",
     "serve:client": "cd ./client && pnpm run serve",
-    "serve:client-ci": "cd ./client && pnpm run serve-ci",
     "start": "turbo run setup && npm-run-all -p develop:api serve:client",
     "test": "turbo test",
     "test-client": "turbo -F=@freecodecamp/client test",
