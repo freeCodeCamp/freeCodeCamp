@@ -152,9 +152,13 @@ function validateHAST(tree) {
             ? 'class'
             : prop === 'htmlFor'
               ? 'for'
-              : /^on[A-Z]/.test(prop)
-                ? prop.toLowerCase() // HTML event-handler attributes are lowercase.
-                : attrName;
+              : prop === 'srcSet'
+                ? 'srcset'
+                : prop === 'referrerPolicy'
+                  ? 'referrerpolicy'
+                  : /^on[A-Z]/.test(prop)
+                    ? prop.toLowerCase() // HTML event-handler attributes are lowercase.
+                    : attrName;
 
         // Check if attribute is allowed (including wildcard patterns)
         const isAllowed = allAllowed.some(pattern => {

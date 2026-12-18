@@ -57,4 +57,19 @@ describe('mdast-to-html', () => {
       'HTML validation failed'
     );
   });
+
+  it.each([
+    {
+      attribute: 'srcset',
+      html: '<img src="fallback.png" srcset="one.png 1x, two.png 2x" alt="chart">'
+    },
+    {
+      attribute: 'referrerpolicy',
+      html: '<iframe src="https://example.com" referrerpolicy="no-referrer"></iframe>'
+    }
+  ])('preserves raw HTML with an allowed $attribute', ({ html }) => {
+    const nodes = [{ type: 'html', value: html }];
+
+    expect(mdastToHTML(nodes)).toBe(html);
+  });
 });

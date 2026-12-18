@@ -47,4 +47,67 @@ describe('validateHAST', () => {
       expect(() => validateHAST(tree)).not.toThrow();
     });
   });
+
+  it.each([
+    {
+      attribute: 'srcset',
+      property: 'srcSet',
+      html: '<img src="fallback.png" srcset="one.png 1x, two.png 2x" alt="chart">'
+    },
+    {
+      attribute: 'referrerpolicy',
+      property: 'referrerPolicy',
+      html: '<iframe src="https://example.com" referrerpolicy="no-referrer"></iframe>'
+    }
+  ])('allows the parsed $attribute attribute', ({ property, html }) => {
+    const tree = processor.parse(html);
+
+    expect(tree.children[0].properties).toHaveProperty(property);
+    expect(() => validateHAST(tree)).not.toThrow();
+  });
+
+  it('rejects image event handlers alongside srcset', () => {
+    const tree = processor.parse(
+      '<img src="fallback.png" srcset="one.png 1x" onload="alert(1)">'
+    );
+
+    expect(() => validateHAST(tree)).toThrow(
+      'Disallowed attribute "onload" on <img>'
+    );
+  });
+
+  it.each([
+    {
+      attribute: 'srcset',
+      html: '<div srcset="one.png 1x">Content</div>'
+    },
+    {
+      attribute: 'referrerpolicy',
+      html: '<p referrerpolicy="no-referrer">Content</p>'
+    }
+  ])('rejects $attribute on a tag that does not allow it', ({ html }) => {
+    const tree = processor.parse(html);
+
+    expect(() => validateHAST(tree)).toThrow('Disallowed attribute');
+  });
+
+  it.each([
+    {
+      attribute: 'src-set',
+      html: '<img src-set="one.png 1x">'
+    },
+    {
+      attribute: 'referrer-policy',
+      html: '<iframe referrer-policy="no-referrer"></iframe>'
+    }
+  ])(
+    'rejects the unlisted literal $attribute spelling',
+    ({ attribute, html }) => {
+      const tree = processor.parse(html);
+
+      expect(() => validateHAST(tree)).toThrow(
+        `Disallowed attribute "${attribute}"`
+      );
+    }
+  );
 });
