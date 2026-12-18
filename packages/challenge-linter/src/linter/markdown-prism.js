@@ -1,3 +1,4 @@
+import Prism from 'prismjs';
 import components from 'prismjs/components.js';
 
 export const names = ['prism-langs'];
@@ -31,6 +32,15 @@ export { rule as function };
 
 // Get the real name of a language given it or an alias
 const getBaseLanguageName = nameOrAlias => {
+  // Plain-text grammars are provided by Prism core, not by a component.
+  const coreGrammar = Prism.languages[nameOrAlias];
+  if (
+    Object.hasOwn(Prism.languages, nameOrAlias) &&
+    coreGrammar !== null &&
+    typeof coreGrammar === 'object'
+  ) {
+    return nameOrAlias;
+  }
   if (components.languages[nameOrAlias]) {
     return nameOrAlias;
   }
