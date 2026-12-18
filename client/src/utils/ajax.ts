@@ -444,12 +444,6 @@ export function putUpdateMyClassroomMode(update: {
   return put('/update-my-classroom-mode', update);
 }
 
-export function putUpdateMyHonesty(
-  update: Record<string, string>
-): Promise<ResponseWithData<void>> {
-  return put('/update-my-honesty', update);
-}
-
 export function putUpdateMyQuincyEmail(update: {
   sendQuincyEmail: boolean;
 }): Promise<ResponseWithData<void>> {

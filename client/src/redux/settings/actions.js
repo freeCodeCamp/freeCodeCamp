@@ -66,13 +66,6 @@ export const updateMyClassroomModeError = createAction(
   types.updateMyClassroomModeError
 );
 
-export const updateMyHonesty = createAction(types.updateMyHonesty);
-export const updateMyHonestyComplete = createAction(
-  types.updateMyHonestyComplete,
-  checkForSuccessPayload
-);
-export const updateMyHonestyError = createAction(types.updateMyHonestyError);
-
 export const updateMyQuincyEmail = createAction(types.updateMyQuincyEmail);
 export const updateMyQuincyEmailComplete = createAction(
   types.updateMyQuincyEmailComplete,

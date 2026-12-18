@@ -16,7 +16,7 @@
             "lab-event-hub",
             "lecture-importance-of-accessibility",
             "workshop-hotel-feedback-form",
-            "lab-survey-form-v2",
+            "lab-survey-form",
             "workshop-final-exams-table",
             "review-html-v2",
             "quiz-html"
@@ -45,7 +45,7 @@
             "lab-confidential-email-page",
             "lecture-working-with-css-flexbox",
             "workshop-flexbox-photo-gallery",
-            "lab-page-of-playing-cards-v2",
+            "lab-page-of-playing-cards",
             "workshop-nutritional-label",
             "lab-newspaper-article",
             "lecture-understanding-positioning-in-css",
@@ -54,7 +54,7 @@
             "lecture-working-with-attribute-selectors-and-combinators",
             "workshop-balance-sheet",
             "workshop-piano",
-            "lab-technical-documentation-page-v2",
+            "lab-technical-documentation-page",
             "lecture-introduction-to-css-variables",
             "lecture-working-with-css-grid",
             "workshop-magazine",
@@ -95,7 +95,7 @@
             "workshop-word-counter",
             "lab-profile-lookup",
             "workshop-campus-directory-normalizer",
-            "lab-proofreading-tool-v2",
+            "lab-proofreading-tool",
             "lecture-working-with-higher-order-functions-and-callbacks",
             "workshop-library-manager",
             "lab-book-organizer",
@@ -114,7 +114,7 @@
             "lab-bookmark-manager-app",
             "lecture-understanding-asynchronous-programming-v2",
             "workshop-fcc-authors-page",
-            "lab-weather-app-v2"
+            "lab-weather-app"
           ]
         }
       ]

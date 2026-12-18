@@ -7,7 +7,6 @@ packages:
   - 'tools/challenge-helper-scripts'
   - 'tools/challenge-parser'
   - 'tools/client-plugins/*'
-  - 'tools/crowdin'
   - 'tools/daily-challenges'
   - 'tools/scripts/seed'
   - 'tools/scripts/seed-exams'

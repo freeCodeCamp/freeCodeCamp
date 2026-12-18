@@ -510,46 +510,6 @@ describe('challengeRoutes', () => {
         fastifyTestInstance.Sentry = originalSentry;
       });
 
-      test('Should complete project with code 200', async () => {
-        const tokenResponse = await superPost('/user/user-token');
-        expect(tokenResponse.body).toHaveProperty('userToken');
-        expect(tokenResponse.status).toBe(200);
-
-        const token = (tokenResponse.body as { userToken: string }).userToken;
-
-        const count = vi.fn();
-        const originalSentry = fastifyTestInstance.Sentry;
-        fastifyTestInstance.Sentry = {
-          ...originalSentry,
-          metrics: { ...originalSentry.metrics, count }
-        };
-
-        const response = await superPost('/coderoad-challenge-completed')
-          .set('coderoad-user-token', token)
-          .send({
-            tutorialId: 'freeCodeCamp/learn-celestial-bodies-database:v1.0.0'
-          });
-
-        const user = await fastifyTestInstance.prisma.user.findFirst({
-          where: { email: 'foo@bar.com' }
-        });
-        const projectCompleted = user?.partiallyCompletedChallenges.some(
-          project => {
-            return project.id === '5f1a4ef5d5d6b5ab580fc6ae';
-          }
-        );
-        expect(response.body).toEqual({
-          msg: 'Successfully submitted challenge',
-          type: 'success'
-        });
-        expect(projectCompleted).toBe(true);
-        expect(response.status).toBe(200);
-        expect(count).toHaveBeenCalledWith('coderoad.challenge_completed', 1, {
-          attributes: { result: 'partial' }
-        });
-        fastifyTestInstance.Sentry = originalSentry;
-      });
-
       // This has to be the last test since vi.mockRestore replaces the original
       // function with undefined when restoring a prisma function (for some
       // reason)

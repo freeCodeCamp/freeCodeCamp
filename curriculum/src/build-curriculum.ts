@@ -283,7 +283,8 @@ export const superBlockNames = {
   'learn-graphs-and-trees-in-python': SuperBlocks.LearnGraphsAndTreesInPython,
   'learn-dynamic-programming-in-python':
     SuperBlocks.LearnDynamicProgrammingInPython,
-  'front-end-development': SuperBlocks.FrontEndDevelopment
+  'front-end-development': SuperBlocks.FrontEndDevelopment,
+  'html-css-javascript': SuperBlocks.HtmlCssJavascript
 };
 
 export const superBlockToFilename = Object.entries(superBlockNames).reduce(
