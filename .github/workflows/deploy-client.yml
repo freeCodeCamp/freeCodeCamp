@@ -322,6 +322,7 @@ jobs:
     permissions:
       deployments: write
       contents: read
+      id-token: write
     environment:
       name: ${{ needs.setup-jobs.outputs.tgt_env_short }}-clients
 
@@ -364,7 +365,8 @@ jobs:
       - name: Setup and connect to Tailscale network
         uses: tailscale/github-action@v4.4.0
         with:
-          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-client-id: ${{ vars.TS_WIF_CLIENT_ID || secrets.TS_OAUTH_CLIENT_ID }}
+          audience: ${{ vars.TS_WIF_AUDIENCE }}
           oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
           hostname: gha-${{needs.setup-jobs.outputs.tgt_env_short}}-clients-ci-${{ github.run_id }}
           tags: tag:ci
