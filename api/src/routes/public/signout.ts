@@ -1,6 +1,20 @@
 import type { FastifyPluginCallback } from 'fastify';
 
 import { signout } from '../../schemas.js';
+import {
+  AUTH0_CLIENT_ID,
+  AUTH0_DOMAIN,
+  FCC_ENABLE_DEV_LOGIN_MODE,
+  HOME_LOCATION
+} from '../../utils/env.js';
+
+function auth0LogoutUrl(): string {
+  const url = new URL(`https://${AUTH0_DOMAIN}/v2/logout`);
+  url.searchParams.set('client_id', AUTH0_CLIENT_ID);
+  url.searchParams.set('returnTo', `${HOME_LOCATION}/learn`);
+
+  return url.href;
+}
 
 /**
  * Route handler for signing out.
@@ -25,7 +39,9 @@ export const signoutRoute: FastifyPluginCallback = (
       fastify.Sentry?.metrics?.count('auth.signed_out', 1);
       req.log.info({ audit: true }, 'User signed out');
 
-      await reply.send({});
+      await reply.send(
+        FCC_ENABLE_DEV_LOGIN_MODE ? {} : { logoutUrl: auth0LogoutUrl() }
+      );
     }
   );
   done();

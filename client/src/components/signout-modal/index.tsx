@@ -28,6 +28,14 @@ const mapDispatchToProps = (dispatch: Dispatch<AnyAction>) =>
     dispatch
   );
 
+type Auth0Logout = { logoutUrl: string };
+
+const isAuth0Logout = (body: unknown): body is Auth0Logout =>
+  typeof body === 'object' &&
+  body !== null &&
+  'logoutUrl' in body &&
+  typeof body.logoutUrl === 'string';
+
 type SignoutModalProps = {
   closeSignoutModal: () => void;
   show: boolean;
@@ -44,15 +52,20 @@ function SignoutModal(props: SignoutModalProps): JSX.Element {
   const handleSignout = () => {
     closeSignoutModal();
     callGA({ event: 'sign_out', user_id: undefined });
-    const redirect = () => {
-      window.location.href = pathAfterSignout(window.location.pathname);
+
+    const redirect = (url = pathAfterSignout(window.location.pathname)) => {
+      window.location.href = url;
     };
+
     void fetch(`${apiLocation}/signout`, {
       method: 'GET',
       credentials: 'include'
     })
-      .then(redirect)
-      .catch(redirect);
+      .then(res => res.json())
+      .then((body: unknown) =>
+        redirect(isAuth0Logout(body) ? body.logoutUrl : undefined)
+      )
+      .catch(() => redirect());
   };
 
   return (
