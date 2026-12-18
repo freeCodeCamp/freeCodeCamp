@@ -482,7 +482,8 @@ export const createMainPreviewFramer = (
 export const createProjectPreviewFramer = (
   document: Document,
   frameTitle: string,
-  frameReady?: () => void
+  frameReady?: () => void,
+  sandbox = true
 ): ((args: Context) => void) =>
   createFramer({
     document,
@@ -490,7 +491,7 @@ export const createProjectPreviewFramer = (
     init: initProjectPreviewFrame,
     frameReady,
     frameTitle,
-    sandbox: true
+    sandbox
   });
 
 const alertListeners = new Map<string, (event: MessageEvent) => void>();

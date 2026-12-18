@@ -432,7 +432,12 @@ function* previewProjectSolutionSaga({ payload }) {
 
       if (challengeHasPreview(challengeData)) {
         const document = yield getContext('document');
-        yield call(updateProjectPreview, buildData, document);
+        yield call(
+          updateProjectPreview,
+          buildData,
+          document,
+          payload.sandbox !== false
+        );
       } else {
         throw Error('Project does not have a preview');
       }
