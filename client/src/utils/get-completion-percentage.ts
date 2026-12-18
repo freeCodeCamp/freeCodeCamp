@@ -8,6 +8,8 @@ export function getCompletedPercentage(
   currentBlockIds: string[] = [],
   currentChallengeId: string
 ): number {
+  if (currentBlockIds.length === 0) return 0;
+
   const completedChallengesInBlock = getCompletedChallengesInBlock(
     completedChallengesIds,
     currentBlockIds,

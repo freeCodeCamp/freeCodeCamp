@@ -100,6 +100,16 @@ describe('get-completion-percentage', () => {
 
       expect(result).toBe(100);
     });
+
+    it('returns 0 when the block has no challenges and current challenge is incomplete', () => {
+      expect(getCompletedPercentage([], [], 'challenge-1')).toBe(0);
+    });
+
+    it('returns 0 instead of NaN when the block has no challenges and current challenge is completed', () => {
+      expect(getCompletedPercentage(['challenge-1'], [], 'challenge-1')).toBe(
+        0
+      );
+    });
   });
 
   describe('getCompletedChallengesInBlock', () => {
