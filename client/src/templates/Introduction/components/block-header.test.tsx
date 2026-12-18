@@ -18,7 +18,6 @@ vi.mock('react-i18next', () => ({
 const defaultProps = {
   blockDashed: 'test-block',
   blockTitle: 'Test Block Title',
-  blockLabel: null,
   courseCompletionStatus: '50% completed',
   completedCount: 5,
   handleClick: vi.fn(),

@@ -31,7 +31,6 @@ import {
   ChallengesList,
   ChallengesWithDialogues
 } from './challenges';
-import BlockLabel from './block-label';
 import BlockHeader from './block-header';
 import ResetProgressModal from './reset-progress-modal';
 
@@ -216,7 +215,6 @@ export class Block extends Component<BlockProps, BlockState> {
         <div className={`block ${isExpanded ? 'open' : ''}`}>
           <div className='block-header'>
             <h3 className='big-block-title'>{blockTitle}</h3>
-            {blockLabel && <BlockLabel blockLabel={blockLabel} />}
             {!isAudited && (
               <div className='block-cta-wrapper'>
                 <Link
@@ -272,7 +270,6 @@ export class Block extends Component<BlockProps, BlockState> {
         <div className='block'>
           <div className='block-header'>
             <h3 className='big-block-title'>{blockTitle}</h3>
-            {blockLabel && <BlockLabel blockLabel={blockLabel} />}
             {!isAudited && (
               <div className='block-cta-wrapper'>
                 <Link
@@ -303,7 +300,6 @@ export class Block extends Component<BlockProps, BlockState> {
           <BlockHeader
             blockDashed={block}
             blockTitle={blockTitle}
-            blockLabel={blockLabel}
             completedCount={completedCount}
             courseCompletionStatus={courseCompletionStatus()}
             handleClick={this.handleBlockClick}
@@ -355,7 +351,6 @@ export class Block extends Component<BlockProps, BlockState> {
           <BlockHeader
             blockDashed={block}
             blockTitle={blockTitle}
-            blockLabel={blockLabel}
             completedCount={completedCount}
             courseCompletionStatus={courseCompletionStatus()}
             handleClick={this.handleBlockClick}
@@ -420,7 +415,6 @@ export class Block extends Component<BlockProps, BlockState> {
             )}
           </div>
           <div className='title-wrapper map-title'>
-            {blockLabel && <BlockLabel blockLabel={blockLabel} />}
             <h3 className='block-grid-title'>
               <Link
                 className='block-header'
@@ -455,7 +449,6 @@ export class Block extends Component<BlockProps, BlockState> {
           <BlockHeader
             blockDashed={block}
             blockTitle={blockTitle}
-            blockLabel={blockLabel}
             completedCount={completedCount}
             courseCompletionStatus={courseCompletionStatus()}
             handleClick={this.handleBlockClick}
@@ -513,7 +506,6 @@ export class Block extends Component<BlockProps, BlockState> {
           <BlockHeader
             blockDashed={block}
             blockTitle={blockTitle}
-            blockLabel={blockLabel}
             completedCount={completedCount}
             courseCompletionStatus={courseCompletionStatus()}
             handleClick={this.handleBlockClick}
@@ -571,7 +563,6 @@ export class Block extends Component<BlockProps, BlockState> {
         <BlockHeader
           blockDashed={block}
           blockTitle={blockTitle}
-          blockLabel={blockLabel}
           completedCount={completedCount}
           courseCompletionStatus={courseCompletionStatus()}
           handleClick={this.handleBlockClick}

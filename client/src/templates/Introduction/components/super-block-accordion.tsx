@@ -16,7 +16,6 @@ import { useDispatch } from 'react-redux';
 import { removeModuleChallenges } from '../../../redux/actions';
 import Block from './block';
 import CheckMark from './check-mark';
-import { default as BlockLabelComponent } from './block-label';
 import ResetProgressModal from './reset-progress-modal';
 
 import './super-block-accordion.css';
@@ -151,9 +150,6 @@ const Chapter = ({
       </span>
       <ChapterIcon className='map-icon' chapter={dashedName as FsdChapters} />
       {chapterLabel}
-      {isLinkChapter && examSlug && (
-        <BlockLabelComponent blockLabel={BlockLabel.exam} />
-      )}
     </div>
   );
 

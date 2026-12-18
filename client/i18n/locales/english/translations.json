@@ -780,19 +780,6 @@
       "transcript-label": "Your Microsoft Transcript Link",
       "invalid-transcript": "Your transcript link is not correct, it should have the following form: <1>https://learn.microsoft.com/LOCALE/users/USERNAME/transcript/ID</1> - check the UPPERCASE items in your link are correct."
     },
-    "block-type": {
-      "lecture": "Theory",
-      "workshop": "Workshop",
-      "lab": "Lab",
-      "review": "Review",
-      "quiz": "Quiz",
-      "cert-project": "Certification Project",
-      "exam": "Exam",
-      "warm-up": "Warm-up",
-      "learn": "Learn",
-      "practice": "Practice",
-      "video": "Video"
-    },
     "bonus-project-prefix": "Bonus Project: {{title}}",
     "archive": {
       "title": "Archived Coursework",
