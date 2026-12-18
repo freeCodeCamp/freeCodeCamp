@@ -1,4 +1,4 @@
-FROM node:26.14.0-bookworm@sha256:9f86aa4ebc43c4d83c6c53ed61ec5b969a5204c6c59af9ff36a1d566b9b6218f AS builder
+FROM node:26.15.1-bookworm@sha256:6b66aa7127c32ec7d85f8848f27144d574d5a8dae9616489ade726b912329eae AS builder
 RUN apt-get update && apt-get install -y jq
 # global installs need root permissions, so have to happen before we switch to
 # the node user
@@ -38,7 +38,7 @@ RUN pnpm turbo -F=@freecodecamp/api build
 # TODO(o11y): re-enable in the source-maps follow-up PR
 # RUN sentry-cli sourcemaps inject api/dist
 
-FROM node:26.14.0-bookworm@sha256:9f86aa4ebc43c4d83c6c53ed61ec5b969a5204c6c59af9ff36a1d566b9b6218f AS deps
+FROM node:26.15.1-bookworm@sha256:6b66aa7127c32ec7d85f8848f27144d574d5a8dae9616489ade726b912329eae AS deps
 RUN apt-get update && apt-get install -y jq
 
 WORKDIR /home/node/build
@@ -55,7 +55,7 @@ RUN pnpm config set --location=project dedupe-peer-dependents false
 RUN pnpm install --prod --ignore-scripts -F=api -F=packages/shared --frozen-lockfile
 RUN cd api && pnpm dlx prisma@$(jq -r '.devDependencies.prisma' < package.json) generate
 
-FROM node:26.14.0-bookworm@sha256:9f86aa4ebc43c4d83c6c53ed61ec5b969a5204c6c59af9ff36a1d566b9b6218f
+FROM node:26.15.1-bookworm@sha256:6b66aa7127c32ec7d85f8848f27144d574d5a8dae9616489ade726b912329eae
 # The api reads this flag at runtime too (api/src/utils/env.ts), and ENV does
 # not carry over from the builder stage.
 ARG SHOW_UPCOMING_CHANGES=false
