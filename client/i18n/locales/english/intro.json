@@ -11059,7 +11059,7 @@
           "Review the concepts of recursion, base cases, and the call stack."
         ]
       },
-      "quiz-recursion-python-v2": {
+      "quiz-recursion-python": {
         "title": "Recursion Quiz",
         "intro": [
           "Test your understanding of recursion, base cases, and the call stack."
