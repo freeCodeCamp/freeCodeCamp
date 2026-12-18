@@ -5,6 +5,7 @@
     "github>freecodecamp/renovate-config:automerge",
     ":pinAllExceptPeerDependencies"
   ],
+  "prCreation": "immediate",
   "packageRules": [
     {
       "description": "Keep .nvmrc on a major-only Node version instead of an exact pin.",
