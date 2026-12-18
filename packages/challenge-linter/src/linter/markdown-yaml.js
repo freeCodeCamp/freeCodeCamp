@@ -7,7 +7,10 @@ export const parser = 'markdownit';
 function rule(params, onError) {
   params.parsers.markdownit.tokens
     .filter(param => param.type === 'fence')
-    .filter(param => param.info === 'yml' || param.info === 'yaml')
+    .filter(param => {
+      const language = param.info.trim().toLowerCase();
+      return language === 'yml' || language === 'yaml';
+    })
     // TODO since the parser only looks for yml, should we reject yaml blocks?
     .forEach(codeBlock => {
       try {
