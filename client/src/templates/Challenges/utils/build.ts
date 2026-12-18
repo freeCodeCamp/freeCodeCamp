@@ -69,14 +69,16 @@ function getDocumentTitle(buildData: BuildChallengeData) {
 
 export function updateProjectPreview(
   buildData: BuildChallengeData,
-  document: Document
+  document: Document,
+  sandbox = true
 ): Promise<void> {
   if (challengeHasPreview(buildData)) {
     return new Promise<void>(resolve =>
       createProjectPreviewFramer(
         document,
         getDocumentTitle(buildData),
-        resolve
+        resolve,
+        sandbox
       )(buildData)
     );
   } else {
