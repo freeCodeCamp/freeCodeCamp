@@ -340,7 +340,8 @@ export const chapterBasedSuperBlocks = [
   SuperBlocks.RelationalDbV9,
   SuperBlocks.BackEndDevApisV9,
   SuperBlocks.FullStackDeveloperV9,
-  SuperBlocks.A1Chinese
+  SuperBlocks.A1Chinese,
+  SuperBlocks.CodingInterviewPrep
 ];
 Object.freeze(chapterBasedSuperBlocks);
 
