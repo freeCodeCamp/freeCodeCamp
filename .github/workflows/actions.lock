@@ -3,18 +3,6 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
-    '.github/workflows/crowdin-download.client-ui.yml':
-        - 'actions/checkout@v7.0.1'
-        - 'crowdin/github-action@v2.17.1'
-        - 'freecodecamp/crowdin-action@36a78cbf92f5a6c05a3a32dc8bf434a19a7c59e2'
-    '.github/workflows/crowdin-upload.client-ui.yml':
-        - 'actions/checkout@v7.0.1'
-        - 'crowdin/github-action@v2.17.1'
-        - 'freecodecamp/crowdin-action@36a78cbf92f5a6c05a3a32dc8bf434a19a7c59e2'
-    '.github/workflows/crowdin-upload.curriculum.yml':
-        - 'actions/checkout@v7.0.1'
-        - 'crowdin/github-action@v2.17.1'
-        - 'freecodecamp/crowdin-action@36a78cbf92f5a6c05a3a32dc8bf434a19a7c59e2'
     '.github/workflows/curriculum-i18n-submodule.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
@@ -67,11 +55,6 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
         - 'pnpm/action-setup@v6.1.1'
-    '.github/workflows/i18n-validate-prs.yml':
-        - 'actions/checkout@v7.0.1'
-        - 'actions/github-script@v9.0.0'
-        - 'actions/setup-node@v7.2.0'
-        - 'pnpm/action-setup@v6.1.1'
     '.github/workflows/node.js-tests.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
@@ -114,11 +97,6 @@ dependencies:
         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
-    'crowdin/github-action@v2.17.1':
-        ref: 'v2.17.1'
-        commit: 'sha1-8f01d54f70f1713ee3f09d82c2bbb2daeac28689'
-        owner_id: 861398
-        repo_id: 258521306
     'digitalocean/action-doctl@v2.5.2':
         ref: 'v2.5.2'
         commit: 'sha1-3cb3953159719656269e044e0e24ca16dd2a690f'
@@ -144,11 +122,6 @@ dependencies:
         commit: 'sha1-f87e5991a6d7451dcb8d9637bfbc97413f497069'
         owner_id: 5429470
         repo_id: 288485773
-    'freecodecamp/crowdin-action@36a78cbf92f5a6c05a3a32dc8bf434a19a7c59e2':
-        ref: 'main'
-        commit: 'sha1-36a78cbf92f5a6c05a3a32dc8bf434a19a7c59e2'
-        owner_id: 9892522
-        repo_id: 437017785
     'freecodecamp/infra@62701daf148687c57f2eff0df08b6d2dce0fb025':
         ref: 'main'
         commit: 'sha1-62701daf148687c57f2eff0df08b6d2dce0fb025'
