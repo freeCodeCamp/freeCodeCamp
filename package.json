@@ -97,5 +97,5 @@
     "typescript": "7.0.2",
     "yargs": "17.7.2"
   },
-  "packageManager": "pnpm@12.28.0"
+  "packageManager": "pnpm@12.29.0"
 }
