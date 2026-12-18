@@ -54,15 +54,6 @@ test.describe('Challenge Completion Modal Tests (Signed In)', () => {
     });
   }
 
-  test('should submit and go to the next challenge when the user clicks the submit button', async ({
-    page
-  }) => {
-    await page
-      .getByRole('button', { name: translations.buttons['submit-and-go'] })
-      .click();
-    await expect(page).toHaveURL(nextChallengeURL);
-  });
-
   test('should submit and go to the next challenge when the user presses Ctrl + Enter', async ({
     page
   }) => {

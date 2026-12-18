@@ -31,7 +31,6 @@
     "lint": "oxlint --deny-warnings",
     "setup": "pnpm clean && pnpm create:env && pnpm create:i18n && pnpm create:trending && pnpm create:search-placeholder && pnpm create:external-curriculum && pnpm copy:scripts",
     "serve": "gatsby serve -p 8000",
-    "serve-ci": "serve -l 8000 -c serve.json public",
     "prestand-alone": "pnpm run prebuild",
     "stand-alone": "gatsby develop",
     "test": "vitest run",
@@ -139,7 +138,7 @@
     "@freecodecamp/shared": "workspace:*",
     "@testing-library/jest-dom": "^6.8.0",
     "@testing-library/react": "14.3.1",
-    "@testing-library/user-event": "14.6.14",
+    "@testing-library/user-event": "14.6.15",
     "@total-typescript/ts-reset": "^0.5.0",
     "@types/canvas-confetti": "^1.6.0",
     "@types/gatsbyjs__reach-router": "1.3.0",
@@ -167,7 +166,7 @@
     "dotenv": "16.6.1",
     "gatsby-plugin-pnpm-gatsby-5": "1.2.11",
     "gatsby-plugin-schema-snapshot": "4.16.0",
-    "i18next-fs-backend": "2.7.3",
+    "i18next-fs-backend": "2.7.4",
     "joi": "18.3.2",
     "js-yaml": "4.3.3",
     "jsdom": "26.1.0",
@@ -175,7 +174,6 @@
     "react-test-renderer": "18.3.1",
     "readdirp": "3.6.0",
     "redux-saga-test-plan": "4.0.6",
-    "serve": "13.0.4",
     "url": "0.11.4",
     "vitest": "4.1.12"
   }

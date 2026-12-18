@@ -1020,6 +1020,21 @@ export const settingRedirectRoutes: FastifyPluginCallbackTypebox = (
         return reply.redirectWithMessage(origin, redirectMessage);
       }
 
+      const isOwnEmail = email === targetUser.email;
+      const isEmailTaken =
+        !isOwnEmail &&
+        (await fastify.prisma.user.count({
+          where: { email, id: { not: targetUser.id } }
+        })) > 0;
+
+      if (isEmailTaken) {
+        req.log.warn('New email address was taken by another account');
+        fastify.Sentry?.metrics?.count('settings.email_confirm_rejected', 1, {
+          attributes: { reason: 'email_taken' }
+        });
+        return reply.redirectWithMessage(origin, redirectMessage);
+      }
+
       // TODO(Post-MVP): clean up any other auth tokens for this user once
       // the email is confirmed.
       await Promise.all([

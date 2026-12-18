@@ -21,14 +21,10 @@
           "blocks": [
             "lecture-working-with-relational-databases",
             "workshop-database-of-video-game-characters",
+            "lab-celestial-bodies-database",
             "review-sql-and-postgresql",
             "quiz-sql-and-postgresql"
           ]
-        },
-        {
-          "moduleType": "cert-project",
-          "dashedName": "lab-celestial-bodies-database",
-          "blocks": ["lab-celestial-bodies-database"]
         },
         {
           "dashedName": "bash-scripting",
@@ -47,19 +43,11 @@
             "workshop-sql-student-database-part-2",
             "workshop-kitty-ipsum-translator",
             "workshop-bike-rental-shop",
+            "lab-world-cup-database",
+            "lab-salon-appointment-scheduler",
             "review-bash-and-sql",
             "quiz-bash-and-sql"
           ]
-        },
-        {
-          "moduleType": "cert-project",
-          "dashedName": "lab-world-cup-database",
-          "blocks": ["lab-world-cup-database"]
-        },
-        {
-          "moduleType": "cert-project",
-          "dashedName": "lab-salon-appointment-scheduler",
-          "blocks": ["lab-salon-appointment-scheduler"]
         },
         {
           "dashedName": "git",
@@ -69,19 +57,11 @@
             "lecture-introduction-to-git-and-github",
             "lecture-working-with-code-reviews-branching-deployment-and-ci-cd",
             "workshop-sql-reference-object",
+            "lab-periodic-table-database",
+            "lab-number-guessing-game",
             "review-git",
             "quiz-git"
           ]
-        },
-        {
-          "moduleType": "cert-project",
-          "dashedName": "lab-periodic-table-database",
-          "blocks": ["lab-periodic-table-database"]
-        },
-        {
-          "moduleType": "cert-project",
-          "dashedName": "lab-number-guessing-game",
-          "blocks": ["lab-number-guessing-game"]
         },
         {
           "moduleType": "review",
