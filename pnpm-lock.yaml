@@ -469,8 +469,8 @@ importers:
         specifier: 5.16.7
         version: 5.16.7(react@18.3.1)
       '@paypal/react-paypal-js':
-        specifier: 10.6.1
-        version: 10.6.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        specifier: 10.6.2
+        version: 10.6.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@redux-saga/core':
         specifier: ^1.4.2
         version: 1.5.1
@@ -3824,11 +3824,11 @@ packages:
     peerDependencies:
       '@parcel/core': ^2.8.3
 
-  '@paypal/paypal-js@11.3.0':
-    resolution: {integrity: sha512-Sn0M20QICbV8AeVcMvwQ1QWDX/JaxPgLsxrUFUshYC/W3gMVUZXlpmO/6z3JOhrhk9PU4HZLTYb/F0A/xMwHVw==}
+  '@paypal/paypal-js@11.3.1':
+    resolution: {integrity: sha512-rIOu9x2L5Fqxj1bbnxoNLcnfN4e4P9fB+sc0Cltt0c7Jzgfse3pT7ShU81HAgy2N4KimOMkSon8IvXO7rQBqMA==}
 
-  '@paypal/react-paypal-js@10.6.1':
-    resolution: {integrity: sha512-0SuNOf6Qo9F4qx4CpPPcV4UMBcyesjt3qgl+RAQU+MKm7fWW682NSvCK6B64Far40Hc+DcvZ7V3dDpKEhg9iLg==}
+  '@paypal/react-paypal-js@10.6.2':
+    resolution: {integrity: sha512-xScRFICdDrK2ZPudlKaLailfnKGUUCeo+SsQzAuwEzQWlPQjDqASJUX1n4SoOVfdX3qkJc/fy20kQz0Cn41lXg==}
     peerDependencies:
       react: ^16.8.0 || ^17 || ^18 || ^19
       react-dom: ^16.8.0 || ^17 || ^18 || ^19
@@ -15347,13 +15347,13 @@ snapshots:
       chrome-trace-event: 1.0.4
       nullthrows: 1.1.1
 
-  '@paypal/paypal-js@11.3.0':
+  '@paypal/paypal-js@11.3.1':
     dependencies:
       promise-polyfill: 8.3.0
 
-  '@paypal/react-paypal-js@10.6.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@paypal/react-paypal-js@10.6.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@paypal/paypal-js': 11.3.0
+      '@paypal/paypal-js': 11.3.1
       '@paypal/sdk-constants': 1.0.158
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
@@ -17062,9 +17062,9 @@ snapshots:
   babel-eslint@10.1.0(eslint@7.32.0(supports-color@8.1.1))(supports-color@8.1.1):
     dependencies:
       '@babel/code-frame': 7.29.17
-      '@babel/parser': 7.29.17
-      '@babel/traverse': 7.29.17(supports-color@8.1.1)
-      '@babel/types': 7.29.17
+      '@babel/parser': 7.29.19
+      '@babel/traverse': 7.29.18(supports-color@8.1.1)
+      '@babel/types': 7.29.18
       eslint: 7.32.0(supports-color@8.1.1)
       eslint-visitor-keys: 1.3.0
       resolve: 1.22.13
@@ -17074,9 +17074,9 @@ snapshots:
   babel-eslint@10.1.0(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1):
     dependencies:
       '@babel/code-frame': 7.29.17
-      '@babel/parser': 7.29.17
-      '@babel/traverse': 7.29.17(supports-color@8.1.1)
-      '@babel/types': 7.29.17
+      '@babel/parser': 7.29.19
+      '@babel/traverse': 7.29.18(supports-color@8.1.1)
+      '@babel/types': 7.29.18
       eslint: 9.39.5(jiti@2.7.0)(supports-color@8.1.1)
       eslint-visitor-keys: 1.3.0
       resolve: 1.22.13
