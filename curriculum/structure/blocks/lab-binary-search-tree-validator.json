@@ -1,0 +1,13 @@
+{
+  "isUpcomingChange": true,
+  "dashedName": "lab-binary-search-tree-validator",
+  "helpCategory": "Python",
+  "challengeOrder": [
+    {
+      "id": "02c0070dfb1df58eb027cdec",
+      "title": "Build a Binary Search Tree Validator"
+    }
+  ],
+  "blockLayout": "link",
+  "blockLabel": "lab"
+}
