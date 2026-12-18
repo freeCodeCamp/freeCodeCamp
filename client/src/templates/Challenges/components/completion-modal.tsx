@@ -1,4 +1,4 @@
-import React, { useEffect, useCallback, useState } from 'react';
+import React, { useEffect, useCallback, useRef, useState } from 'react';
 import type { TFunction } from 'i18next';
 import { withTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
@@ -68,6 +68,8 @@ type StateProps = ReturnType<typeof mapStateToProps>;
 
 interface CompletionModalProps extends StateProps {
   close: () => void;
+  // Result summary shown by challenges that are scored, e.g. quizzes.
+  quizResult?: string;
   t: TFunction;
 }
 
@@ -85,9 +87,13 @@ export function CompletionModal({
   isSignedIn,
   isSubmitting,
   message,
+  quizResult,
   t
 }: CompletionModalProps): JSX.Element {
   const [downloadURL, setDownloadURL] = useState<string>();
+  // Focusing the result when the modal opens makes screen readers announce
+  // it together with the modal title.
+  const quizResultRef = useRef<HTMLParagraphElement | null>(null);
   const submitChallenge = useSubmit();
   // We can't useMemo here, because it does not guarantee that the URL object
   // will be revoked when the dependencies change.
@@ -160,9 +166,19 @@ export function CompletionModal({
       open={!!isOpen}
       size='large'
       onKeyDown={isOpen ? handleKeypress : undefined}
+      initialFocus={quizResult ? quizResultRef : undefined}
     >
       <Modal.Header closeButtonClassNames='close'>{message}</Modal.Header>
       <Modal.Body className='completion-modal-body'>
+        {quizResult ? (
+          <p
+            ref={quizResultRef}
+            tabIndex={-1}
+            className='completion-quiz-result'
+          >
+            {quizResult}
+          </p>
+        ) : null}
         <GreenPass
           className='completion-success-icon'
           data-testid='fcc-completion-success-icon'
