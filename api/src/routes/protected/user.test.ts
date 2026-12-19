@@ -631,6 +631,9 @@ describe('userRoutes', () => {
         await fastifyTestInstance.prisma.msUsername.deleteMany({
           where: { OR: [{ userId: defaultUserId }, { userId: otherUserId }] }
         });
+        await fastifyTestInstance.prisma.deletionRequest.deleteMany({
+          where: { OR: [{ userId: defaultUserId }, { userId: otherUserId }] }
+        });
         await clearEnvExam();
       });
 
@@ -842,6 +845,22 @@ describe('userRoutes', () => {
       test('returns 403 if attempting to delete a different user', async () => {
         const res = await superDelete(`/users/${otherUserId}`);
         expect(res.status).toBe(403);
+      });
+
+      test('DELETE creates a DeletionRequest database record', async () => {
+        const before = new Date();
+
+        const res = await superDelete(`/users/${defaultUserId}`);
+
+        expect(res.status).toBe(204);
+        const deletionRequests =
+          await fastifyTestInstance.prisma.deletionRequest.findMany({
+            where: { userId: defaultUserId }
+          });
+        expect(deletionRequests).toHaveLength(1);
+        expect(deletionRequests[0]!.createdAt.getTime()).toBeGreaterThanOrEqual(
+          before.getTime()
+        );
       });
     });
 
