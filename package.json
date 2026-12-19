@@ -92,7 +92,7 @@
     "oxlint-tsgolint": "7.0.2009",
     "prettier": "3.10.2",
     "stylelint": "16.26.1",
-    "tsx": "4.23.15",
+    "tsx": "4.23.16",
     "turbo": "2.11.14",
     "typescript": "7.0.2",
     "yargs": "17.7.2"
