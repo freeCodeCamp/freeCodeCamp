@@ -14,7 +14,9 @@ import { type Module } from '@freecodecamp/shared/config/modules';
 import envData from '../../../../config/env.json';
 import { useDispatch } from 'react-redux';
 import { removeModuleChallenges } from '../../../redux/actions';
+import { Element } from 'react-scroll';
 import Block from './block';
+import BlockHeader from './block-header';
 import CheckMark from './check-mark';
 import { default as BlockLabelComponent } from './block-label';
 import ResetProgressModal from './reset-progress-modal';
@@ -364,6 +366,58 @@ const LinkModule = ({
   );
 };
 
+// Renders each challenge as its own link row, matching the rows of single
+// challenge blocks.
+const ChallengeLinks = ({
+  block,
+  challenges,
+  completedChallengeIds
+}: {
+  block: string;
+  challenges: Challenge[];
+  completedChallengeIds: string[];
+}) => {
+  const { t } = useTranslation();
+
+  const handleLinkClick = () => {
+    window.history.pushState(null, '', `#${block}`);
+  };
+
+  return (
+    <>
+      {challenges.map((challenge, index) => {
+        const isCompleted = completedChallengeIds.includes(challenge.id);
+
+        return (
+          <li key={challenge.id}>
+            {index === 0 && (
+              <Element name={block}>
+                <span className='hide-scrollable-anchor'></span>
+              </Element>
+            )}
+            <BlockHeader
+              blockDashed={challenge.dashedName}
+              blockTitle={challenge.title}
+              blockLabel={null}
+              completedCount={isCompleted ? 1 : 0}
+              courseCompletionStatus={t(
+                isCompleted ? 'learn.completed' : 'learn.not-started'
+              )}
+              handleClick={handleLinkClick}
+              isCompleted={isCompleted}
+              isExpanded={false}
+              percentageCompleted={isCompleted ? 100 : 0}
+              accordion
+              blockUrl={challenge.fields.slug}
+              onLinkClick={handleLinkClick}
+            />
+          </li>
+        );
+      })}
+    </>
+  );
+};
+
 export const SuperBlockAccordion = ({
   challenges,
   superBlock,
@@ -542,6 +596,14 @@ export const SuperBlockAccordion = ({
                 block => block.name
               );
 
+              // A module whose only block shares its name lists that block's
+              // challenges directly, instead of nesting them in a block row.
+              // This was created for the algorithms, data structures, and take home
+              // projects blocks in the bonus projects chapter.
+              const [onlyBlock] = module.blocks;
+              const isSingleBlockModule =
+                module.blocks.length === 1 && onlyBlock.name === module.name;
+
               return (
                 <Module
                   key={module.name}
@@ -554,19 +616,27 @@ export const SuperBlockAccordion = ({
                   blockDashedNames={moduleBlockDashedNames}
                   onResetComplete={handleResetComplete}
                 >
-                  {module.blocks.map(block => (
-                    // maybe TODO: allow blocks to be "coming soon"
-                    <li key={block.name}>
-                      <Block
-                        block={block.name}
-                        blockLabel={block.blockLabel}
-                        challenges={block.challenges}
-                        superBlock={superBlock}
-                        accordion={accordion}
-                        expandAll={expandAll}
-                      />
-                    </li>
-                  ))}
+                  {isSingleBlockModule ? (
+                    <ChallengeLinks
+                      block={onlyBlock.name}
+                      challenges={onlyBlock.challenges}
+                      completedChallengeIds={completedChallengeIds}
+                    />
+                  ) : (
+                    module.blocks.map(block => (
+                      // maybe TODO: allow blocks to be "coming soon"
+                      <li key={block.name}>
+                        <Block
+                          block={block.name}
+                          blockLabel={block.blockLabel}
+                          challenges={block.challenges}
+                          superBlock={superBlock}
+                          accordion={accordion}
+                          expandAll={expandAll}
+                        />
+                      </li>
+                    ))
+                  )}
                 </Module>
               );
             })}

@@ -3708,15 +3708,22 @@
     }
   },
   "coding-interview-prep": {
-    "title": "Coding Interview Prep",
+    "title": "Bonus Projects",
     "intro": [
-      "If you're looking for free coding exercises to prepare for your next job interview, we've got you covered.",
-      "This section contains dozens of coding challenges that test your knowledge of algorithms, data structures, and mathematics. It also has a number of take-home projects you can use to strengthen your skills, or add to your portfolio.",
+      "Looking for more practice? This section has extra coding challenges and projects to help you sharpen your skills.",
       "This work incorporates material from <a href=\"https://www.wikipedia.org/\" target=\"_blank\">Wikipedia</a>, which is licensed under the <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\">Creative Commons Attribution-ShareAlike License 4.0</a>. The original content might have been modified and adapted. For the unaltered version and additional details, see the original page on <a href=\"https://www.wikipedia.org/\" target\"_blank\">Wikipedia</a>."
     ],
+    "chapters": {
+      "bonus-projects": "Bonus Projects"
+    },
+    "modules": {
+      "algorithms": "JavaScript Algorithms",
+      "data-structures": "Data Structures with JavaScript",
+      "take-home-projects": "Take Home Projects"
+    },
     "blocks": {
       "algorithms": {
-        "title": "Algorithms",
+        "title": "JavaScript Algorithms",
         "intro": [
           "These free programming exercises will teach you about some common algorithms that you will likely encounter in real life. They are a great opportunity to improve your logic and programming skills.",
           "These algorithms are frequently used in job interviews to test a candidate's skills. We'll give you clear and concise explanations of how these different algorithms work so you can implement a solution for each one.",
@@ -3724,7 +3731,7 @@
         ]
       },
       "data-structures": {
-        "title": "Data Structures",
+        "title": "Data Structures with JavaScript",
         "intro": [
           "These free programming courses are meant to help you deal with large and complex data structures that you may not yet be familiar with.",
           "Working through the courses below, you will learn about each type of data structure, and implement algorithms to reinforce your understanding of them.",
