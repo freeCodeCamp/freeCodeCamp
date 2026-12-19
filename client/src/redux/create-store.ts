@@ -2,6 +2,10 @@ import { createEpicMiddleware } from 'redux-observable';
 import createSagaMiddleware from 'redux-saga';
 import { configureStore } from '@reduxjs/toolkit';
 
+import {
+  actionTypes as challengeActionTypes,
+  ns as challengeNameSpace
+} from '../templates/Challenges/redux/action-types';
 import { isBrowser } from '../../utils';
 import {
   examAttempts,
@@ -16,6 +20,8 @@ declare const module: {
     accept: (path: string, callback: () => void) => void;
   };
 };
+
+const portalWindowPath = `${challengeNameSpace}.portalWindow`;
 
 export const createStore = (preloadedState = {}) => {
   const clientSide = isBrowser();
@@ -37,7 +43,15 @@ export const createStore = (preloadedState = {}) => {
     reducer: rootReducer,
     // @ts-expect-error RTK uses unknown, Redux uses any
     middleware: getDefaultMiddleware => {
-      return getDefaultMiddleware()
+      return getDefaultMiddleware({
+        immutableCheck: {
+          ignoredPaths: [portalWindowPath]
+        },
+        serializableCheck: {
+          ignoredActions: [challengeActionTypes.storePortalWindow],
+          ignoredPaths: [portalWindowPath]
+        }
+      })
         .concat(examAttempts.middleware)
         .concat(examEnvironmentAuthorizationTokenApi.middleware)
         .concat(sagaMiddleware)
