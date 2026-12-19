@@ -204,10 +204,6 @@ button .block-header-button-text {
   padding-inline-start: 26px;
 }
 
-.super-block-accordion .block-label {
-  font-size: 0.6rem;
-}
-
 .super-block-accordion
   .module-panel
   .accordion-block-expanded
@@ -428,15 +424,5 @@ button .block-header-button-text {
   }
   .super-block-benefits svg {
     margin-top: -10px;
-  }
-}
-
-@media screen and (max-width: 500px) {
-  .super-block-accordion .block-label {
-    margin-inline-start: auto;
-    margin-inline-end: 10px;
-  }
-  .super-block-accordion .block-header:has(.block-label-cert-project) {
-    padding-inline-end: 0;
   }
 }
