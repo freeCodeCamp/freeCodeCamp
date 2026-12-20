@@ -3,7 +3,6 @@ import { graphql } from 'gatsby';
 import Helmet from 'react-helmet';
 import {
   Button,
-  Callout,
   Dropdown,
   MenuItem,
   Spacer,
@@ -11,7 +10,7 @@ import {
   Row,
   Col
 } from '@freecodecamp/ui';
-import { Trans, useTranslation, withTranslation } from 'react-i18next';
+import { useTranslation, withTranslation } from 'react-i18next';
 import { createSelector } from 'reselect';
 import { connect } from 'react-redux';
 
@@ -37,7 +36,7 @@ import { Attempts } from './attempts';
 import ExamTokenControls from './exam-token-controls';
 
 import './show.css';
-import { Link, Loader } from '../../../components/helpers';
+import { Loader } from '../../../components/helpers';
 
 const { deploymentEnv } = envData;
 
@@ -55,27 +54,12 @@ function PrerequisitesCallout({
   id,
   completedChallenges,
   challenges,
-  isSignedIn,
-  isHonest
+  isSignedIn
 }: ExamPrerequisitesProps & {
   isSignedIn: boolean;
-  isHonest: boolean;
 }) {
-  const { t } = useTranslation();
   if (!isSignedIn) {
     return null;
-  }
-
-  if (!isHonest) {
-    return (
-      <Callout variant='caution' label={t('misc.caution')}>
-        <p>
-          <Trans i18nKey={'learn.exam.not-honest'}>
-            <Link to={'/settings#honesty'}>settings</Link>
-          </Trans>
-        </p>
-      </Callout>
-    );
   }
 
   return (
@@ -98,7 +82,6 @@ function ExamPrerequisites({
   completedChallenges,
   challenges
 }: ExamPrerequisitesProps) {
-  const { t } = useTranslation();
   const getExamsQuery = examAttempts.useGetExamsQuery();
   const examIdsQuery = examAttempts.useGetExamIdsByChallengeIdQuery(id);
 
@@ -139,11 +122,7 @@ function ExamPrerequisites({
   });
 
   if (missingPrerequisites.length < 1) {
-    return (
-      <Callout className='exam-qualified' variant='note' label={t('misc.note')}>
-        <p>{t('learn.exam.qualified')}</p>
-      </Callout>
-    );
+    return null;
   }
 
   return <MissingPrerequisites missingPrerequisites={missingPrerequisites} />;
@@ -345,7 +324,6 @@ function ShowExamDownload({
             <Spacer size='m' />
             <PrerequisitesCallout
               isSignedIn={isSignedIn}
-              isHonest={user?.isHonest ?? false}
               id={id}
               challenges={nodes.map(({ challenge }) => challenge)}
               completedChallenges={completedChallenges}

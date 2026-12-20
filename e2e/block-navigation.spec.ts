@@ -70,17 +70,19 @@ test.describe('Block Navigation - Hash Updates', () => {
     await expect(page).toHaveURL(/#workshop-greeting-bot$/);
   });
 
-  test('should update URL hash when clicking on a certification project in accordion layout (v9)', async ({
+  test('should update URL hash when clicking on a lab link in accordion layout (v9)', async ({
     page
   }) => {
     await page.goto('/learn/javascript-v9');
 
-    // Click on the certification project link
-    const projectLink = page.getByRole('link', {
+    await page.getByRole('button', { name: /^Basic Regex/ }).click();
+
+    // Click on the lab link in the module
+    const labLink = page.getByRole('link', {
       name: 'Build a Markdown to HTML Converter'
     });
-    await expect(projectLink).toBeVisible();
-    await projectLink.click();
+    await expect(labLink).toBeVisible();
+    await labLink.click();
 
     // Wait for navigation
     await page.waitForURL(/build-a-markdown-to-html-converter$/);

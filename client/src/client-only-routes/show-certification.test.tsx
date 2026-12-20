@@ -81,8 +81,8 @@ describe('<CertificateDisplay />', () => {
 
   test.each([
     [Certification.PythonV9, 'Python'],
-    [Certification.A2English, 'A2 English for Developers (Beta)'],
-    [Certification.B1English, 'B1 English for Developers (Beta)'],
+    [Certification.A2English, 'A2 English for Developers'],
+    [Certification.B1English, 'B1 English for Developers'],
     [Certification.JsV9, 'JavaScript'],
     [Certification.RelationalDbV9, 'Relational Database'],
     [Certification.RespWebDesignV9, 'Responsive Web Design'],

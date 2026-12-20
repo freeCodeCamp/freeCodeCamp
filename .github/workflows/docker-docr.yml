@@ -50,6 +50,9 @@ on:
       tagname:
         description: 'Output: The tagname for the image built'
         value: ${{ jobs.build.outputs.tagname }}
+      digest:
+        description: 'Output: The digest of the image pushed'
+        value: ${{ jobs.build.outputs.digest }}
 
 jobs:
   build:
@@ -59,6 +62,7 @@ jobs:
       contents: read
     outputs:
       tagname: ${{ steps.tagname.outputs.tagname }}
+      digest: ${{ steps.build.outputs.digest }}
 
     steps:
       - name: Checkout Source Files
@@ -83,6 +87,7 @@ jobs:
         run: doctl registry login --expiry-seconds 1200
 
       - name: Build & Push Image
+        id: build
         uses: docker/build-push-action@v7.4.0
         with:
           context: .

@@ -3,7 +3,6 @@ id: 6afece0acf43c38cd39ad715
 title: Build a Polygon Area Calculator
 challengeType: 27
 dashedName: build-a-polygon-area-calculator
-saveSubmissionToDB: true
 ---
 
 # --description--
