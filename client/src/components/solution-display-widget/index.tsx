@@ -218,7 +218,7 @@ export function SolutionDisplayWidget({
           showMultifileProjectSolution: ShowMultifileProjectSolution,
           showProjectAndGithubLinks: ShowProjectAndGithubLinkForCertification,
           showProjectLink: ShowProjectLinkForCertification,
-          showExamResults: ShowExamResults,
+          showExamResults: NoSolutionToDisplay,
           none: MissingSolutionComponentForCertification,
           noSolutionToDisplay: NoSolutionToDisplay
         }
@@ -227,7 +227,10 @@ export function SolutionDisplayWidget({
           showMultifileProjectSolution: ShowMultifileProjectSolution,
           showProjectAndGithubLinks: ShowProjectAndGithubLinks,
           showProjectLink: ShowProjectLink,
-          showExamResults: ShowExamResults,
+          showExamResults:
+            displayContext === 'settings'
+              ? ShowExamResults
+              : MissingSolutionComponent,
           none: MissingSolutionComponent,
           noSolutionToDisplay: NoSolutionToDisplay
         };
