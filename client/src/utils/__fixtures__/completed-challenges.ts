@@ -48,18 +48,3 @@ export const invalidGithubLink = {
   githubLink: 'something',
   solution: 'https://some-url.com'
 };
-
-export const passedCSharpExam = {
-  ...baseChallenge,
-  id: '647e22d18acb466c97ccbef8',
-  challengeType: challengeTypes.exam,
-  challengeFiles: null,
-  examResults: {
-    numberOfCorrectAnswers: 70,
-    numberOfQuestionsInExam: 80,
-    percentCorrect: 87.5,
-    passingPercent: 70,
-    passed: true,
-    examTimeInSeconds: 3600
-  }
-};

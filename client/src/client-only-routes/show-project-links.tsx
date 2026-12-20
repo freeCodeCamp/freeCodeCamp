@@ -1,6 +1,6 @@
 import { find } from 'lodash-es';
 import React, { useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslation, Trans } from 'react-i18next';
 import { connect } from 'react-redux';
 import { Table, Spacer } from '@freecodecamp/ui';
 
@@ -161,7 +161,9 @@ export const ShowProjectLinks = (props: ShowProjectLinksProps): JSX.Element => {
   const examResults = completedChallenge?.examResults;
 
   const getCertHeading = (cert: Certification) => {
-    if (cert === Certification.LegacyFullStack) {
+    if (cert === Certification.FoundationalCSharp) {
+      return 'certification.project.heading-microsoft-exam';
+    } else if (cert === Certification.LegacyFullStack) {
       return 'certification.project.heading-legacy-full-stack';
     } else if (currentCertifications.includes(cert)) {
       return 'certification.project.heading-exam';
@@ -182,40 +184,71 @@ export const ShowProjectLinks = (props: ShowProjectLinksProps): JSX.Element => {
     : null;
   return (
     <div data-testid='project-links'>
-      {t(getCertHeading(certSlug), { user: name })}
-      <Spacer size='m' />
-      <Table striped>
-        <thead>
-          <tr>
-            <th colSpan={certSlug === Certification.LegacyFullStack ? 1 : 2}>
-              {t(
-                certSlug === Certification.LegacyFullStack
-                  ? 'settings.headings.certs'
-                  : 'profile.projects'
-              )}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <ProjectsFor certSlug={certSlug} />
-        </tbody>
-      </Table>
-      <Spacer size='m' />
-      <ProjectModal
-        challengeFiles={completedChallenge?.challengeFiles ?? null}
-        handleSolutionModalHide={handleSolutionModalHide}
-        isOpen={showCode}
-        projectTitle={projectTitle}
-        // 'solution' is theoretically never 'null', if it a JsAlgoData cert
-        // which is the only time we use the modal
-        solution={completedChallenge?.solution as undefined | string}
-      />
-      <ProjectPreviewModal
-        challengeData={challengeData}
-        closeText={t('buttons.close')}
-        previewTitle={projectTitle}
-      />
-      <ExamResultsModal projectTitle={projectTitle} examResults={examResults} />
+      {t(getCertHeading(certSlug), {
+        user: name,
+        cert: t(`certification.title.${certSlug}`)
+      })}
+      {certSlug !== Certification.FoundationalCSharp && (
+        <>
+          <Spacer size='m' />
+          <Table striped>
+            <thead>
+              <tr>
+                <th
+                  colSpan={certSlug === Certification.LegacyFullStack ? 1 : 2}
+                >
+                  {t(
+                    certSlug === Certification.LegacyFullStack
+                      ? 'settings.headings.certs'
+                      : 'profile.projects'
+                  )}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <ProjectsFor certSlug={certSlug} />
+            </tbody>
+          </Table>
+          <Spacer size='m' />
+          <ProjectModal
+            challengeFiles={completedChallenge?.challengeFiles ?? null}
+            handleSolutionModalHide={handleSolutionModalHide}
+            isOpen={showCode}
+            projectTitle={projectTitle}
+            // 'solution' is theoretically never 'null', if it a JsAlgoData cert
+            // which is the only time we use the modal
+            solution={completedChallenge?.solution as undefined | string}
+          />
+          <ProjectPreviewModal
+            challengeData={challengeData}
+            closeText={t('buttons.close')}
+            previewTitle={projectTitle}
+          />
+          <ExamResultsModal
+            projectTitle={projectTitle}
+            examResults={examResults}
+          />
+          <Trans i18nKey='certification.project.footnote'>
+            If you suspect that any of these projects violate the{' '}
+            <a
+              href='https://www.freecodecamp.org/news/academic-honesty-policy/'
+              rel='noreferrer'
+              target='_blank'
+            >
+              academic honesty policy
+            </a>
+            , please{' '}
+            <a
+              href={`/user/${username}/report-user`}
+              rel='noreferrer'
+              target='_blank'
+            >
+              report this to our team
+            </a>
+            .
+          </Trans>
+        </>
+      )}
     </div>
   );
 };
