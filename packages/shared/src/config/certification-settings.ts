@@ -307,7 +307,8 @@ export const certToTitleMap: Record<Certification, string> = {
   [Certification.A2English]: 'A2 English for Developers',
   [Certification.PythonProgrammingFundamentals]:
     'Python Programming Fundamentals',
-  [Certification.AlgorithmsAndDataStructures]: 'Algorithms and Data Structures',
+  [Certification.AlgorithmsAndDataStructures]:
+    'Data Structures and Algorithms with Python',
   [Certification.HtmlCssJavascript]:
     'Web Design with HTML, CSS, and JavaScript',
 

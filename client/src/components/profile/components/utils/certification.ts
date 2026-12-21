@@ -97,7 +97,7 @@ export const getCertifications = (user: User) => {
       },
       {
         show: isAlgoDataStructPyCert,
-        title: 'Algorithms and Data Structures Certification',
+        title: 'Data Structures and Algorithms with Python Certification',
         certSlug: Certification.AlgorithmsAndDataStructures
       },
       {
