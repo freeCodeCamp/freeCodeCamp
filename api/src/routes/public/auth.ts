@@ -7,9 +7,9 @@ import { createAccessToken } from '../../utils/tokens.js';
 import { findOrCreateUser } from '../helpers/auth-helpers.js';
 import { clientNetInfo } from '../../utils/logger.js';
 
-const getEmailFromAuth0 = async (
+const getUserinfoFromAuth0 = async (
   req: FastifyRequest
-): Promise<string | null> => {
+): Promise<{ email: string; emailVerified: unknown } | null> => {
   const auth0Res = await fetch(`https://${AUTH0_DOMAIN}/userinfo`, {
     headers: {
       Authorization: req.headers.authorization ?? ''
@@ -29,8 +29,13 @@ const getEmailFromAuth0 = async (
 
   // For now, we assume the response is a JSON object. If not, we can't proceed
   // and the only safe thing to do is to throw.
-  const { email } = (await auth0Res.json()) as { email?: string };
-  return typeof email === 'string' ? email : null;
+  const { email, email_verified } = (await auth0Res.json()) as {
+    email?: string;
+    email_verified?: unknown;
+  };
+  return typeof email === 'string'
+    ? { email, emailVerified: email_verified }
+    : null;
 };
 
 /**
@@ -51,11 +56,11 @@ export const mobileAuth0Routes: FastifyPluginCallback = (
   fastify.addHook('onRequest', fastify.redirectIfSignedIn);
 
   fastify.get('/mobile-login', async (req, reply) => {
-    const email = await getEmailFromAuth0(req);
+    const userinfo = await getUserinfoFromAuth0(req);
 
     req.log.debug('Mobile app login attempt');
 
-    if (!email) {
+    if (!userinfo) {
       req.log.error(
         clientNetInfo(req),
         'Could not get email from Auth0 to log in'
@@ -67,6 +72,21 @@ export const mobileAuth0Routes: FastifyPluginCallback = (
 
       return reply.status(401).send({
         message: 'We could not log you in, please try again in a moment.',
+        type: 'danger'
+      });
+    }
+    const { email, emailVerified } = userinfo;
+    // security: sign in only with an email the provider marks verified.
+    if (emailVerified !== true) {
+      req.log.warn(clientNetInfo(req), 'Email is not verified for login');
+
+      fastify.Sentry?.metrics?.count('auth.mobile_login_attempted', 1, {
+        attributes: { result: 'failure', reason: 'email_not_verified' }
+      });
+
+      return reply.status(401).send({
+        message:
+          'Please verify your email with your sign-in provider, or sign in with an email link.',
         type: 'danger'
       });
     }

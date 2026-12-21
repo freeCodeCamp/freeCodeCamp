@@ -45,6 +45,10 @@ export enum A1SpanishChapters {
   esA1Describing = 'es-a1-chapter-describing-company-and-people'
 }
 
+export enum CodingInterviewPrepChapters {
+  BonusProjects = 'bonus-projects'
+}
+
 export interface Chapter {
   dashedName: string;
   comingSoon?: boolean;
