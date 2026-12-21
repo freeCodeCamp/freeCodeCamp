@@ -2,11 +2,16 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
+import { getDailyChallengeXp } from '@freecodecamp/shared/utils/xp';
 import {
   completedChallengesIdsSelector,
+  completedDailyCodingChallengesSelector,
   isSignedInSelector
 } from '../../../redux/selectors';
-import type { ChallengeMeta } from '../../../redux/prop-types';
+import type {
+  ChallengeMeta,
+  CompletedDailyCodingChallenge
+} from '../../../redux/prop-types';
 import { getXpForChallengeId, useXp, useXpMap } from '../../../utils/xp';
 import { challengeMetaSelector } from '../redux/selectors';
 
@@ -23,15 +28,22 @@ const XpEarned = (): JSX.Element | null => {
   const completedChallengeIds = useSelector(
     completedChallengesIdsSelector
   ) as string[];
+  const completedDailyCodingChallenges = useSelector(
+    completedDailyCodingChallengesSelector
+  ) as CompletedDailyCodingChallenge[];
   const xpMap = useXpMap();
   const xp = useXp();
 
+  // A daily challenge only earns XP once, whichever language it's solved in.
   const [earned] = useState(() => {
-    const isNew =
-      superBlock !== 'daily-coding-challenge' &&
-      !completedChallengeIds.includes(id);
+    const isDaily = superBlock === 'daily-coding-challenge';
+    const isNew = isDaily
+      ? !completedDailyCodingChallenges.some(challenge => challenge.id === id)
+      : !completedChallengeIds.includes(id);
     if (!isNew) return null;
-    const challengeXp = getXpForChallengeId(xpMap, id);
+    const challengeXp = isDaily
+      ? getDailyChallengeXp()
+      : getXpForChallengeId(xpMap, id);
     return { xp: challengeXp, total: xp + challengeXp };
   });
 

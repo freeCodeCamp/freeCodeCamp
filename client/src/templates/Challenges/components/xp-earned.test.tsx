@@ -28,6 +28,7 @@ i18nTestConfig.addResourceBundle(
 type TestState = {
   isSignedIn: boolean;
   completedChallengeIds: string[];
+  completedDailyCodingChallenges?: { id: string }[];
   challengeMeta: { id: string; superBlock: string };
 };
 
@@ -52,7 +53,9 @@ function renderXpEarned(state: TestState) {
 vi.mock('../../../redux/selectors', () => ({
   isSignedInSelector: (state: TestState) => state.isSignedIn,
   completedChallengesIdsSelector: (state: TestState) =>
-    state.completedChallengeIds
+    state.completedChallengeIds,
+  completedDailyCodingChallengesSelector: (state: TestState) =>
+    state.completedDailyCodingChallenges ?? []
 }));
 vi.mock('../redux/selectors', () => ({
   challengeMetaSelector: (state: TestState) => state.challengeMeta
@@ -95,10 +98,20 @@ describe('<XpEarned />', () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  it('shows nothing for a daily coding challenge', () => {
+  it('shows the daily challenge XP for a new daily coding challenge', () => {
+    renderXpEarned({
+      ...newLab,
+      challengeMeta: { id: 'daily-id', superBlock: 'daily-coding-challenge' }
+    });
+
+    expect(screen.getByText('+15 XP (115 XP total)')).toBeInTheDocument();
+  });
+
+  it('shows nothing for a daily coding challenge solved in another language', () => {
     const { container } = renderXpEarned({
       ...newLab,
-      challengeMeta: { id: 'lab-id', superBlock: 'daily-coding-challenge' }
+      completedDailyCodingChallenges: [{ id: 'daily-id' }],
+      challengeMeta: { id: 'daily-id', superBlock: 'daily-coding-challenge' }
     });
 
     expect(container).toBeEmptyDOMElement();
