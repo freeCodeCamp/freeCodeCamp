@@ -250,6 +250,21 @@ export function orderedSuperBlockInfo(
         title: intros[SuperBlocks.HtmlCssJavascript].title
       },
       {
+        dashedName: SuperBlocks.RespWebDesignV9,
+        public: true,
+        title: intros[SuperBlocks.RespWebDesignV9].title
+      },
+      {
+        dashedName: SuperBlocks.JsV9,
+        public: true,
+        title: intros[SuperBlocks.JsV9].title
+      },
+      {
+        dashedName: SuperBlocks.PythonV9,
+        public: true,
+        title: intros[SuperBlocks.PythonV9].title
+      },
+      {
         dashedName: SuperBlocks.FrontEndDevLibsV9,
         public: false,
         title: intros[SuperBlocks.FrontEndDevLibsV9].title
@@ -324,21 +339,6 @@ export function orderedSuperBlockInfo(
     ],
 
     [SuperBlockStage.Legacy]: [
-      {
-        dashedName: SuperBlocks.RespWebDesignV9,
-        public: true,
-        title: intros[SuperBlocks.RespWebDesignV9].title
-      },
-      {
-        dashedName: SuperBlocks.JsV9,
-        public: true,
-        title: intros[SuperBlocks.JsV9].title
-      },
-      {
-        dashedName: SuperBlocks.PythonV9,
-        public: true,
-        title: intros[SuperBlocks.PythonV9].title
-      },
       {
         dashedName: SuperBlocks.RespWebDesignNew,
         public: true,
