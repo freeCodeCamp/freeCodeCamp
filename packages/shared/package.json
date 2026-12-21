@@ -81,6 +81,10 @@
       "import": "./dist/utils/validate.mjs",
       "require": "./dist/utils/validate.cjs"
     },
+    "./utils/xp": {
+      "import": "./dist/utils/xp.mjs",
+      "require": "./dist/utils/xp.cjs"
+    },
     "./package.json": "./package.json"
   },
   "repository": {
