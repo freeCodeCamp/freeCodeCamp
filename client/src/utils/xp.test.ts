@@ -1,10 +1,16 @@
 import { describe, it, expect } from 'vitest';
 import { BlockLabel } from '@freecodecamp/shared/config/blocks';
 import {
+  DAILY_CHALLENGE_XP,
   DEFAULT_CHALLENGE_XP,
   getChallengeXp
 } from '@freecodecamp/shared/utils/xp';
-import { buildXpMap, getXpForChallengeId, xpMapBlockLabels } from './xp';
+import {
+  buildXpMap,
+  calculateXp,
+  getXpForChallengeId,
+  xpMapBlockLabels
+} from './xp';
 
 describe('xpMapBlockLabels', () => {
   it('lists every block label worth more than the default', () => {
@@ -55,5 +61,32 @@ describe('getXpForChallengeId', () => {
 
   it('returns the default for any other challenge', () => {
     expect(getXpForChallengeId(xpMap, 'unknown-id')).toBe(DEFAULT_CHALLENGE_XP);
+  });
+});
+
+describe('calculateXp', () => {
+  const xpMap = new Map([['lab-id', 50]]);
+
+  it('returns 0 with no completions', () => {
+    expect(calculateXp([], [], xpMap)).toBe(0);
+  });
+
+  it('adds the XP for each completed challenge', () => {
+    const completedChallenges = [{ id: 'lab-id' }, { id: 'old-id' }];
+
+    expect(calculateXp(completedChallenges, [], xpMap)).toBe(
+      50 + DEFAULT_CHALLENGE_XP
+    );
+  });
+
+  it('adds the XP for each completed daily challenge', () => {
+    const completedDailyCodingChallenges = [
+      { id: 'daily-1' },
+      { id: 'daily-2' }
+    ];
+
+    expect(calculateXp([], completedDailyCodingChallenges, xpMap)).toBe(
+      2 * DAILY_CHALLENGE_XP
+    );
   });
 });
