@@ -84,5 +84,6 @@
       "title": "Build a Light-Bright App"
     }
   ],
-  "blockLayout": "legacy-challenge-list"
+  "blockLayout": "legacy-challenge-list",
+  "blockLabel": "lab"
 }

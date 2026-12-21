@@ -1,3 +1,21 @@
 {
-  "blocks": ["algorithms", "data-structures", "take-home-projects"]
+  "chapters": [
+    {
+      "dashedName": "bonus-projects",
+      "modules": [
+        {
+          "dashedName": "algorithms",
+          "blocks": ["algorithms"]
+        },
+        {
+          "dashedName": "data-structures",
+          "blocks": ["data-structures"]
+        },
+        {
+          "dashedName": "take-home-projects",
+          "blocks": ["take-home-projects"]
+        }
+      ]
+    }
+  ]
 }

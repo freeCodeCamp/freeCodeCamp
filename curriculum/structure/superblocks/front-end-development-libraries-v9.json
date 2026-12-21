@@ -34,19 +34,11 @@
             "workshop-shopping-list-app",
             "lecture-routing-react-frameworks-and-dependency-management-tools",
             "lecture-react-strategies-and-debugging",
+            "lab-currency-converter",
+            "lab-tic-tac-toe",
             "review-react-forms-data-fetching-and-routing",
             "quiz-react-forms-data-fetching-and-routing"
           ]
-        },
-        {
-          "moduleType": "cert-project",
-          "dashedName": "lab-currency-converter",
-          "blocks": ["lab-currency-converter"]
-        },
-        {
-          "moduleType": "cert-project",
-          "dashedName": "lab-tic-tac-toe",
-          "blocks": ["lab-tic-tac-toe"]
         },
         {
           "dashedName": "performance",
@@ -72,14 +64,10 @@
             "workshop-tailwind-cta-component",
             "workshop-tailwind-pricing-component",
             "lab-music-shopping-cart-page",
+            "lab-photography-exhibit",
             "review-css-libraries-and-frameworks",
             "quiz-css-libraries-and-frameworks"
           ]
-        },
-        {
-          "moduleType": "cert-project",
-          "dashedName": "lab-photography-exhibit",
-          "blocks": ["lab-photography-exhibit"]
         },
         {
           "dashedName": "typescript-fundamentals",
@@ -96,19 +84,11 @@
             "lecture-working-with-typescript-configuration-files",
             "workshop-fortune-teller-app",
             "workshop-build-a-football-player-card-builder",
+            "lab-flashcard-quiz-app",
+            "lab-digital-pet-game",
             "review-typescript",
             "quiz-typescript"
           ]
-        },
-        {
-          "moduleType": "cert-project",
-          "dashedName": "lab-flashcard-quiz-app",
-          "blocks": ["lab-flashcard-quiz-app"]
-        },
-        {
-          "moduleType": "cert-project",
-          "dashedName": "lab-digital-pet-game",
-          "blocks": ["lab-digital-pet-game"]
         },
         {
           "moduleType": "review",

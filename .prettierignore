@@ -11,6 +11,7 @@
 /curriculum/i18n-curriculum
 /curriculum/generated
 /curriculum/src/test/stubs
+/docker/client/test/fixture
 /e2e/playwright
 /pnpm-lock.yaml
 /tools/challenge-editor
