@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Helmet from 'react-helmet';
 import { Trans, useTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
@@ -20,6 +20,7 @@ import Privacy from '../components/settings/privacy';
 import UserToken from '../components/settings/user-token';
 import ExamToken from '../components/settings/exam-token';
 import SettingsSidebarNav from '../components/settings/settings-sidebar-nav';
+import { useStickyScrollOffset } from '../components/sidebar-panel';
 import About from '../components/profile/components/about';
 import ClassroomMode from '../components/settings/classroom-mode';
 import { hardGoTo as navigate } from '../redux/actions';
@@ -105,24 +106,53 @@ export function ShowSettings(props: ShowSettingsProps): JSX.Element {
     userToken
   } = props;
 
-  const handleHashChange = (event?: HashChangeEvent) => {
-    const hash = event ? new URL(event.newURL).hash : window.location.hash;
-    const id = hash.replace('#', '');
-    if (id) {
-      scroller.scrollTo(id, {
-        smooth: true,
-        duration: 500,
-        offset: -100
-      });
-    }
-  };
+  const scrollOffset = useStickyScrollOffset(['--header-height']);
+  const [isOffsetReady, setIsOffsetReady] = useState(false);
+  const hasScrolledInitialRef = useRef(false);
 
   useEffect(() => {
-    handleHashChange();
+    setIsOffsetReady(true);
+  }, []);
+
+  const scrollToHash = useCallback(
+    (hash: string) => {
+      const id = hash.replace('#', '');
+      if (id) {
+        scroller.scrollTo(id, {
+          smooth: true,
+          duration: 500,
+          offset: scrollOffset
+        });
+      }
+    },
+    [scrollOffset]
+  );
+
+  useEffect(() => {
+    if (
+      !isOffsetReady ||
+      hasScrolledInitialRef.current ||
+      showLoading ||
+      !user
+    ) {
+      return;
+    }
+
+    hasScrolledInitialRef.current = true;
+
+    if (window.location.hash) {
+      scrollToHash(window.location.hash);
+    }
+  }, [isOffsetReady, showLoading, user, scrollToHash]);
+
+  useEffect(() => {
+    const handleHashChange = (event: HashChangeEvent) => {
+      scrollToHash(new URL(event.newURL).hash);
+    };
 
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
-  }, []);
+  }, [scrollToHash]);
 
   useEffect(() => {
     if (!user) navigate(`${apiLocation}/signin`);
