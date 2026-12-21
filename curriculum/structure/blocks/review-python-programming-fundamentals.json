@@ -1,0 +1,13 @@
+{
+  "isUpcomingChange": false,
+  "dashedName": "review-python-programming-fundamentals",
+  "challengeOrder": [
+    {
+      "id": "6b1dbb254dda7431c7bc2ef4",
+      "title": "Python Programming Fundamentals Review"
+    }
+  ],
+  "helpCategory": "Python",
+  "blockLabel": "review",
+  "blockLayout": "link"
+}

@@ -20,7 +20,7 @@ test.describe('Challenge Breadcrumb Tests', () => {
       await expect(superBlock).toBeVisible();
 
       const superBlockLink = superBlock.getByRole('link', {
-        name: 'Responsive Web Design Certification'
+        name: 'Responsive Web Design Curriculum'
       });
       await expect(superBlockLink).toBeVisible();
       await expect(superBlockLink).toHaveAttribute(
