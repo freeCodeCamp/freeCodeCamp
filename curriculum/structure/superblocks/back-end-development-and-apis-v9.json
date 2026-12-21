@@ -27,10 +27,14 @@
             "lecture-introduction-to-npm",
             "lecture-working-with-npm-scripts",
             "workshop-build-a-case-converter",
-            "lab-prime-number-checker-module",
             "review-npm",
             "quiz-npm"
           ]
+        },
+        {
+          "moduleType": "lab",
+          "dashedName": "lab-prime-number-checker-module",
+          "blocks": ["lab-prime-number-checker-module"]
         },
         {
           "dashedName": "http-and-the-web-standards-model",
@@ -49,10 +53,14 @@
             "lecture-working-with-express",
             "lecture-understanding-routing-in-express-js",
             "workshop-build-a-random-joke-app",
-            "lab-personal-profile-app",
             "review-introduction-to-express",
             "quiz-introduction-to-express"
           ]
+        },
+        {
+          "moduleType": "lab",
+          "dashedName": "lab-personal-profile-app",
+          "blocks": ["lab-personal-profile-app"]
         },
         {
           "dashedName": "express-middleware",
@@ -69,10 +77,14 @@
           "blocks": [
             "lecture-understanding-rest-api-and-web-services",
             "workshop-build-a-weather-service-api",
-            "lab-timestamp-microservice",
             "review-rest-api-and-web-services",
             "quiz-rest-api-and-web-services"
           ]
+        },
+        {
+          "moduleType": "lab",
+          "dashedName": "lab-timestamp-microservice",
+          "blocks": ["lab-timestamp-microservice"]
         },
         {
           "dashedName": "error-handling-in-express",
@@ -88,10 +100,14 @@
           "blocks": [
             "lecture-understanding-websockets",
             "workshop-build-a-resource-monitor",
-            "lab-chat-app",
             "review-websockets",
             "quiz-websockets"
           ]
+        },
+        {
+          "moduleType": "lab",
+          "dashedName": "lab-chat-app",
+          "blocks": ["lab-chat-app"]
         },
         {
           "dashedName": "security-and-privacy",
@@ -106,10 +122,14 @@
           "blocks": [
             "lecture-introduction-to-authentication-and-authorization",
             "workshop-jwt-protected-routes",
-            "lab-family-movie-watchlist-api",
             "review-authentication-and-authorization",
             "quiz-authentication-and-authorization"
           ]
+        },
+        {
+          "moduleType": "lab",
+          "dashedName": "lab-family-movie-watchlist-api",
+          "blocks": ["lab-family-movie-watchlist-api"]
         },
         {
           "moduleType": "review",
