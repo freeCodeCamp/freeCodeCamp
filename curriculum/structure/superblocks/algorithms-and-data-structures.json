@@ -88,11 +88,6 @@
           ]
         },
         {
-          "moduleType": "lab",
-          "dashedName": "lab-paint-bucket-tool",
-          "blocks": ["lab-paint-bucket-tool"]
-        },
-        {
           "dashedName": "python-dynamic-programming",
           "blocks": [
             "lecture-understanding-dynamic-programming-v2",
@@ -102,6 +97,11 @@
             "review-dynamic-programming-v2",
             "quiz-dynamic-programming"
           ]
+        },
+        {
+          "moduleType": "lab",
+          "dashedName": "lab-paint-bucket-tool",
+          "blocks": ["lab-paint-bucket-tool"]
         },
         {
           "moduleType": "lab",

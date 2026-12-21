@@ -10880,8 +10880,8 @@
       "python-recursion": "Recursion",
       "lab-tower-of-hanoi": "Implement the Tower of Hanoi Algorithm",
       "non-linear-data-structures": "Non-Linear Data Structures",
-      "lab-paint-bucket-tool": "Build a Paint Bucket Tool",
       "python-dynamic-programming": "Dynamic Programming",
+      "lab-paint-bucket-tool": "Build a Paint Bucket Tool",
       "lab-knapsack-algorithm": "Implement the Knapsack Algorithm",
       "review-python-algorithms-and-data-structures": "Data Structures and Algorithms Review",
       "algorithms-and-data-structures-certification-exam": "Data Structures and Algorithms with Python Certification Exam"
@@ -11227,12 +11227,6 @@
           "Test what you've learned about non-linear data structures in Python with this quiz."
         ]
       },
-      "lab-paint-bucket-tool": {
-        "title": "Build a Paint Bucket Tool",
-        "intro": [
-          "In this lab, you will build a paint bucket tool that uses graph traversal to fill connected regions of a grid."
-        ]
-      },
       "lecture-understanding-dynamic-programming-v2": {
         "title": "Understanding Dynamic Programming",
         "intro": [
@@ -11267,6 +11261,12 @@
         "title": "Dynamic Programming Quiz",
         "intro": [
           "Test what you've learned about dynamic programming in python with this quiz."
+        ]
+      },
+      "lab-paint-bucket-tool": {
+        "title": "Build a Paint Bucket Tool",
+        "intro": [
+          "In this lab, you will build a paint bucket tool that uses graph traversal to fill connected regions of a grid."
         ]
       },
       "lab-knapsack-algorithm": {
