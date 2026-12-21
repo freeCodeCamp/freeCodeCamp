@@ -11157,6 +11157,12 @@
           "In this lab, you will create a function that mirrors a binary tree by swapping the left and right children of every node."
         ]
       },
+      "lab-trie": {
+        "title": "Build a Trie",
+        "intro": [
+          "In this lab, you will build a trie with methods to add words, search for complete words, and list all stored words in alphabetical order."
+        ]
+      },
       "lecture-understanding-priority-queues-and-heaps": {
         "title": "Understanding Priority Queues and Heaps",
         "intro": [
