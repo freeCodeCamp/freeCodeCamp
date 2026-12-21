@@ -865,12 +865,12 @@ const allStandardCerts = [
   },
   {
     id: '6b216e1dc000a5bde3a561ce',
-    title: 'Algorithms and Data Structures',
+    title: 'Data Structures and Algorithms with Python',
     certSlug: Certification.AlgorithmsAndDataStructures,
     projects: [
       {
         id: '6b132f4bc000a5bde3a561cc',
-        title: 'Algorithms and Data Structures Certification Exam',
+        title: 'Data Structures and Algorithms with Python Certification Exam',
         link: `${algorithmsAndDataStructuresBase}/exam-algorithms-and-data-structures-certification/exam-algorithms-and-data-structures-certification`,
         certSlug: Certification.AlgorithmsAndDataStructures
       }
