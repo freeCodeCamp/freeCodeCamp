@@ -8,6 +8,7 @@ import { Link, Loader } from '../helpers';
 import './intro.css';
 import EmailSignUpAlert from './email-sign-up-alert';
 import LearnAlert from './learn-alert';
+import XpCard from './xp-card';
 
 interface IntroProps {
   complete?: boolean;
@@ -50,6 +51,7 @@ const Intro = ({
             ? `${t('learn.welcome-1', { name: name })}`
             : `${t('learn.welcome-2')}`}
         </h1>
+        <XpCard />
         <Spacer size='m' />
         <div className='text-center quote-partial'>
           <blockquote className='blockquote' data-testid='quote-block'>
