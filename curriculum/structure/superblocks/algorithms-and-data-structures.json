@@ -14,10 +14,14 @@
             "lab-bubble-sort",
             "lab-selection-sort",
             "lab-insertion-sort-py",
-            "lab-bisection-method",
             "review-python-algorithms",
             "quiz-python-algorithms"
           ]
+        },
+        {
+          "moduleType": "lab",
+          "dashedName": "lab-bisection-method",
+          "blocks": ["lab-bisection-method"]
         },
         {
           "dashedName": "python-linear-data-structures",
@@ -28,10 +32,14 @@
             "lab-doubly-linked-list",
             "lab-build-a-stack",
             "lab-queue-python",
-            "lab-circular-queue",
             "review-linear-data-structures",
             "quiz-linear-data-structures"
           ]
+        },
+        {
+          "moduleType": "lab",
+          "dashedName": "lab-circular-queue",
+          "blocks": ["lab-circular-queue"]
         },
         {
           "dashedName": "python-recursion",
@@ -47,10 +55,14 @@
             "workshop-sudoku-solver",
             "lab-non-repeating-permutations-counter",
             "lab-n-queens-problem",
-            "lab-tower-of-hanoi",
             "review-recursion-python-v2",
             "quiz-recursion-python"
           ]
+        },
+        {
+          "moduleType": "lab",
+          "dashedName": "lab-tower-of-hanoi",
+          "blocks": ["lab-tower-of-hanoi"]
         },
         {
           "dashedName": "non-linear-data-structures",
@@ -76,17 +88,25 @@
           ]
         },
         {
+          "moduleType": "lab",
+          "dashedName": "lab-paint-bucket-tool",
+          "blocks": ["lab-paint-bucket-tool"]
+        },
+        {
           "dashedName": "python-dynamic-programming",
           "blocks": [
             "lecture-understanding-dynamic-programming-v2",
             "workshop-grid-path-counter",
             "lab-nth-fibonacci-number",
             "lab-shift-scheduler",
-            "lab-paint-bucket-tool",
-            "lab-knapsack-algorithm",
             "review-dynamic-programming-v2",
             "quiz-dynamic-programming"
           ]
+        },
+        {
+          "moduleType": "lab",
+          "dashedName": "lab-knapsack-algorithm",
+          "blocks": ["lab-knapsack-algorithm"]
         },
         {
           "moduleType": "review",
