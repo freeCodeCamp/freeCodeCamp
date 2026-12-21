@@ -11145,6 +11145,12 @@
           "In this lab, you will add preorder, postorder, and level-order traversal methods to a binary search tree."
         ]
       },
+      "lab-binary-search-tree-validator": {
+        "title": "Build a Binary Search Tree Validator",
+        "intro": [
+          "In this lab, you will write a function that checks whether a binary tree is a valid binary search tree."
+        ]
+      },
       "lab-binary-tree-inverter": {
         "title": "Build a Binary Tree Inverter",
         "intro": [
