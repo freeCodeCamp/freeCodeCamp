@@ -439,7 +439,8 @@ export const SuperBlockAccordion = ({
       module?.moduleType === BlockLabel.review ||
       module?.moduleType === BlockLabel.exam ||
       module?.moduleType === BlockLabel.quiz ||
-      module?.moduleType === BlockLabel.certProject
+      module?.moduleType === BlockLabel.certProject ||
+      module?.moduleType === BlockLabel.lab
     );
   };
 
