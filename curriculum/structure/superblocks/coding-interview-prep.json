@@ -14,7 +14,7 @@
             "lab-isbn-validator",
             "lab-order-processor",
             "lab-planet-class",
-            "lab-budget-app",
+            "lab-budget-app-v2",
             "lab-game-character-stats",
             "lab-player-interface",
             "lab-polygon-area-calculator-v2"
@@ -44,6 +44,7 @@
             "lab-incidence-matrix",
             "lab-depth-first-search",
             "lab-tree-traversal",
+            "lab-binary-tree-inverter",
             "lab-max-heap",
             "lab-nth-fibonacci-number",
             "lab-shift-scheduler",

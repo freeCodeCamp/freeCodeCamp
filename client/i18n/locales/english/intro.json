@@ -3774,10 +3774,10 @@
           "In this lab you will create a class that represents a planet."
         ]
       },
-      "lab-budget-app": {
+      "lab-budget-app-v2": {
         "title": "Build a Budget App",
         "intro": [
-          "In this lab you will build a budget app and practice creating a class and methods for that class."
+          "In this lab, you will build a budget app with an iterable category class, formatted statements, and spending summaries."
         ]
       },
       "lab-game-character-stats": {
@@ -3923,6 +3923,12 @@
         "title": "Implement Tree Traversal Algorithms",
         "intro": [
           "In this lab, you will add preorder, postorder, and level-order traversal methods to a binary search tree."
+        ]
+      },
+      "lab-binary-tree-inverter": {
+        "title": "Build a Binary Tree Inverter",
+        "intro": [
+          "In this lab, you will create a function that mirrors a binary tree by swapping the left and right children of every node."
         ]
       },
       "lab-max-heap": {
