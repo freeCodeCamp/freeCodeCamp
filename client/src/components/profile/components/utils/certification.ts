@@ -15,9 +15,6 @@ export const getCertifications = (user: User) => {
     isJsAlgoDataStructCert,
     isApisMicroservicesCert,
     isInfosecQaCert,
-    isPyFundamentalsCert,
-    isAlgoDataStructPyCert,
-    isHtmlCssJsCert,
     isPythonCertV9,
     isQaCertV7,
     isInfosecCertV7,
@@ -39,9 +36,6 @@ export const getCertifications = (user: User) => {
     hasModernCert:
       isA2EnglishCert ||
       isB1EnglishCert ||
-      isPyFundamentalsCert ||
-      isAlgoDataStructPyCert ||
-      isHtmlCssJsCert ||
       isFrontEndLibsCertV9 ||
       isFoundationalCSharpCertV8 ||
       isRelationalDatabaseCertV9 ||
@@ -89,21 +83,6 @@ export const getCertifications = (user: User) => {
         show: isFoundationalCSharpCertV8,
         title: 'Foundational C# with Microsoft Certification',
         certSlug: Certification.FoundationalCSharp
-      },
-      {
-        show: isPyFundamentalsCert,
-        title: 'Python Programming Fundamentals Certification',
-        certSlug: Certification.PythonProgrammingFundamentals
-      },
-      {
-        show: isAlgoDataStructPyCert,
-        title: 'Data Structures and Algorithms with Python Certification',
-        certSlug: Certification.AlgorithmsAndDataStructures
-      },
-      {
-        show: isHtmlCssJsCert,
-        title: 'Web Design with HTML, CSS, and JavaScript Certification',
-        certSlug: Certification.HtmlCssJavascript
       },
       {
         show: isRelationalDatabaseCertV9,

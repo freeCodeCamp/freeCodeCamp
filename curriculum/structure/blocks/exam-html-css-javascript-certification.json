@@ -1,7 +1,7 @@
 {
   "blockLabel": "exam",
   "blockLayout": "link",
-  "isUpcomingChange": false,
+  "isUpcomingChange": true,
   "dashedName": "exam-html-css-javascript-certification",
   "helpCategory": "HTML-CSS",
   "challengeOrder": [

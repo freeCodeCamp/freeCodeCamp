@@ -26,9 +26,6 @@ export enum Certification {
   CollegeAlgebraPy = 'college-algebra-with-python-v8',
   FoundationalCSharp = 'foundational-c-sharp-with-microsoft',
   PythonV9 = 'python-v9',
-  PythonProgrammingFundamentals = 'python-programming-fundamentals',
-  AlgorithmsAndDataStructures = 'algorithms-and-data-structures',
-  HtmlCssJavascript = 'html-css-javascript',
   RelationalDbV9 = 'relational-databases-v9',
   // Upcoming certifications
   RespWebDesignV9 = 'responsive-web-design-v9',
@@ -60,9 +57,6 @@ export const currentCertifications = [
   Certification.A2English,
   Certification.B1English,
   Certification.FoundationalCSharp,
-  Certification.PythonProgrammingFundamentals,
-  Certification.AlgorithmsAndDataStructures,
-  Certification.HtmlCssJavascript,
   Certification.FrontEndDevLibsV9,
   Certification.RelationalDbV9,
   Certification.BackEndDevApisV9
@@ -144,10 +138,7 @@ export const certToIdMap: Record<Certification, string> = {
   [Certification.B1English]: '66607e53317411dd5e8aae21',
   [Certification.A2Spanish]: '681a6b22e5a782fe3459984a',
   [Certification.A2Chinese]: '682c3153086dd7cabe7f48bc',
-  [Certification.A1Chinese]: '68f1268149f045a650d4229e',
-  [Certification.PythonProgrammingFundamentals]: '6b0dad51c000a5bde3a561cb',
-  [Certification.AlgorithmsAndDataStructures]: '6b216e1dc000a5bde3a561ce',
-  [Certification.HtmlCssJavascript]: '6b221a91c000a5bde3a561cf'
+  [Certification.A1Chinese]: '68f1268149f045a650d4229e'
 };
 
 export const completionHours: Record<Certification, number> = {
@@ -174,9 +165,6 @@ export const completionHours: Record<Certification, number> = {
   [Certification.RespWebDesignV9]: 300,
   [Certification.JsV9]: 300,
   [Certification.FrontEndDevLibsV9]: 300,
-  [Certification.PythonProgrammingFundamentals]: 300,
-  [Certification.AlgorithmsAndDataStructures]: 300,
-  [Certification.HtmlCssJavascript]: 300,
   [Certification.PythonV9]: 300,
   [Certification.RelationalDbV9]: 300,
   [Certification.BackEndDevApisV9]: 300,
@@ -218,10 +206,7 @@ type UserCertFlag =
   | 'isB1EnglishCert'
   | 'isA2SpanishCert'
   | 'isA2ChineseCert'
-  | 'isA1ChineseCert'
-  | 'isPyFundamentalsCert'
-  | 'isAlgoDataStructPyCert'
-  | 'isHtmlCssJsCert';
+  | 'isA1ChineseCert';
 
 export const certSlugTypeMap: Record<Certification, UserCertFlag> = {
   // legacy
@@ -253,9 +238,6 @@ export const certSlugTypeMap: Record<Certification, UserCertFlag> = {
   [Certification.JsV9]: 'isJavascriptCertV9',
   [Certification.FrontEndDevLibsV9]: 'isFrontEndLibsCertV9',
   [Certification.BackEndDevApisV9]: 'isBackEndDevApisCertV9',
-  [Certification.PythonProgrammingFundamentals]: 'isPyFundamentalsCert',
-  [Certification.AlgorithmsAndDataStructures]: 'isAlgoDataStructPyCert',
-  [Certification.HtmlCssJavascript]: 'isHtmlCssJsCert',
 
   // upcoming
   [Certification.FullStackDeveloperV9]: 'isFullStackDeveloperCertV9',
@@ -305,12 +287,6 @@ export const certToTitleMap: Record<Certification, string> = {
   [Certification.CollegeAlgebraPy]: 'College Algebra with Python',
   [Certification.FoundationalCSharp]: 'Foundational C# with Microsoft',
   [Certification.A2English]: 'A2 English for Developers',
-  [Certification.PythonProgrammingFundamentals]:
-    'Python Programming Fundamentals',
-  [Certification.AlgorithmsAndDataStructures]:
-    'Data Structures and Algorithms with Python',
-  [Certification.HtmlCssJavascript]:
-    'Web Design with HTML, CSS, and JavaScript',
 
   // Upcoming certifications
   [Certification.RespWebDesignV9]: 'Responsive Web Design',
@@ -348,12 +324,10 @@ export const superBlockToCertMap: {
   [SuperBlocks.JsV9]: Certification.JsV9,
   [SuperBlocks.FrontEndDevLibsV9]: Certification.FrontEndDevLibsV9,
   [SuperBlocks.PythonV9]: Certification.PythonV9,
-  [SuperBlocks.PythonProgrammingFundamentals]:
-    Certification.PythonProgrammingFundamentals,
+  [SuperBlocks.PythonProgrammingFundamentals]: null,
   [SuperBlocks.FrontEndDevelopment]: null,
-  [SuperBlocks.HtmlCssJavascript]: Certification.HtmlCssJavascript,
-  [SuperBlocks.AlgorithmsAndDataStructures]:
-    Certification.AlgorithmsAndDataStructures,
+  [SuperBlocks.HtmlCssJavascript]: null,
+  [SuperBlocks.AlgorithmsAndDataStructures]: null,
   [SuperBlocks.RelationalDbV9]: Certification.RelationalDbV9,
   [SuperBlocks.BackEndDevApisV9]: Certification.BackEndDevApisV9,
   [SuperBlocks.FullStackDeveloperV9]: Certification.FullStackDeveloperV9,
@@ -480,10 +454,7 @@ export const linkedInCredentialIds = {
   [Certification.B1English]: 'b1efd',
   [Certification.A2Spanish]: 'a2ps',
   [Certification.A2Chinese]: 'a2pc',
-  [Certification.A1Chinese]: 'a1pc',
-  [Certification.PythonProgrammingFundamentals]: 'ppf',
-  [Certification.AlgorithmsAndDataStructures]: 'dsap',
-  [Certification.HtmlCssJavascript]: 'wdhcj'
+  [Certification.A1Chinese]: 'a1pc'
 };
 
 export const oldDataVizId = '561add10cb82ac38a17513b3';

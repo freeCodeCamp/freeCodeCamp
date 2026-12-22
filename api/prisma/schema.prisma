@@ -135,9 +135,6 @@ model user {
   isJsAlgoDataStructCert         Boolean? // Undefined
   isJsAlgoDataStructCertV8       Boolean? // Undefined
   isMachineLearningPyCertV7      Boolean? // Undefined
-  isPyFundamentalsCert           Boolean? // Undefined
-  isAlgoDataStructPyCert         Boolean? // Undefined
-  isHtmlCssJsCert                Boolean? // Undefined
   isPythonCertV9                 Boolean? // Undefined
   isQaCertV7                     Boolean? // Undefined
   isRelationalDatabaseCertV8     Boolean? // Undefined

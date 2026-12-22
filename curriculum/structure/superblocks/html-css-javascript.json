@@ -696,9 +696,11 @@
     {
       "chapterType": "exam",
       "dashedName": "html-css-javascript-certification-exam",
+      "comingSoon": true,
       "modules": [
         {
           "dashedName": "html-css-javascript-certification-exam",
+          "comingSoon": true,
           "blocks": ["exam-html-css-javascript-certification"]
         }
       ]
