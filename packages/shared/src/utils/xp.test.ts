@@ -11,8 +11,8 @@ describe('getChallengeXp', () => {
   it('returns the value for a block label', () => {
     expect(getChallengeXp(BlockLabel.lecture)).toBe(5);
     expect(getChallengeXp(BlockLabel.quiz)).toBe(25);
-    expect(getChallengeXp(BlockLabel.lab)).toBe(50);
-    expect(getChallengeXp(BlockLabel.exam)).toBe(200);
+    expect(getChallengeXp(BlockLabel.lab)).toBe(100);
+    expect(getChallengeXp(BlockLabel.exam)).toBe(500);
   });
 
   it('returns the default when there is no block label', () => {

@@ -14,8 +14,8 @@ const xpByBlockLabel: Partial<Record<BlockLabel, number>> = {
   [BlockLabel.learn]: 5,
   [BlockLabel.practice]: 5,
   [BlockLabel.quiz]: 25,
-  [BlockLabel.lab]: 50,
-  [BlockLabel.exam]: 200
+  [BlockLabel.lab]: 100,
+  [BlockLabel.exam]: 500
 };
 
 // Older curriculum has no block label, so it gets the default.
