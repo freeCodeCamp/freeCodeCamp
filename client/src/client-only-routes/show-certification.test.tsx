@@ -120,6 +120,9 @@ describe('<CertificateDisplay />', () => {
   });
 
   test.each([
+    Certification.PythonProgrammingFundamentals,
+    Certification.AlgorithmsAndDataStructures,
+    Certification.HtmlCssJavascript,
     Certification.RespWebDesignV9,
     Certification.JsV9,
     Certification.FrontEndDevLibsV9,
