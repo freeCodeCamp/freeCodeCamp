@@ -645,7 +645,6 @@ export const SuperBlockAccordion = ({
                       <li key={block.name}>
                         <Block
                           block={block.name}
-                          // Hide tags in CIP
                           blockLabel={
                             superBlock === SuperBlocks.CodingInterviewPrep
                               ? null
