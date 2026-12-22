@@ -48,5 +48,5 @@ jobs:
         with:
           repository_name: '${{ matrix.variants }}/${{ matrix.repos }}'
           days: '7'
-          keep_last: '3'
+          keep_last: '10'
 
