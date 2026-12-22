@@ -2,8 +2,7 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  max-width: 32rem;
-  margin: 1rem auto 0;
+  margin-bottom: 1.5rem;
   padding: 1rem 1.25rem;
   border: 1px solid var(--quaternary-background);
   background-color: var(--secondary-background);
@@ -30,7 +29,6 @@
 
 .xp-card-total {
   color: var(--secondary-color);
-  font-family: var(--font-family-monospace);
 }
 
 .xp-card-bar {

@@ -51,7 +51,6 @@ const Intro = ({
             ? `${t('learn.welcome-1', { name: name })}`
             : `${t('learn.welcome-2')}`}
         </h1>
-        <XpCard />
         <Spacer size='m' />
         <div className='text-center quote-partial'>
           <blockquote className='blockquote' data-testid='quote-block'>
@@ -63,6 +62,7 @@ const Intro = ({
             </span>
           </blockquote>
         </div>
+        <XpCard />
         <LearnAlert
           onLearnDonationAlertClick={onLearnDonationAlertClick}
           isDonating={isDonating}
