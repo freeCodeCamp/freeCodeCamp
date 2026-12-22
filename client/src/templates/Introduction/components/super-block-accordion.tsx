@@ -645,7 +645,12 @@ export const SuperBlockAccordion = ({
                       <li key={block.name}>
                         <Block
                           block={block.name}
-                          blockLabel={block.blockLabel}
+                          // Hide tags in CIP
+                          blockLabel={
+                            superBlock === SuperBlocks.CodingInterviewPrep
+                              ? null
+                              : block.blockLabel
+                          }
                           challenges={block.challenges}
                           superBlock={superBlock}
                           accordion={accordion}
