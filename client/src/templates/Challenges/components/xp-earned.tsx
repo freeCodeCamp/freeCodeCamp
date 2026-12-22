@@ -2,8 +2,9 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
+import { getIsDailyCodingChallenge } from '@freecodecamp/shared/config/challenge-types';
 import {
-  getDailyChallengeXp,
+  DAILY_CHALLENGE_XP,
   getLevelProgress
 } from '@freecodecamp/shared/utils/xp';
 import {
@@ -31,7 +32,7 @@ import './xp-earned.css';
 // key={challengeId} so it resets for each challenge.
 const XpEarned = (): JSX.Element | null => {
   const { t } = useTranslation();
-  const { id, superBlock } = useSelector(
+  const { id, challengeType } = useSelector(
     challengeMetaSelector
   ) as ChallengeMeta;
   const isSignedIn = useSelector(isSignedInSelector);
@@ -46,13 +47,14 @@ const XpEarned = (): JSX.Element | null => {
 
   // A daily challenge only earns XP once, whichever language it's solved in.
   const [earned] = useState(() => {
-    const isDaily = superBlock === 'daily-coding-challenge';
+    const isDaily =
+      challengeType !== undefined && getIsDailyCodingChallenge(challengeType);
     const isNew = isDaily
       ? !completedDailyCodingChallenges.some(challenge => challenge.id === id)
       : !completedChallengeIds.includes(id);
     if (!isNew) return null;
     const challengeXp = isDaily
-      ? getDailyChallengeXp()
+      ? DAILY_CHALLENGE_XP
       : getXpForChallengeId(xpMap, id);
     const levelBefore = getLevelProgress(xp).level;
     const levelAfter = getLevelProgress(xp + challengeXp).level;

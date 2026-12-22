@@ -28,7 +28,7 @@ type TestState = {
   isSignedIn: boolean;
   completedChallengeIds: string[];
   completedDailyCodingChallenges?: { id: string }[];
-  challengeMeta: { id: string; superBlock: string };
+  challengeMeta: { id: string; challengeType: number };
 };
 
 function renderXpEarned(state: TestState) {
@@ -63,7 +63,7 @@ vi.mock('../redux/selectors', () => ({
 const newLab: TestState = {
   isSignedIn: true,
   completedChallengeIds: [],
-  challengeMeta: { id: 'lab-id', superBlock: 'python-v9' }
+  challengeMeta: { id: 'lab-id', challengeType: 25 }
 };
 
 // The user starts with 100 XP, which is level 2. Level 3 starts at 150 XP.
@@ -83,7 +83,7 @@ describe('<XpEarned />', () => {
   it('uses the default XP for a challenge not in the map', () => {
     renderXpEarned({
       ...newLab,
-      challengeMeta: { id: 'step-id', superBlock: 'python-v9' }
+      challengeMeta: { id: 'step-id', challengeType: 25 }
     });
 
     expect(screen.getByText('+5 XP')).toBeInTheDocument();
@@ -92,7 +92,7 @@ describe('<XpEarned />', () => {
   it('does not show a level up when the level stays the same', () => {
     renderXpEarned({
       ...newLab,
-      challengeMeta: { id: 'step-id', superBlock: 'python-v9' }
+      challengeMeta: { id: 'step-id', challengeType: 25 }
     });
 
     expect(screen.queryByText(/reached!/)).not.toBeInTheDocument();
@@ -116,7 +116,7 @@ describe('<XpEarned />', () => {
   it('shows the daily challenge XP for a new daily coding challenge', () => {
     renderXpEarned({
       ...newLab,
-      challengeMeta: { id: 'daily-id', superBlock: 'daily-coding-challenge' }
+      challengeMeta: { id: 'daily-id', challengeType: 28 }
     });
 
     expect(screen.getByText('+15 XP')).toBeInTheDocument();
@@ -126,7 +126,7 @@ describe('<XpEarned />', () => {
     const { container } = renderXpEarned({
       ...newLab,
       completedDailyCodingChallenges: [{ id: 'daily-id' }],
-      challengeMeta: { id: 'daily-id', superBlock: 'daily-coding-challenge' }
+      challengeMeta: { id: 'daily-id', challengeType: 28 }
     });
 
     expect(container).toBeEmptyDOMElement();

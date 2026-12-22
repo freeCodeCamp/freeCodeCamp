@@ -1,16 +1,8 @@
 .xp-card {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
   margin-bottom: 1.5rem;
   padding: 1rem 1.25rem;
   border: 1px solid var(--quaternary-background);
   background-color: var(--secondary-background);
-}
-
-.xp-card-details {
-  flex-grow: 1;
-  min-width: 0;
 }
 
 .xp-card-heading {

@@ -4,9 +4,9 @@ import { graphql, useStaticQuery } from 'gatsby';
 import { BlockLabel } from '@freecodecamp/shared/config/blocks';
 import { getLangCode } from '@freecodecamp/shared/config/i18n';
 import {
+  DAILY_CHALLENGE_XP,
   DEFAULT_CHALLENGE_XP,
-  getChallengeXp,
-  getDailyChallengeXp
+  getChallengeXp
 } from '@freecodecamp/shared/utils/xp';
 import envData from '../../config/env.json';
 import {
@@ -91,7 +91,7 @@ export function calculateXp(
   for (const { id } of completedChallenges) {
     xp += getXpForChallengeId(xpMap, id);
   }
-  return xp + completedDailyCodingChallenges.length * getDailyChallengeXp();
+  return xp + completedDailyCodingChallenges.length * DAILY_CHALLENGE_XP;
 }
 
 // Recalculates whenever a completion is added to the session user.

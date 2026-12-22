@@ -20,26 +20,24 @@ const XpCard = (): JSX.Element => {
 
   return (
     <div className='xp-card' data-playwright-test-label='xp-card'>
-      <div className='xp-card-details'>
-        <div className='xp-card-heading'>
-          <span className='xp-card-level'>{t('learn.level', { level })}</span>
-          <span className='xp-card-total' data-playwright-test-label='xp-total'>
-            {total}
-          </span>
-        </div>
-        <div
-          className='xp-card-bar'
-          role='progressbar'
-          aria-valuemin={0}
-          aria-valuemax={xpForNextLevel}
-          aria-valuenow={xpIntoLevel}
-          aria-valuetext={`${total}. ${nextLevel}`}
-          aria-label={t('learn.level', { level })}
-        >
-          <div className='xp-card-bar-fill' style={{ width: `${percent}%` }} />
-        </div>
-        <p className='xp-card-next'>{nextLevel}</p>
+      <div className='xp-card-heading'>
+        <span className='xp-card-level'>{t('learn.level', { level })}</span>
+        <span className='xp-card-total' data-playwright-test-label='xp-total'>
+          {total}
+        </span>
       </div>
+      <div
+        className='xp-card-bar'
+        role='progressbar'
+        aria-valuemin={0}
+        aria-valuemax={xpForNextLevel}
+        aria-valuenow={xpIntoLevel}
+        aria-valuetext={`${total}. ${nextLevel}`}
+        aria-label={t('learn.level', { level })}
+      >
+        <div className='xp-card-bar-fill' style={{ width: `${percent}%` }} />
+      </div>
+      <p className='xp-card-next'>{nextLevel}</p>
     </div>
   );
 };
