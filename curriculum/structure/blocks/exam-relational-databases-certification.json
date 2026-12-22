@@ -1,7 +1,7 @@
 {
   "blockLabel": "exam",
   "blockLayout": "link",
-  "isUpcomingChange": false,
+  "isUpcomingChange": true,
   "dashedName": "exam-relational-databases-certification",
   "helpCategory": "Backend Development",
   "challengeOrder": [

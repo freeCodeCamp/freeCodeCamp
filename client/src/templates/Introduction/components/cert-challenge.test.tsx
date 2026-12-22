@@ -12,6 +12,24 @@ import CertChallenge from './cert-challenge';
 vi.mock('../../../analytics');
 vi.mock('../../../utils/get-words');
 
+const mocks = vi.hoisted(() => ({ certClaimingUnavailable: false }));
+
+vi.mock(
+  '@freecodecamp/shared/config/certification-settings',
+  async importOriginal => {
+    const actual =
+      await importOriginal<
+        typeof import('@freecodecamp/shared/config/certification-settings')
+      >();
+    return {
+      ...actual,
+      get certClaimingUnavailable() {
+        return mocks.certClaimingUnavailable;
+      }
+    };
+  }
+);
+
 const signedInStore = (sessionUser: object) =>
   createStore({
     app: {
@@ -76,6 +94,24 @@ describe('<CertChallenge />', () => {
       'href',
       '/certification/certifieduser/front-end-development-libraries'
     );
+  });
+
+  it('renders nothing when claiming is unavailable and the user has not claimed the cert', () => {
+    mocks.certClaimingUnavailable = true;
+    const store = signedInStore(baseUser);
+
+    render(
+      <Provider store={store}>
+        <CertChallenge
+          superBlock={SuperBlocks.FrontEndDevLibs}
+          user={baseUser}
+        />
+      </Provider>
+    );
+
+    mocks.certClaimingUnavailable = false;
+
+    expect(screen.queryByRole('link')).toBeNull();
   });
 
   it('renders nothing when the user is not signed in', () => {

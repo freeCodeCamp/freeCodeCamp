@@ -8,7 +8,6 @@ import { authedRequest } from './utils/request';
 
 import { focusEditor, getEditors, clearEditor } from './utils/editor';
 import { isMacOS } from './utils/user-agent';
-import { alertToBeVisible } from './utils/alerts';
 
 interface Meta {
   challengeOrder: { id: string; title: string }[];
@@ -105,8 +104,7 @@ test.describe('JavaScript projects can be submitted and then viewed in /settings
     browserName,
     isMobile,
     request,
-    context,
-    isolatedUser
+    context
   }) => {
     test.setTimeout(40000);
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
@@ -206,25 +204,11 @@ test.describe('JavaScript projects can be submitted and then viewed in /settings
       await expect(solutionModal).toBeHidden();
     }
 
-    await page
-      .getByRole('button', {
-        name: 'Claim Certification Legacy JavaScript Algorithms and Data Structures V7'
+    await expect(
+      page.getByRole('button', {
+        name: 'Claiming Unavailable Legacy JavaScript Algorithms and Data Structures V7'
       })
-      .click();
-
-    await alertToBeVisible(
-      page,
-      `@${isolatedUser.username}, you have successfully claimed the Legacy JavaScript Algorithms and Data Structures V7 Certification! Congratulations on behalf of the freeCodeCamp.org team!`
-    );
-
-    const showCertLink = page.getByRole('link', {
-      name: 'Show Certification Legacy JavaScript Algorithms and Data Structures V7'
-    });
-    await expect(showCertLink).toBeVisible();
-    await expect(showCertLink).toHaveAttribute(
-      'href',
-      `/certification/${isolatedUser.username}/javascript-algorithms-and-data-structures`
-    );
+    ).toBeDisabled();
   });
 });
 

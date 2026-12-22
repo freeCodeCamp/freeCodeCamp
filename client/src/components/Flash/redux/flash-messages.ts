@@ -3,6 +3,7 @@ export enum FlashMessages {
   AddNameSuccess = 'flash.add-name',
   AlreadyClaimed = 'flash.already-claimed',
   CertClaimSuccess = 'flash.cert-claim-success',
+  CertClaimingUnavailable = 'flash.cert-claiming-unavailable',
   CertificateMissing = 'flash.certificate-missing',
   CertsPrivate = 'flash.certs-private',
   CertsClaimable = 'flash.certs-claimable',

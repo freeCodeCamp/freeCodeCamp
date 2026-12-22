@@ -51,6 +51,10 @@ export function isCertification(x: string): x is Certification {
   return Object.values(Certification).includes(x as Certification);
 }
 
+// While true, no certification can be claimed. Certifications that users have
+// already earned are unaffected.
+export const certClaimingUnavailable = true;
+
 // "Current" certifications are the subset of standard certifications that are
 // live and not legacy.
 export const currentCertifications = [

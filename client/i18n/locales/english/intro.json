@@ -4745,8 +4745,7 @@
       "This course teaches you core JavaScript programming concepts such as working with variables, functions, objects, arrays, and control flow. You'll also learn how to manipulate the DOM, handle events, and apply techniques like asynchronous programming, functional programming, and accessibility best practices."
     ],
     "chapters": {
-      "javascript": "JavaScript",
-      "javascript-certification-exam": "JavaScript Certification Exam"
+      "javascript": "JavaScript"
     },
     "modules": {
       "javascript-variables-and-strings": "Variables and Strings",
@@ -4779,8 +4778,7 @@
       "functional-programming": "Functional Programming",
       "asynchronous-javascript": "Asynchronous JavaScript",
       "lab-weather-app": "Build a Weather App",
-      "review-javascript": "JavaScript Review",
-      "javascript-certification-exam": "JavaScript Certification Exam"
+      "review-javascript": "JavaScript Review"
     },
     "blocks": {
       "lecture-introduction-to-javascript": {
@@ -6268,10 +6266,6 @@
           "Before you take the JavaScript prep exam, you should review everything you've learned about JavaScript.",
           "Open up this page to review all of the concepts taught including variables, strings, booleans, functions, objects, arrays, debugging, working with the DOM and more."
         ]
-      },
-      "exam-javascript-certification": {
-        "title": "JavaScript Certification Exam",
-        "intro": ["Pass this exam to earn your JavaScript Certification."]
       }
     }
   },
@@ -6299,6 +6293,14 @@
       "lab-digital-pet-game": "Build a Digital Pet Game",
       "review-front-end-libraries": "Front-End Libraries Review",
       "front-end-development-libraries-certification-exam": "Front-End Development Libraries Certification Exam"
+    },
+    "module-intros": {
+      "front-end-development-libraries-certification-exam": {
+        "note": "Coming Soon",
+        "intro": [
+          "Pass this exam to earn the Front-End Development Libraries Certification."
+        ]
+      }
     },
     "blocks": {
       "lecture-introduction-to-javascript-libraries-and-frameworks": {
@@ -6670,8 +6672,7 @@
       "This course teaches you the fundamentals of Python programming including working with variables, data types, functions, loops, dictionaries, classes, and more."
     ],
     "chapters": {
-      "python": "Python",
-      "python-certification-exam": "Python Certification Exam"
+      "python": "Python"
     },
     "modules": {
       "python-basics": "Python Basics",
@@ -6691,8 +6692,7 @@
       "lab-tower-of-hanoi": "Implement the Tower of Hanoi Algorithm",
       "python-graphs-and-trees": "Graphs and Trees",
       "python-dynamic-programming": "Dynamic Programming",
-      "review-python": "Python Review",
-      "python-certification-exam": "Python Certification Exam"
+      "review-python": "Python Review"
     },
     "blocks": {
       "lecture-introduction-to-python": {
@@ -7227,10 +7227,6 @@
       "review-python": {
         "title": "Python Review",
         "intro": ["Review Python concepts to prepare for the upcoming exam."]
-      },
-      "exam-python-certification": {
-        "title": "Python Certification Exam",
-        "intro": ["Pass this exam to earn your Python Certification"]
       }
     }
   },
@@ -7257,6 +7253,14 @@
       "lab-number-guessing-game": "Build a Number Guessing Game",
       "review-relational-databases": "Relational Databases Review",
       "relational-databases-certification-exam": "Relational Databases Certification Exam"
+    },
+    "module-intros": {
+      "relational-databases-certification-exam": {
+        "note": "Coming Soon",
+        "intro": [
+          "Pass this exam to earn the Relational Databases Certification."
+        ]
+      }
     },
     "blocks": {
       "lecture-working-with-code-editors-and-ides": {
@@ -7486,6 +7490,14 @@
       "lab-family-movie-watchlist-api": "Build a Family Movie Watchlist API",
       "review-back-end-development-and-apis": "Back-End Development and APIs Review",
       "back-end-development-and-apis-certification-exam": "Back-End Development and APIs Certification Exam"
+    },
+    "module-intros": {
+      "back-end-development-and-apis-certification-exam": {
+        "note": "Coming Soon",
+        "intro": [
+          "Pass this exam to earn the Back-End Development and APIs Certification."
+        ]
+      }
     },
     "blocks": {
       "lecture-working-with-nodejs-and-event-driven-architecture": {
@@ -8174,8 +8186,7 @@
     "chapters": {
       "html": "HTML",
       "computers": "Computers",
-      "css": "CSS",
-      "responsive-web-design-certification-exam": "Responsive Web Design Certification Exam"
+      "css": "CSS"
     },
     "modules": {
       "basic-html": "Basic HTML",
@@ -8205,8 +8216,7 @@
       "css-grid": "Grid",
       "lab-product-landing-page": "Build a Product Landing Page",
       "css-animations": "Animations",
-      "review-css": "CSS Review",
-      "responsive-web-design-certification-exam": "Responsive Web Design Certification Exam"
+      "review-css": "CSS Review"
     },
     "blocks": {
       "workshop-curriculum-outline": {
@@ -9200,12 +9210,6 @@
         "intro": [
           "Before you take the CSS prep exam, you first need to review the concepts taught in the previous modules.",
           "Open up this page to review concepts around the basics of CSS, responsive web design, animations, accessibility and more."
-        ]
-      },
-      "exam-responsive-web-design-certification": {
-        "title": "Responsive Web Design Certification Exam",
-        "intro": [
-          "Pass this exam to earn your Responsive Web Design Certification Exam"
         ]
       }
     }
@@ -10688,7 +10692,7 @@
       "python-programming-fundamentals-certification-exam": {
         "note": "Coming Soon",
         "intro": [
-          "This exam isn't available yet. When it is, passing it will earn you the Python Programming Fundamentals Certification."
+          "Pass this exam to earn the Python Programming Fundamentals Certification."
         ]
       }
     },
@@ -11131,7 +11135,7 @@
       "algorithms-and-data-structures-certification-exam": {
         "note": "Coming Soon",
         "intro": [
-          "This exam isn't available yet. When it is, passing it will earn you the Data Structures and Algorithms with Python Certification."
+          "Pass this exam to earn the Data Structures and Algorithms with Python Certification."
         ]
       }
     },
@@ -12245,7 +12249,7 @@
       "html-css-javascript-certification-exam": {
         "note": "Coming Soon",
         "intro": [
-          "This exam isn't available yet. When it is, passing it will earn you the Web Design with HTML, CSS, and JavaScript Certification."
+          "Pass this exam to earn the Web Design with HTML, CSS, and JavaScript Certification."
         ]
       }
     },

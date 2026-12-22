@@ -141,9 +141,11 @@
     {
       "chapterType": "exam",
       "dashedName": "back-end-development-and-apis-certification-exam",
+      "comingSoon": true,
       "modules": [
         {
           "dashedName": "back-end-development-and-apis-certification-exam",
+          "comingSoon": true,
           "blocks": ["exam-back-end-development-and-apis-certification"]
         }
       ]

@@ -20,6 +20,24 @@ import {
 import { getChallenges } from '../../utils/get-challenges.js';
 import { createCertLookup } from './certificate.js';
 
+const mocks = vi.hoisted(() => ({ certClaimingUnavailable: false }));
+
+vi.mock(
+  '@freecodecamp/shared/config/certification-settings',
+  async importOriginal => {
+    const actual =
+      await importOriginal<
+        typeof import('@freecodecamp/shared/config/certification-settings')
+      >();
+    return {
+      ...actual,
+      get certClaimingUnavailable() {
+        return mocks.certClaimingUnavailable;
+      }
+    };
+  }
+);
+
 describe('certificate routes', () => {
   setupServer();
   describe('Authenticated user', () => {
@@ -527,6 +545,27 @@ describe('certificate routes', () => {
           });
           expect(response.status).toBe(400);
         }
+      });
+
+      test('should return 400 if claiming is unavailable', async () => {
+        mocks.certClaimingUnavailable = true;
+
+        const response = await superRequest('/certificate/verify', {
+          method: 'PUT',
+          setCookies
+        }).send({
+          certSlug: Certification.RespWebDesign
+        });
+
+        mocks.certClaimingUnavailable = false;
+
+        expect(response.body).toStrictEqual({
+          response: {
+            type: 'info',
+            message: 'flash.cert-claiming-unavailable'
+          }
+        });
+        expect(response.status).toBe(400);
       });
 
       // This has to be the last test since vi.mockRestore replaces the original
