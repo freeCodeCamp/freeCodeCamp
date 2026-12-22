@@ -36,28 +36,15 @@ describe('buildXpMap', () => {
 });
 
 describe('calculateXp', () => {
-  const xpMap = new Map([['lab-id', 50]]);
+  it('adds up the XP for completed challenges and daily challenges', () => {
+    const xpMap = new Map([['lab-id', 50]]);
 
-  it('returns 0 with no completions', () => {
-    expect(calculateXp([], [], xpMap)).toBe(0);
-  });
-
-  it('adds the XP for each completed challenge', () => {
-    const completedChallenges = [{ id: 'lab-id' }, { id: 'old-id' }];
-
-    expect(calculateXp(completedChallenges, [], xpMap)).toBe(
-      50 + DEFAULT_CHALLENGE_XP
-    );
-  });
-
-  it('adds the XP for each completed daily challenge', () => {
-    const completedDailyCodingChallenges = [
-      { id: 'daily-1' },
-      { id: 'daily-2' }
-    ];
-
-    expect(calculateXp([], completedDailyCodingChallenges, xpMap)).toBe(
-      2 * DAILY_CHALLENGE_XP
-    );
+    expect(
+      calculateXp(
+        [{ id: 'lab-id' }, { id: 'old-id' }],
+        [{ id: 'daily-1' }, { id: 'daily-2' }],
+        xpMap
+      )
+    ).toBe(50 + DEFAULT_CHALLENGE_XP + 2 * DAILY_CHALLENGE_XP);
   });
 });

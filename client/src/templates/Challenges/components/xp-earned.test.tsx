@@ -67,33 +67,21 @@ const newLab: TestState = {
 };
 
 describe('<XpEarned />', () => {
-  it('shows the XP for a new challenge', () => {
+  // The user starts with 100 XP (level 2), so the lab's 50 XP reaches level 3.
+  it('shows the XP and the level up for a new challenge', () => {
     renderXpEarned(newLab);
 
     expect(screen.getByText('+50 XP')).toBeInTheDocument();
-  });
-
-  it('shows a level up when the challenge reaches a new level', () => {
-    renderXpEarned(newLab);
-
     expect(screen.getByText('Level 3 reached!')).toBeInTheDocument();
   });
 
-  it('uses the default XP for a challenge not in the map', () => {
+  it('shows the default XP and no level up for a challenge not in the map', () => {
     renderXpEarned({
       ...newLab,
       challengeMeta: { id: 'step-id', challengeType: 25 }
     });
 
     expect(screen.getByText('+5 XP')).toBeInTheDocument();
-  });
-
-  it('does not show a level up when the level stays the same', () => {
-    renderXpEarned({
-      ...newLab,
-      challengeMeta: { id: 'step-id', challengeType: 25 }
-    });
-
     expect(screen.queryByText(/reached!/)).not.toBeInTheDocument();
   });
 

@@ -25,7 +25,8 @@ export function formatXp(xp: number): string {
   return xp.toLocaleString([localeCode, 'en-US']);
 }
 
-// The block labels that earn more than the default XP.
+// The block labels that earn more than the default XP. The query in useXpMap
+// can't use this list directly, so a test keeps the two in sync.
 export const xpMapBlockLabels = [
   BlockLabel.lab,
   BlockLabel.quiz,

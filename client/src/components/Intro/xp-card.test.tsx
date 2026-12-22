@@ -29,16 +29,12 @@ describe('<XpCard />', () => {
       </I18nextProvider>
     );
 
-  it("shows the user's level and formatted total XP", () => {
+  // 1,250 XP is level 7, 200 of the 350 XP needed for level 8 (1,400 XP).
+  it("shows the user's level, XP and progress towards the next level", () => {
     renderXpCard();
 
     expect(screen.getByText('Level 7')).toBeInTheDocument();
     expect(screen.getByText('1,250 XP')).toBeInTheDocument();
-  });
-
-  it('shows the progress towards the next level', () => {
-    renderXpCard();
-
     expect(screen.getByText('Next level: 1,400 XP')).toBeInTheDocument();
 
     const progressBar = screen.getByRole('progressbar');

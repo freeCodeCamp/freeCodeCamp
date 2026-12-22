@@ -6,7 +6,7 @@ import { BlockLabel } from '../config/blocks.js';
 export const DEFAULT_CHALLENGE_XP = 5;
 export const DAILY_CHALLENGE_XP = 15;
 
-// Everything else get the default.
+// Everything else gets the default.
 const xpByBlockLabel: Partial<Record<BlockLabel, number>> = {
   [BlockLabel.quiz]: 25,
   [BlockLabel.lab]: 100,
