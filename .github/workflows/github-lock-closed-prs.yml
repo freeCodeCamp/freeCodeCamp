@@ -1,24 +1,42 @@
 name: GitHub - Lock Closed PRs
 
 on:
-  pull_request_target:
-    types: [closed]
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
 
-permissions:
-  issues: write
-  pull-requests: write
+permissions: {}
+
 jobs:
   lock:
-    name: Lock Closed PR
+    name: Lock Closed PRs
     runs-on: ubuntu-26.04
+    permissions:
+      issues: write
+      pull-requests: write
     steps:
-      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+      - uses: actions/github-script@v9.0.0
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
-            await github.rest.issues.lock({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-              lock_reason: 'resolved'
+            const since = new Date(Date.now() - 30 * 86400000)
+              .toISOString()
+              .slice(0, 10);
+            const q = `repo:${context.repo.owner}/${context.repo.repo} is:pr is:closed closed:>=${since}`;
+            const results = await github.paginate('GET /search/issues', {
+              q,
+              per_page: 100
             });
+            if (results.length >= 1000) {
+              core.warning('Search returned its 1000-result limit; some closed PRs were not checked.');
+            }
+            const unlocked = results.filter(({ locked }) => !locked);
+            for (const { number } of unlocked) {
+              await github.rest.issues.lock({
+                ...context.repo,
+                issue_number: number,
+                lock_reason: 'resolved'
+              });
+            }
+            core.info(
+              `Locked ${unlocked.length} of ${results.length} PRs closed since ${since}`
+            );

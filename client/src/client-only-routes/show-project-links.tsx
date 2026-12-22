@@ -1,6 +1,6 @@
 import { find } from 'lodash-es';
 import React, { useState } from 'react';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
 import { Table, Spacer } from '@freecodecamp/ui';
 
@@ -135,7 +135,6 @@ export const ShowProjectLinks = (props: ShowProjectLinksProps): JSX.Element => {
         </>
       );
     }
-
     const projects = certsToProjects[certSlug];
     return (
       <>
@@ -181,7 +180,6 @@ export const ShowProjectLinks = (props: ShowProjectLinksProps): JSX.Element => {
           ) ?? null
       }
     : null;
-
   return (
     <div data-testid='project-links'>
       {t(getCertHeading(certSlug), { user: name })}
@@ -189,8 +187,12 @@ export const ShowProjectLinks = (props: ShowProjectLinksProps): JSX.Element => {
       <Table striped>
         <thead>
           <tr>
-            <th>
-              <span className='sr-only'>{t('settings.headings.certs')}</span>
+            <th colSpan={certSlug === Certification.LegacyFullStack ? 1 : 2}>
+              {t(
+                certSlug === Certification.LegacyFullStack
+                  ? 'settings.headings.certs'
+                  : 'profile.projects'
+              )}
             </th>
           </tr>
         </thead>
@@ -214,28 +216,6 @@ export const ShowProjectLinks = (props: ShowProjectLinksProps): JSX.Element => {
         previewTitle={projectTitle}
       />
       <ExamResultsModal projectTitle={projectTitle} examResults={examResults} />
-
-      {certSlug !== Certification.FoundationalCSharp && (
-        <Trans i18nKey='certification.project.footnote'>
-          If you suspect that any of these projects violate the{' '}
-          <a
-            href='https://www.freecodecamp.org/news/academic-honesty-policy/'
-            rel='noreferrer'
-            target='_blank'
-          >
-            academic honesty policy
-          </a>
-          , please{' '}
-          <a
-            href={`/user/${username}/report-user`}
-            rel='noreferrer'
-            target='_blank'
-          >
-            report this to our team
-          </a>
-          .
-        </Trans>
-      )}
     </div>
   );
 };

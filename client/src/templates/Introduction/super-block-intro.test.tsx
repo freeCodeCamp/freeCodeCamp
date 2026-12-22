@@ -81,8 +81,6 @@ const translationMap: Record<string, unknown> = {
   },
   'misc.fsd-b-cta': 'Start Learning',
   'misc.continue-learning': 'Continue Learning',
-  'donate.consider-donating':
-    'Please consider donating to support the completion of its development.',
   'donate.consider-donating-2':
     'If you want to help us speed up development of this curriculum, please consider becoming a supporter of our charity.',
   'buttons.donate-now': 'Donate Now'
@@ -478,40 +476,6 @@ describe('SuperBlockIntroductionPage', () => {
       ).toBeInTheDocument();
     });
 
-    it('should render the beta donation copy and Donate Now button for a non-donor on a beta certification', async () => {
-      renderForSuperBlock({
-        superBlock: SuperBlocks.A2English,
-        isDonating: false
-      });
-
-      await screen.findByText('This certification is currently in beta.');
-      expect(
-        screen.getByText(
-          'Please consider donating to support the completion of its development.'
-        )
-      ).toBeInTheDocument();
-      expect(
-        screen.getByRole('link', { name: 'Donate Now' })
-      ).toBeInTheDocument();
-    });
-
-    it('should not render the donation copy or Donate Now button for a donor on a beta certification', async () => {
-      renderForSuperBlock({
-        superBlock: SuperBlocks.A2English,
-        isDonating: true
-      });
-
-      await screen.findByText('This certification is currently in beta.');
-      expect(
-        screen.queryByText(
-          'Please consider donating to support the completion of its development.'
-        )
-      ).not.toBeInTheDocument();
-      expect(
-        screen.queryByRole('link', { name: 'Donate Now' })
-      ).not.toBeInTheDocument();
-    });
-
     it('should render the unfinished-certification donation copy and Donate Now button for a non-donor on an unfinished certification', async () => {
       renderForSuperBlock({
         superBlock: SuperBlocks.FullStackDeveloperV9,
@@ -522,10 +486,18 @@ describe('SuperBlockIntroductionPage', () => {
         await screen.findByRole('link', { name: 'Donate Now' })
       ).toBeInTheDocument();
       expect(screen.getByText('placeholder')).toBeInTheDocument();
+    });
+
+    it('should not render the donation copy or Donate Now button for a donor on an unfinished certification', async () => {
+      renderForSuperBlock({
+        superBlock: SuperBlocks.FullStackDeveloperV9,
+        isDonating: true
+      });
+
+      await screen.findByText('Coming soon.');
+      expect(screen.queryByText('placeholder')).not.toBeInTheDocument();
       expect(
-        screen.queryByText(
-          'Please consider donating to support the completion of its development.'
-        )
+        screen.queryByRole('link', { name: 'Donate Now' })
       ).not.toBeInTheDocument();
     });
 

@@ -9,7 +9,6 @@ vi.mock('nanoid', () => ({
 import {
   putUpdateMyClassroomMode,
   putUpdateMyExperience,
-  putUpdateMyHonesty,
   putUpdateMyKeyboardShortcuts,
   putUpdateMyPortfolio,
   putUpdateMyProfileUI,
@@ -22,7 +21,6 @@ import {
   submitProfileUIError,
   updateMyClassroomModeError,
   updateMyExperienceError,
-  updateMyHonestyError,
   updateMyKeyboardShortcutsError,
   updateMyPortfolioError,
   updateMyQuincyEmailError,
@@ -35,7 +33,6 @@ import {
   submitProfileUISaga,
   updateMyClassroomModeSaga,
   updateMyExperienceSaga,
-  updateMyHonestySaga,
   updateMyKeyboardShortcutsSaga,
   updateMyPortfolioSaga,
   updateMyQuincyEmailSaga,
@@ -77,13 +74,6 @@ describe('settings-sagas error handling', () => {
       api: putUpdateMyClassroomMode,
       errorAction: updateMyClassroomModeError,
       payload: { isClassroomMode: true }
-    },
-    {
-      name: 'updateMyHonestySaga',
-      saga: updateMyHonestySaga,
-      api: putUpdateMyHonesty,
-      errorAction: updateMyHonestyError,
-      payload: { isHonest: true }
     },
     {
       name: 'updateMyQuincyEmailSaga',

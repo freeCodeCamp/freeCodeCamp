@@ -4,43 +4,90 @@ import translations from '../client/i18n/locales/english/translations.json';
 test.use({ userPreset: 'certified' });
 
 test.describe('Module reset', () => {
+  test.skip(
+    ({ viewport }) => viewport !== null && viewport.width < 768,
+    'Block reset controls are hidden below 768px.'
+  );
+
   test.beforeEach(async ({ page }) => {
     await page.goto('/learn/2022/responsive-web-design');
   });
 
-  test('resets block progress when confirmed', async ({ page }) => {
-    const blockHeader = page
-      .locator('.block-header-wrapper')
-      .filter({ has: page.locator('.block-reset-button:not(:disabled)') })
-      .first();
+  test('persists a block reset without clearing another block', async ({
+    page
+  }) => {
+    const blockTitle = 'Learn HTML by Building a Cat Photo App';
+    const otherBlockTitle = 'Learn Basic CSS by Building a Cafe Menu';
+    const completedBlock = page.getByRole('button', {
+      name: new RegExp(`^${blockTitle}\\s*, ${translations.learn.completed}$`)
+    });
+    const otherCompletedBlock = page.getByRole('button', {
+      name: new RegExp(
+        `^${otherBlockTitle}\\s*, ${translations.learn.completed}$`
+      )
+    });
+    const resetBlock = page.getByRole('button', {
+      name: new RegExp(
+        `^${blockTitle}\\s*, ${translations.learn['not-started']}$`
+      )
+    });
 
-    await blockHeader.hover();
-    await blockHeader.locator('.block-reset-button').click();
-    await expect(page.getByRole('dialog')).toBeVisible();
+    await expect(completedBlock).toBeVisible();
+    await expect(otherCompletedBlock).toBeVisible();
 
+    await completedBlock.hover();
     await page
+      .getByRole('button', {
+        name: translations.learn['reset-progress-aria-block'].replace(
+          '{{blockLabel}}',
+          blockTitle
+        ),
+        exact: true
+      })
+      .click();
+
+    const dialog = page.getByRole('dialog', {
+      name: translations.learn['reset-progress-heading'].replace(
+        '{{label}}',
+        blockTitle
+      ),
+      exact: true
+    });
+    await expect(dialog).toBeVisible();
+
+    await dialog
       .getByRole('textbox')
       .fill(translations.learn['reset-progress-verify']);
 
-    await page
+    await dialog
       .getByRole('button', {
         name: translations.learn['reset-progress-confirm']
       })
       .click();
 
     await expect(
-      page.getByText(
-        translations.learn['reset-progress-success'].split("'")[0],
-        { exact: false }
+      dialog.getByText(
+        translations.learn['reset-progress-success'].replace(
+          '{{label}}',
+          blockTitle
+        ),
+        { exact: true }
       )
     ).toBeVisible();
 
-    await page
+    await dialog
       .getByRole('button', {
         name: translations.learn['reset-progress-dismiss']
       })
       .click();
 
-    await expect(page.getByRole('dialog')).toBeHidden();
+    await expect(dialog).toBeHidden();
+    await expect(resetBlock).toBeVisible();
+
+    await page.reload();
+
+    // Wait for saved account progress before checking the empty block state.
+    await expect(otherCompletedBlock).toBeVisible();
+    await expect(resetBlock).toBeVisible();
   });
 });

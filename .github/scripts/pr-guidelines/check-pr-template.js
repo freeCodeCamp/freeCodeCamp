@@ -1,9 +1,7 @@
 'use strict';
 
-module.exports = async ({ github, context, core, isAllowListed }) => {
-  if (isAllowListed === 'true') return;
-
-  const body = (context.payload.pull_request.body || '').toLowerCase();
+module.exports = ({ body: rawBody }) => {
+  const body = (rawBody || '').toLowerCase();
 
   // The template must be present and the first 3 checkboxes must be
   // ticked. The last checkbox (tested locally) is acceptable to leave
@@ -23,17 +21,5 @@ module.exports = async ({ github, context, core, isAllowListed }) => {
     normalizedBody.includes(`[x] ${item}`)
   );
 
-  if (templatePresent && allRequiredTicked) return;
-
-  core.setOutput('failure_reason', 'incomplete_checklist');
-  core.setFailed(
-    'PR description is missing the required checklist or some items are incomplete.'
-  );
-
-  await github.rest.issues.addLabels({
-    owner: context.repo.owner,
-    repo: context.repo.repo,
-    issue_number: context.payload.pull_request.number,
-    labels: ['deprioritized']
-  });
+  return templatePresent && allRequiredTicked;
 };

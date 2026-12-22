@@ -39,12 +39,12 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-currency-converter",
           "blocks": ["lab-currency-converter"]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-tic-tac-toe",
           "blocks": ["lab-tic-tac-toe"]
         },
@@ -77,7 +77,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-photography-exhibit",
           "blocks": ["lab-photography-exhibit"]
         },
@@ -101,12 +101,12 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-flashcard-quiz-app",
           "blocks": ["lab-flashcard-quiz-app"]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-digital-pet-game",
           "blocks": ["lab-digital-pet-game"]
         },

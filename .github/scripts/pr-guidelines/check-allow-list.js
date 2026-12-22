@@ -1,24 +1,28 @@
 'use strict';
 
-module.exports = async ({ github, context, core }) => {
-  const prAuthor = context.payload.pull_request.user.login;
+const ALLOWED_LOGINS = ['camperbot', 'renovate[bot]'];
+const TEAM_SLUGS = ['dev-team', 'curriculum', 'staff', 'moderators'];
 
-  const teamSlugs = ['dev-team', 'curriculum', 'staff', 'moderators'];
-  const membershipChecks = teamSlugs.map(team_slug =>
-    github.rest.teams
-      .getMembershipForUserInOrg({
-        org: 'freeCodeCamp',
-        team_slug,
-        username: prAuthor
-      })
-      .then(({ data }) => data.state === 'active')
-      .catch(() => false)
+const isActiveMember = async ({ members, org, team_slug, username }) => {
+  try {
+    const { data } = await members.rest.teams.getMembershipForUserInOrg({
+      org,
+      team_slug,
+      username
+    });
+    return data.state === 'active';
+  } catch (error) {
+    if (error.status === 404) return false;
+    throw error;
+  }
+};
+
+module.exports = async ({ members, org, username }) => {
+  if (ALLOWED_LOGINS.includes(username)) return true;
+  const results = await Promise.all(
+    TEAM_SLUGS.map(team_slug =>
+      isActiveMember({ members, org, team_slug, username })
+    )
   );
-  const results = await Promise.all(membershipChecks);
-  const isOrgTeamMember = results.some(Boolean);
-
-  const isAllowListed =
-    isOrgTeamMember || ['camperbot', 'renovate[bot]'].includes(prAuthor);
-
-  core.setOutput('is_allow_listed', isAllowListed);
+  return results.some(Boolean);
 };

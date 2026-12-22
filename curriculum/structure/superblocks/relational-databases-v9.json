@@ -26,7 +26,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-celestial-bodies-database",
           "blocks": ["lab-celestial-bodies-database"]
         },
@@ -52,12 +52,12 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-world-cup-database",
           "blocks": ["lab-world-cup-database"]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-salon-appointment-scheduler",
           "blocks": ["lab-salon-appointment-scheduler"]
         },
@@ -74,12 +74,12 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-periodic-table-database",
           "blocks": ["lab-periodic-table-database"]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-number-guessing-game",
           "blocks": ["lab-number-guessing-game"]
         },

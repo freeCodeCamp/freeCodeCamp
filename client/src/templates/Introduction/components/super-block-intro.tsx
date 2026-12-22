@@ -37,24 +37,12 @@ export const ConditionalDonationAlert = ({
 }: ConditionalDonationAlertProps): JSX.Element | null => {
   const { t } = useTranslation();
 
-  const betaCertifications: SuperBlocks[] = [
-    SuperBlocks.A2English,
-    SuperBlocks.B1English
-  ];
-
   const unfinishedCertifications: SuperBlocks[] = [
-    SuperBlocks.A1Spanish,
-    SuperBlocks.A2Spanish,
-    SuperBlocks.A2Chinese,
-    SuperBlocks.A1Chinese,
     SuperBlocks.FullStackDeveloperV9
   ];
 
-  const isBetaCertification = betaCertifications.includes(superBlock);
-  const isUnfinishedCertification =
-    unfinishedCertifications.includes(superBlock);
   const showDonationCopy =
-    !isDonating && (isBetaCertification || isUnfinishedCertification);
+    !isDonating && unfinishedCertifications.includes(superBlock);
 
   if (!superBlockNoteText && !showDonationCopy) return null;
 
@@ -70,15 +58,11 @@ export const ConditionalDonationAlert = ({
         {showDonationCopy && (
           <>
             <p>
-              {isBetaCertification ? (
-                t('donate.consider-donating')
-              ) : (
-                <Trans i18nKey='donate.consider-donating-2'>
-                  <Link className='inline' to='/donate'>
-                    placeholder
-                  </Link>
-                </Trans>
-              )}
+              <Trans i18nKey='donate.consider-donating-2'>
+                <Link className='inline' to='/donate'>
+                  placeholder
+                </Link>
+              </Trans>
             </p>
             <hr />
             <p className='btn-container'>

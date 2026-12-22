@@ -116,7 +116,6 @@ const iconMap = {
   [SuperBlocks.LearnRecursionWithJS]: JavaScriptIcon,
   [SuperBlocks.IntroductionToFunctionalProgrammingWithJS]: JavaScriptIcon,
   [SuperBlocks.IntroductionToAsynchronousJS]: JavaScriptIcon,
-  [SuperBlocks.LearnDataVisualizationWithD3]: D3Icon,
   [SuperBlocks.IntroductionToPythonBasics]: PythonIcon,
   [SuperBlocks.LearnPythonLoopsAndSequences]: PythonIcon,
   [SuperBlocks.LearnPythonDictionariesAndSets]: PythonIcon,
@@ -127,7 +126,8 @@ const iconMap = {
   [SuperBlocks.LearnAlgorithmsInPython]: PythonIcon,
   [SuperBlocks.LearnGraphsAndTreesInPython]: PythonIcon,
   [SuperBlocks.LearnDynamicProgrammingInPython]: PythonIcon,
-  [SuperBlocks.FrontEndDevelopment]: ResponsiveDesign
+  [SuperBlocks.FrontEndDevelopment]: ResponsiveDesign,
+  [SuperBlocks.HtmlCssJavascript]: ResponsiveDesign
 };
 
 type SuperBlockIconProps = {
