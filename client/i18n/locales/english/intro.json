@@ -10684,6 +10684,14 @@
       "review-python-programming-fundamentals": "Python Review",
       "python-programming-fundamentals-certification-exam": "Python Programming Fundamentals Certification Exam"
     },
+    "module-intros": {
+      "python-programming-fundamentals-certification-exam": {
+        "note": "Coming Soon",
+        "intro": [
+          "This exam isn't available yet. When it is, passing it will earn you the Python Programming Fundamentals Certification."
+        ]
+      }
+    },
     "blocks": {
       "workshop-python-photo-gallery": {
         "title": "Build a Python Photo Gallery",
@@ -11121,8 +11129,9 @@
         ]
       },
       "algorithms-and-data-structures-certification-exam": {
+        "note": "Coming Soon",
         "intro": [
-          "Pass this exam to earn your Data Structures and Algorithms with Python Certification"
+          "This exam isn't available yet. When it is, passing it will earn you the Data Structures and Algorithms with Python Certification."
         ]
       }
     },
@@ -12231,6 +12240,14 @@
       "lab-weather-app": "Build a Weather App",
       "review-javascript": "JavaScript Review",
       "html-css-javascript-certification-exam": "Web Design with HTML, CSS, and JavaScript Certification Exam"
+    },
+    "module-intros": {
+      "html-css-javascript-certification-exam": {
+        "note": "Coming Soon",
+        "intro": [
+          "This exam isn't available yet. When it is, passing it will earn you the Web Design with HTML, CSS, and JavaScript Certification."
+        ]
+      }
     },
     "blocks": {
       "workshop-curriculum-outline": {
