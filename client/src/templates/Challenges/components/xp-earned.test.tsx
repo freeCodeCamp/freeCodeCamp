@@ -10,11 +10,10 @@ import translations from '../../../../i18n/locales/english/translations.json';
 import XpEarned from './xp-earned';
 
 vi.unmock('react-i18next');
-vi.mock('../../../utils/xp', () => ({
+vi.mock('../../../utils/xp', async importOriginal => ({
+  ...(await importOriginal<typeof import('../../../utils/xp')>()),
   useXp: () => 100,
-  useXpMap: () => new Map([['lab-id', 50]]),
-  getXpForChallengeId: (xpMap: Map<string, number>, id: string) =>
-    xpMap.get(id) ?? 5
+  useXpMap: () => new Map([['lab-id', 50]])
 }));
 
 i18nTestConfig.addResourceBundle(

@@ -8,7 +8,10 @@ import translations from '../../../i18n/locales/english/translations.json';
 import XpCard from './xp-card';
 
 vi.unmock('react-i18next');
-vi.mock('../../utils/xp', () => ({ useXp: () => 120 }));
+vi.mock('../../utils/xp', async importOriginal => ({
+  ...(await importOriginal<typeof import('../../utils/xp')>()),
+  useXp: () => 1250
+}));
 
 i18nTestConfig.addResourceBundle(
   'en',
@@ -19,13 +22,13 @@ i18nTestConfig.addResourceBundle(
 );
 
 describe('<XpCard />', () => {
-  it("shows the user's total XP", () => {
+  it("shows the user's formatted total XP", () => {
     render(
       <I18nextProvider i18n={i18nTestConfig}>
         <XpCard />
       </I18nextProvider>
     );
 
-    expect(screen.getByText('120 XP')).toBeInTheDocument();
+    expect(screen.getByText('1,250 XP')).toBeInTheDocument();
   });
 });

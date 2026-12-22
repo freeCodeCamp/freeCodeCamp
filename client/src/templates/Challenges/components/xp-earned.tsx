@@ -12,7 +12,12 @@ import type {
   ChallengeMeta,
   CompletedDailyCodingChallenge
 } from '../../../redux/prop-types';
-import { getXpForChallengeId, useXp, useXpMap } from '../../../utils/xp';
+import {
+  formatXp,
+  getXpForChallengeId,
+  useXp,
+  useXpMap
+} from '../../../utils/xp';
 import { challengeMetaSelector } from '../redux/selectors';
 
 // Shows the XP a challenge will earn before it is submitted. The amount is
@@ -51,7 +56,10 @@ const XpEarned = (): JSX.Element | null => {
 
   return (
     <p className='xp-earned' data-playwright-test-label='xp-earned'>
-      {t('learn.xp-earned', { xp: earned.xp, total: earned.total })}
+      {t('learn.xp-earned', {
+        xp: formatXp(earned.xp),
+        total: formatXp(earned.total)
+      })}
     </p>
   );
 };

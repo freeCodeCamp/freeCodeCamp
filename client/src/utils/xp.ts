@@ -2,11 +2,13 @@ import { useMemo } from 'react';
 import { useSelector } from 'react-redux';
 import { graphql, useStaticQuery } from 'gatsby';
 import { BlockLabel } from '@freecodecamp/shared/config/blocks';
+import { getLangCode } from '@freecodecamp/shared/config/i18n';
 import {
   DEFAULT_CHALLENGE_XP,
   getChallengeXp,
   getDailyChallengeXp
 } from '@freecodecamp/shared/utils/xp';
+import envData from '../../config/env.json';
 import {
   completedChallengesSelector,
   completedDailyCodingChallengesSelector
@@ -15,6 +17,14 @@ import type {
   CompletedChallenge,
   CompletedDailyCodingChallenge
 } from '../redux/prop-types';
+
+const { clientLocale } = envData;
+const localeCode = getLangCode(clientLocale);
+
+// Formats XP with the separators of the site's language, e.g. 1,250.
+export function formatXp(xp: number): string {
+  return xp.toLocaleString([localeCode, 'en-US']);
+}
 
 // The block labels that earn more than the default XP. The query in useXpMap
 // can't use this list directly, so a test keeps the two in sync.
