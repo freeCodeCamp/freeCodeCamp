@@ -164,7 +164,8 @@ export const socratesRoutes: FastifyPluginCallbackTypebox = (
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'x-api-key': SOCRATES_API_KEY
+            'x-api-key': SOCRATES_API_KEY,
+            'x-request-id': req.id
           },
           body: JSON.stringify({
             description: req.body.description,
