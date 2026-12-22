@@ -4,7 +4,9 @@ import {
   DAILY_CHALLENGE_XP,
   DEFAULT_CHALLENGE_XP,
   getChallengeXp,
-  getDailyChallengeXp
+  getDailyChallengeXp,
+  getLevelProgress,
+  getTotalXpForLevel
 } from './xp';
 
 describe('getChallengeXp', () => {
@@ -34,5 +36,52 @@ describe('getChallengeXp', () => {
 describe('getDailyChallengeXp', () => {
   it('returns the daily challenge value', () => {
     expect(getDailyChallengeXp()).toBe(DAILY_CHALLENGE_XP);
+  });
+});
+
+describe('getTotalXpForLevel', () => {
+  it('returns the total XP needed to reach a level', () => {
+    expect(getTotalXpForLevel(1)).toBe(0);
+    expect(getTotalXpForLevel(2)).toBe(50);
+    expect(getTotalXpForLevel(3)).toBe(150);
+    expect(getTotalXpForLevel(4)).toBe(300);
+    expect(getTotalXpForLevel(14)).toBe(4550);
+  });
+});
+
+describe('getLevelProgress', () => {
+  const getLevel = (xp: number) => getLevelProgress(xp).level;
+
+  it('starts at level 1', () => {
+    expect(getLevel(0)).toBe(1);
+    expect(getLevel(45)).toBe(1);
+  });
+
+  it('levels up exactly at each threshold', () => {
+    expect(getLevel(49)).toBe(1);
+    expect(getLevel(50)).toBe(2);
+    expect(getLevel(149)).toBe(2);
+    expect(getLevel(150)).toBe(3);
+  });
+
+  it('matches getTotalXpForLevel for high levels', () => {
+    for (let level = 1; level <= 100; level++) {
+      const xp = getTotalXpForLevel(level);
+      expect(getLevel(xp)).toBe(level);
+      expect(getLevel(xp - 1)).toBe(Math.max(level - 1, 1));
+    }
+  });
+
+  it('returns the progress towards the next level', () => {
+    expect(getLevelProgress(0)).toEqual({
+      level: 1,
+      xpIntoLevel: 0,
+      xpForNextLevel: 50
+    });
+    expect(getLevelProgress(175)).toEqual({
+      level: 3,
+      xpIntoLevel: 25,
+      xpForNextLevel: 150
+    });
   });
 });

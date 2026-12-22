@@ -27,3 +27,26 @@ export function getChallengeXp(blockLabel?: BlockLabel | null): number {
 export function getDailyChallengeXp(): number {
   return DAILY_CHALLENGE_XP;
 }
+
+// Each level costs 50 XP more than the one before: level 2 needs 50 XP total,
+// level 3 needs 150, level 4 needs 300, and so on. Like XP, levels are
+// calculated, not stored, so the curve can be changed later.
+const LEVEL_XP_STEP = 50;
+
+export function getTotalXpForLevel(level: number): number {
+  return (LEVEL_XP_STEP / 2) * level * (level - 1);
+}
+
+export function getLevelProgress(xp: number): {
+  level: number;
+  xpIntoLevel: number;
+  xpForNextLevel: number;
+} {
+  let level = 1;
+  while (getTotalXpForLevel(level + 1) <= xp) level++;
+  return {
+    level,
+    xpIntoLevel: xp - getTotalXpForLevel(level),
+    xpForNextLevel: getTotalXpForLevel(level + 1) - getTotalXpForLevel(level)
+  };
+}
