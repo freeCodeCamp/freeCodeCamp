@@ -493,3 +493,19 @@ li > button.nav-link-signout:not([aria-disabled='true']):is(:hover, :focus) {
     border: 1px solid ButtonText;
   }
 }
+
+.focus-mode-toggle {
+  background-color: transparent;
+  border: 1px solid var(--gray-00);
+  border-radius: 4px;
+  color: var(--gray-00);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 5px 10px;
+}
+
+.focus-mode-toggle:hover,
+.focus-mode-toggle:focus-visible {
+  background-color: var(--gray-00);
+  color: var(--theme-color);
+}

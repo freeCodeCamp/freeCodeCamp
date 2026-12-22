@@ -24,6 +24,9 @@ const connector = connect(mapStateToProps);
 type PropsFromRedux = ConnectedProps<typeof connector>;
 
 type Props = PropsFromRedux & {
+  isChallenge?: boolean;
+  isFocusMode?: boolean;
+  toggleFocusMode?: () => void;
   fetchState: { pending: boolean };
   user: {
     isDonating: boolean;
@@ -84,8 +87,16 @@ class Header extends React.Component<Props, { displayMenu: boolean }> {
 
   render(): JSX.Element {
     const { displayMenu } = this.state;
-    const { examInProgress, fetchState, user, skipButtonText, pathname } =
-      this.props;
+    const {
+      examInProgress,
+      fetchState,
+      user,
+      skipButtonText,
+      pathname,
+      isChallenge,
+      isFocusMode,
+      toggleFocusMode
+    } = this.props;
     return (
       <header className='site-header'>
         <a href='#content-start' className='skip-to-content-button'>
@@ -103,6 +114,9 @@ class Header extends React.Component<Props, { displayMenu: boolean }> {
             searchBarRef={this.searchBarRef}
             showMenu={this.showMenu}
             user={user}
+            isChallenge={isChallenge}
+            isFocusMode={isFocusMode}
+            toggleFocusMode={toggleFocusMode}
           />
         )}
       </header>

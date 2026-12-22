@@ -110,6 +110,10 @@ rt {
   padding-top: calc(var(--breadcrumbs-height) + var(--action-row-height));
 }
 
+.default-layout.focus-mode:has(.action-row) #learn-app-wrapper {
+  padding-top: var(--action-row-height);
+}
+
 h1 {
   color: var(--secondary-color);
   font-weight: 700;

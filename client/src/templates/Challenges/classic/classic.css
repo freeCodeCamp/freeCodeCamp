@@ -29,6 +29,10 @@
   background-color: var(--secondary-background);
 }
 
+.default-layout.focus-mode .action-row {
+  top: var(--header-height);
+}
+
 .monaco-editor-tabs button[aria-expanded='true'],
 .panel-display-tabs button[aria-expanded='true'],
 .tabs-row button[aria-expanded='true'] {

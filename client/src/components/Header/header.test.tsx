@@ -145,7 +145,14 @@ describe('<Header />', () => {
 });
 
 describe('<UniversalNav />', () => {
-  const renderUniversalNav = (isSearchExposedWidth: boolean) => {
+  const renderUniversalNav = (
+    isSearchExposedWidth: boolean,
+    options: {
+      isChallenge?: boolean;
+      isFocusMode?: boolean;
+      toggleFocusMode?: () => void;
+    } = {}
+  ) => {
     mockUseMediaQuery.mockReturnValue(isSearchExposedWidth);
 
     return renderWithStore(
@@ -157,6 +164,9 @@ describe('<UniversalNav />', () => {
         pathname='/learn'
         searchBarRef={React.createRef<HTMLDivElement>()}
         showMenu={vi.fn()}
+        isChallenge={options.isChallenge}
+        isFocusMode={options.isFocusMode}
+        toggleFocusMode={options.toggleFocusMode}
         user={defaultUser}
       />
     );
@@ -192,6 +202,46 @@ describe('<UniversalNav />', () => {
         '.universal-nav-right [data-testid="header-search"]'
       )
     ).toBeInTheDocument();
+  });
+
+  it('shows Focus Mode on challenge pages', () => {
+    renderUniversalNav(true, { isChallenge: true });
+
+    expect(
+      screen.getByRole('button', { name: 'Focus Mode' })
+    ).toBeInTheDocument();
+  });
+
+  it('calls toggleFocusMode when Focus Mode is clicked', () => {
+    const toggleFocusMode = vi.fn();
+
+    renderUniversalNav(true, {
+      isChallenge: true,
+      toggleFocusMode
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Focus Mode' }));
+
+    expect(toggleFocusMode).toHaveBeenCalledOnce();
+  });
+
+  it('hides normal navigation and shows Exit Focus Mode when active', () => {
+    renderUniversalNav(true, {
+      isChallenge: true,
+      isFocusMode: true
+    });
+
+    expect(
+      screen.getByRole('button', { name: 'Exit Focus Mode' })
+    ).toBeInTheDocument();
+
+    expect(
+      screen.queryByRole('button', { name: 'Focus Mode' })
+    ).not.toBeInTheDocument();
+
+    expect(
+      screen.queryByRole('button', { name: 'Change Language' })
+    ).not.toBeInTheDocument();
   });
 });
 

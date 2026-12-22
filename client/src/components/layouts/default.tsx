@@ -1,4 +1,4 @@
-import React, { ReactNode, useEffect } from 'react';
+import React, { ReactNode, useEffect, useState } from 'react';
 import Helmet from 'react-helmet';
 import { useTranslation, withTranslation } from 'react-i18next';
 import { useMediaQuery } from 'react-responsive';
@@ -147,6 +147,16 @@ function DefaultLayout({
   fetchUser,
   initializeTheme
 }: DefaultLayoutProps): JSX.Element {
+  const [isFocusMode, setIsFocusMode] = useState(false);
+
+  useEffect(() => {
+    if (!isChallenge) {
+      setIsFocusMode(false);
+    }
+  }, [isChallenge]);
+
+  const isFocusModeActive = isChallenge && isFocusMode;
+
   const { t } = useTranslation();
   const isMobileLayout = useMediaQuery({ maxWidth: MAX_MOBILE_WIDTH });
   const isProject = /project$/.test(block as string);
@@ -277,12 +287,17 @@ function DefaultLayout({
             type='font/woff'
           />
         </Helmet>
-        <div className={`default-layout`}>
+        <div
+          className={`default-layout${isFocusModeActive ? ' focus-mode' : ''}`}
+        >
           <Header
             fetchState={fetchState}
             user={user}
             pathname={pathname}
             skipButtonText={t('learn.skip-to-content')}
+            isChallenge={isChallenge}
+            isFocusMode={isFocusModeActive}
+            toggleFocusMode={() => setIsFocusMode(previous => !previous)}
           />
           <OfflineWarning
             isOnline={isOnline}
@@ -296,13 +311,14 @@ function DefaultLayout({
             />
           ) : null}
           <SignoutModal />
-          {isDailyChallenge ? (
+          {!isFocusModeActive && isDailyChallenge ? (
             <div className='breadcrumbs-demo'>
               <DailyChallengeBreadCrumb
                 dailyChallengeParam={dailyChallengeParam}
               />
             </div>
           ) : (
+            !isFocusModeActive &&
             isChallenge &&
             !isDailyChallenge &&
             !examInProgress &&
