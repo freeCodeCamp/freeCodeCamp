@@ -44,7 +44,7 @@ import { getSuperblockStructure } from '@freecodecamp/curriculum/file-handler';
 vi.mock('@freecodecamp/curriculum/file-handler');
 
 const VERSION = 'v2';
-const BLOCK_BASED_SB = SuperBlocks.CodingInterviewPrep;
+const BLOCK_BASED_SB = SuperBlocks.ProjectEuler;
 const CHAPTER_BASED_SB = SuperBlocks.RespWebDesignV9;
 const CATALOG_SB = SuperBlocks.LearnPythonForBeginners;
 

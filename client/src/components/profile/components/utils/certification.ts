@@ -66,12 +66,12 @@ export const getCertifications = (user: User) => {
     currentCerts: [
       {
         show: isA2EnglishCert,
-        title: 'A2 English for Developers Certification (Beta)',
+        title: 'A2 English for Developers Certification',
         certSlug: Certification.A2English
       },
       {
         show: isB1EnglishCert,
-        title: 'B1 English for Developers Certification (Beta)',
+        title: 'B1 English for Developers Certification',
         certSlug: Certification.B1English
       },
       {

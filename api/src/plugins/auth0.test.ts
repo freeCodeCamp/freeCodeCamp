@@ -135,7 +135,9 @@ describe('auth0 plugin', () => {
       getAccessTokenFromAuthorizationCodeFlowSpy.mockResolvedValueOnce({
         token: 'any token'
       });
-      userinfoSpy.mockResolvedValueOnce(Promise.resolve({ email }));
+      userinfoSpy.mockResolvedValueOnce(
+        Promise.resolve({ email, email_verified: true })
+      );
     };
 
     beforeEach(() => {
@@ -393,6 +395,57 @@ describe('auth0 plugin', () => {
       );
       expect(res.statusCode).toBe(302);
       expect(await fastify.prisma.user.count()).toBe(0);
+    });
+
+    test('refuses a sign-in whose email is not verified', async () => {
+      getAccessTokenFromAuthorizationCodeFlowSpy.mockResolvedValueOnce({
+        token: 'any token'
+      });
+      userinfoSpy.mockResolvedValueOnce(
+        Promise.resolve({ email, email_verified: false })
+      );
+      const returnTo = 'https://www.freecodecamp.org/espanol/learn';
+
+      const res = await fastify.inject({
+        method: 'GET',
+        url: '/auth/auth0/callback?state=valid',
+        cookies: { 'login-returnto': sign(returnTo) }
+      });
+
+      expect(res.headers.location).toMatch(
+        returnTo +
+          `?${formatMessage({ type: 'danger', content: 'flash.email-not-verified' })}`
+      );
+      expect(res.statusCode).toBe(302);
+      expect(res.headers['set-cookie']).not.toEqual(
+        expect.stringMatching(/jwt_access_token=/)
+      );
+      expect(await fastify.prisma.user.count({ where: { email } })).toBe(0);
+    });
+
+    test.each([
+      ['no email_verified flag', {}],
+      ['a string email_verified flag', { email_verified: 'true' }],
+      ['a numeric email_verified flag', { email_verified: 1 }]
+    ])('refuses a sign-in with %s', async (_label, flag) => {
+      getAccessTokenFromAuthorizationCodeFlowSpy.mockResolvedValueOnce({
+        token: 'any token'
+      });
+      userinfoSpy.mockResolvedValueOnce(Promise.resolve({ email, ...flag }));
+      const returnTo = 'https://www.freecodecamp.org/espanol/learn';
+
+      const res = await fastify.inject({
+        method: 'GET',
+        url: '/auth/auth0/callback?state=valid',
+        cookies: { 'login-returnto': sign(returnTo) }
+      });
+
+      expect(res.headers.location).toMatch(
+        returnTo +
+          `?${formatMessage({ type: 'danger', content: 'flash.email-not-verified' })}`
+      );
+      expect(res.statusCode).toBe(302);
+      expect(await fastify.prisma.user.count({ where: { email } })).toBe(0);
     });
 
     test('redirects with the signin-success message on success', async () => {

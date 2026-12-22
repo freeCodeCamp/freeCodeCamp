@@ -19,7 +19,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-bisection-method",
           "blocks": ["lab-bisection-method"]
         },
@@ -37,7 +37,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-circular-queue",
           "blocks": ["lab-circular-queue"]
         },
@@ -56,11 +56,11 @@
             "lab-non-repeating-permutations-counter",
             "lab-n-queens-problem",
             "review-recursion-python-v2",
-            "quiz-recursion-python-v2"
+            "quiz-recursion-python"
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-tower-of-hanoi",
           "blocks": ["lab-tower-of-hanoi"]
         },
@@ -78,34 +78,36 @@
             "lecture-understanding-trees-and-tries",
             "workshop-binary-search-tree",
             "lab-tree-traversal",
+            "lab-binary-search-tree-validator",
+            "lab-binary-tree-inverter",
+            "lab-trie",
             "lecture-understanding-priority-queues-and-heaps",
             "lab-max-heap",
+            "lab-priority-queue-python",
             "lab-heap-sort",
             "review-non-linear-data-structures",
             "quiz-non-linear-data-structures"
           ]
         },
         {
-          "moduleType": "cert-project",
-          "dashedName": "lab-paint-bucket-tool",
-          "comingSoon": true,
-          "blocks": ["lab-paint-bucket-tool"]
-        },
-        {
           "dashedName": "python-dynamic-programming",
           "blocks": [
-            "lecture-understanding-dynamic-programming",
+            "lecture-understanding-dynamic-programming-v2",
             "workshop-grid-path-counter",
             "lab-nth-fibonacci-number",
             "lab-shift-scheduler",
-            "review-dynamic-programming",
+            "review-dynamic-programming-v2",
             "quiz-dynamic-programming"
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
+          "dashedName": "lab-paint-bucket-tool",
+          "blocks": ["lab-paint-bucket-tool"]
+        },
+        {
+          "moduleType": "lab",
           "dashedName": "lab-knapsack-algorithm",
-          "comingSoon": true,
           "blocks": ["lab-knapsack-algorithm"]
         },
         {

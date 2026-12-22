@@ -26,7 +26,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-rpg-character",
           "blocks": ["lab-rpg-character"]
         },
@@ -63,11 +63,13 @@
             "lecture-working-with-modules-v2",
             "lecture-copying-nested-collections",
             "lecture-working-with-regular-expressions-python",
-            "workshop-medical-data-validator"
+            "workshop-medical-data-validator",
+            "review-python-modules-and-standard-library",
+            "quiz-python-modules-and-standard-library"
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-user-configuration-manager",
           "blocks": ["lab-user-configuration-manager"]
         },
@@ -81,7 +83,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-order-processor",
           "blocks": ["lab-order-processor"]
         },
@@ -98,9 +100,9 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-budget-app",
-          "blocks": ["lab-budget-app"]
+          "blocks": ["lab-budget-app-v2"]
         },
         {
           "dashedName": "python-object-oriented-programming",
@@ -118,14 +120,14 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-polygon-area-calculator",
           "blocks": ["lab-polygon-area-calculator-v2"]
         },
         {
           "moduleType": "review",
           "dashedName": "review-python-programming-fundamentals",
-          "blocks": ["review-python"]
+          "blocks": ["review-python-programming-fundamentals"]
         }
       ]
     },
