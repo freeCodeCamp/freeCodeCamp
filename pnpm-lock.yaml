@@ -471,9 +471,6 @@ importers:
       '@paypal/react-paypal-js':
         specifier: 10.6.2
         version: 10.6.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@redux-saga/core':
-        specifier: ^1.4.2
-        version: 1.5.1
       '@reduxjs/toolkit':
         specifier: 2.11.2
         version: 2.11.2(react-redux@8.1.3(@types/react-dom@18.3.7(@types/react@18.3.33))(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(redux@4.2.1))(react@18.3.1)
@@ -612,9 +609,6 @@ importers:
       react-instantsearch:
         specifier: 7.56.0
         version: 7.56.0(algoliasearch@4.27.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      react-instantsearch-core:
-        specifier: 7.56.0
-        version: 7.56.0(algoliasearch@4.27.0)(react@18.3.1)
       react-monaco-editor:
         specifier: 0.59.0
         version: 0.59.0(monaco-editor@0.55.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
