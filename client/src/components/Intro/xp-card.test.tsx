@@ -21,7 +21,6 @@ i18nTestConfig.addResourceBundle(
   true
 );
 
-// 1,250 XP is level 7 (1,050 XP), 200 of the 350 XP needed for level 8.
 describe('<XpCard />', () => {
   const renderXpCard = () =>
     render(

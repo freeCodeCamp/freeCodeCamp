@@ -26,10 +26,6 @@ import { challengeMetaSelector } from '../redux/selectors';
 
 import './xp-earned.css';
 
-// Shows the XP a challenge will earn before it is submitted. The amount is
-// captured when this mounts, so it stays the same after the submission adds
-// the challenge to the user's completed challenges. Render it with
-// key={challengeId} so it resets for each challenge.
 const XpEarned = (): JSX.Element | null => {
   const { t } = useTranslation();
   const { id, challengeType } = useSelector(
@@ -45,7 +41,6 @@ const XpEarned = (): JSX.Element | null => {
   const xpMap = useXpMap();
   const xp = useXp();
 
-  // A daily challenge only earns XP once, whichever language it's solved in.
   const [earned] = useState(() => {
     const isDaily =
       challengeType !== undefined && getIsDailyCodingChallenge(challengeType);
@@ -58,6 +53,7 @@ const XpEarned = (): JSX.Element | null => {
       : getXpForChallengeId(xpMap, id);
     const levelBefore = getLevelProgress(xp).level;
     const levelAfter = getLevelProgress(xp + challengeXp).level;
+
     return {
       xp: challengeXp,
       newLevel: levelAfter > levelBefore ? levelAfter : null

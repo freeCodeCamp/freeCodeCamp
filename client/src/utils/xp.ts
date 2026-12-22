@@ -21,13 +21,11 @@ import type {
 const { clientLocale } = envData;
 const localeCode = getLangCode(clientLocale);
 
-// Formats XP with the separators of the site's language, e.g. 1,250.
 export function formatXp(xp: number): string {
   return xp.toLocaleString([localeCode, 'en-US']);
 }
 
-// The block labels that earn more than the default XP. The query in useXpMap
-// can't use this list directly, so a test keeps the two in sync.
+// The block labels that earn more than the default XP.
 export const xpMapBlockLabels = [
   BlockLabel.lab,
   BlockLabel.quiz,
@@ -42,7 +40,7 @@ interface XpChallengeNode {
 }
 
 // Only challenges worth more than the default are kept. Every other id gets
-// DEFAULT_CHALLENGE_XP, which keeps the map small.
+// the default, which keeps the map small.
 export function buildXpMap(nodes: XpChallengeNode[]): Map<string, number> {
   const xpMap = new Map<string, number>();
   for (const { challenge } of nodes) {

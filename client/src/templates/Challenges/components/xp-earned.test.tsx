@@ -66,7 +66,6 @@ const newLab: TestState = {
   challengeMeta: { id: 'lab-id', challengeType: 25 }
 };
 
-// The user starts with 100 XP, which is level 2. Level 3 starts at 150 XP.
 describe('<XpEarned />', () => {
   it('shows the XP for a new challenge', () => {
     renderXpEarned(newLab);
