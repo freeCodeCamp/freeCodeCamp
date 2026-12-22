@@ -616,7 +616,7 @@ export const SuperBlockAccordion = ({
               // A module whose only block shares its name lists that block's
               // challenges directly, instead of nesting them in a block row.
               // This was created for the algorithms, data structures, and take home
-              // projects blocks in the bonus projects chapter.
+              // projects blocks in the practice projects chapter.
               const [onlyBlock] = module.blocks;
               const isSingleBlockModule =
                 module.blocks.length === 1 && onlyBlock.name === module.name;
