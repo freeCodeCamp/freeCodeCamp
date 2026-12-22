@@ -56,7 +56,7 @@ test('shows the XP earned in the lower jaw and adds it to the total on /learn', 
   browserName
 }) => {
   await passWorkshopStep({ page, browserName });
-  await expect(page.getByTestId('xp-earned')).toHaveText('+5 XP (5 XP total)');
+  await expect(page.getByTestId('xp-earned')).toHaveText('+5 XP');
 
   await page.getByTestId('independentLowerJaw-submit-button').click();
   await expect(page).toHaveURL(/workshop-cafe-menu\/step-3/);
@@ -84,5 +84,5 @@ test('shows the XP earned in the completion modal', async ({ page }) => {
     .getByRole('button', { name: "I've completed this challenge" })
     .click();
 
-  await expect(page.getByTestId('xp-earned')).toHaveText('+5 XP (5 XP total)');
+  await expect(page.getByTestId('xp-earned')).toHaveText('+5 XP');
 });

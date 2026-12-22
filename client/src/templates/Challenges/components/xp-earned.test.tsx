@@ -66,11 +66,20 @@ const newLab: TestState = {
   challengeMeta: { id: 'lab-id', superBlock: 'python-v9' }
 };
 
+// The user starts with 100 XP, which is level 2. Level 3 starts at 150 XP.
 describe('<XpEarned />', () => {
-  it('shows the XP for a new challenge and the new total', () => {
+  it('shows the XP for a new challenge', () => {
     renderXpEarned(newLab);
 
-    expect(screen.getByText('+50 XP (150 XP total)')).toBeInTheDocument();
+    expect(screen.getByText('+50 XP')).toBeInTheDocument();
+  });
+
+  it('shows a level up when the challenge reaches a new level', () => {
+    renderXpEarned(newLab);
+
+    expect(
+      screen.getByText("Level up! You're now level 3.")
+    ).toBeInTheDocument();
   });
 
   it('uses the default XP for a challenge not in the map', () => {
@@ -79,7 +88,16 @@ describe('<XpEarned />', () => {
       challengeMeta: { id: 'step-id', superBlock: 'python-v9' }
     });
 
-    expect(screen.getByText('+5 XP (105 XP total)')).toBeInTheDocument();
+    expect(screen.getByText('+5 XP')).toBeInTheDocument();
+  });
+
+  it('does not show a level up when the level stays the same', () => {
+    renderXpEarned({
+      ...newLab,
+      challengeMeta: { id: 'step-id', superBlock: 'python-v9' }
+    });
+
+    expect(screen.queryByText(/Level up!/)).not.toBeInTheDocument();
   });
 
   it('shows nothing for an already completed challenge', () => {
@@ -103,7 +121,7 @@ describe('<XpEarned />', () => {
       challengeMeta: { id: 'daily-id', superBlock: 'daily-coding-challenge' }
     });
 
-    expect(screen.getByText('+15 XP (115 XP total)')).toBeInTheDocument();
+    expect(screen.getByText('+15 XP')).toBeInTheDocument();
   });
 
   it('shows nothing for a daily coding challenge solved in another language', () => {
@@ -126,6 +144,6 @@ describe('<XpEarned />', () => {
       });
     });
 
-    expect(screen.getByText('+50 XP (150 XP total)')).toBeInTheDocument();
+    expect(screen.getByText('+50 XP')).toBeInTheDocument();
   });
 });

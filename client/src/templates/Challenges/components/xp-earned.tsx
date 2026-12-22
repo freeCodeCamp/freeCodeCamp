@@ -2,7 +2,10 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
-import { getDailyChallengeXp } from '@freecodecamp/shared/utils/xp';
+import {
+  getDailyChallengeXp,
+  getLevelProgress
+} from '@freecodecamp/shared/utils/xp';
 import {
   completedChallengesIdsSelector,
   completedDailyCodingChallengesSelector,
@@ -49,18 +52,25 @@ const XpEarned = (): JSX.Element | null => {
     const challengeXp = isDaily
       ? getDailyChallengeXp()
       : getXpForChallengeId(xpMap, id);
-    return { xp: challengeXp, total: xp + challengeXp };
+    const levelBefore = getLevelProgress(xp).level;
+    const levelAfter = getLevelProgress(xp + challengeXp).level;
+    return {
+      xp: challengeXp,
+      newLevel: levelAfter > levelBefore ? levelAfter : null
+    };
   });
 
   if (!isSignedIn || !earned) return null;
 
   return (
-    <p className='xp-earned' data-playwright-test-label='xp-earned'>
-      {t('learn.xp-earned', {
-        xp: formatXp(earned.xp),
-        total: formatXp(earned.total)
-      })}
-    </p>
+    <div className='xp-earned' data-playwright-test-label='xp-earned'>
+      <p>{t('learn.xp-earned', { xp: formatXp(earned.xp) })}</p>
+      {earned.newLevel && (
+        <p data-playwright-test-label='xp-level-up'>
+          {t('learn.level-up', { level: earned.newLevel })}
+        </p>
+      )}
+    </div>
   );
 };
 
