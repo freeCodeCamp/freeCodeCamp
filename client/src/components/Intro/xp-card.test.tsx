@@ -21,14 +21,29 @@ i18nTestConfig.addResourceBundle(
   true
 );
 
+// 1,250 XP is level 7 (1,050 XP), 200 of the 350 XP needed for level 8.
 describe('<XpCard />', () => {
-  it("shows the user's formatted total XP", () => {
+  const renderXpCard = () =>
     render(
       <I18nextProvider i18n={i18nTestConfig}>
         <XpCard />
       </I18nextProvider>
     );
 
+  it("shows the user's level and formatted total XP", () => {
+    renderXpCard();
+
+    expect(screen.getByText('Level 7')).toBeInTheDocument();
     expect(screen.getByText('1,250 XP')).toBeInTheDocument();
+  });
+
+  it('shows the progress towards the next level', () => {
+    renderXpCard();
+
+    expect(screen.getByText('Next level: 1,400 XP')).toBeInTheDocument();
+
+    const progressBar = screen.getByRole('progressbar');
+    expect(progressBar).toHaveAttribute('aria-valuenow', '200');
+    expect(progressBar).toHaveAttribute('aria-valuemax', '350');
   });
 });
