@@ -23,6 +23,8 @@ import {
 } from '../../../utils/xp';
 import { challengeMetaSelector } from '../redux/selectors';
 
+import './xp-earned.css';
+
 // Shows the XP a challenge will earn before it is submitted. The amount is
 // captured when this mounts, so it stays the same after the submission adds
 // the challenge to the user's completed challenges. Render it with
@@ -63,14 +65,19 @@ const XpEarned = (): JSX.Element | null => {
   if (!isSignedIn || !earned) return null;
 
   return (
-    <div className='xp-earned' data-playwright-test-label='xp-earned'>
-      <p>{t('learn.xp-earned', { xp: formatXp(earned.xp) })}</p>
+    <p className='xp-earned'>
+      <span data-playwright-test-label='xp-earned'>
+        {t('learn.xp-earned', { xp: formatXp(earned.xp) })}
+      </span>
       {earned.newLevel && (
-        <p data-playwright-test-label='xp-level-up'>
-          {t('learn.level-up', { level: earned.newLevel })}
-        </p>
+        <>
+          {'. '}
+          <span data-playwright-test-label='xp-level-up'>
+            {t('learn.level-up', { level: earned.newLevel })}
+          </span>
+        </>
       )}
-    </div>
+    </p>
   );
 };
 

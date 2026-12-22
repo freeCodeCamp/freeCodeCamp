@@ -77,9 +77,7 @@ describe('<XpEarned />', () => {
   it('shows a level up when the challenge reaches a new level', () => {
     renderXpEarned(newLab);
 
-    expect(
-      screen.getByText("Level up! You're now level 3.")
-    ).toBeInTheDocument();
+    expect(screen.getByText('Level 3 reached!')).toBeInTheDocument();
   });
 
   it('uses the default XP for a challenge not in the map', () => {
@@ -97,7 +95,7 @@ describe('<XpEarned />', () => {
       challengeMeta: { id: 'step-id', superBlock: 'python-v9' }
     });
 
-    expect(screen.queryByText(/Level up!/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/reached!/)).not.toBeInTheDocument();
   });
 
   it('shows nothing for an already completed challenge', () => {
