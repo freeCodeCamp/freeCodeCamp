@@ -8,6 +8,7 @@ import { Link, Loader } from '../helpers';
 import './intro.css';
 import EmailSignUpAlert from './email-sign-up-alert';
 import LearnAlert from './learn-alert';
+import XpCard from './xp-card';
 
 interface IntroProps {
   complete?: boolean;
@@ -61,6 +62,7 @@ const Intro = ({
             </span>
           </blockquote>
         </div>
+        <XpCard />
         <LearnAlert
           onLearnDonationAlertClick={onLearnDonationAlertClick}
           isDonating={isDonating}
