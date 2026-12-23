@@ -36,6 +36,7 @@ import type {
 import { liveCerts } from '../../../config/cert-and-project-map';
 import { superBlockToCertMap } from '@freecodecamp/shared/config/certification-settings';
 import { BlockLayouts, BlockLabel } from '@freecodecamp/shared/config/blocks';
+import ExamRegistration from './components/exam-registration';
 import LegacyLinks from './components/legacy-links';
 import HelpTranslate from './components/help-translate';
 import SuperBlockIntro from './components/super-block-intro';
@@ -313,6 +314,7 @@ const SuperBlockIntroductionPage = (props: SuperBlockProps) => {
                 superBlockChallenges={superBlockChallenges}
                 user={user}
               />
+              <ExamRegistration superBlock={superBlock} />
               {!isSignedIn && !signInLoading && (
                 <>
                   <Spacer size='l' />
