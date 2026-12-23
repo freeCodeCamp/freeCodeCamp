@@ -3708,20 +3708,245 @@
     }
   },
   "coding-interview-prep": {
-    "title": "Bonus Projects",
+    "title": "freeCodeCamp Projects with Test Suites",
     "intro": [
       "Looking for more practice? This section has extra coding challenges and projects to help you sharpen your skills.",
       "This work incorporates material from <a href=\"https://www.wikipedia.org/\" target=\"_blank\">Wikipedia</a>, which is licensed under the <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\">Creative Commons Attribution-ShareAlike License 4.0</a>. The original content might have been modified and adapted. For the unaltered version and additional details, see the original page on <a href=\"https://www.wikipedia.org/\" target\"_blank\">Wikipedia</a>."
     ],
     "chapters": {
-      "bonus-projects": "Bonus Projects"
+      "bonus-projects": "freeCodeCamp Projects with Test Suites"
     },
     "modules": {
+      "python-programming-fundamentals": "Python Programming Fundamentals",
+      "algorithms-and-data-structures": "Data Structures and Algorithms with Python",
+      "html-css-javascript": "Web Design with HTML, CSS, and JavaScript",
+      "front-end-development-libraries": "Front-End Development Libraries",
+      "relational-databases": "Relational Databases",
+      "back-end-development-and-apis": "Back-End Development and APIs",
       "algorithms": "JavaScript Algorithms",
       "data-structures": "Data Structures with JavaScript",
-      "take-home-projects": "Take Home Projects"
+      "take-home-projects": "Take Home Projects (No test suites yet)"
     },
     "blocks": {
+      "lab-rpg-character": {
+        "title": "Build an RPG Character",
+        "intro": [
+          "In this lab you will practice basic Python by building an RPG character."
+        ]
+      },
+      "lab-user-configuration-manager": {
+        "title": "Build a User Configuration Manager",
+        "intro": [
+          "In this lab, you will practice working with dictionaries in Python."
+        ]
+      },
+      "lab-order-processor": {
+        "title": "Build an Order Processor",
+        "intro": [
+          "In this lab, you will practice handling errors in Python by processing e-commerce orders."
+        ]
+      },
+      "lab-budget-app-v2": {
+        "title": "Build a Budget App",
+        "intro": [
+          "In this lab, you will build a budget app with an iterable category class, formatted statements, and spending summaries."
+        ]
+      },
+      "lab-polygon-area-calculator-v2": {
+        "title": "Build a Polygon Area Calculator",
+        "intro": [
+          "In this lab, you will use object-oriented programming to calculate the areas of different polygons like squares and rectangles."
+        ]
+      },
+      "lab-bisection-method": {
+        "title": "Implement the Bisection Method",
+        "intro": [
+          "In this lab, you will implement the bisection method to find the square root of a number."
+        ]
+      },
+      "lab-circular-queue": {
+        "title": "Build a Circular Queue",
+        "intro": [
+          "In this lab, you will build a circular queue, a fixed-size queue that wraps around to reuse empty slots."
+        ]
+      },
+      "lab-tower-of-hanoi": {
+        "title": "Implement the Tower of Hanoi Algorithm",
+        "intro": [
+          "In this lab, you will implement an algorithm to solve the Tower of Hanoi puzzle."
+        ]
+      },
+      "lab-paint-bucket-tool": {
+        "title": "Build a Paint Bucket Tool",
+        "intro": [
+          "In this lab, you will build a paint bucket tool that uses graph traversal to fill connected regions of a grid."
+        ]
+      },
+      "lab-knapsack-algorithm": {
+        "title": "Implement the Knapsack Algorithm",
+        "intro": [
+          "In this lab, you will use dynamic programming to solve the knapsack problem."
+        ]
+      },
+      "lab-survey-form": {
+        "title": "Build a Survey Form",
+        "intro": [
+          "In this lab, you'll review HTML forms by creating a survey form.",
+          "You'll practice working with the <code>label</code> element, the different <code>input</code> elements, the <code>required</code> attribute, and more. "
+        ]
+      },
+      "lab-page-of-playing-cards": {
+        "title": "Build a Page of Playing Cards",
+        "intro": [
+          "In this lab, you'll use flexbox to create a webpage of playing cards.",
+          "You'll practice aligning elements using flexbox properties like <code>flex-direction</code>, <code>justify-content</code>, <code>align-self</code>, and more."
+        ]
+      },
+      "lab-book-inventory-app": {
+        "title": "Build a Book Inventory App",
+        "intro": [
+          "In this lab, you'll create a book inventory app.",
+          "You'll practice CSS attribute selectors like <code>[attribute]</code>, <code>[attribute=value]</code>, <code>[attribute~=value]</code>, and more."
+        ]
+      },
+      "lab-technical-documentation-page": {
+        "title": "Build a Technical Documentation Page",
+        "intro": [
+          "In this lab, you'll build a technical documentation page to serve as instruction or reference for a topic.",
+          "You'll also practice media queries to create a responsive design."
+        ]
+      },
+      "lab-product-landing-page": {
+        "title": "Build a Product Landing Page",
+        "intro": [
+          "In this project, you'll build a product landing page to market a product of your choice."
+        ]
+      },
+      "lab-markdown-to-html-converter": {
+        "title": "Build a Markdown to HTML Converter",
+        "intro": [
+          "For this lab, you'll build a Markdown to HTML converter using JavaScript.",
+          "You'll practice regular expressions, string manipulation, and more."
+        ]
+      },
+      "lab-drum-machine": {
+        "title": "Build a Drum Machine",
+        "intro": [
+          "For this lab you will use the <code>audio</code> element to build a drum machine."
+        ]
+      },
+      "lab-voting-system": {
+        "title": "Build a Voting System",
+        "intro": [
+          "In this lab, you'll build a voting system using Maps and Sets.",
+          "You'll practice how to use the <code>Map</code> object to store key-value pairs and the <code>Set</code> object to store unique values."
+        ]
+      },
+      "lab-bank-account-manager": {
+        "title": "Build a Bank Account Management Program",
+        "intro": [
+          "In this lab, you'll build a simple transaction management system for a bank account."
+        ]
+      },
+      "lab-weather-app": {
+        "title": "Build a Weather App",
+        "intro": [
+          "In this lab you'll build a Weather App using an API",
+          "You'll practice how to fetch data from the API, store and display it on your app."
+        ]
+      },
+      "lab-currency-converter": {
+        "title": "Build a Currency Converter",
+        "intro": [
+          "For this lab, you'll build a currency converter app.",
+          "You'll use React state, memoization, and controlled components to convert between currencies."
+        ]
+      },
+      "lab-tic-tac-toe": {
+        "title": "Build a Tic-Tac-Toe Game",
+        "intro": [
+          "In this lab, you'll build a Tic-Tac-Toe game using React.",
+          "You'll practice managing state, handling user interactions, and updating the UI dynamically."
+        ]
+      },
+      "lab-photography-exhibit": {
+        "title": "Design a Photography Exhibit",
+        "intro": [
+          "In this lab, you will practice working with Tailwind CSS by designing a photography exhibit webpage."
+        ]
+      },
+      "lab-flashcard-quiz-app": {
+        "title": "Build a Flashcard Quiz App",
+        "intro": [
+          "In this lab, you will practice using TypeScript by building a flashcard quiz app."
+        ]
+      },
+      "lab-digital-pet-game": {
+        "title": "Build a Digital Pet Game",
+        "intro": [
+          "In this lab, you'll practice what you learned about TypeScript and React by building a digital pet game."
+        ]
+      },
+      "lab-celestial-bodies-database": {
+        "title": "Build a Celestial Bodies Database",
+        "intro": [
+          "For this project, you will build a database of celestial bodies using PostgreSQL."
+        ]
+      },
+      "lab-world-cup-database": {
+        "title": "Build a World Cup Database",
+        "intro": [
+          "For this project, you will create a Bash script that enters information from World Cup games into PostgreSQL, then query the database for useful statistics."
+        ]
+      },
+      "lab-salon-appointment-scheduler": {
+        "title": "Build a Salon Appointment Scheduler",
+        "intro": [
+          "For this lab, you will create an interactive Bash program that uses PostgreSQL to track the customers and appointments for your salon."
+        ]
+      },
+      "lab-periodic-table-database": {
+        "title": "Build a Periodic Table Database",
+        "intro": [
+          "For this lab, you will create a Bash script to get information about chemical elements from a periodic table database."
+        ]
+      },
+      "lab-number-guessing-game": {
+        "title": "Build a Number Guessing Game",
+        "intro": [
+          "For this lab, you will use Bash scripting, PostgreSQL, and Git to create a number guessing game that runs in the terminal and saves user information."
+        ]
+      },
+      "lab-prime-number-checker-module": {
+        "title": "Build a Prime Number Checker Module",
+        "intro": [
+          "Practice building and exporting an NPM module by creating a prime number checker."
+        ]
+      },
+      "lab-personal-profile-app": {
+        "title": "Build a Personal Profile App",
+        "intro": [
+          "Practice building an Express server and JSON API by creating a personal profile application."
+        ]
+      },
+      "lab-timestamp-microservice": {
+        "title": "Build a Timestamp Microservice",
+        "intro": [
+          "Practice building a RESTful API with date parsing logic by creating a timestamp microservice."
+        ]
+      },
+      "lab-chat-app": {
+        "title": "Build a Chat App",
+        "intro": [
+          "Practice building a real-time multi-client chat server using Node.js WebSockets."
+        ]
+      },
+      "lab-family-movie-watchlist-api": {
+        "title": "Build a Family Movie Watchlist API",
+        "intro": [
+          "Practice implementing authentication and authorization in an Express application by building a family movie watchlist API."
+        ]
+      },
       "algorithms": {
         "title": "JavaScript Algorithms",
         "intro": [
@@ -3739,7 +3964,7 @@
         ]
       },
       "take-home-projects": {
-        "title": "Take Home Projects",
+        "title": "Take Home Projects (No test suites yet)",
         "intro": [
           "Programming interviews have always been stressful. Job applicants are sometimes given a take home project to be completed outside of the interview. These types of interviews usually require a lot of work, but they're a great way for employers to see how you might perform on the job.",
           "Build the bonus coding projects below for extra practice. Take your time, make them great, and put them on your resume or portfolio to show potential employers."
@@ -4519,9 +4744,9 @@
     "intro": [
       "This course teaches you core JavaScript programming concepts such as working with variables, functions, objects, arrays, and control flow. You'll also learn how to manipulate the DOM, handle events, and apply techniques like asynchronous programming, functional programming, and accessibility best practices."
     ],
+    "note": "This course no longer offers an exam or certification. Much of its content is included in <a href=\"/learn/html-css-javascript/\">Web Design with HTML, CSS, and JavaScript</a>, where you can continue learning and register for certification exams.",
     "chapters": {
-      "javascript": "JavaScript",
-      "javascript-certification-exam": "JavaScript Certification Exam"
+      "javascript": "JavaScript"
     },
     "modules": {
       "javascript-variables-and-strings": "Variables and Strings",
@@ -4554,8 +4779,7 @@
       "functional-programming": "Functional Programming",
       "asynchronous-javascript": "Asynchronous JavaScript",
       "lab-weather-app": "Build a Weather App",
-      "review-javascript": "JavaScript Review",
-      "javascript-certification-exam": "JavaScript Certification Exam"
+      "review-javascript": "JavaScript Review"
     },
     "blocks": {
       "lecture-introduction-to-javascript": {
@@ -6043,10 +6267,6 @@
           "Before you take the JavaScript prep exam, you should review everything you've learned about JavaScript.",
           "Open up this page to review all of the concepts taught including variables, strings, booleans, functions, objects, arrays, debugging, working with the DOM and more."
         ]
-      },
-      "exam-javascript-certification": {
-        "title": "JavaScript Certification Exam",
-        "intro": ["Pass this exam to earn your JavaScript Certification."]
       }
     }
   },
@@ -6074,6 +6294,13 @@
       "lab-digital-pet-game": "Build a Digital Pet Game",
       "review-front-end-libraries": "Front-End Libraries Review",
       "front-end-development-libraries-certification-exam": "Front-End Development Libraries Certification Exam"
+    },
+    "module-intros": {
+      "front-end-development-libraries-certification-exam": {
+        "intro": [
+          "Register for the exam at: <a href=\"https://exams.freecodecamp.org/\" target=\"_blank\" rel=\"noopener noreferrer\">https://exams.freecodecamp.org/</a>"
+        ]
+      }
     },
     "blocks": {
       "lecture-introduction-to-javascript-libraries-and-frameworks": {
@@ -6444,9 +6671,9 @@
     "intro": [
       "This course teaches you the fundamentals of Python programming including working with variables, data types, functions, loops, dictionaries, classes, and more."
     ],
+    "note": "This course no longer offers an exam or certification. Much of its content is included in <a href=\"/learn/python-programming-fundamentals/\">Python Programming Fundamentals</a>, where you can continue learning and register for certification exams.",
     "chapters": {
-      "python": "Python",
-      "python-certification-exam": "Python Certification Exam"
+      "python": "Python"
     },
     "modules": {
       "python-basics": "Python Basics",
@@ -6466,8 +6693,7 @@
       "lab-tower-of-hanoi": "Implement the Tower of Hanoi Algorithm",
       "python-graphs-and-trees": "Graphs and Trees",
       "python-dynamic-programming": "Dynamic Programming",
-      "review-python": "Python Review",
-      "python-certification-exam": "Python Certification Exam"
+      "review-python": "Python Review"
     },
     "blocks": {
       "lecture-introduction-to-python": {
@@ -7002,10 +7228,6 @@
       "review-python": {
         "title": "Python Review",
         "intro": ["Review Python concepts to prepare for the upcoming exam."]
-      },
-      "exam-python-certification": {
-        "title": "Python Certification Exam",
-        "intro": ["Pass this exam to earn your Python Certification"]
       }
     }
   },
@@ -7032,6 +7254,13 @@
       "lab-number-guessing-game": "Build a Number Guessing Game",
       "review-relational-databases": "Relational Databases Review",
       "relational-databases-certification-exam": "Relational Databases Certification Exam"
+    },
+    "module-intros": {
+      "relational-databases-certification-exam": {
+        "intro": [
+          "Register for the exam at: <a href=\"https://exams.freecodecamp.org/\" target=\"_blank\" rel=\"noopener noreferrer\">https://exams.freecodecamp.org/</a>"
+        ]
+      }
     },
     "blocks": {
       "lecture-working-with-code-editors-and-ides": {
@@ -7261,6 +7490,13 @@
       "lab-family-movie-watchlist-api": "Build a Family Movie Watchlist API",
       "review-back-end-development-and-apis": "Back-End Development and APIs Review",
       "back-end-development-and-apis-certification-exam": "Back-End Development and APIs Certification Exam"
+    },
+    "module-intros": {
+      "back-end-development-and-apis-certification-exam": {
+        "intro": [
+          "Register for the exam at: <a href=\"https://exams.freecodecamp.org/\" target=\"_blank\" rel=\"noopener noreferrer\">https://exams.freecodecamp.org/</a>"
+        ]
+      }
     },
     "blocks": {
       "lecture-working-with-nodejs-and-event-driven-architecture": {
@@ -7946,11 +8182,11 @@
     "intro": [
       "This course teaches the fundamentals of HTML and CSS, including modern layout, design, accessibility, and responsive web development. You'll build practical projects and gain the skills to create professional, user-friendly webpages."
     ],
+    "note": "This course no longer offers an exam or certification. Much of its content is included in <a href=\"/learn/html-css-javascript/\">Web Design with HTML, CSS, and JavaScript</a>, where you can continue learning and register for certification exams.",
     "chapters": {
       "html": "HTML",
       "computers": "Computers",
-      "css": "CSS",
-      "responsive-web-design-certification-exam": "Responsive Web Design Certification Exam"
+      "css": "CSS"
     },
     "modules": {
       "basic-html": "Basic HTML",
@@ -7980,8 +8216,7 @@
       "css-grid": "Grid",
       "lab-product-landing-page": "Build a Product Landing Page",
       "css-animations": "Animations",
-      "review-css": "CSS Review",
-      "responsive-web-design-certification-exam": "Responsive Web Design Certification Exam"
+      "review-css": "CSS Review"
     },
     "blocks": {
       "workshop-curriculum-outline": {
@@ -8975,12 +9210,6 @@
         "intro": [
           "Before you take the CSS prep exam, you first need to review the concepts taught in the previous modules.",
           "Open up this page to review concepts around the basics of CSS, responsive web design, animations, accessibility and more."
-        ]
-      },
-      "exam-responsive-web-design-certification": {
-        "title": "Responsive Web Design Certification Exam",
-        "intro": [
-          "Pass this exam to earn your Responsive Web Design Certification Exam"
         ]
       }
     }
@@ -10414,7 +10643,7 @@
     }
   },
   "misc-text": {
-    "browse-other": "Browse our other free certifications",
+    "browse-other": "Browse our other free curricula",
     "courses": "Courses",
     "requirements": "Requirements",
     "steps": "Steps",
@@ -10461,9 +10690,8 @@
     },
     "module-intros": {
       "python-programming-fundamentals-certification-exam": {
-        "note": "Under Development",
         "intro": [
-          "Pass this exam to earn your Python Programming Fundamentals Certification."
+          "Register for the exam at: <a href=\"https://exams.freecodecamp.org/\" target=\"_blank\" rel=\"noopener noreferrer\">https://exams.freecodecamp.org/</a>"
         ]
       }
     },
@@ -10893,7 +11121,6 @@
         ]
       },
       "lab-paint-bucket-tool": {
-        "note": "Coming 2026",
         "intro": [
           "In this lab, you will build a paint bucket tool that uses graph traversal to fill connected regions of a grid."
         ]
@@ -10905,9 +11132,8 @@
         ]
       },
       "algorithms-and-data-structures-certification-exam": {
-        "note": "Under Development",
         "intro": [
-          "Pass this exam to earn your Data Structures and Algorithms with Python Certification"
+          "Register for the exam at: <a href=\"https://exams.freecodecamp.org/\" target=\"_blank\" rel=\"noopener noreferrer\">https://exams.freecodecamp.org/</a>"
         ]
       }
     },
@@ -12016,6 +12242,13 @@
       "lab-weather-app": "Build a Weather App",
       "review-javascript": "JavaScript Review",
       "html-css-javascript-certification-exam": "Web Design with HTML, CSS, and JavaScript Certification Exam"
+    },
+    "module-intros": {
+      "html-css-javascript-certification-exam": {
+        "intro": [
+          "Register for the exam at: <a href=\"https://exams.freecodecamp.org/\" target=\"_blank\" rel=\"noopener noreferrer\">https://exams.freecodecamp.org/</a>"
+        ]
+      }
     },
     "blocks": {
       "workshop-curriculum-outline": {

@@ -304,16 +304,6 @@
           "blocks": ["review-css"]
         }
       ]
-    },
-    {
-      "chapterType": "exam",
-      "dashedName": "responsive-web-design-certification-exam",
-      "modules": [
-        {
-          "dashedName": "responsive-web-design-certification-exam",
-          "blocks": ["exam-responsive-web-design-certification"]
-        }
-      ]
     }
   ]
 }

@@ -1,0 +1,14 @@
+.exam-registration {
+  border: 3px solid var(--tertiary-background);
+  background-color: var(--primary-background);
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.exam-registration p {
+  margin: 0;
+}
+
+.exam-registration a {
+  text-decoration: underline;
+}

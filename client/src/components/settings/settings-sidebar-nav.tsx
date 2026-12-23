@@ -110,21 +110,6 @@ function SettingsSidebarNav({
         </IfFeatureEnabled>
         <SidebarPanel.Item>
           <ScrollLink
-            to='exam-token'
-            href='#exam-token'
-            className='sidebar-nav-section-heading'
-            smooth={true}
-            offset={scrollOffset}
-            duration={300}
-            spy={true}
-            hashSpy={true}
-            activeClass='active'
-          >
-            {t('exam-token.exam-token')}
-          </ScrollLink>
-        </SidebarPanel.Item>
-        <SidebarPanel.Item>
-          <ScrollLink
             to='certifications'
             href='#certifications'
             className='sidebar-nav-section-heading'

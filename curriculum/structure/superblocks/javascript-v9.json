@@ -392,16 +392,6 @@
           "blocks": ["review-javascript"]
         }
       ]
-    },
-    {
-      "chapterType": "exam",
-      "dashedName": "javascript-certification-exam",
-      "modules": [
-        {
-          "dashedName": "javascript-certification-exam",
-          "blocks": ["exam-javascript-certification"]
-        }
-      ]
     }
   ]
 }

@@ -4,19 +4,24 @@ import { withTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { Element } from 'react-scroll';
 import { connect } from 'react-redux';
-import { Table, Button, Spacer } from '@freecodecamp/ui';
+import { Table, Button, Callout, Spacer } from '@freecodecamp/ui';
 
 import { regenerateMissingProperties } from '@freecodecamp/shared/utils/polyvinyl';
 import ProjectPreviewModal from '../../templates/Challenges/components/project-preview-modal';
 import ExamResultsModal from '../SolutionViewer/exam-results-modal';
 import { openModal } from '../../templates/Challenges/redux/actions';
-import { certsToProjects } from '../../../config/cert-and-project-map';
+import {
+  certsToProjects,
+  unavailableExamIds
+} from '../../../config/cert-and-project-map';
 import ProjectModal from '../SolutionViewer/project-modal';
 import { FullWidthRow, Link } from '../helpers';
 import { SolutionDisplayWidget } from '../solution-display-widget';
 import {
   Certification,
+  certClaimingUnavailable,
   currentCertifications,
+  isCertClaimable,
   isCertified,
   legacyCertifications,
   upcomingCertifications,
@@ -127,11 +132,13 @@ const LegacyFullStack = (props: CertificationSettingsProps) => {
               size='small'
               variant='primary'
               block={true}
-              disabled={!fullStackClaimable}
+              disabled={!isCertClaimable(certSlug) || !fullStackClaimable}
               id={'button-' + certSlug}
               onClick={handleClaim(certSlug)}
             >
-              {t('buttons.claim-cert')}{' '}
+              {isCertClaimable(certSlug)
+                ? t('buttons.claim-cert')
+                : t('buttons.claiming-unavailable')}{' '}
               <span className='sr-only'>
                 {t(`certification.title.${Certification.LegacyFullStack}`)}
               </span>
@@ -273,9 +280,13 @@ function CertificationSettings(props: CertificationSettingsProps) {
         {certsToProjects[certSlug].map(({ link, title, id }) => (
           <tr className='project-row' key={id}>
             <td className='project-title col-xs-8'>
-              <Link to={link}>
-                {t(`certification.project.title.${title}`, title)}
-              </Link>
+              {unavailableExamIds.has(id) ? (
+                t(`certification.project.title.${title}`, title)
+              ) : (
+                <Link to={link}>
+                  {t(`certification.project.title.${title}`, title)}
+                </Link>
+              )}
             </td>
             <td className='project-solution col-xs-4'>
               {getProjectSolution(id, title)}
@@ -292,8 +303,15 @@ function CertificationSettings(props: CertificationSettingsProps) {
                 </span>
               </Button>
             ) : (
-              <Button block={true} variant='primary' onClick={handleClaim}>
-                {t('buttons.claim-cert')}{' '}
+              <Button
+                block={true}
+                variant='primary'
+                disabled={!isCertClaimable(certSlug)}
+                onClick={handleClaim}
+              >
+                {isCertClaimable(certSlug)
+                  ? t('buttons.claim-cert')
+                  : t('buttons.claiming-unavailable')}{' '}
                 <span className='sr-only'>
                   {t(`certification.title.${certSlug}`)}
                 </span>
@@ -310,6 +328,13 @@ function CertificationSettings(props: CertificationSettingsProps) {
   return (
     <section className='certification-settings'>
       <SectionHeader>{t('settings.headings.certs')}</SectionHeader>
+      {certClaimingUnavailable && (
+        <FullWidthRow>
+          <Callout variant='note' label={t('misc.note')}>
+            {t('settings.cert-claiming-unavailable')}
+          </Callout>
+        </FullWidthRow>
+      )}
       {currentCertifications.map(cert => (
         <Certification key={cert} certSlug={cert} t={t} />
       ))}
