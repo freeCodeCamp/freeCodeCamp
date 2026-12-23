@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import { Provider } from 'react-redux';
 
+import type { Certification } from '@freecodecamp/shared/config/certification-settings';
 import { SuperBlocks } from '@freecodecamp/shared/config/curriculum';
 import { User } from '../../../redux/prop-types';
 import { createStore } from '../../../redux/create-store';
@@ -23,9 +24,8 @@ vi.mock(
       >();
     return {
       ...actual,
-      get certClaimingUnavailable() {
-        return mocks.certClaimingUnavailable;
-      }
+      isCertClaimable: (cert: Certification) =>
+        !mocks.certClaimingUnavailable || actual.isCertClaimable(cert)
     };
   }
 );

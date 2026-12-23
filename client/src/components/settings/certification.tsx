@@ -21,6 +21,7 @@ import {
   Certification,
   certClaimingUnavailable,
   currentCertifications,
+  isCertClaimable,
   isCertified,
   legacyCertifications,
   upcomingCertifications,
@@ -131,13 +132,13 @@ const LegacyFullStack = (props: CertificationSettingsProps) => {
               size='small'
               variant='primary'
               block={true}
-              disabled={certClaimingUnavailable || !fullStackClaimable}
+              disabled={!isCertClaimable(certSlug) || !fullStackClaimable}
               id={'button-' + certSlug}
               onClick={handleClaim(certSlug)}
             >
-              {certClaimingUnavailable
-                ? t('buttons.claiming-unavailable')
-                : t('buttons.claim-cert')}{' '}
+              {isCertClaimable(certSlug)
+                ? t('buttons.claim-cert')
+                : t('buttons.claiming-unavailable')}{' '}
               <span className='sr-only'>
                 {t(`certification.title.${Certification.LegacyFullStack}`)}
               </span>
@@ -305,12 +306,12 @@ function CertificationSettings(props: CertificationSettingsProps) {
               <Button
                 block={true}
                 variant='primary'
-                disabled={certClaimingUnavailable}
+                disabled={!isCertClaimable(certSlug)}
                 onClick={handleClaim}
               >
-                {certClaimingUnavailable
-                  ? t('buttons.claiming-unavailable')
-                  : t('buttons.claim-cert')}{' '}
+                {isCertClaimable(certSlug)
+                  ? t('buttons.claim-cert')
+                  : t('buttons.claiming-unavailable')}{' '}
                 <span className='sr-only'>
                   {t(`certification.title.${certSlug}`)}
                 </span>

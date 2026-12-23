@@ -6,7 +6,7 @@ import { challenges, getChallenges } from '../../utils/get-challenges.js';
 import {
   Certification,
   type CertificationFlags,
-  certClaimingUnavailable,
+  isCertClaimable,
   certSlugTypeMap,
   certToIdMap,
   certToTitleMap,
@@ -244,7 +244,7 @@ export const protectedCertificateRoutes: FastifyPluginCallbackTypebox = (
         } as const;
       }
 
-      if (certClaimingUnavailable) {
+      if (!isCertClaimable(certSlug)) {
         fastify.Sentry?.metrics?.count('certificate.claim_blocked', 1, {
           attributes: { certSlug, reason: 'claiming_unavailable' }
         });

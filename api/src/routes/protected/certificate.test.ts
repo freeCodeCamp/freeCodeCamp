@@ -31,9 +31,8 @@ vi.mock(
       >();
     return {
       ...actual,
-      get certClaimingUnavailable() {
-        return mocks.certClaimingUnavailable;
-      }
+      isCertClaimable: (cert: Certification) =>
+        !mocks.certClaimingUnavailable || actual.isCertClaimable(cert)
     };
   }
 );
@@ -564,6 +563,25 @@ describe('certificate routes', () => {
             type: 'info',
             message: 'flash.cert-claiming-unavailable'
           }
+        });
+        expect(response.status).toBe(400);
+      });
+
+      test('should still allow claiming the C# cert while claiming is unavailable', async () => {
+        mocks.certClaimingUnavailable = true;
+
+        const response = await superRequest('/certificate/verify', {
+          method: 'PUT',
+          setCookies
+        }).send({
+          certSlug: Certification.FoundationalCSharp
+        });
+
+        mocks.certClaimingUnavailable = false;
+
+        // `flash.incomplete-steps` comes after the claiming check.
+        expect(response.body).toMatchObject({
+          response: { message: 'flash.incomplete-steps' }
         });
         expect(response.status).toBe(400);
       });

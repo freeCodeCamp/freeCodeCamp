@@ -289,7 +289,7 @@
     "data": "To see what data we hold on your account, click the \"Download your data\" button below",
     "disabled": "Your certifications will be disabled, if set to private.",
     "private-name": "Your name will not appear on your certifications, if this is set to private.",
-    "cert-claiming-unavailable": "Certification claiming is currently unavailable while we prepare our new exams. Any certifications you've already earned are still yours.",
+    "cert-claiming-unavailable": "Most certifications can't be claimed right now while we prepare our new exams. Any certifications you've already earned are still yours.",
     "claim-legacy": "Once you've earned the following freeCodeCamp certifications, you'll be able to claim the {{cert}}:",
     "for": "Settings for {{username}}",
     "profile-note": "You can go to <0>your profile</0> to update your personal information.",

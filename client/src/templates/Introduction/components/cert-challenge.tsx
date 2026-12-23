@@ -6,7 +6,7 @@ import { Button } from '@freecodecamp/ui';
 
 import {
   type Certification,
-  certClaimingUnavailable,
+  isCertClaimable,
   superBlockToCertMap
 } from '@freecodecamp/shared/config/certification-settings';
 import { SuperBlocks } from '@freecodecamp/shared/config/curriculum';
@@ -79,7 +79,7 @@ const CertChallenge = ({
   const certLocation = `/certification/${username}/${certSlug}`;
   const title = t(`certification.title.${certification}`);
 
-  if (certClaimingUnavailable && !isCertified) return null;
+  if (!isCertClaimable(certSlug) && !isCertified) return null;
 
   return (
     <div>

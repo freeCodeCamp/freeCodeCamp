@@ -51,9 +51,19 @@ export function isCertification(x: string): x is Certification {
   return Object.values(Certification).includes(x as Certification);
 }
 
-// While true, no certification can be claimed. Certifications that users have
-// already earned are unaffected.
+// While true, only the certifications in alwaysClaimableCertifications can be
+// claimed. Certifications that users have already earned are unaffected.
 export const certClaimingUnavailable = true;
+
+const alwaysClaimableCertifications: Certification[] = [
+  Certification.FoundationalCSharp
+];
+
+export function isCertClaimable(cert: Certification): boolean {
+  return (
+    !certClaimingUnavailable || alwaysClaimableCertifications.includes(cert)
+  );
+}
 
 // "Current" certifications are the subset of standard certifications that are
 // live and not legacy.
