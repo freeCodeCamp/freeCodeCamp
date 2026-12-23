@@ -7,6 +7,11 @@ import JavaScriptIcon from '../../assets/icons/javascript';
 import PythonIcon from '../../assets/icons/python';
 import { formatDisplayDate, toMonthDay, truncate } from './helpers';
 
+const languageNames: Record<string, string> = {
+  javascript: 'JavaScript',
+  python: 'Python'
+};
+
 interface CalendarDayProps {
   dayNumber: number;
   date: string;
@@ -59,12 +64,24 @@ function DailyCodingChallengeCalendarDay({
     );
 
   // isAvailable -> render link to challenge
+  // The label replaces the link's content, so it has to carry every detail,
+  // including the untruncated title.
+  const label = [
+    formatDisplayDate(date),
+    challengeNumber !== undefined && `#${challengeNumber}`,
+    title,
+    completed ? t('learn.completed') : t('learn.not-completed'),
+    ...completedLanguages.map(language => languageNames[language])
+  ]
+    .filter(Boolean)
+    .join(', ');
+
   return (
     <Link
       to={`/learn/daily-coding-challenge/${toMonthDay(date)}`}
       className='calendar-day available'
       data-playwright-test-label='calendar-day'
-      aria-label={formatDisplayDate(date)}
+      aria-label={label}
     >
       <span className='calendar-day-number' aria-hidden='true'>
         {dayNumber}

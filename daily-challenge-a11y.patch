@@ -1,0 +1,292 @@
+Subject: [PATCH 1/5] fix(a11y): announce challenge details in calendar day
+ links
+
+---
+ .../daily-coding-challenge/calendar-day.tsx   | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
+
+diff --git a/client/src/components/daily-coding-challenge/calendar-day.tsx b/client/src/components/daily-coding-challenge/calendar-day.tsx
+index c200b0d4..e1d7b172 100644
+--- a/client/src/components/daily-coding-challenge/calendar-day.tsx
++++ b/client/src/components/daily-coding-challenge/calendar-day.tsx
+@@ -7,6 +7,11 @@ import JavaScriptIcon from '../../assets/icons/javascript';
+ import PythonIcon from '../../assets/icons/python';
+ import { formatDisplayDate, toMonthDay, truncate } from './helpers';
+ 
++const languageNames: Record<string, string> = {
++  javascript: 'JavaScript',
++  python: 'Python'
++};
++
+ interface CalendarDayProps {
+   dayNumber: number;
+   date: string;
+@@ -59,12 +64,24 @@ function DailyCodingChallengeCalendarDay({
+     );
+ 
+   // isAvailable -> render link to challenge
++  // The label replaces the link's content, so it has to carry every detail,
++  // including the untruncated title.
++  const label = [
++    formatDisplayDate(date),
++    challengeNumber !== undefined && `#${challengeNumber}`,
++    title,
++    completed ? t('learn.completed') : t('learn.not-completed'),
++    ...completedLanguages.map(language => languageNames[language])
++  ]
++    .filter(Boolean)
++    .join(', ');
++
+   return (
+     <Link
+       to={`/learn/daily-coding-challenge/${toMonthDay(date)}`}
+       className='calendar-day available'
+       data-playwright-test-label='calendar-day'
+-      aria-label={formatDisplayDate(date)}
++      aria-label={label}
+     >
+       <span className='calendar-day-number' aria-hidden='true'>
+         {dayNumber}
+-- 
+
+Subject: [PATCH 2/5] fix(client): check response status before parsing daily
+ challenges
+
+---
+ client/src/components/daily-coding-challenge/calendar.tsx | 8 ++++++++
+ .../pages/learn/daily-coding-challenge/archive.test.tsx   | 3 +++
+ 2 files changed, 11 insertions(+)
+
+diff --git a/client/src/components/daily-coding-challenge/calendar.tsx b/client/src/components/daily-coding-challenge/calendar.tsx
+index b3237b7c..1c833fd4 100644
+--- a/client/src/components/daily-coding-challenge/calendar.tsx
++++ b/client/src/components/daily-coding-challenge/calendar.tsx
+@@ -136,6 +136,14 @@ function DailyCodingChallengeCalendar({
+   const fetchChallenges = async () => {
+     try {
+       const response = await fetch(`${apiLocation}/daily-coding-challenge/all`);
++
++      // An error response may still have a JSON body, so check the status
++      // before trusting it. `finally` still clears the loading state.
++      if (!response.ok) {
++        setError(true);
++        return;
++      }
++
+       const challenges = (await response.json()) as AllDailyChallengeFromDb[];
+ 
+       if (Array.isArray(challenges) && challenges.length > 0) {
+diff --git a/client/src/pages/learn/daily-coding-challenge/archive.test.tsx b/client/src/pages/learn/daily-coding-challenge/archive.test.tsx
+index 8f34bb1a..b4471102 100644
+--- a/client/src/pages/learn/daily-coding-challenge/archive.test.tsx
++++ b/client/src/pages/learn/daily-coding-challenge/archive.test.tsx
+@@ -78,6 +78,7 @@ describe('<DailyCodingChallengeArchive />', () => {
+ 
+   it('renders the calendar from the daily coding challenge API', async () => {
+     vi.spyOn(globalThis, 'fetch').mockResolvedValue({
++      ok: true,
+       json: vi.fn().mockResolvedValue([
+         {
+           id: 'completed-challenge-id',
+@@ -124,6 +125,7 @@ describe('<DailyCodingChallengeArchive />', () => {
+ 
+   it('renders the not found page when the API response is invalid', async () => {
+     vi.spyOn(globalThis, 'fetch').mockResolvedValue({
++      ok: true,
+       json: vi.fn().mockResolvedValue({ invalid: 'data structure' })
+     } as unknown as Response);
+ 
+@@ -138,6 +140,7 @@ describe('<DailyCodingChallengeArchive />', () => {
+ 
+   it('renders the not found page when there are no challenges', async () => {
+     vi.spyOn(globalThis, 'fetch').mockResolvedValue({
++      ok: true,
+       json: vi.fn().mockResolvedValue([])
+     } as unknown as Response);
+ 
+-- 
+
+Subject: [PATCH 3/5] test(a11y): cover calendar day accessible names
+
+---
+ .../calendar-day.test.tsx                     | 74 +++++++++++++++++++
+ 1 file changed, 74 insertions(+)
+ create mode 100644 client/src/components/daily-coding-challenge/calendar-day.test.tsx
+
+diff --git a/client/src/components/daily-coding-challenge/calendar-day.test.tsx b/client/src/components/daily-coding-challenge/calendar-day.test.tsx
+new file mode 100644
+index 00000000..90f60d11
+--- /dev/null
++++ b/client/src/components/daily-coding-challenge/calendar-day.test.tsx
+@@ -0,0 +1,74 @@
++import React from 'react';
++import { describe, expect, it } from 'vitest';
++import { render, screen } from '@testing-library/react';
++
++import CalendarDay from './calendar-day';
++
++const longTitle = 'A challenge title that is definitely longer than the limit';
++
++const renderDay = (
++  props: Partial<React.ComponentProps<typeof CalendarDay>> = {}
++) =>
++  render(
++    <CalendarDay
++      date='2026-09-15'
++      dayNumber={15}
++      challengeNumber={42}
++      title='Vowel Balance'
++      isAvailable={true}
++      {...props}
++    />
++  );
++
++// The translation mock returns the key, e.g. 'learn.completed'.
++describe('<DailyCodingChallengeCalendarDay />', () => {
++  it('names the date, number, title and incomplete state', () => {
++    renderDay();
++
++    expect(screen.getByRole('link')).toHaveAccessibleName(
++      'September 15, #42, Vowel Balance, learn.not-completed'
++    );
++  });
++
++  it('names the completed state and language', () => {
++    renderDay({ completedLanguages: ['python'] });
++
++    expect(screen.getByRole('link')).toHaveAccessibleName(
++      'September 15, #42, Vowel Balance, learn.completed, Python'
++    );
++  });
++
++  it('names every completed language', () => {
++    renderDay({ completedLanguages: ['javascript', 'python'] });
++
++    expect(screen.getByRole('link')).toHaveAccessibleName(
++      'September 15, #42, Vowel Balance, learn.completed, JavaScript, Python'
++    );
++  });
++
++  it('announces a long title once and in full', () => {
++    renderDay({ title: longTitle });
++
++    expect(screen.getByRole('link')).toHaveAccessibleName(
++      `September 15, #42, ${longTitle}, learn.not-completed`
++    );
++  });
++
++  it('leaves no empty parts when the title and number are missing', () => {
++    renderDay({ title: '', challengeNumber: undefined });
++
++    expect(screen.getByRole('link')).toHaveAccessibleName(
++      'September 15, learn.not-completed'
++    );
++  });
++
++  it('does not expose challenge details for an unavailable day', () => {
++    renderDay({ isAvailable: false });
++
++    expect(screen.queryByRole('link')).not.toBeInTheDocument();
++    expect(screen.getByRole('button')).toBeDisabled();
++    expect(screen.getByRole('button')).toHaveAccessibleName(
++      'September 15, (aria.not-available)'
++    );
++  });
++});
+-- 
+
+Subject: [PATCH 4/5] test(client): add regression test for failed challenge
+ requests
+
+---
+ .../daily-coding-challenge/archive.test.tsx   | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+
+diff --git a/client/src/pages/learn/daily-coding-challenge/archive.test.tsx b/client/src/pages/learn/daily-coding-challenge/archive.test.tsx
+index b4471102..485972cc 100644
+--- a/client/src/pages/learn/daily-coding-challenge/archive.test.tsx
++++ b/client/src/pages/learn/daily-coding-challenge/archive.test.tsx
+@@ -152,4 +152,27 @@ describe('<DailyCodingChallengeArchive />', () => {
+       })
+     ).toBeInTheDocument();
+   });
++
++  it('renders the not found page when the API responds with an error', async () => {
++    // A valid-looking body proves the status is what gets rejected.
++    vi.spyOn(globalThis, 'fetch').mockResolvedValue({
++      ok: false,
++      json: vi.fn().mockResolvedValue([
++        {
++          id: 'completed-challenge-id',
++          date: todayMidnight,
++          challengeNumber: 1,
++          title: 'Today challenge'
++        }
++      ])
++    } as unknown as Response);
++
++    renderArchive();
++
++    expect(
++      await screen.findByRole('heading', {
++        name: 'daily-coding-challenges.not-found'
++      })
++    ).toBeInTheDocument();
++  });
+ });
+-- 
+
+Subject: [PATCH 5/5] docs(client): explain calendar accessibility and how to
+ verify it
+
+---
+ .../daily-coding-challenge/README.md          | 37 +++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 client/src/components/daily-coding-challenge/README.md
+
+diff --git a/client/src/components/daily-coding-challenge/README.md b/client/src/components/daily-coding-challenge/README.md
+new file mode 100644
+index 00000000..8dae2a2a
+--- /dev/null
++++ b/client/src/components/daily-coding-challenge/README.md
+@@ -0,0 +1,37 @@
++# Daily coding challenge calendar: accessibility
++
++Each available day in the calendar is a link. Screen readers announce one name
++for it, in this order:
++
++1. Date
++2. Challenge number
++3. Full title (the visible title may be shortened)
++4. Completion status
++5. Completed languages, if any
++
++Example for a day completed in Python:
++
++    September 15, #42, Vowel Balance, Completed, Python
++
++If the challenge list request returns an error status, the calendar shows the
++"Daily Coding Challenge Not Found." page.
++
++## Setup
++
++See <https://contribute.freecodecamp.org/how-to-setup-freecodecamp-locally/>.
++GitHub Codespaces also works.
++
++## Run the tests
++
++From the repository root, after `pnpm install`:
++
++    cd client
++    pnpm exec vitest run src/components/daily-coding-challenge src/pages/learn/daily-coding-challenge/archive.test.tsx
++
++## Check with a screen reader
++
++1. Open `/learn/daily-coding-challenge/archive`.
++2. Turn on NVDA or VoiceOver.
++3. Press Tab to reach an available day and compare the announcement with the
++   order above.
++4. Sign in, complete a challenge, and check that day again.
+-- 
+2.43.0
+

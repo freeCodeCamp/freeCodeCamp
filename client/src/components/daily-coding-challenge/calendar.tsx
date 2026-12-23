@@ -136,6 +136,14 @@ function DailyCodingChallengeCalendar({
   const fetchChallenges = async () => {
     try {
       const response = await fetch(`${apiLocation}/daily-coding-challenge/all`);
+
+      // An error response may still have a JSON body, so check the status
+      // before trusting it. `finally` still clears the loading state.
+      if (!response.ok) {
+        setError(true);
+        return;
+      }
+
       const challenges = (await response.json()) as AllDailyChallengeFromDb[];
 
       if (Array.isArray(challenges) && challenges.length > 0) {
