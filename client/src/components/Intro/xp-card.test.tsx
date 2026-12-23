@@ -8,6 +8,9 @@ import translations from '../../../i18n/locales/english/translations.json';
 import XpCard from './xp-card';
 
 vi.unmock('react-i18next');
+vi.mock('@growthbook/growthbook-react', () => ({
+  useFeature: () => ({ on: true })
+}));
 vi.mock('../../utils/xp', async importOriginal => ({
   ...(await importOriginal<typeof import('../../utils/xp')>()),
   useXp: () => 1250

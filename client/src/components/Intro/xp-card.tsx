@@ -1,4 +1,5 @@
 import React from 'react';
+import { useFeature } from '@growthbook/growthbook-react';
 import { useTranslation } from 'react-i18next';
 import {
   getLevelProgress,
@@ -8,9 +9,13 @@ import { formatXp, useXp } from '../../utils/xp';
 
 import './xp-card.css';
 
-const XpCard = (): JSX.Element => {
+const XpCard = (): JSX.Element | null => {
   const { t } = useTranslation();
+  const showXp = useFeature('xp-system').on;
   const xp = useXp();
+
+  if (!showXp) return null;
+
   const { level, xpIntoLevel, xpForNextLevel } = getLevelProgress(xp);
   const percent = (xpIntoLevel / xpForNextLevel) * 100;
   const total = t('learn.xp-total', { xp: formatXp(xp) });

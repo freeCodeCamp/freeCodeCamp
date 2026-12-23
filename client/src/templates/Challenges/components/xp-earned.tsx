@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useFeature } from '@growthbook/growthbook-react';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
@@ -32,6 +33,7 @@ import './xp-earned.css';
 // key={challengeId} so it resets for each challenge.
 const XpEarned = (): JSX.Element | null => {
   const { t } = useTranslation();
+  const showXp = useFeature('xp-system').on;
   const { id, challengeType } = useSelector(
     challengeMetaSelector
   ) as ChallengeMeta;
@@ -64,7 +66,7 @@ const XpEarned = (): JSX.Element | null => {
     };
   });
 
-  if (!isSignedIn || !earned) return null;
+  if (!showXp || !isSignedIn || !earned) return null;
 
   return (
     <p className='xp-earned'>
