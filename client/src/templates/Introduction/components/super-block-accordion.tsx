@@ -329,7 +329,10 @@ const Module = ({
                   <b>{note}</b>
                 </p>
               )}
-              {intro?.length && intro.map(ntro => <p key={ntro}>{ntro}</p>)}
+              {intro?.length &&
+                intro.map(ntro => (
+                  <p dangerouslySetInnerHTML={{ __html: ntro }} key={ntro} />
+                ))}
             </div>
           )}
           {showModuleContent && children}

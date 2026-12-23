@@ -4744,6 +4744,7 @@
     "intro": [
       "This course teaches you core JavaScript programming concepts such as working with variables, functions, objects, arrays, and control flow. You'll also learn how to manipulate the DOM, handle events, and apply techniques like asynchronous programming, functional programming, and accessibility best practices."
     ],
+    "note": "This course no longer offers an exam or certification. Much of its content is included in <a href=\"/learn/html-css-javascript/\">Web Design with HTML, CSS, and JavaScript</a>, where you can continue learning and register for certification exams.",
     "chapters": {
       "javascript": "JavaScript"
     },
@@ -6296,9 +6297,8 @@
     },
     "module-intros": {
       "front-end-development-libraries-certification-exam": {
-        "note": "Coming Soon",
         "intro": [
-          "Pass this exam to earn the Front-End Development Libraries Certification."
+          "Register for the exam at: <a href=\"https://exams.freecodecamp.org/\" target=\"_blank\" rel=\"noopener noreferrer\">https://exams.freecodecamp.org/</a>"
         ]
       }
     },
@@ -6671,6 +6671,7 @@
     "intro": [
       "This course teaches you the fundamentals of Python programming including working with variables, data types, functions, loops, dictionaries, classes, and more."
     ],
+    "note": "This course no longer offers an exam or certification. Much of its content is included in <a href=\"/learn/python-programming-fundamentals/\">Python Programming Fundamentals</a>, where you can continue learning and register for certification exams.",
     "chapters": {
       "python": "Python"
     },
@@ -7256,9 +7257,8 @@
     },
     "module-intros": {
       "relational-databases-certification-exam": {
-        "note": "Coming Soon",
         "intro": [
-          "Pass this exam to earn the Relational Databases Certification."
+          "Register for the exam at: <a href=\"https://exams.freecodecamp.org/\" target=\"_blank\" rel=\"noopener noreferrer\">https://exams.freecodecamp.org/</a>"
         ]
       }
     },
@@ -7493,9 +7493,8 @@
     },
     "module-intros": {
       "back-end-development-and-apis-certification-exam": {
-        "note": "Coming Soon",
         "intro": [
-          "Pass this exam to earn the Back-End Development and APIs Certification."
+          "Register for the exam at: <a href=\"https://exams.freecodecamp.org/\" target=\"_blank\" rel=\"noopener noreferrer\">https://exams.freecodecamp.org/</a>"
         ]
       }
     },
@@ -8183,6 +8182,7 @@
     "intro": [
       "This course teaches the fundamentals of HTML and CSS, including modern layout, design, accessibility, and responsive web development. You'll build practical projects and gain the skills to create professional, user-friendly webpages."
     ],
+    "note": "This course no longer offers an exam or certification. Much of its content is included in <a href=\"/learn/html-css-javascript/\">Web Design with HTML, CSS, and JavaScript</a>, where you can continue learning and register for certification exams.",
     "chapters": {
       "html": "HTML",
       "computers": "Computers",
@@ -10690,9 +10690,8 @@
     },
     "module-intros": {
       "python-programming-fundamentals-certification-exam": {
-        "note": "Coming Soon",
         "intro": [
-          "Pass this exam to earn the Python Programming Fundamentals Certification."
+          "Register for the exam at: <a href=\"https://exams.freecodecamp.org/\" target=\"_blank\" rel=\"noopener noreferrer\">https://exams.freecodecamp.org/</a>"
         ]
       }
     },
@@ -11133,9 +11132,8 @@
         ]
       },
       "algorithms-and-data-structures-certification-exam": {
-        "note": "Coming Soon",
         "intro": [
-          "Pass this exam to earn the Data Structures and Algorithms with Python Certification."
+          "Register for the exam at: <a href=\"https://exams.freecodecamp.org/\" target=\"_blank\" rel=\"noopener noreferrer\">https://exams.freecodecamp.org/</a>"
         ]
       }
     },
@@ -12247,9 +12245,8 @@
     },
     "module-intros": {
       "html-css-javascript-certification-exam": {
-        "note": "Coming Soon",
         "intro": [
-          "Pass this exam to earn the Web Design with HTML, CSS, and JavaScript Certification."
+          "Register for the exam at: <a href=\"https://exams.freecodecamp.org/\" target=\"_blank\" rel=\"noopener noreferrer\">https://exams.freecodecamp.org/</a>"
         ]
       }
     },
