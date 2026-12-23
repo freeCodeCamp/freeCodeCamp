@@ -188,6 +188,5 @@
       "title": "Depth-First Search"
     }
   ],
-  "blockLayout": "legacy-challenge-list",
-  "blockLabel": "lab"
+  "blockLayout": "legacy-challenge-list"
 }
