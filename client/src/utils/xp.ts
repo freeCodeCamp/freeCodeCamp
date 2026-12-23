@@ -27,11 +27,7 @@ export function formatXp(xp: number): string {
 
 // The block labels that earn more than the default XP. The query in useXpMap
 // can't use this list directly, so a test keeps the two in sync.
-export const xpMapBlockLabels = [
-  BlockLabel.lab,
-  BlockLabel.quiz,
-  BlockLabel.exam
-];
+export const xpMapBlockLabels = [BlockLabel.lab, BlockLabel.quiz];
 
 interface XpChallengeNode {
   challenge: {
@@ -65,7 +61,7 @@ export function useXpMap(): Map<string, number> {
     graphql`
       query XpChallengeNodes {
         allChallengeNode(
-          filter: { challenge: { blockLabel: { in: ["lab", "quiz", "exam"] } } }
+          filter: { challenge: { blockLabel: { in: ["lab", "quiz"] } } }
         ) {
           nodes {
             challenge {

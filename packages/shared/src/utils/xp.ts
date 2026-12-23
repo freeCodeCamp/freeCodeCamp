@@ -9,8 +9,7 @@ export const DAILY_CHALLENGE_XP = 15;
 // Everything else gets the default.
 const xpByBlockLabel: Partial<Record<BlockLabel, number>> = {
   [BlockLabel.quiz]: 25,
-  [BlockLabel.lab]: 100,
-  [BlockLabel.exam]: 500
+  [BlockLabel.lab]: 100
 };
 
 export function getChallengeXp(blockLabel?: BlockLabel | null): number {
