@@ -198,8 +198,8 @@ export const superBlockStages: StageMap = {
   [SuperBlockStage.Chinese]: [SuperBlocks.A1Chinese],
   [SuperBlockStage.Professional]: [SuperBlocks.FoundationalCSharp],
   [SuperBlockStage.Extra]: [
-    SuperBlocks.TheOdinProject,
     SuperBlocks.CodingInterviewPrep,
+    SuperBlocks.TheOdinProject,
     SuperBlocks.ProjectEuler,
     SuperBlocks.RosettaCode
   ],
