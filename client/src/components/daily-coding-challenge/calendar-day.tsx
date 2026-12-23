@@ -1,9 +1,6 @@
-
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from '../helpers';
-import GreenPass from '../../assets/icons/green-pass';
-import GreenNotCompleted from '../../assets/icons/green-not-completed';
 import JavaScriptIcon from '../../assets/icons/javascript';
 import PythonIcon from '../../assets/icons/python';
 import { formatDisplayDate, toMonthDay, truncate } from './helpers';
@@ -15,24 +12,6 @@ interface CalendarDayProps {
   completedLanguages?: string[];
   isAvailable?: boolean;
   title?: string;
-}
-
-function Checkmark({ isCompleted }: { isCompleted: boolean }) {
-  return isCompleted ? (
-    <span
-      className='dc-checkmark completed'
-      data-playwright-test-label='calendar-day-completed'
-    >
-      <GreenPass />
-    </span>
-  ) : (
-    <span
-      className='dc-checkmark not-completed'
-      data-playwright-test-label='calendar-day-not-completed'
-    >
-      <GreenNotCompleted />
-    </span>
-  );
 }
 
 function DailyCodingChallengeCalendarDay({
@@ -107,7 +86,6 @@ function DailyCodingChallengeCalendarDay({
   );
 }
 
-DailyCodingChallengeCalendarDay.displayName =
-  'DailyCodingChallengeCalendarDay';
+DailyCodingChallengeCalendarDay.displayName = 'DailyCodingChallengeCalendarDay';
 
 export default DailyCodingChallengeCalendarDay;
