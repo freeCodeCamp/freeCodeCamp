@@ -5,10 +5,6 @@ import { useSelector } from 'react-redux';
 
 import { getIsDailyCodingChallenge } from '@freecodecamp/shared/config/challenge-types';
 import {
-  DAILY_CHALLENGE_XP,
-  getLevelProgress
-} from '@freecodecamp/shared/utils/xp';
-import {
   completedChallengesIdsSelector,
   completedDailyCodingChallengesSelector,
   isSignedInSelector
@@ -18,7 +14,9 @@ import type {
   CompletedDailyCodingChallenge
 } from '../../../redux/prop-types';
 import {
+  DAILY_CHALLENGE_XP,
   formatXp,
+  getLevelProgress,
   getXpForChallengeId,
   useXp,
   useXpMap

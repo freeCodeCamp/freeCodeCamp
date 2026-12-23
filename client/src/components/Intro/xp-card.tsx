@@ -2,10 +2,11 @@ import React from 'react';
 import { useFeature } from '@growthbook/growthbook-react';
 import { useTranslation } from 'react-i18next';
 import {
+  formatXp,
   getLevelProgress,
-  getTotalXpForLevel
-} from '@freecodecamp/shared/utils/xp';
-import { formatXp, useXp } from '../../utils/xp';
+  getTotalXpForLevel,
+  useXp
+} from '../../utils/xp';
 
 import './xp-card.css';
 
