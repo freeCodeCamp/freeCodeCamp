@@ -25,6 +25,18 @@ import './super-block-accordion.css';
 
 const { showUpcomingChanges } = envData;
 
+// Former cert projects in these superblocks show the optional project prefix
+const optionalProjectSuperBlocks: SuperBlocks[] = [
+  SuperBlocks.PythonProgrammingFundamentals,
+  SuperBlocks.AlgorithmsAndDataStructures,
+  SuperBlocks.HtmlCssJavascript,
+  SuperBlocks.RespWebDesignV9,
+  SuperBlocks.JsV9,
+  SuperBlocks.FrontEndDevLibsV9,
+  SuperBlocks.RelationalDbV9,
+  SuperBlocks.BackEndDevApisV9
+];
+
 interface ChapterProps {
   dashedName: string;
   children: ReactNode;
@@ -351,6 +363,9 @@ const LinkModule = ({
   if (!challenges?.length) return null;
 
   const label = moduleType ?? challenges[0].blockLabel;
+  const isOptionalProject =
+    moduleType === BlockLabel.lab &&
+    optionalProjectSuperBlocks.includes(superBlock);
 
   return (
     <li className='link-block'>
@@ -360,6 +375,7 @@ const LinkModule = ({
         challenges={challenges}
         superBlock={superBlock}
         accordion={accordion}
+        isOptionalProject={isOptionalProject}
         expandAll={expandAll}
       />
     </li>
@@ -439,7 +455,8 @@ export const SuperBlockAccordion = ({
       module?.moduleType === BlockLabel.review ||
       module?.moduleType === BlockLabel.exam ||
       module?.moduleType === BlockLabel.quiz ||
-      module?.moduleType === BlockLabel.certProject
+      module?.moduleType === BlockLabel.certProject ||
+      module?.moduleType === BlockLabel.lab
     );
   };
 

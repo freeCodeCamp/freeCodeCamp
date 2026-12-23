@@ -5,7 +5,6 @@ on:
     branches:
       - 'main'
       - 'prod-**'
-      - 'renovate/**'
       - 'hotfix-**'
       - 'temp-**'
   pull_request:
@@ -23,8 +22,6 @@ permissions:
 jobs:
   lint:
     name: Lint
-    # Skip PR runs for Renovate since push already triggered CI
-    if: github.event_name != 'pull_request' || github.event.pull_request.user.login != 'renovate[bot]'
     runs-on: ubuntu-26.04
     env:
       PUPPETEER_SKIP_DOWNLOAD: 'true'

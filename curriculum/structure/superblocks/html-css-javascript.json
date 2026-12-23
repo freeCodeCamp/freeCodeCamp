@@ -55,10 +55,14 @@
             "workshop-final-exams-table",
             "lab-book-catalog-table",
             "lecture-working-with-html-tools",
-            "lab-survey-form",
             "review-html-tables-and-forms",
             "quiz-html-tables-and-forms"
           ]
+        },
+        {
+          "moduleType": "lab",
+          "dashedName": "lab-survey-form",
+          "blocks": ["lab-survey-form"]
         },
         {
           "dashedName": "html-and-accessibility",
@@ -184,10 +188,14 @@
             "workshop-flexbox-photo-gallery",
             "workshop-colorful-boxes",
             "lab-pricing-plans-layout",
-            "lab-page-of-playing-cards",
             "review-css-flexbox",
             "quiz-css-flexbox"
           ]
+        },
+        {
+          "moduleType": "lab",
+          "dashedName": "lab-page-of-playing-cards",
+          "blocks": ["lab-page-of-playing-cards"]
         },
         {
           "dashedName": "css-typography",
@@ -224,20 +232,28 @@
           "blocks": [
             "lecture-working-with-attribute-selectors",
             "workshop-balance-sheet",
-            "lab-book-inventory-app",
             "review-css-attribute-selectors",
             "quiz-css-attribute-selectors"
           ]
+        },
+        {
+          "moduleType": "lab",
+          "dashedName": "lab-book-inventory-app",
+          "blocks": ["lab-book-inventory-app"]
         },
         {
           "dashedName": "responsive-design",
           "blocks": [
             "lecture-best-practices-for-responsive-web-design",
             "workshop-piano",
-            "lab-technical-documentation-page",
             "review-responsive-web-design",
             "quiz-responsive-web-design"
           ]
+        },
+        {
+          "moduleType": "lab",
+          "dashedName": "lab-technical-documentation-page",
+          "blocks": ["lab-technical-documentation-page"]
         },
         {
           "dashedName": "css-variables",
@@ -256,10 +272,14 @@
             "workshop-magazine",
             "lab-newspaper-layout",
             "lecture-debugging-css",
-            "lab-product-landing-page",
             "review-css-grid",
             "quiz-css-grid"
           ]
+        },
+        {
+          "moduleType": "lab",
+          "dashedName": "lab-product-landing-page",
+          "blocks": ["lab-product-landing-page"]
         },
         {
           "dashedName": "css-animations",
@@ -497,10 +517,14 @@
             "lab-spinal-case-converter",
             "lab-pig-latin",
             "lab-smart-word-replacement",
-            "lab-markdown-to-html-converter",
             "review-javascript-regular-expressions",
             "quiz-javascript-regular-expressions"
           ]
+        },
+        {
+          "moduleType": "lab",
+          "dashedName": "lab-markdown-to-html-converter",
+          "blocks": ["lab-markdown-to-html-converter"]
         },
         {
           "dashedName": "form-validation",
@@ -526,20 +550,28 @@
           "blocks": [
             "lecture-working-with-audio-and-video",
             "workshop-music-player",
-            "lab-drum-machine",
             "review-javascript-audio-and-video",
             "quiz-javascript-audio-and-video"
           ]
+        },
+        {
+          "moduleType": "lab",
+          "dashedName": "lab-drum-machine",
+          "blocks": ["lab-drum-machine"]
         },
         {
           "dashedName": "maps-and-sets",
           "blocks": [
             "lecture-working-with-maps-and-sets",
             "workshop-plant-nursery-catalog",
-            "lab-voting-system",
             "review-javascript-maps-and-sets",
             "quiz-javascript-maps-and-sets"
           ]
+        },
+        {
+          "moduleType": "lab",
+          "dashedName": "lab-voting-system",
+          "blocks": ["lab-voting-system"]
         },
         {
           "dashedName": "localstorage-and-crud-operations",
@@ -557,10 +589,14 @@
             "lecture-understanding-how-to-work-with-classes-in-javascript",
             "workshop-shopping-cart",
             "lab-project-idea-board",
-            "lab-bank-account-manager",
             "review-javascript-classes",
             "quiz-javascript-classes"
           ]
+        },
+        {
+          "moduleType": "lab",
+          "dashedName": "lab-bank-account-manager",
+          "blocks": ["lab-bank-account-manager"]
         },
         {
           "dashedName": "recursion",
@@ -641,10 +677,14 @@
             "lecture-understanding-asynchronous-programming",
             "workshop-fcc-authors-page",
             "lab-fcc-forum-leaderboard",
-            "lab-weather-app",
             "review-asynchronous-javascript",
             "quiz-asynchronous-javascript"
           ]
+        },
+        {
+          "moduleType": "lab",
+          "dashedName": "lab-weather-app",
+          "blocks": ["lab-weather-app"]
         },
         {
           "moduleType": "review",

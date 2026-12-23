@@ -304,6 +304,15 @@ export function CertificateDisplay({
     Certification.A2Spanish,
     Certification.B1English
   ].includes(certSlug);
+  const isExamCert = [
+    Certification.RespWebDesignV9,
+    Certification.JsV9,
+    Certification.FrontEndDevLibsV9,
+    Certification.PythonV9,
+    Certification.RelationalDbV9,
+    Certification.BackEndDevApisV9,
+    Certification.FullStackDeveloperV9
+  ].includes(certSlug);
 
   return (
     <div className='certificate-wrapper' data-testid='cert-wrapper'>
@@ -336,7 +345,7 @@ export function CertificateDisplay({
           >
             <Trans
               i18nKey={
-                isMicrosoftCert
+                isMicrosoftCert || isExamCert
                   ? 'certification.fulltextNoHours'
                   : isLanguageCert
                     ? 'certification.fulltextLanguageExam'
