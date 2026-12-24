@@ -60,7 +60,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-survey-form",
           "blocks": ["lab-survey-form"]
         },
@@ -198,7 +198,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-page-of-playing-cards",
           "blocks": ["lab-page-of-playing-cards"]
         },
@@ -242,7 +242,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-book-inventory-app",
           "blocks": ["lab-book-inventory-app"]
         },
@@ -256,7 +256,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-technical-documentation-page",
           "blocks": ["lab-technical-documentation-page"]
         },
@@ -282,7 +282,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-product-landing-page",
           "blocks": ["lab-product-landing-page"]
         },
@@ -302,16 +302,6 @@
           "moduleType": "review",
           "dashedName": "review-css",
           "blocks": ["review-css"]
-        }
-      ]
-    },
-    {
-      "chapterType": "exam",
-      "dashedName": "responsive-web-design-certification-exam",
-      "modules": [
-        {
-          "dashedName": "responsive-web-design-certification-exam",
-          "blocks": ["exam-responsive-web-design-certification"]
         }
       ]
     }

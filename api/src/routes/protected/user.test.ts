@@ -382,6 +382,13 @@ const modifiedProgressData = {
   isRespWebDesignCert: true,
   isJsAlgoDataStructCert: true,
   isRelationalDatabaseCertV8: true,
+  completedDailyCodingChallenges: [
+    {
+      id: '5900f36e1000cf542c50fe80',
+      completedDate: 1742941672524,
+      languages: [DailyCodingChallengeLanguage.javascript]
+    }
+  ],
   needsModeration: true
 };
 

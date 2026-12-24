@@ -1,6 +1,6 @@
 import { find } from 'lodash-es';
 import React, { useState } from 'react';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
 import { Table, Spacer } from '@freecodecamp/ui';
 
@@ -11,7 +11,10 @@ import type {
   CompletedChallenge,
   User
 } from '../redux/prop-types';
-import { certsToProjects } from '../../config/cert-and-project-map';
+import {
+  certsToProjects,
+  unavailableExamIds
+} from '../../config/cert-and-project-map';
 
 import { SolutionDisplayWidget } from '../components/solution-display-widget';
 import ProjectPreviewModal from '../templates/Challenges/components/project-preview-modal';
@@ -141,9 +144,13 @@ export const ShowProjectLinks = (props: ShowProjectLinksProps): JSX.Element => {
         {projects.map(({ link, title, id }) => (
           <tr key={id}>
             <td className='col-xs-8'>
-              <Link to={link}>
-                {t(`certification.projects.title.${title}`, title)}
-              </Link>
+              {unavailableExamIds.has(id) ? (
+                t(`certification.projects.title.${title}`, title)
+              ) : (
+                <Link to={link}>
+                  {t(`certification.projects.title.${title}`, title)}
+                </Link>
+              )}
             </td>
             <td className='col-xs-4'>{getProjectSolution(id, title)}</td>
           </tr>
@@ -216,28 +223,6 @@ export const ShowProjectLinks = (props: ShowProjectLinksProps): JSX.Element => {
         previewTitle={projectTitle}
       />
       <ExamResultsModal projectTitle={projectTitle} examResults={examResults} />
-
-      {certSlug !== Certification.FoundationalCSharp && (
-        <Trans i18nKey='certification.project.footnote'>
-          If you suspect that any of these projects violate the{' '}
-          <a
-            href='https://www.freecodecamp.org/news/academic-honesty-policy/'
-            rel='noreferrer'
-            target='_blank'
-          >
-            academic honesty policy
-          </a>
-          , please{' '}
-          <a
-            href={`/user/${username}/report-user`}
-            rel='noreferrer'
-            target='_blank'
-          >
-            report this to our team
-          </a>
-          .
-        </Trans>
-      )}
     </div>
   );
 };

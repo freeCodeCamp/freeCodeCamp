@@ -1,0 +1,137 @@
+import React from 'react';
+import { act, render, screen } from '@testing-library/react';
+import { I18nextProvider } from 'react-i18next';
+import { Provider } from 'react-redux';
+import { configureStore } from '@reduxjs/toolkit';
+import { describe, expect, it, vi } from 'vitest';
+
+import i18nTestConfig from '../../../../i18n/config-for-tests';
+import translations from '../../../../i18n/locales/english/translations.json';
+import XpEarned from './xp-earned';
+
+vi.unmock('react-i18next');
+vi.mock('@growthbook/growthbook-react', () => ({
+  useFeature: () => ({ on: true })
+}));
+vi.mock('../../../utils/xp', async importOriginal => ({
+  ...(await importOriginal<typeof import('../../../utils/xp')>()),
+  useXp: () => 100,
+  useXpMap: () => new Map([['lab-id', 50]])
+}));
+
+i18nTestConfig.addResourceBundle(
+  'en',
+  'translations',
+  translations,
+  true,
+  true
+);
+
+type TestState = {
+  isSignedIn: boolean;
+  completedChallengeIds: string[];
+  completedDailyCodingChallenges?: { id: string }[];
+  challengeMeta: { id: string; challengeType: number };
+};
+
+function renderXpEarned(state: TestState) {
+  const store = configureStore({
+    reducer: (
+      current: TestState = state,
+      action: { type: string; payload?: TestState }
+    ) => (action.type === 'set' && action.payload ? action.payload : current)
+  });
+
+  const utils = render(
+    <Provider store={store}>
+      <I18nextProvider i18n={i18nTestConfig}>
+        <XpEarned />
+      </I18nextProvider>
+    </Provider>
+  );
+  return { ...utils, store };
+}
+
+vi.mock('../../../redux/selectors', () => ({
+  isSignedInSelector: (state: TestState) => state.isSignedIn,
+  completedChallengesIdsSelector: (state: TestState) =>
+    state.completedChallengeIds,
+  completedDailyCodingChallengesSelector: (state: TestState) =>
+    state.completedDailyCodingChallenges ?? []
+}));
+vi.mock('../redux/selectors', () => ({
+  challengeMetaSelector: (state: TestState) => state.challengeMeta
+}));
+
+const newLab: TestState = {
+  isSignedIn: true,
+  completedChallengeIds: [],
+  challengeMeta: { id: 'lab-id', challengeType: 25 }
+};
+
+describe('<XpEarned />', () => {
+  // The user starts with 100 XP (level 2), so the lab's 50 XP reaches level 3.
+  it('shows the XP and the level up for a new challenge', () => {
+    renderXpEarned(newLab);
+
+    expect(screen.getByText('+50 XP')).toBeInTheDocument();
+    expect(screen.getByText('Level 3 reached!')).toBeInTheDocument();
+  });
+
+  it('shows the default XP and no level up for a challenge not in the map', () => {
+    renderXpEarned({
+      ...newLab,
+      challengeMeta: { id: 'step-id', challengeType: 25 }
+    });
+
+    expect(screen.getByText('+5 XP')).toBeInTheDocument();
+    expect(screen.queryByText(/reached!/)).not.toBeInTheDocument();
+  });
+
+  it('shows nothing for an already completed challenge', () => {
+    const { container } = renderXpEarned({
+      ...newLab,
+      completedChallengeIds: ['lab-id']
+    });
+
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it('shows nothing when signed out', () => {
+    const { container } = renderXpEarned({ ...newLab, isSignedIn: false });
+
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it('shows the daily challenge XP for a new daily coding challenge', () => {
+    renderXpEarned({
+      ...newLab,
+      challengeMeta: { id: 'daily-id', challengeType: 28 }
+    });
+
+    expect(screen.getByText('+15 XP')).toBeInTheDocument();
+  });
+
+  it('shows nothing for a daily coding challenge solved in another language', () => {
+    const { container } = renderXpEarned({
+      ...newLab,
+      completedDailyCodingChallenges: [{ id: 'daily-id' }],
+      challengeMeta: { id: 'daily-id', challengeType: 28 }
+    });
+
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it('keeps showing the XP after the challenge is submitted', () => {
+    const { store } = renderXpEarned(newLab);
+
+    act(() => {
+      store.dispatch({
+        type: 'set',
+        payload: { ...newLab, completedChallengeIds: ['lab-id'] }
+      });
+    });
+
+    expect(screen.getByText('+50 XP')).toBeInTheDocument();
+  });
+});

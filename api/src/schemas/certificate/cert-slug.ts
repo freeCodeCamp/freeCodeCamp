@@ -33,17 +33,6 @@ export const certSlug = {
         messages: Type.Array(
           Type.Object({
             type: Type.Literal('info'),
-            message: Type.Literal('flash.not-honest'),
-            variables: Type.Object({
-              username: Type.String()
-            })
-          })
-        )
-      }),
-      Type.Object({
-        messages: Type.Array(
-          Type.Object({
-            type: Type.Literal('info'),
             message: Type.Literal('flash.profile-private'),
             variables: Type.Object({
               username: Type.String()

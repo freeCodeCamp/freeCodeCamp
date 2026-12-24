@@ -5,7 +5,7 @@ shopt -s inherit_errexit
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 image_dir="$(dirname "$here")"
 repo="$(cd "$image_dir/../.." && pwd)"
-fixture="$image_dir/parity/fixture"
+fixture="$here/fixture"
 tag=client-start-selftest:latest
 prefix="client-start-selftest-$$"
 bucket=client-releases-selftest

@@ -2,8 +2,10 @@ import React from 'react';
 import {
   A1SpanishChapters,
   FsdChapters,
-  A1ChineseChapters
+  A1ChineseChapters,
+  CodingInterviewPrepChapters
 } from '@freecodecamp/shared/config/chapters';
+import Algorithm from './icons/algorithm';
 import DatabaseIcon from './icons/database';
 import JavaScriptIcon from './icons/javascript';
 import ReactIcon from './icons/react';
@@ -54,7 +56,8 @@ const iconMap = {
   [A1SpanishChapters.esA1Fundamentals]: faCubes,
   [A1SpanishChapters.esA1Greetings]: faComments,
   [A1SpanishChapters.esA1Details]: faIdCard,
-  [A1SpanishChapters.esA1Describing]: faBuilding
+  [A1SpanishChapters.esA1Describing]: faBuilding,
+  [CodingInterviewPrepChapters.BonusProjects]: Algorithm
 };
 
 type ChapterIconProps = {

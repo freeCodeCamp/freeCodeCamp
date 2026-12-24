@@ -26,7 +26,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-rpg-character",
           "blocks": ["lab-rpg-character"]
         },
@@ -69,7 +69,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-user-configuration-manager",
           "blocks": ["lab-user-configuration-manager"]
         },
@@ -83,7 +83,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-order-processor",
           "blocks": ["lab-order-processor"]
         },
@@ -100,9 +100,9 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-budget-app",
-          "blocks": ["lab-budget-app"]
+          "blocks": ["lab-budget-app-v2"]
         },
         {
           "dashedName": "python-object-oriented-programming",
@@ -120,7 +120,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-polygon-area-calculator",
           "blocks": ["lab-polygon-area-calculator-v2"]
         },

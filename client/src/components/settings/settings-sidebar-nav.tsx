@@ -91,21 +91,6 @@ function SettingsSidebarNav({
             {t('settings.email.heading')}
           </ScrollLink>
         </SidebarPanel.Item>
-        <SidebarPanel.Item>
-          <ScrollLink
-            to='honesty'
-            href='#honesty'
-            className='sidebar-nav-section-heading'
-            smooth={true}
-            offset={scrollOffset}
-            duration={300}
-            spy={true}
-            hashSpy={true}
-            activeClass='active'
-          >
-            {t('settings.headings.honesty')}
-          </ScrollLink>
-        </SidebarPanel.Item>
         <IfFeatureEnabled feature='classroom-mode'>
           <SidebarPanel.Item>
             <ScrollLink
@@ -123,21 +108,6 @@ function SettingsSidebarNav({
             </ScrollLink>
           </SidebarPanel.Item>
         </IfFeatureEnabled>
-        <SidebarPanel.Item>
-          <ScrollLink
-            to='exam-token'
-            href='#exam-token'
-            className='sidebar-nav-section-heading'
-            smooth={true}
-            offset={scrollOffset}
-            duration={300}
-            spy={true}
-            hashSpy={true}
-            activeClass='active'
-          >
-            {t('exam-token.exam-token')}
-          </ScrollLink>
-        </SidebarPanel.Item>
         <SidebarPanel.Item>
           <ScrollLink
             to='certifications'

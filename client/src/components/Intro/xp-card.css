@@ -1,0 +1,48 @@
+.xp-card {
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--quaternary-background);
+  background-color: var(--secondary-background);
+}
+
+.xp-card-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.xp-card-level {
+  color: var(--primary-color);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.xp-card-total {
+  color: var(--secondary-color);
+}
+
+.xp-card-bar {
+  height: 10px;
+  margin: 0.5rem 0;
+  background-color: var(--quaternary-background);
+}
+
+.xp-card-bar-fill {
+  height: 100%;
+  background-color: var(--primary-color);
+  transition: width 0.6s ease-out;
+}
+
+.xp-card-next {
+  margin: 0;
+  color: var(--secondary-color);
+  font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xp-card-bar-fill {
+    transition: none;
+  }
+}

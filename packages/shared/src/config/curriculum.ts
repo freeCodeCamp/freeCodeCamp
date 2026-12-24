@@ -103,7 +103,8 @@ export enum SuperBlocks {
   LearnAlgorithmsInPython = 'learn-algorithms-in-python',
   LearnGraphsAndTreesInPython = 'learn-graphs-and-trees-in-python',
   LearnDynamicProgrammingInPython = 'learn-dynamic-programming-in-python',
-  FrontEndDevelopment = 'front-end-development'
+  FrontEndDevelopment = 'front-end-development',
+  HtmlCssJavascript = 'html-css-javascript'
 }
 
 export const languageSuperBlocks = [
@@ -184,10 +185,10 @@ export type StageMap = {
 // Groups of superblocks in learn map. This should include all superblocks.
 export const superBlockStages: StageMap = {
   [SuperBlockStage.Core]: [
-    SuperBlocks.RespWebDesignV9,
-    SuperBlocks.JsV9,
+    SuperBlocks.PythonProgrammingFundamentals,
+    SuperBlocks.AlgorithmsAndDataStructures,
+    SuperBlocks.HtmlCssJavascript,
     SuperBlocks.FrontEndDevLibsV9,
-    SuperBlocks.PythonV9,
     SuperBlocks.RelationalDbV9,
     SuperBlocks.BackEndDevApisV9,
     SuperBlocks.FullStackDeveloperV9
@@ -197,12 +198,15 @@ export const superBlockStages: StageMap = {
   [SuperBlockStage.Chinese]: [SuperBlocks.A1Chinese],
   [SuperBlockStage.Professional]: [SuperBlocks.FoundationalCSharp],
   [SuperBlockStage.Extra]: [
-    SuperBlocks.TheOdinProject,
     SuperBlocks.CodingInterviewPrep,
+    SuperBlocks.TheOdinProject,
     SuperBlocks.ProjectEuler,
     SuperBlocks.RosettaCode
   ],
   [SuperBlockStage.Legacy]: [
+    SuperBlocks.RespWebDesignV9,
+    SuperBlocks.JsV9,
+    SuperBlocks.PythonV9,
     SuperBlocks.RespWebDesignNew,
     SuperBlocks.JsAlgoDataStructNew,
     SuperBlocks.FrontEndDevLibs,
@@ -225,8 +229,6 @@ export const superBlockStages: StageMap = {
     SuperBlocks.A2Spanish,
     SuperBlocks.A2Chinese,
     SuperBlocks.DevPlayground,
-    SuperBlocks.PythonProgrammingFundamentals,
-    SuperBlocks.AlgorithmsAndDataStructures,
     SuperBlocks.FrontEndDevelopment
   ],
   // Catalog is treated like upcoming for now
@@ -334,10 +336,12 @@ export const chapterBasedSuperBlocks = [
   SuperBlocks.PythonProgrammingFundamentals,
   SuperBlocks.AlgorithmsAndDataStructures,
   SuperBlocks.FrontEndDevelopment,
+  SuperBlocks.HtmlCssJavascript,
   SuperBlocks.RelationalDbV9,
   SuperBlocks.BackEndDevApisV9,
   SuperBlocks.FullStackDeveloperV9,
-  SuperBlocks.A1Chinese
+  SuperBlocks.A1Chinese,
+  SuperBlocks.CodingInterviewPrep
 ];
 Object.freeze(chapterBasedSuperBlocks);
 

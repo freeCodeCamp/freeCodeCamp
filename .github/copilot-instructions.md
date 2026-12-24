@@ -96,7 +96,7 @@ When reviewing pull requests, verify compliance with [freeCodeCamp's contributio
 Check that the title follows conventional commits format:
 `<type>([optional scope]): <description>`
 
-**Valid types:** `fix`, `feat`, `refactor`, `docs`, `test`
+**Valid types:** `feat`, `fix`, `refactor`, `docs`, `chore`, `build`, `ci`, `test`, `perf`, `revert`
 
 **Common scopes:** `curriculum`, `client`, `api`, `i18n`, `a11y`, `tools`
 
@@ -104,7 +104,6 @@ Flag if:
 
 - Title is vague (e.g., "Update file", "Fix bug", "Changes")
 - Missing type prefix
-- Description exceeds ~50 characters
 - Type doesn't match the actual changes
 
 Example of good title:
@@ -137,13 +136,11 @@ Flag if:
 
 Verify the PR template checklist items are completed:
 
-- Boxes should be checked (`[x]`) not left unchecked (`[ ]`)
-- Placeholder text like `#XXXXX` should be replaced with actual issue numbers
+- The first three boxes should be checked (`[x]`). The last one, about local testing, may stay unchecked
 
 Flag if:
 
-- Checklist boxes are left unchecked
-- Placeholder issue number `#XXXXX` remains unchanged
+- One of the first three checklist boxes is left unchecked
 
 ### Comment Style
 

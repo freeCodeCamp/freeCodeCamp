@@ -56,7 +56,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-user-configuration-manager",
           "blocks": ["lab-user-configuration-manager"]
         },
@@ -82,7 +82,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-budget-app",
           "blocks": ["lab-budget-app"]
         },
@@ -102,7 +102,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-polygon-area-calculator",
           "blocks": ["lab-polygon-area-calculator"]
         },
@@ -116,7 +116,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-hash-table",
           "blocks": ["lab-hash-table"]
         },
@@ -145,7 +145,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-tower-of-hanoi",
           "blocks": ["lab-tower-of-hanoi"]
         },
@@ -175,16 +175,6 @@
           "moduleType": "review",
           "dashedName": "review-python",
           "blocks": ["review-python"]
-        }
-      ]
-    },
-    {
-      "chapterType": "exam",
-      "dashedName": "python-certification-exam",
-      "modules": [
-        {
-          "dashedName": "python-certification-exam",
-          "blocks": ["exam-python-certification"]
         }
       ]
     }
