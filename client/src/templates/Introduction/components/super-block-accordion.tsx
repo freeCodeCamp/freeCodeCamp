@@ -329,7 +329,10 @@ const Module = ({
                   <b>{note}</b>
                 </p>
               )}
-              {intro?.length && intro.map(ntro => <p key={ntro}>{ntro}</p>)}
+              {intro?.length &&
+                intro.map(ntro => (
+                  <p dangerouslySetInnerHTML={{ __html: ntro }} key={ntro} />
+                ))}
             </div>
           )}
           {showModuleContent && children}
@@ -616,7 +619,7 @@ export const SuperBlockAccordion = ({
               // A module whose only block shares its name lists that block's
               // challenges directly, instead of nesting them in a block row.
               // This was created for the algorithms, data structures, and take home
-              // projects blocks in the bonus projects chapter.
+              // projects blocks in the practice projects chapter.
               const [onlyBlock] = module.blocks;
               const isSingleBlockModule =
                 module.blocks.length === 1 && onlyBlock.name === module.name;
@@ -645,7 +648,11 @@ export const SuperBlockAccordion = ({
                       <li key={block.name}>
                         <Block
                           block={block.name}
-                          blockLabel={block.blockLabel}
+                          blockLabel={
+                            superBlock === SuperBlocks.CodingInterviewPrep
+                              ? null
+                              : block.blockLabel
+                          }
                           challenges={block.challenges}
                           superBlock={superBlock}
                           accordion={accordion}

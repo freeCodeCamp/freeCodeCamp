@@ -44,15 +44,15 @@
     "@typescript/vfs": "1.6.6",
     "babel-loader": "8.4.1",
     "process": "0.11.10",
-    "tsx": "^4.23.15",
+    "tsx": "4.23.15",
     "typescript": "5.9.3",
     "util": "0.12.5",
     "webpack": "5.113.0",
     "webpack-cli": "4.10.0"
   },
   "dependencies": {
-    "@freecodecamp/curriculum-helpers": "^9.0.1",
-    "pyodide": "^0.23.3",
+    "@freecodecamp/curriculum-helpers": "9.0.1",
+    "pyodide": "0.23.4",
     "sass.js": "0.11.1"
   }
 }

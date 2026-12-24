@@ -486,6 +486,27 @@ describe('orderedSuperBlockInfo', () => {
       next: SuperBlockStage.Next
     };
 
+    // This is temporary.
+    // The external data lists these superblocks under Core while
+    // /learn lists them under Legacy. The reason is that the mobile app hides
+    // the whole Legacy list, but these must stay visible there during the
+    // transition. Remove this override once mobile phases out the V9 superblocks.
+    const v9SuperBlocks: SuperBlocks[] = [
+      SuperBlocks.RespWebDesignV9,
+      SuperBlocks.JsV9,
+      SuperBlocks.PythonV9
+    ];
+    const expectedStages = {
+      ...superBlockStages,
+      [SuperBlockStage.Core]: [
+        ...superBlockStages[SuperBlockStage.Core],
+        ...v9SuperBlocks
+      ],
+      [SuperBlockStage.Legacy]: superBlockStages[SuperBlockStage.Legacy].filter(
+        superBlock => !v9SuperBlocks.includes(superBlock)
+      )
+    };
+
     const info = orderedSuperBlockInfo();
     const stages = Object.keys(info);
 
@@ -500,10 +521,10 @@ describe('orderedSuperBlockInfo', () => {
       const stageValueInNum = superBlockStageStringMap[stage];
 
       expect(superBlockDashedNames).toEqual(
-        expect.arrayContaining(superBlockStages[stageValueInNum])
+        expect.arrayContaining(expectedStages[stageValueInNum])
       );
       expect(superBlockDashedNames).toHaveLength(
-        superBlockStages[stageValueInNum].length
+        expectedStages[stageValueInNum].length
       );
     }
   });
@@ -512,8 +533,8 @@ describe('orderedSuperBlockInfo', () => {
     const info = orderedSuperBlockInfo(dummyIntro);
 
     expect(info.core[0]).toMatchObject({
-      dashedName: SuperBlocks.RespWebDesignV9,
-      title: dummyIntro[SuperBlocks.RespWebDesignV9].title
+      dashedName: SuperBlocks.PythonProgrammingFundamentals,
+      title: dummyIntro[SuperBlocks.PythonProgrammingFundamentals].title
     });
   });
 });

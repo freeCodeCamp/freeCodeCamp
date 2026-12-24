@@ -18,6 +18,7 @@ vi.mock('react-helmet', () => ({
 }));
 
 vi.mock('@growthbook/growthbook-react', () => ({
+  useFeature: () => ({ on: false }),
   useFeatureValue: () => []
 }));
 

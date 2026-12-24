@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useFeature } from '@growthbook/growthbook-react';
 import { useTranslation } from 'react-i18next';
 import {
   Button,
@@ -17,6 +18,7 @@ type ResetModalProps = {
 
 function ResetModal(props: ResetModalProps): JSX.Element {
   const { t } = useTranslation();
+  const showXp = useFeature('xp-system').on;
   const { show } = props;
   const [verifyText, setVerifyText] = useState('');
 
@@ -47,6 +49,7 @@ function ResetModal(props: ResetModalProps): JSX.Element {
           <li>{t('settings.danger.reset-item-1')}</li>
           <li>{t('settings.danger.reset-item-2')}</li>
           <li>{t('settings.danger.reset-item-3')}</li>
+          {showXp && <li>{t('settings.danger.reset-item-xp')}</li>}
         </ul>
         <p>{t('settings.danger.reset-p2')}</p>
         <p>{t('settings.danger.reset-p3')}</p>

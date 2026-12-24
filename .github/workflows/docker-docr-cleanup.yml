@@ -23,6 +23,7 @@ jobs:
         uses: digitalocean/action-doctl@v2.5.2
         with:
           token: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
+          version: '2.20.0'
 
       - name: Log in to DigitalOcean Container Registry with short-lived credentials
         run: doctl registry login --expiry-seconds 1200
@@ -47,5 +48,5 @@ jobs:
         with:
           repository_name: '${{ matrix.variants }}/${{ matrix.repos }}'
           days: '7'
-          keep_last: '3'
+          keep_last: '10'
 
