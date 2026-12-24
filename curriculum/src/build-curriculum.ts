@@ -270,7 +270,6 @@ export const superBlockNames = {
     SuperBlocks.IntroductionToFunctionalProgrammingWithJS,
   'introduction-to-asynchronous-javascript':
     SuperBlocks.IntroductionToAsynchronousJS,
-  'learn-data-visualization-with-d3': SuperBlocks.LearnDataVisualizationWithD3,
   'introduction-to-python-basics': SuperBlocks.IntroductionToPythonBasics,
   'learn-python-loops-and-sequences': SuperBlocks.LearnPythonLoopsAndSequences,
   'learn-python-dictionaries-and-sets':
@@ -284,7 +283,8 @@ export const superBlockNames = {
   'learn-graphs-and-trees-in-python': SuperBlocks.LearnGraphsAndTreesInPython,
   'learn-dynamic-programming-in-python':
     SuperBlocks.LearnDynamicProgrammingInPython,
-  'front-end-development': SuperBlocks.FrontEndDevelopment
+  'front-end-development': SuperBlocks.FrontEndDevelopment,
+  'html-css-javascript': SuperBlocks.HtmlCssJavascript
 };
 
 export const superBlockToFilename = Object.entries(superBlockNames).reduce(

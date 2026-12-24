@@ -16,7 +16,7 @@ type DeleteModalProps = {
 };
 
 function DeleteModal(props: DeleteModalProps): JSX.Element {
-  const { show, onHide } = props;
+  const { show } = props;
   const email = 'support@freecodecamp.org';
   const { t } = useTranslation();
   const [verifyText, setVerifyText] = useState('');
@@ -27,13 +27,18 @@ function DeleteModal(props: DeleteModalProps): JSX.Element {
     setVerifyText(event.target.value);
   };
 
-  const handleDeleteAccount = () => {
-    props.delete();
+  const handleHide = () => {
+    setVerifyText('');
     props.onHide();
   };
 
+  const handleDeleteAccount = () => {
+    props.delete();
+    handleHide();
+  };
+
   return (
-    <Modal onClose={onHide} open={show} variant='danger' size='large'>
+    <Modal onClose={handleHide} open={show} variant='danger' size='large'>
       <Modal.Header showCloseButton={true} closeButtonClassNames='close'>
         {t('settings.danger.delete-title')}
       </Modal.Header>
@@ -53,7 +58,7 @@ function DeleteModal(props: DeleteModalProps): JSX.Element {
           block={true}
           size='large'
           variant='primary'
-          onClick={props.onHide}
+          onClick={handleHide}
           type='button'
         >
           {t('settings.danger.nevermind')}

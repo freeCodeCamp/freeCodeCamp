@@ -76,6 +76,7 @@ interface BlockProps {
   toggleBlock: typeof toggleBlock;
   removeModuleChallenges: typeof removeModuleChallenges;
   accordion?: boolean;
+  isOptionalProject?: boolean;
   /**
    * When true, expands all chapters and modules and hides those with no matching challenges.
    * Used during search/filter.
@@ -140,6 +141,7 @@ export class Block extends Component<BlockProps, BlockState> {
       superBlock,
       t,
       accordion = false,
+      isOptionalProject = false,
       expandAll = false
     } = this.props;
 
@@ -171,7 +173,10 @@ export class Block extends Component<BlockProps, BlockState> {
 
     const isAudited = isAuditedSuperBlock(curriculumLocale, superBlock);
 
-    const blockTitle = t(`intro:${superBlock}.blocks.${block}.title`);
+    const baseBlockTitle = t(`intro:${superBlock}.blocks.${block}.title`);
+    const blockTitle = isOptionalProject
+      ? t('learn.optional-project-prefix', { title: baseBlockTitle })
+      : baseBlockTitle;
     const blockIntroArr = t(`intro:${superBlock}.blocks.${block}.intro`, {
       returnObjects: true
     }) as string[];

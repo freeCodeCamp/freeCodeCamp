@@ -6,6 +6,7 @@ import { Button } from '@freecodecamp/ui';
 
 import {
   type Certification,
+  isCertClaimable,
   superBlockToCertMap
 } from '@freecodecamp/shared/config/certification-settings';
 import { SuperBlocks } from '@freecodecamp/shared/config/curriculum';
@@ -46,7 +47,7 @@ const CertChallenge = ({
   fetchState,
   isSignedIn,
   user
-}: CertChallengeProps): JSX.Element => {
+}: CertChallengeProps): JSX.Element | null => {
   const { t } = useTranslation();
   const [userLoaded, setUserLoaded] = useState(false);
 
@@ -77,6 +78,8 @@ const CertChallenge = ({
 
   const certLocation = `/certification/${username}/${certSlug}`;
   const title = t(`certification.title.${certification}`);
+
+  if (!isCertClaimable(certSlug) && !isCertified) return null;
 
   return (
     <div>

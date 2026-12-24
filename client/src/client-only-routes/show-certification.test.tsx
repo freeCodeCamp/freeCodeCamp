@@ -81,8 +81,8 @@ describe('<CertificateDisplay />', () => {
 
   test.each([
     [Certification.PythonV9, 'Python'],
-    [Certification.A2English, 'A2 English for Developers (Beta)'],
-    [Certification.B1English, 'B1 English for Developers (Beta)'],
+    [Certification.A2English, 'A2 English for Developers'],
+    [Certification.B1English, 'B1 English for Developers'],
     [Certification.JsV9, 'JavaScript'],
     [Certification.RelationalDbV9, 'Relational Database'],
     [Certification.RespWebDesignV9, 'Responsive Web Design'],
@@ -100,6 +100,46 @@ describe('<CertificateDisplay />', () => {
     );
 
     expect(screen.getByText(certTitle)).toBeVisible();
+  });
+
+  test('shows the completion hours on a legacy certificate', () => {
+    const { container } = renderWithI18n(
+      <CertificateDisplay
+        certDate={certDate}
+        certSlug={Certification.RespWebDesign}
+        certTitle='Legacy Responsive Web Design V8'
+        certURL={certURL}
+        completionTime={300}
+        displayName='Full Stack User'
+      />
+    );
+
+    expect(container).toHaveTextContent(
+      'representing approximately 300 hours of work'
+    );
+  });
+
+  test.each([
+    Certification.RespWebDesignV9,
+    Certification.JsV9,
+    Certification.FrontEndDevLibsV9,
+    Certification.PythonV9,
+    Certification.RelationalDbV9,
+    Certification.BackEndDevApisV9,
+    Certification.FullStackDeveloperV9
+  ])('does not show completion hours on the %s certificate', certSlug => {
+    const { container } = renderWithI18n(
+      <CertificateDisplay
+        certDate={certDate}
+        certSlug={certSlug}
+        certTitle='Exam Certification'
+        certURL={`https://freecodecamp.org/certification/certifieduser/${certSlug}`}
+        completionTime={300}
+        displayName='Full Stack User'
+      />
+    );
+
+    expect(container).not.toHaveTextContent('hours of work');
   });
 });
 

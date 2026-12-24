@@ -1,0 +1,13 @@
+{
+  "blockLabel": "exam",
+  "blockLayout": "link",
+  "isUpcomingChange": true,
+  "dashedName": "exam-html-css-javascript-certification",
+  "helpCategory": "HTML-CSS",
+  "challengeOrder": [
+    {
+      "id": "6b20ca20c000a5bde3a561cd",
+      "title": "Web Design with HTML, CSS, and JavaScript Certification Exam"
+    }
+  ]
+}

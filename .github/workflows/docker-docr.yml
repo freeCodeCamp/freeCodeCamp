@@ -50,6 +50,9 @@ on:
       tagname:
         description: 'Output: The tagname for the image built'
         value: ${{ jobs.build.outputs.tagname }}
+      digest:
+        description: 'Output: The digest of the image pushed'
+        value: ${{ jobs.build.outputs.digest }}
 
 jobs:
   build:
@@ -59,10 +62,11 @@ jobs:
       contents: read
     outputs:
       tagname: ${{ steps.tagname.outputs.tagname }}
+      digest: ${{ steps.build.outputs.digest }}
 
     steps:
       - name: Checkout Source Files
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
 
       - name: Create a tagname
         id: tagname
@@ -72,18 +76,20 @@ jobs:
           echo "tagname=$tagname" >> "$GITHUB_OUTPUT"
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+        uses: docker/setup-buildx-action@v4.4.1
 
       - name: Install doctl
-        uses: digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f # v2.5.2
+        uses: digitalocean/action-doctl@v2.5.2
         with:
           token: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
+          version: '2.20.0'
 
       - name: Log in to DigitalOcean Container Registry with short-lived credentials
         run: doctl registry login --expiry-seconds 1200
 
       - name: Build & Push Image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
+        id: build
+        uses: docker/build-push-action@v7.4.0
         with:
           context: .
           file: docker/${{ inputs.app }}/Dockerfile
@@ -93,8 +99,8 @@ jobs:
           tags: |
             registry.digitalocean.com/${{ secrets.DOCR_NAME }}/${{ inputs.site_tld }}/learn-${{ inputs.app }}:${{ env.tagname }}
             registry.digitalocean.com/${{ secrets.DOCR_NAME }}/${{ inputs.site_tld }}/learn-${{ inputs.app }}:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=${{ inputs.app }}
+          cache-to: type=gha,mode=max,scope=${{ inputs.app }}
 
       # TODO(o11y): source-map upload + release marking disabled pending a
       # follow-up PR with a stable release-id scheme. Also fix the upload path

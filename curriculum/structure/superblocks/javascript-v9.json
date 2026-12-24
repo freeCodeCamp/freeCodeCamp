@@ -222,7 +222,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-markdown-to-html-converter",
           "blocks": ["lab-markdown-to-html-converter"]
         },
@@ -255,7 +255,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-drum-machine",
           "blocks": ["lab-drum-machine"]
         },
@@ -269,7 +269,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-voting-system",
           "blocks": ["lab-voting-system"]
         },
@@ -294,7 +294,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-bank-account-manager",
           "blocks": ["lab-bank-account-manager"]
         },
@@ -382,7 +382,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-weather-app",
           "blocks": ["lab-weather-app"]
         },
@@ -390,16 +390,6 @@
           "moduleType": "review",
           "dashedName": "review-javascript",
           "blocks": ["review-javascript"]
-        }
-      ]
-    },
-    {
-      "chapterType": "exam",
-      "dashedName": "javascript-certification-exam",
-      "modules": [
-        {
-          "dashedName": "javascript-certification-exam",
-          "blocks": ["exam-javascript-certification"]
         }
       ]
     }
