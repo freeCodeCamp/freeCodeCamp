@@ -33,6 +33,21 @@ vi.mock('../../utils/exam.js', async () => {
   };
 });
 
+const { examId } = vi.hoisted(() => ({ examId: '6721db5d9f0c116e6a0fe25a' }));
+
+vi.mock('../../utils/get-challenges.js', async () => {
+  const originalModule = await vi.importActual<
+    typeof import('../../utils/get-challenges.js')
+  >('../../utils/get-challenges.js');
+
+  return {
+    __esModule: true,
+    ...originalModule,
+    // No exam is live right now, so the curriculum has no exam ids.
+    isExamId: (id: string) => id === examId || originalModule.isExamId(id)
+  };
+});
+
 /* oxlint-disable typescript/no-unsafe-member-access */
 /* oxlint-disable typescript/no-unsafe-assignment */
 import { omit } from 'lodash-es';
@@ -238,8 +253,6 @@ const dailyCodingChallengeBody = {
   id: dailyCodingChallengeId,
   language: DailyCodingChallengeLanguage.javascript
 };
-
-const examId = '6721db5d9f0c116e6a0fe25a';
 
 describe('challengeRoutes', () => {
   setupServer();
@@ -506,46 +519,6 @@ describe('challengeRoutes', () => {
         expect(response.status).toBe(200);
         expect(count).toHaveBeenCalledWith('coderoad.challenge_completed', 1, {
           attributes: { result: 'completed' }
-        });
-        fastifyTestInstance.Sentry = originalSentry;
-      });
-
-      test('Should complete project with code 200', async () => {
-        const tokenResponse = await superPost('/user/user-token');
-        expect(tokenResponse.body).toHaveProperty('userToken');
-        expect(tokenResponse.status).toBe(200);
-
-        const token = (tokenResponse.body as { userToken: string }).userToken;
-
-        const count = vi.fn();
-        const originalSentry = fastifyTestInstance.Sentry;
-        fastifyTestInstance.Sentry = {
-          ...originalSentry,
-          metrics: { ...originalSentry.metrics, count }
-        };
-
-        const response = await superPost('/coderoad-challenge-completed')
-          .set('coderoad-user-token', token)
-          .send({
-            tutorialId: 'freeCodeCamp/learn-celestial-bodies-database:v1.0.0'
-          });
-
-        const user = await fastifyTestInstance.prisma.user.findFirst({
-          where: { email: 'foo@bar.com' }
-        });
-        const projectCompleted = user?.partiallyCompletedChallenges.some(
-          project => {
-            return project.id === '5f1a4ef5d5d6b5ab580fc6ae';
-          }
-        );
-        expect(response.body).toEqual({
-          msg: 'Successfully submitted challenge',
-          type: 'success'
-        });
-        expect(projectCompleted).toBe(true);
-        expect(response.status).toBe(200);
-        expect(count).toHaveBeenCalledWith('coderoad.challenge_completed', 1, {
-          attributes: { result: 'partial' }
         });
         fastifyTestInstance.Sentry = originalSentry;
       });

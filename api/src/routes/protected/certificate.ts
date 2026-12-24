@@ -6,6 +6,7 @@ import { challenges, getChallenges } from '../../utils/get-challenges.js';
 import {
   Certification,
   type CertificationFlags,
+  isCertClaimable,
   certSlugTypeMap,
   certToIdMap,
   certToTitleMap,
@@ -239,6 +240,19 @@ export const protectedCertificateRoutes: FastifyPluginCallbackTypebox = (
             // message: 'Certificate type not found'
             message: 'flash.wrong-name',
             variables: { name: certSlug }
+          }
+        } as const;
+      }
+
+      if (!isCertClaimable(certSlug)) {
+        fastify.Sentry?.metrics?.count('certificate.claim_blocked', 1, {
+          attributes: { certSlug, reason: 'claiming_unavailable' }
+        });
+        void reply.code(400);
+        return {
+          response: {
+            type: 'info',
+            message: 'flash.cert-claiming-unavailable'
           }
         } as const;
       }

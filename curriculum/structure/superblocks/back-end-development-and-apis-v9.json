@@ -32,7 +32,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-prime-number-checker-module",
           "blocks": ["lab-prime-number-checker-module"]
         },
@@ -58,7 +58,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-personal-profile-app",
           "blocks": ["lab-personal-profile-app"]
         },
@@ -82,7 +82,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-timestamp-microservice",
           "blocks": ["lab-timestamp-microservice"]
         },
@@ -105,7 +105,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-chat-app",
           "blocks": ["lab-chat-app"]
         },
@@ -127,7 +127,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-family-movie-watchlist-api",
           "blocks": ["lab-family-movie-watchlist-api"]
         },
@@ -141,9 +141,11 @@
     {
       "chapterType": "exam",
       "dashedName": "back-end-development-and-apis-certification-exam",
+      "comingSoon": true,
       "modules": [
         {
           "dashedName": "back-end-development-and-apis-certification-exam",
+          "comingSoon": true,
           "blocks": ["exam-back-end-development-and-apis-certification"]
         }
       ]

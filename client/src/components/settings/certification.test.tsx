@@ -8,7 +8,6 @@ vi.mock('../../utils/get-words');
 import { createStore } from '../../redux/create-store';
 import { Ext } from '../../redux/prop-types';
 import { verifyCert } from '../../redux/settings/actions';
-import { createFlashMessage } from '../Flash/redux';
 
 import CertificationSettings from './certification';
 
@@ -260,7 +259,6 @@ const defaultTestProps = {
       challengeFiles: []
     }
   ],
-  createFlashMessage: createFlashMessage,
   is2018DataVisCert: false,
   isA2EnglishCert: false,
   isApisMicroservicesCert: false,
@@ -269,7 +267,6 @@ const defaultTestProps = {
   isFrontEndCert: false,
   isFrontEndLibsCert: false,
   isFullStackCert: false,
-  isHonest: false,
   isInfosecQaCert: false,
   isPythonCertV9: false,
   isQaCertV7: false,

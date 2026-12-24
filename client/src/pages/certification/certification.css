@@ -238,6 +238,18 @@
   right: 0px;
 }
 
+/* Set a temporary class to make sure it goes to 100% of its container */
+div[data-testid='project-links'] table {
+  display: revert;
+  margin-inline: auto;
+}
+
+/* OPTIONAL: If table only has 1 column, set max width 550px. */
+div[data-testid='project-links']
+  table:has(tbody > tr:first-child > :only-child) {
+  max-width: 550px;
+}
+
 @media screen and (max-width: 992px) {
   .certification-namespace header {
     height: 100px;

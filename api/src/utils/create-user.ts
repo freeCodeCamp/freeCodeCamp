@@ -12,6 +12,7 @@ const nanoid = customAlphabet(nanoidCharSet, 21);
  */
 export const createResetProperties = () => ({
   completedChallenges: [], // TODO(Post-MVP): Omit this from the document? (prisma will always return [])
+  completedDailyCodingChallenges: [],
   completedExams: [], // TODO(Post-MVP): Omit this from the document? (prisma will always return [])
   currentChallengeId: '',
   experience: [], // TODO(Post-MVP): Omit this from the document? (prisma will always return [])

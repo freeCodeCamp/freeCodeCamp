@@ -97,7 +97,8 @@ const chapterBasedCurriculumSchema = Joi.object().pattern(
               moduleType: Joi.valid(
                 'review',
                 'exam',
-                'cert-project'
+                'cert-project',
+                'lab'
               ).optional(),
               name: Joi.string().required(),
               comingSoon: Joi.boolean().optional(),

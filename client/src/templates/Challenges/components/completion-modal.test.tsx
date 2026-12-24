@@ -28,6 +28,7 @@ import { useStaticQuery } from 'gatsby';
 import { ChallengeNode, SuperBlockStructure } from '../../../redux/prop-types';
 vi.mock('../../../analytics');
 vi.mock('../../../utils/fire-confetti');
+vi.mock('./xp-earned', () => ({ default: () => null }));
 vi.mock('../../../components/Progress', () => ({
   default: () => <div data-testid='progress-bar-container' />
 }));

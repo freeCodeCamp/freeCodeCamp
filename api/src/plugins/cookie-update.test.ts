@@ -66,7 +66,7 @@ describe('Cookie updates', () => {
       }
     });
 
-    const updatedCookie = res.headers['set-cookie'] as string;
+    const updatedCookie = res.headers['set-cookie'];
     expect(updatedCookie).toEqual(
       expect.stringContaining(`cookie_name=${encodedCookie}`)
     );
@@ -85,7 +85,7 @@ describe('Cookie updates', () => {
       }
     });
 
-    const updatedCookie = res.headers['set-cookie'] as string;
+    const updatedCookie = res.headers['set-cookie'];
     expect(updatedCookie).toEqual(
       expect.stringContaining('cookie_name=cookie_value')
     );

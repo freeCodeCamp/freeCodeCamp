@@ -44,7 +44,7 @@ import { getSuperblockStructure } from '@freecodecamp/curriculum/file-handler';
 vi.mock('@freecodecamp/curriculum/file-handler');
 
 const VERSION = 'v2';
-const BLOCK_BASED_SB = SuperBlocks.CodingInterviewPrep;
+const BLOCK_BASED_SB = SuperBlocks.ProjectEuler;
 const CHAPTER_BASED_SB = SuperBlocks.RespWebDesignV9;
 const CATALOG_SB = SuperBlocks.LearnPythonForBeginners;
 
@@ -130,7 +130,7 @@ function buildFixtureCurriculum(): Curriculum<CurriculumProps> {
           order: 0,
           superBlock: BLOCK_BASED_SB,
           blockLayout: 'challenge-list',
-          challengeOrder: [{ id: 'challenge-1', title: 'Test Challenge' }]
+          challengeOrder: [{ id: 'challenge-1', title: 'Structure Title' }]
         }
       }
     }
@@ -155,7 +155,7 @@ function buildFixtureCurriculum(): Curriculum<CurriculumProps> {
           chapter: 'test-chapter',
           module: 'test-module',
           challengeOrder: [
-            { id: 'chapter-challenge-1', title: 'Chapter Challenge' }
+            { id: 'chapter-challenge-1', title: 'Chapter Structure Title' }
           ]
         }
       }
@@ -339,6 +339,31 @@ describe('buildExtCurriculumDataV2', () => {
     }
   });
 
+  test('block-based challengeOrder should use the challenge titles', () => {
+    const filePath = path.join(tmpDir, VERSION, `${BLOCK_BASED_SB}.json`);
+    const data = JSON.parse(fs.readFileSync(filePath, 'utf-8')) as Record<
+      string,
+      GeneratedBlockBasedCurriculumProps
+    >;
+
+    expect(data[BLOCK_BASED_SB].blocks[0].meta.challengeOrder).toEqual([
+      { id: 'challenge-1', title: 'Test Challenge' }
+    ]);
+  });
+
+  test('chapter-based challengeOrder should use the challenge titles', () => {
+    const filePath = path.join(tmpDir, VERSION, `${CHAPTER_BASED_SB}.json`);
+    const data = JSON.parse(fs.readFileSync(filePath, 'utf-8')) as Record<
+      string,
+      GeneratedChapterBasedCurriculumProps
+    >;
+
+    expect(
+      data[CHAPTER_BASED_SB].chapters[0].modules[0].blocks[0].meta
+        .challengeOrder
+    ).toEqual([{ id: 'chapter-challenge-1', title: 'Chapter Challenge' }]);
+  });
+
   test('block-based superblock file has correct intro and meta.name', () => {
     const filePath = path.join(tmpDir, VERSION, `${BLOCK_BASED_SB}.json`);
     const data = JSON.parse(fs.readFileSync(filePath, 'utf-8')) as Record<
@@ -461,6 +486,27 @@ describe('orderedSuperBlockInfo', () => {
       next: SuperBlockStage.Next
     };
 
+    // This is temporary.
+    // The external data lists these superblocks under Core while
+    // /learn lists them under Legacy. The reason is that the mobile app hides
+    // the whole Legacy list, but these must stay visible there during the
+    // transition. Remove this override once mobile phases out the V9 superblocks.
+    const v9SuperBlocks: SuperBlocks[] = [
+      SuperBlocks.RespWebDesignV9,
+      SuperBlocks.JsV9,
+      SuperBlocks.PythonV9
+    ];
+    const expectedStages = {
+      ...superBlockStages,
+      [SuperBlockStage.Core]: [
+        ...superBlockStages[SuperBlockStage.Core],
+        ...v9SuperBlocks
+      ],
+      [SuperBlockStage.Legacy]: superBlockStages[SuperBlockStage.Legacy].filter(
+        superBlock => !v9SuperBlocks.includes(superBlock)
+      )
+    };
+
     const info = orderedSuperBlockInfo();
     const stages = Object.keys(info);
 
@@ -475,10 +521,10 @@ describe('orderedSuperBlockInfo', () => {
       const stageValueInNum = superBlockStageStringMap[stage];
 
       expect(superBlockDashedNames).toEqual(
-        expect.arrayContaining(superBlockStages[stageValueInNum])
+        expect.arrayContaining(expectedStages[stageValueInNum])
       );
       expect(superBlockDashedNames).toHaveLength(
-        superBlockStages[stageValueInNum].length
+        expectedStages[stageValueInNum].length
       );
     }
   });
@@ -487,8 +533,8 @@ describe('orderedSuperBlockInfo', () => {
     const info = orderedSuperBlockInfo(dummyIntro);
 
     expect(info.core[0]).toMatchObject({
-      dashedName: SuperBlocks.RespWebDesignV9,
-      title: dummyIntro[SuperBlocks.RespWebDesignV9].title
+      dashedName: SuperBlocks.PythonProgrammingFundamentals,
+      title: dummyIntro[SuperBlocks.PythonProgrammingFundamentals].title
     });
   });
 });
