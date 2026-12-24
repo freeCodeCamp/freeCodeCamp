@@ -94,7 +94,7 @@
   "devDependencies": {
     "@freecodecamp/oxlint-config": "workspace:*",
     "@vitest/ui": "4.1.12",
-    "tsdown": "^0.21.0",
+    "tsdown": "0.21.10",
     "vitest": "4.1.12"
   }
 }

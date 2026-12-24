@@ -14,6 +14,7 @@ import {
   faRotateLeft
 } from '@fortawesome/free-solid-svg-icons';
 import Progress from '../../../components/Progress';
+import XpEarned from './xp-earned';
 import {
   completedChallengesIdsSelector,
   isDonatingSelector,
@@ -433,6 +434,7 @@ export function IndependentLowerJaw({
             </button>
           </div>
           <b>{t('learn.congratulations-code-passes')}</b>
+          <XpEarned key={challengeMeta.id} />
           <div className='progress-bar-container'>
             <Progress minified={true} />
           </div>

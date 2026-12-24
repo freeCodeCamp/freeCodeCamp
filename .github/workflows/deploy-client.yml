@@ -462,15 +462,16 @@ jobs:
           RUN_ID: ${{ github.run_id }}
           RUN_ATTEMPT: ${{ github.run_attempt }}
         run: |
-          failed=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/attempts/$RUN_ATTEMPT/jobs" \
-            --jq '.jobs[] | select(.name | startswith("Build - ")) | select(.conclusion != "success") | "\(.name): \(.conclusion // "none")"')
+          if failed=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/attempts/$RUN_ATTEMPT/jobs" \
+            --jq '.jobs[] | select(.name | startswith("Build - ")) | select(.conclusion != "success") | "\(.name): \(.conclusion // "none")"'); then
+            details="${failed:+These builds failed and will not deploy:$'\n'$failed}"
+          else
+            details="The build results could not be read."
+          fi
           {
             echo "subject=prd clients ${GITHUB_SHA::10}"
             echo "details<<DETAILS"
-            if [[ -n "$failed" ]]; then
-              echo "These builds failed and will not deploy:"
-              echo "$failed"
-            fi
+            echo "$details"
             echo "DETAILS"
           } >> "$GITHUB_OUTPUT"
 
@@ -505,23 +506,63 @@ jobs:
           BUILD_RESULT: ${{ needs.build.result }}
           DEPLOY_RESULT: ${{ needs.deploy.result }}
         run: |
-          legs=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/attempts/$RUN_ATTEMPT/jobs" \
-            --jq '.jobs[] | select(.name | startswith("Deploy - ")) | {name, conclusion}' | jq -s '.')
+          run_api="repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID"
+          read_legs=true
+          note=""
+          if legs=$(gh api --paginate "$run_api/attempts/$RUN_ATTEMPT/jobs" \
+            --jq '.jobs[] | select(.name | startswith("Deploy - ")) | {name, conclusion, ran: (.steps | length > 0)}'); then
+            legs=$(jq -s '.' <<< "$legs")
+          else
+            read_legs=false
+            legs='[]'
+            note="The deploy results could not be read."
+          fi
           total=$(jq 'length' <<< "$legs")
           good=$(jq '[.[] | select(.conclusion == "success")] | length' <<< "$legs")
+          unstarted=$(jq '[.[] | select(.conclusion == "failure" and (.ran | not))] | length' <<< "$legs")
+          broken=$(jq '[.[] | select(.conclusion == "timed_out" or (.conclusion == "failure" and .ran))] | length' <<< "$legs")
+          deploy_result="$DEPLOY_RESULT"
+          if [[ "$RUN_ATTEMPT" == 1 && "$deploy_result" == failure && "$unstarted" -gt 0 && "$broken" -eq 0 ]]; then
+            if states=$(gh api "$run_api/approvals" --jq '.[].state'); then
+              if grep -qx rejected <<< "$states"; then
+                deploy_result=cancelled
+              fi
+            else
+              note="The approval history could not be read."
+            fi
+          fi
           details=$(jq -r '.[] | select(.conclusion != "success") | "\(.name): \(.conclusion // "none")"' <<< "$legs")
+          details="$note${note:+${details:+$'\n'}}$details"
+          if jq -e 'any(.[]; .conclusion == "cancelled" and .ran)' <<< "$legs" > /dev/null; then
+            details="Rollouts of cancelled deploys that had started may still run."$'\n'"$details"
+          fi
           upstream=""
           for pair in "setup:$SETUP_RESULT" "matrix:$MATRIX_RESULT" "image:$IMAGE_RESULT" "build:$BUILD_RESULT"; do
             if [[ "${pair#*:}" == failure ]]; then
               upstream="$upstream ${pair%%:*}"
             fi
           done
-          if [[ -n "$upstream" || "$good" -eq 0 ]]; then
+          if [[ "$read_legs" == true ]]; then
+            counts="Deployed $good of $total languages"
+            cancelled_counts="deployed $good of $total languages"
+            none_deployed=" no deploy succeeded"
+          else
+            counts="Deploy results could not be read"
+            cancelled_counts="deploy results could not be read"
+            none_deployed=" deploy"
+          fi
+          if [[ -n "$upstream" || ( "$good" -eq 0 && ( "$deploy_result" == failure || "$broken" -gt 0 ) ) ]]; then
             status=fail
-            summary="Deployed $good of $total languages; failed:${upstream:- no deploy succeeded}"
-          elif [[ " $SETUP_RESULT $MATRIX_RESULT $IMAGE_RESULT $BUILD_RESULT $DEPLOY_RESULT " == *" cancelled "* ]]; then
+            summary="$counts; failed:${upstream:-$none_deployed}"
+          elif [[ " $SETUP_RESULT $MATRIX_RESULT $IMAGE_RESULT $BUILD_RESULT $deploy_result " == *" cancelled "* ]]; then
             status=warn
-            summary="Run cancelled; deployed $good of $total languages"
+            summary="Run cancelled; $cancelled_counts"
+          elif [[ "$read_legs" == false && "$deploy_result" == success ]]; then
+            status=warn
+            summary="$counts"
+          elif [[ "$good" -eq 0 ]]; then
+            status=fail
+            summary="$counts; failed: no deploy succeeded"
           elif [[ "$good" -lt "$total" ]]; then
             status=warn
             summary="Deployed $good of $total languages"

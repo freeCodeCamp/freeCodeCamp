@@ -1028,4 +1028,17 @@ const certsToProjects = allStandardCerts.reduce((acc, curr) => {
   };
 }, {} as CertsToProjects);
 
-export { liveCerts, certsToProjects, allCerts };
+// These exam pages are no longer live, so this is used to remove the links to
+// those pages in settings and on certifications.
+const unavailableExamIds = new Set<string>([
+  '68db37350b398ecddd1f5dac', // Responsive Web Design v9
+  '68c462d7dc707f3ca82f8e6d', // JavaScript v9
+  '68e00b355f80c6099d47b3a3', // Front-End Development Libraries v9
+  '68e6bf0320effa1586e79858', // Python v9
+  '68e6bf3f20effa1586e79859', // Relational Databases v9
+  '68e6bfa120effa1586e7985a', // Back-End Development and APIs v9
+  '6721db5d9f0c116e6a0fe25a', // A2 English for Developers
+  '694106b87224ea1c1a9d3201' // B1 English for Developers
+]);
+
+export { liveCerts, certsToProjects, allCerts, unavailableExamIds };

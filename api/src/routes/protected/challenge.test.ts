@@ -33,6 +33,21 @@ vi.mock('../../utils/exam.js', async () => {
   };
 });
 
+const { examId } = vi.hoisted(() => ({ examId: '6721db5d9f0c116e6a0fe25a' }));
+
+vi.mock('../../utils/get-challenges.js', async () => {
+  const originalModule = await vi.importActual<
+    typeof import('../../utils/get-challenges.js')
+  >('../../utils/get-challenges.js');
+
+  return {
+    __esModule: true,
+    ...originalModule,
+    // No exam is live right now, so the curriculum has no exam ids.
+    isExamId: (id: string) => id === examId || originalModule.isExamId(id)
+  };
+});
+
 /* oxlint-disable typescript/no-unsafe-member-access */
 /* oxlint-disable typescript/no-unsafe-assignment */
 import { omit } from 'lodash-es';
@@ -238,8 +253,6 @@ const dailyCodingChallengeBody = {
   id: dailyCodingChallengeId,
   language: DailyCodingChallengeLanguage.javascript
 };
-
-const examId = '6721db5d9f0c116e6a0fe25a';
 
 describe('challengeRoutes', () => {
   setupServer();

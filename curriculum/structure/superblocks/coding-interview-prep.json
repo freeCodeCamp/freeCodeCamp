@@ -4,6 +4,71 @@
       "dashedName": "bonus-projects",
       "modules": [
         {
+          "dashedName": "python-programming-fundamentals",
+          "blocks": [
+            "lab-rpg-character",
+            "lab-user-configuration-manager",
+            "lab-order-processor",
+            "lab-budget-app-v2",
+            "lab-polygon-area-calculator-v2"
+          ]
+        },
+        {
+          "dashedName": "algorithms-and-data-structures",
+          "blocks": [
+            "lab-bisection-method",
+            "lab-circular-queue",
+            "lab-tower-of-hanoi",
+            "lab-paint-bucket-tool",
+            "lab-knapsack-algorithm"
+          ]
+        },
+        {
+          "dashedName": "html-css-javascript",
+          "blocks": [
+            "lab-survey-form",
+            "lab-page-of-playing-cards",
+            "lab-book-inventory-app",
+            "lab-technical-documentation-page",
+            "lab-product-landing-page",
+            "lab-markdown-to-html-converter",
+            "lab-drum-machine",
+            "lab-voting-system",
+            "lab-bank-account-manager",
+            "lab-weather-app"
+          ]
+        },
+        {
+          "dashedName": "front-end-development-libraries",
+          "blocks": [
+            "lab-currency-converter",
+            "lab-tic-tac-toe",
+            "lab-photography-exhibit",
+            "lab-flashcard-quiz-app",
+            "lab-digital-pet-game"
+          ]
+        },
+        {
+          "dashedName": "relational-databases",
+          "blocks": [
+            "lab-celestial-bodies-database",
+            "lab-world-cup-database",
+            "lab-salon-appointment-scheduler",
+            "lab-periodic-table-database",
+            "lab-number-guessing-game"
+          ]
+        },
+        {
+          "dashedName": "back-end-development-and-apis",
+          "blocks": [
+            "lab-prime-number-checker-module",
+            "lab-personal-profile-app",
+            "lab-timestamp-microservice",
+            "lab-chat-app",
+            "lab-family-movie-watchlist-api"
+          ]
+        },
+        {
           "dashedName": "algorithms",
           "blocks": ["algorithms"]
         },

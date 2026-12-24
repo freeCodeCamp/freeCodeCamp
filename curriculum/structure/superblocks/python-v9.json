@@ -177,16 +177,6 @@
           "blocks": ["review-python"]
         }
       ]
-    },
-    {
-      "chapterType": "exam",
-      "dashedName": "python-certification-exam",
-      "modules": [
-        {
-          "dashedName": "python-certification-exam",
-          "blocks": ["exam-python-certification"]
-        }
-      ]
     }
   ]
 }

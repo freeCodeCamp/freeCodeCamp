@@ -16,6 +16,10 @@ import { isAuditedSuperBlock } from '@freecodecamp/shared/utils/is-audited';
 import { BlockLayouts, BlockLabel } from '@freecodecamp/shared/config/blocks';
 import { Block } from './block';
 
+vi.mock('@growthbook/growthbook-react', () => ({
+  useFeature: () => ({ on: false })
+}));
+
 vi.mock('@freecodecamp/shared/utils/is-audited', () => ({
   isAuditedSuperBlock: vi.fn().mockReturnValueOnce(true)
 }));

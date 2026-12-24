@@ -54,7 +54,9 @@ export const ConditionalDonationAlert = ({
         label={t('misc.note')}
         className='super-block-intro-callout'
       >
-        {superBlockNoteText && <p>{superBlockNoteText}</p>}
+        {superBlockNoteText && (
+          <p dangerouslySetInnerHTML={{ __html: superBlockNoteText }} />
+        )}
         {showDonationCopy && (
           <>
             <p>

@@ -11,7 +11,7 @@
   "license": "BSD-3-Clause",
   "devDependencies": {
     "@eslint/compat": "1.4.1",
-    "@html-eslint/eslint-plugin-react": "^0.60.0",
+    "@html-eslint/eslint-plugin-react": "0.60.0",
     "eslint-plugin-filenames-simple": "0.9.0",
     "eslint-plugin-no-only-tests": "3.4.0",
     "eslint-plugin-testing-library": "7.16.3",
