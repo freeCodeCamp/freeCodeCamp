@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useFeature } from '@growthbook/growthbook-react';
 import { useTranslation } from 'react-i18next';
 import {
   Button,
@@ -17,7 +18,8 @@ type ResetModalProps = {
 
 function ResetModal(props: ResetModalProps): JSX.Element {
   const { t } = useTranslation();
-  const { show, onHide } = props;
+  const showXp = useFeature('xp-system').on;
+  const { show } = props;
   const [verifyText, setVerifyText] = useState('');
 
   const handleVerifyTextChange = (
@@ -26,8 +28,18 @@ function ResetModal(props: ResetModalProps): JSX.Element {
     setVerifyText(event.target.value);
   };
 
+  const handleHide = () => {
+    setVerifyText('');
+    props.onHide();
+  };
+
+  const handleReset = () => {
+    props.reset();
+    handleHide();
+  };
+
   return (
-    <Modal size='large' onClose={onHide} variant='danger' open={show}>
+    <Modal size='large' onClose={handleHide} variant='danger' open={show}>
       <Modal.Header showCloseButton={true} closeButtonClassNames='close'>
         {t('settings.danger.reset-heading')}
       </Modal.Header>
@@ -37,6 +49,7 @@ function ResetModal(props: ResetModalProps): JSX.Element {
           <li>{t('settings.danger.reset-item-1')}</li>
           <li>{t('settings.danger.reset-item-2')}</li>
           <li>{t('settings.danger.reset-item-3')}</li>
+          {showXp && <li>{t('settings.danger.reset-item-xp')}</li>}
         </ul>
         <p>{t('settings.danger.reset-p2')}</p>
         <p>{t('settings.danger.reset-p3')}</p>
@@ -46,7 +59,7 @@ function ResetModal(props: ResetModalProps): JSX.Element {
           block={true}
           size='large'
           variant='primary'
-          onClick={props.onHide}
+          onClick={handleHide}
           type='button'
         >
           {t('settings.danger.nevermind-2')}
@@ -71,7 +84,7 @@ function ResetModal(props: ResetModalProps): JSX.Element {
           size='large'
           variant='danger'
           disabled={verifyText !== t('settings.danger.verify-reset-text')}
-          onClick={() => props.reset()}
+          onClick={handleReset}
           type='button'
         >
           {t('settings.danger.reset-confirm')}

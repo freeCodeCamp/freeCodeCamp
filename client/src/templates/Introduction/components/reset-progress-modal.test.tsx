@@ -73,6 +73,10 @@ vi.mock('react-i18next', () => ({
   })
 }));
 
+vi.mock('@growthbook/growthbook-react', () => ({
+  useFeature: () => ({ on: false })
+}));
+
 vi.mock('../../../utils/ajax', () => ({
   deleteResetModule: vi.fn().mockResolvedValue({
     response: { ok: true, status: 200, statusText: 'OK' },

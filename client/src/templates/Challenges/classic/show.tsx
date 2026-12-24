@@ -1,5 +1,5 @@
-import { graphql, type HeadFC } from 'gatsby';
-import React, { useState, useEffect, useRef } from 'react';
+import { graphql, navigate, type HeadFC } from 'gatsby';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
 import { HandlerProps } from 'react-reflex';
@@ -57,6 +57,7 @@ import {
   previewMounted,
   updateChallengeMeta,
   openModal,
+  closeModal,
   setEditorFocusability,
   setIsAdvancing
 } from '../redux/actions';
@@ -66,11 +67,13 @@ import {
   isChallengeCompletedSelector
 } from '../redux/selectors';
 import { savedChallengesSelector } from '../../../redux/selectors';
-import { getGuideUrl } from '../utils';
+import { getBlockNameTitle, getGuideUrl } from '../utils';
 import { preloadPage } from '../../../../utils/gatsby/page-loading';
 import envData from '../../../../config/env.json';
 import { getChallengePaths } from '../utils/challenge-paths';
 import { challengeHasPreview, isJavaScriptChallenge } from '../utils/build';
+import { usePageLeave } from '../hooks';
+import ExitProjectModal from './exit-project-modal';
 import { XtermTerminal } from './xterm';
 import MultifileEditor from './multifile-editor';
 import DesktopLayout from './desktop-layout';
@@ -101,6 +104,7 @@ const mapDispatchToProps = (dispatch: Dispatch) =>
       cancelTests,
       previewMounted,
       openModal,
+      closeModal,
       setEditorFocusability,
       setIsAdvancing
     },
@@ -125,6 +129,7 @@ interface ShowClassicProps extends Pick<PreviewProps, 'previewMounted'> {
   pageContext: PageContext | DailyCodingChallengePageContext;
   updateChallengeMeta: (arg0: ChallengeMeta) => void;
   openModal: (modal: string) => void;
+  closeModal: (modal: string) => void;
   setDailyCodingChallengeLanguage: (
     language: DailyCodingChallengeLanguages
   ) => void;
@@ -207,7 +212,8 @@ function ShowClassic({
         notes,
         videoUrl,
         translationPending,
-        saveSubmissionToDB
+        saveSubmissionToDB,
+        fields
       }
     }
   },
@@ -228,6 +234,7 @@ function ShowClassic({
   setDailyCodingChallengeLanguage,
   updateChallengeMeta,
   openModal,
+  closeModal,
   setIsAdvancing,
   savedChallenges,
   isChallengeCompleted,
@@ -246,11 +253,57 @@ function ShowClassic({
     query: `(max-width: ${MAX_MOBILE_WIDTH}px)`
   });
 
+  // Certification projects do not save automatically. Ask before in-app
+  // navigation or a tab close, including immediately after Save or Check.
+  // The copy is a reminder to save, not a claim that the editor is dirty.
+  // Completion and submission call `navigate` directly, which this hook does
+  // not intercept. Modified clicks and new-tab links are ignored in the hook.
+  const exitConfirmed = useRef(false);
+  const [exitPathname, setExitPathname] = useState('');
+
+  const showLeaveWarning = !!saveSubmissionToDB;
+
+  const handleExitProject = () => {
+    exitConfirmed.current = true;
+    closeModal('exitProject');
+    void navigate(exitPathname || fields?.blockHashSlug || '/learn');
+  };
+
+  const onWindowClose = useCallback((event: BeforeUnloadEvent) => {
+    event.preventDefault();
+  }, []);
+
+  const onHistoryChange = useCallback(
+    (targetPathname: string): boolean => {
+      if (exitConfirmed.current) {
+        return false;
+      }
+
+      // For link clicks, save the target pathname. For back button
+      // (empty targetPathname), keep the default (i.e. blockHashSlug).
+      if (targetPathname) {
+        setExitPathname(targetPathname);
+      }
+
+      openModal('exitProject');
+      return true;
+    },
+    [openModal]
+  );
+
+  usePageLeave({
+    onWindowClose,
+    onHistoryChange,
+    enabled: showLeaveWarning
+  });
+
   const guideUrl = getGuideUrl({ forumTopicId, title, block, superBlock });
 
-  const blockNameTitle = `${t(
-    `intro:${superBlock}.blocks.${block}.title`
-  )}: ${title}`;
+  const blockNameTitle = getBlockNameTitle(
+    t(`intro:${superBlock}.blocks.${block}.title`),
+    title,
+    ': '
+  );
   const windowTitle = `${blockNameTitle} | freeCodeCamp.org`;
   const openConsole = isJavaScriptChallenge({ challengeType });
   const hasPreview = challengeHasPreview({ challengeType });
@@ -532,6 +585,7 @@ function ShowClassic({
         />
         <ShortcutsModal />
         <MobileAppModal superBlock={superBlock} />
+        {saveSubmissionToDB && <ExitProjectModal onExit={handleExitProject} />}
       </LearnLayout>
     </Hotkeys>
   );
@@ -571,6 +625,7 @@ export const query = graphql`
         }
         fields {
           slug
+          blockHashSlug
         }
         required {
           link

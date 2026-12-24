@@ -167,6 +167,7 @@ export const auth0Client: FastifyPluginCallbackTypebox = fp(
       try {
         const userinfo = (await fastify.auth0OAuth.userinfo(token)) as {
           email: string;
+          email_verified?: unknown;
         };
         fastify.Sentry?.metrics?.distribution(
           'auth.login_latency_ms',
@@ -186,6 +187,14 @@ export const auth0Client: FastifyPluginCallbackTypebox = fp(
           return reply.redirectWithMessage(returnTo, {
             type: 'danger',
             content: 'flash.no-email-in-userinfo'
+          });
+        }
+        // security: sign in only with an email the provider marks verified.
+        if (userinfo.email_verified !== true) {
+          req.log.warn('Auth0 userinfo email not verified');
+          return reply.redirectWithMessage(returnTo, {
+            type: 'danger',
+            content: 'flash.email-not-verified'
           });
         }
       } catch (error) {

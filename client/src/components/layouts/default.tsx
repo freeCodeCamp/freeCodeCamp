@@ -8,6 +8,7 @@ import { Spacer } from '@freecodecamp/ui';
 import envData from '../../../config/env.json';
 
 import { isBrowser } from '../../../utils';
+import { isLanding } from '../../utils/path-parsers';
 import {
   fetchUser,
   initializeTheme,
@@ -141,12 +142,14 @@ function DefaultLayout({
     maxHeight: EX_SMALL_VIEWPORT_HEIGHT
   });
 
+  const canRenderContent = fetchState.complete || isLanding(pathname);
+
   useEffect(() => {
-    if (fetchState.complete) {
+    if (canRenderContent) {
       document.body.classList.remove('light-palette', 'dark-palette');
       document.body.classList.add(`${theme}-palette`);
     }
-  }, [theme, fetchState.complete]);
+  }, [theme, canRenderContent]);
 
   useEffect(() => {
     initializeTheme();
@@ -175,7 +178,7 @@ function DefaultLayout({
     return typeof isOnline === 'boolean' ? onlineStatusChange(isOnline) : null;
   };
 
-  if (!fetchState.complete) {
+  if (!canRenderContent) {
     return <Loader fullScreen={true} messageDelay={5000} />;
   } else {
     return (
@@ -222,7 +225,7 @@ function DefaultLayout({
               <Spacer size={isExSmallViewportHeight ? 'xxs' : 'xs'} />
             ))
           )}
-          {fetchState.complete && children}
+          {children}
         </div>
         {showFooter && <Footer />}
       </div>

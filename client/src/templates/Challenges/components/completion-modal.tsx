@@ -25,6 +25,7 @@ import { MAX_MOBILE_WIDTH } from '../../../../config/misc';
 import './completion-modal.css';
 import callGA from '../../../analytics/call-ga';
 import { useSubmit } from '../utils/fetch-all-curriculum-data';
+import XpEarned from './xp-earned';
 
 const mapStateToProps = createSelector(
   challengeFilesSelector,
@@ -81,6 +82,7 @@ export function CompletionModal({
   challengeFiles,
   close,
   dashedName,
+  id,
   isOpen,
   isSignedIn,
   isSubmitting,
@@ -169,6 +171,7 @@ export function CompletionModal({
           data-playwright-test-label='completion-success-icon'
         />
         <div className='completion-block-details'>
+          <XpEarned key={id} />
           <Progress />
         </div>
       </Modal.Body>

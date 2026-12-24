@@ -36,11 +36,8 @@ export const getCertifications = (user: User) => {
     hasModernCert:
       isA2EnglishCert ||
       isB1EnglishCert ||
-      isRespWebDesignCertV9 ||
-      isJavascriptCertV9 ||
       isFrontEndLibsCertV9 ||
       isFoundationalCSharpCertV8 ||
-      isPythonCertV9 ||
       isRelationalDatabaseCertV9 ||
       isBackEndDevApisCertV9,
     hasLegacyCert:
@@ -53,6 +50,9 @@ export const getCertifications = (user: User) => {
       is2018DataVisCert ||
       isFrontEndLibsCert ||
       isApisMicroservicesCert ||
+      isRespWebDesignCertV9 ||
+      isJavascriptCertV9 ||
+      isPythonCertV9 ||
       isQaCertV7 ||
       isInfosecCertV7 ||
       isFullStackCert ||
@@ -66,23 +66,13 @@ export const getCertifications = (user: User) => {
     currentCerts: [
       {
         show: isA2EnglishCert,
-        title: 'A2 English for Developers Certification (Beta)',
+        title: 'A2 English for Developers Certification',
         certSlug: Certification.A2English
       },
       {
         show: isB1EnglishCert,
-        title: 'B1 English for Developers Certification (Beta)',
+        title: 'B1 English for Developers Certification',
         certSlug: Certification.B1English
-      },
-      {
-        show: isRespWebDesignCertV9,
-        title: 'Responsive Web Design Certification',
-        certSlug: Certification.RespWebDesignV9
-      },
-      {
-        show: isJavascriptCertV9,
-        title: 'JavaScript Certification',
-        certSlug: Certification.JsV9
       },
       {
         show: isFrontEndLibsCertV9,
@@ -93,11 +83,6 @@ export const getCertifications = (user: User) => {
         show: isFoundationalCSharpCertV8,
         title: 'Foundational C# with Microsoft Certification',
         certSlug: Certification.FoundationalCSharp
-      },
-      {
-        show: isPythonCertV9,
-        title: 'Python Certification',
-        certSlug: Certification.PythonV9
       },
       {
         show: isRelationalDatabaseCertV9,
@@ -111,6 +96,21 @@ export const getCertifications = (user: User) => {
       }
     ],
     legacyCerts: [
+      {
+        show: isRespWebDesignCertV9,
+        title: 'Responsive Web Design Certification',
+        certSlug: Certification.RespWebDesignV9
+      },
+      {
+        show: isJavascriptCertV9,
+        title: 'JavaScript Certification',
+        certSlug: Certification.JsV9
+      },
+      {
+        show: isPythonCertV9,
+        title: 'Python Certification',
+        certSlug: Certification.PythonV9
+      },
       {
         show: isRespWebDesignCert,
         title: 'Legacy Responsive Web Design V8 Certification',

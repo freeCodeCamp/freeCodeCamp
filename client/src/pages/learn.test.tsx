@@ -44,6 +44,7 @@ vi.mock('../analytics/call-ga', () => ({
 }));
 
 vi.mock('../utils/get-words');
+vi.mock('../components/Intro/xp-card', () => ({ default: () => null }));
 
 const pageData = {
   challengeNode: {

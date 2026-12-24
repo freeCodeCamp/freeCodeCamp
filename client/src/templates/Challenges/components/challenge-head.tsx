@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import PageHead from '../../../components/page-head';
 import type { ChallengeNode } from '../../../redux/prop-types';
+import { getBlockNameTitle } from '../utils';
 
 export type ChallengeHeadData = {
   challengeNode: {
@@ -26,8 +27,8 @@ function ChallengeHead({
   const { block, superBlock, title } = challenge;
   const blockTitle = t(`intro:${superBlock}.blocks.${block}.title`);
   const windowTitle = includeLearn
-    ? `${blockTitle} - ${title} | ${t('learn.learn')} | freeCodeCamp.org`
-    : `${blockTitle}: ${title} | freeCodeCamp.org`;
+    ? `${getBlockNameTitle(blockTitle, title, ' - ')} | ${t('learn.learn')} | freeCodeCamp.org`
+    : `${getBlockNameTitle(blockTitle, title, ': ')} | freeCodeCamp.org`;
 
   return <PageHead title={windowTitle} noindex />;
 }

@@ -354,6 +354,72 @@ describe('settingRoutes', () => {
         );
       });
 
+      test('refuses a confirm when another account took the address', async () => {
+        await fastifyTestInstance.prisma.user.updateMany({
+          where: { email: otherUserEmail },
+          data: { email: newEmail }
+        });
+
+        const count = vi.fn();
+        const originalSentry = fastifyTestInstance.Sentry;
+        fastifyTestInstance.Sentry = {
+          ...originalSentry,
+          metrics: { ...originalSentry.metrics, count }
+        };
+
+        const res = await superGet(
+          `/confirm-email?email=${encodedEmail}&token=${validToken}`
+        );
+        const user = await fastifyTestInstance.prisma.user.findUniqueOrThrow({
+          where: { id: defaultUserId }
+        });
+
+        fastifyTestInstance.Sentry = originalSentry;
+        await fastifyTestInstance.prisma.user.updateMany({
+          where: { email: newEmail, id: { not: defaultUserId } },
+          data: { email: otherUserEmail }
+        });
+
+        expect(res.headers.location).toBe(
+          `${HOME_LOCATION}?` + formatMessage(defaultErrorMessage)
+        );
+        expect(res.status).toBe(302);
+        expect(user.email).toBe(defaultUserEmail);
+        expect(count).toHaveBeenCalledWith(
+          'settings.email_confirm_rejected',
+          1,
+          { attributes: { reason: 'email_taken' } }
+        );
+      });
+
+      test('confirms the current address when another account also holds it', async () => {
+        await fastifyTestInstance.prisma.user.update({
+          where: { id: defaultUserId },
+          data: { newEmail: defaultUserEmail, emailVerified: false }
+        });
+        await fastifyTestInstance.prisma.user.updateMany({
+          where: { email: otherUserEmail },
+          data: { email: defaultUserEmail }
+        });
+        const res = await superGet(
+          `/confirm-email?email=${Buffer.from(defaultUserEmail).toString('base64')}&token=${validToken}`
+        );
+        const user = await fastifyTestInstance.prisma.user.findUniqueOrThrow({
+          where: { id: defaultUserId }
+        });
+
+        await fastifyTestInstance.prisma.user.updateMany({
+          where: { email: defaultUserEmail, id: { not: defaultUserId } },
+          data: { email: otherUserEmail }
+        });
+
+        expect(res.status).toBe(302);
+        expect(res.headers.location).toBe(
+          `${HOME_LOCATION}?` + formatMessage(successMessage)
+        );
+        expect(user.emailVerified).toBe(true);
+      });
+
       test('should reject requests if the auth token has expired', async () => {
         const count = vi.fn();
         const originalSentry = fastifyTestInstance.Sentry;

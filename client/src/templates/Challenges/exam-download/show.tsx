@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { graphql, type HeadFC } from 'gatsby';
 import {
   Button,
-  Callout,
   Dropdown,
   MenuItem,
   Spacer,
@@ -10,13 +9,14 @@ import {
   Row,
   Col
 } from '@freecodecamp/ui';
-import { Trans, useTranslation, withTranslation } from 'react-i18next';
+import { useTranslation, withTranslation } from 'react-i18next';
 import { createSelector } from 'reselect';
 import { connect } from 'react-redux';
 
 import LearnLayout from '../../../components/layouts/learn';
 import PageHead from '../../../components/page-head';
 import ChallengeTitle from '../components/challenge-title';
+import PrismFormatted from '../components/prism-formatted';
 import useDetectOS, { type UserOSState } from '../utils/use-detect-os';
 import type {
   ChallengeNode,
@@ -36,7 +36,7 @@ import { Attempts } from './attempts';
 import ExamTokenControls from './exam-token-controls';
 
 import './show.css';
-import { Link, Loader } from '../../../components/helpers';
+import { Loader } from '../../../components/helpers';
 
 const { deploymentEnv } = envData;
 
@@ -54,27 +54,12 @@ function PrerequisitesCallout({
   id,
   completedChallenges,
   challenges,
-  isSignedIn,
-  isHonest
+  isSignedIn
 }: ExamPrerequisitesProps & {
   isSignedIn: boolean;
-  isHonest: boolean;
 }) {
-  const { t } = useTranslation();
   if (!isSignedIn) {
     return null;
-  }
-
-  if (!isHonest) {
-    return (
-      <Callout variant='caution' label={t('misc.caution')}>
-        <p>
-          <Trans i18nKey={'learn.exam.not-honest'}>
-            <Link to={'/settings#honesty'}>settings</Link>
-          </Trans>
-        </p>
-      </Callout>
-    );
   }
 
   return (
@@ -97,7 +82,6 @@ function ExamPrerequisites({
   completedChallenges,
   challenges
 }: ExamPrerequisitesProps) {
-  const { t } = useTranslation();
   const getExamsQuery = examAttempts.useGetExamsQuery();
   const examIdsQuery = examAttempts.useGetExamIdsByChallengeIdQuery(id);
 
@@ -138,11 +122,7 @@ function ExamPrerequisites({
   });
 
   if (missingPrerequisites.length < 1) {
-    return (
-      <Callout className='exam-qualified' variant='note' label={t('misc.note')}>
-        <p>{t('learn.exam.qualified')}</p>
-      </Callout>
-    );
+    return null;
   }
 
   return <MissingPrerequisites missingPrerequisites={missingPrerequisites} />;
@@ -254,7 +234,7 @@ export function handleDownloadLink(
 function ShowExamDownload({
   data: {
     challengeNode: {
-      challenge: { id, title, translationPending }
+      challenge: { id, title, translationPending, instructions }
     },
     allChallengeNode: { nodes }
   },
@@ -339,7 +319,6 @@ function ShowExamDownload({
             <Spacer size='m' />
             <PrerequisitesCallout
               isSignedIn={isSignedIn}
-              isHonest={user?.isHonest ?? false}
               id={id}
               challenges={nodes.map(({ challenge }) => challenge)}
               completedChallenges={completedChallenges}
@@ -408,6 +387,12 @@ function ShowExamDownload({
               support@freecodecamp.org
             </a>
             <Spacer size='l' />
+            {instructions && (
+              <>
+                <PrismFormatted text={instructions} />
+                <Spacer size='l' />
+              </>
+            )}
           </Col>
         </Row>
       </Container>
@@ -486,6 +471,7 @@ export const query = graphql`
         id
         title
         translationPending
+        instructions
       }
     }
     allChallengeNode(
