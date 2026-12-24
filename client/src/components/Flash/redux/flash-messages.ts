@@ -6,7 +6,6 @@ export enum FlashMessages {
   CertClaimingUnavailable = 'flash.cert-claiming-unavailable',
   CertificateMissing = 'flash.certificate-missing',
   CertsPrivate = 'flash.certs-private',
-  CertsClaimable = 'flash.certs-claimable',
   ChallengeSaveTooBig = 'flash.challenge-save-too-big',
   ChallengeSubmitTooBig = 'flash.challenge-submit-too-big',
   CodeSaved = 'flash.code-saved',
