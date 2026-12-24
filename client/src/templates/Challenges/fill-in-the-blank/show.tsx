@@ -40,6 +40,7 @@ import { getChallengePaths } from '../utils/challenge-paths';
 import { isChallengeCompletedSelector } from '../redux/selectors';
 import { replaceAppleQuotes } from '../../../utils/replace-apple-quotes';
 import { parseHanziPinyinPairs } from './parse-blanks';
+import { getBlockNameTitle } from '../utils';
 
 import './show.css';
 
@@ -138,7 +139,7 @@ const ShowFillInTheBlank = ({
     // and Gatsby doesn't interfere with the focus.
     requestAnimationFrame(() => container.current?.focus());
     // This effect should be run once on mount
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, []);
 
   const handleSubmitNonChinese = () => {
@@ -251,9 +252,11 @@ const ShowFillInTheBlank = ({
     sceneSubject.notify('play');
   };
 
-  const blockNameTitle = `${t(
-    `intro:${superBlock}.blocks.${block}.title`
-  )} - ${title}`;
+  const blockNameTitle = getBlockNameTitle(
+    t(`intro:${superBlock}.blocks.${block}.title`),
+    title,
+    ' - '
+  );
 
   const sceneSubject = new SceneSubject();
 

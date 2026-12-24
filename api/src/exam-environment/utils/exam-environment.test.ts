@@ -78,8 +78,7 @@ describe('Exam Environment mocked Math.random', () => {
   describe('checkPrequisites()', () => {
     it("should return true if all items in the second argument exist in the first argument's `.completedChallenges[].id`", () => {
       const user = {
-        completedChallenges: [{ id: '1' }, { id: '2' }],
-        isHonest: true
+        completedChallenges: [{ id: '1' }, { id: '2' }]
       };
       const prerequisites = ['1', '2'];
 
@@ -88,8 +87,7 @@ describe('Exam Environment mocked Math.random', () => {
 
     it("should return false if any items in the second argument do not exist in the first argument's `.completedChallenges[].id`", () => {
       const user = {
-        completedChallenges: [{ id: '2' }],
-        isHonest: false
+        completedChallenges: [{ id: '2' }]
       };
       const prerequisites = ['1', '2'];
 
@@ -324,7 +322,7 @@ describe('Exam Environment Schema', () => {
       await fastifyTestInstance.prisma.examEnvironmentExam.deleteMany({});
     });
 
-    // eslint-disable-next-line vitest/expect-expect
+    // oxlint-disable-next-line vitest/expect-expect
     it("If this test fails and you've deliberately altered the schema, then increment the `version` field by 1", async () => {
       const configQuestionSets = [
         {
@@ -393,7 +391,7 @@ describe('Exam Environment Schema', () => {
         {}
       );
     });
-    // eslint-disable-next-line vitest/expect-expect
+    // oxlint-disable-next-line vitest/expect-expect
     it("If this test fails and you've deliberately altered the schema, then increment the `version` field by 1", async () => {
       await fastifyTestInstance.prisma.examEnvironmentGeneratedExam.create({
         data: {
@@ -412,7 +410,7 @@ describe('Exam Environment Schema', () => {
         {}
       );
     });
-    // eslint-disable-next-line vitest/expect-expect
+    // oxlint-disable-next-line vitest/expect-expect
     it("If this test fails and you've deliberately altered the schema, then increment the `version` field by 1", async () => {
       await fastifyTestInstance.prisma.examEnvironmentExamAttempt.create({
         data: {

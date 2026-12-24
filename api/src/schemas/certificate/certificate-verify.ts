@@ -94,6 +94,12 @@ export const certificateVerify = {
       Type.Object({
         response: Type.Object({
           type: Type.Literal('info'),
+          message: Type.Literal('flash.cert-claiming-unavailable')
+        })
+      }),
+      Type.Object({
+        response: Type.Object({
+          type: Type.Literal('info'),
           message: Type.Union([Type.Literal('flash.name-needed')])
         }),
         isCertMap,

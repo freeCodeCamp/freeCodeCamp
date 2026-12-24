@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useFeature } from '@growthbook/growthbook-react';
 import { useTranslation } from 'react-i18next';
 import {
   Alert,
@@ -36,6 +37,7 @@ function ResetProgressModal({
   show
 }: ResetProgressModalProps): JSX.Element {
   const { t } = useTranslation();
+  const showXp = useFeature('xp-system').on;
   const [verifyText, setVerifyText] = useState('');
   const [status, setStatus] = useState<Status>('idle');
   const isMountedRef = useRef(true);
@@ -141,6 +143,7 @@ function ResetProgressModal({
             <p>
               {t('learn.reset-progress-description', { label: blockTitle })}
             </p>
+            {showXp && <p>{t('learn.reset-progress-xp')}</p>}
             <p>{t('learn.reset-progress-warning')}</p>
           </>
         )}

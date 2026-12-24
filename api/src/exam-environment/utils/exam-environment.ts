@@ -1,4 +1,3 @@
-/* eslint-disable jsdoc/require-description-complete-sentence */
 // TODO: enable this, since strings don't make good errors.
 import {
   ExamEnvironmentAnswer,
@@ -22,21 +21,18 @@ import { ERRORS } from './errors.js';
 
 interface PartialUser {
   completedChallenges: { id: string }[];
-  isHonest: boolean | null;
 }
 
 /**
  * Checks if all exam prerequisites have been met by the user:
  * - completed challenges linked to exam
- * - user is required to have accepted the academic honesty policy
  */
 export function checkPrerequisites(
   user: PartialUser,
   prerequisites: ExamEnvironmentExam['prerequisites']
 ) {
-  return (
-    user.isHonest &&
-    prerequisites.every(p => user.completedChallenges.some(c => c.id === p))
+  return prerequisites.every(p =>
+    user.completedChallenges.some(c => c.id === p)
   );
 }
 
@@ -397,7 +393,6 @@ export function compareAnswers(
   return isQuestionCorrect;
 }
 
-/* eslint-disable jsdoc/require-description-complete-sentence */
 /**
  * Shuffles an array using the Fisher-Yates algorithm.
  *
@@ -422,7 +417,6 @@ export function shuffleArray<T>(array: Array<T>) {
 
   return arr;
 }
-/* eslint-enable jsdoc/require-description-complete-sentence */
 
 /**
  * From an exam attempt, construct the attempt with result (if ready).

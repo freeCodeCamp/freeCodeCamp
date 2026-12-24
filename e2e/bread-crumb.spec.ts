@@ -1,4 +1,6 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures/isolated-user';
+
+test.use({ userPreset: 'certified' });
 
 test.beforeEach(async ({ page }) => {
   // Prevent the mobile app modal from appearing and interfering with the test
@@ -18,7 +20,7 @@ test.describe('Challenge Breadcrumb Tests', () => {
       await expect(superBlock).toBeVisible();
 
       const superBlockLink = superBlock.getByRole('link', {
-        name: 'Responsive Web Design Certification'
+        name: 'Responsive Web Design Curriculum'
       });
       await expect(superBlockLink).toBeVisible();
       await expect(superBlockLink).toHaveAttribute(

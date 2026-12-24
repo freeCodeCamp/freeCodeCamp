@@ -28,7 +28,7 @@ import {
   initTests
 } from '../../redux/actions';
 import { isChallengeCompletedSelector } from '../../redux/selectors';
-import { getGuideUrl } from '../../utils';
+import { getBlockNameTitle, getGuideUrl } from '../../utils';
 import SolutionForm from '../solution-form';
 import ProjectToolPanel from '../tool-panel';
 import { getChallengePaths } from '../../utils/challenge-paths';
@@ -110,7 +110,7 @@ const ShowFrontEndProject = (props: ProjectProps) => {
     // and Gatsby doesn't interfere with the focus.
     requestAnimationFrame(() => container.current?.focus());
     // This effect should be run once on mount
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, []);
 
   const {
@@ -134,9 +134,11 @@ const ShowFrontEndProject = (props: ProjectProps) => {
     updateSolutionFormValues
   } = props;
 
-  const blockNameTitle = `${t(
-    `intro:${superBlock}.blocks.${block}.title`
-  )} - ${title}`;
+  const blockNameTitle = getBlockNameTitle(
+    t(`intro:${superBlock}.blocks.${block}.title`),
+    title,
+    ' - '
+  );
 
   return (
     <Hotkeys containerRef={container}>

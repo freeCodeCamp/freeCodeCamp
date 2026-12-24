@@ -20,6 +20,23 @@ import {
 import { getChallenges } from '../../utils/get-challenges.js';
 import { createCertLookup } from './certificate.js';
 
+const mocks = vi.hoisted(() => ({ certClaimingUnavailable: false }));
+
+vi.mock(
+  '@freecodecamp/shared/config/certification-settings',
+  async importOriginal => {
+    const actual =
+      await importOriginal<
+        typeof import('@freecodecamp/shared/config/certification-settings')
+      >();
+    return {
+      ...actual,
+      isCertClaimable: (cert: Certification) =>
+        !mocks.certClaimingUnavailable || actual.isCertClaimable(cert)
+    };
+  }
+);
+
 describe('certificate routes', () => {
   setupServer();
   describe('Authenticated user', () => {
@@ -222,7 +239,7 @@ describe('certificate routes', () => {
 
         fastifyTestInstance.Sentry = originalSentry;
 
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
+        // oxlint-disable-next-line typescript/no-unsafe-member-access
         expect(response.body.response).toStrictEqual({
           type: 'info',
           message: 'flash.already-claimed',
@@ -270,7 +287,7 @@ describe('certificate routes', () => {
 
         fastifyTestInstance.Sentry = originalSentry;
 
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
+        // oxlint-disable-next-line typescript/no-unsafe-member-access
         expect(response.body.response).toStrictEqual({
           message: 'flash.incomplete-steps',
           type: 'info',
@@ -456,7 +473,7 @@ describe('certificate routes', () => {
             {
               challengeType: 7,
               // TODO: use matcher for date near now
-              // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+              // oxlint-disable-next-line typescript/no-unsafe-assignment
               completedDate: expect.any(Number),
               files: [],
               id: '561add10cb82ac38a17513bc'
@@ -527,6 +544,46 @@ describe('certificate routes', () => {
           });
           expect(response.status).toBe(400);
         }
+      });
+
+      test('should return 400 if claiming is unavailable', async () => {
+        mocks.certClaimingUnavailable = true;
+
+        const response = await superRequest('/certificate/verify', {
+          method: 'PUT',
+          setCookies
+        }).send({
+          certSlug: Certification.RespWebDesign
+        });
+
+        mocks.certClaimingUnavailable = false;
+
+        expect(response.body).toStrictEqual({
+          response: {
+            type: 'info',
+            message: 'flash.cert-claiming-unavailable'
+          }
+        });
+        expect(response.status).toBe(400);
+      });
+
+      test('should still allow claiming the C# cert while claiming is unavailable', async () => {
+        mocks.certClaimingUnavailable = true;
+
+        const response = await superRequest('/certificate/verify', {
+          method: 'PUT',
+          setCookies
+        }).send({
+          certSlug: Certification.FoundationalCSharp
+        });
+
+        mocks.certClaimingUnavailable = false;
+
+        // `flash.incomplete-steps` comes after the claiming check.
+        expect(response.body).toMatchObject({
+          response: { message: 'flash.incomplete-steps' }
+        });
+        expect(response.status).toBe(400);
       });
 
       // This has to be the last test since vi.mockRestore replaces the original

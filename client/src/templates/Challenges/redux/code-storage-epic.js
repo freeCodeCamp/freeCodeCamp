@@ -24,18 +24,24 @@ const legacyPrefixes = [
   'Checkpoint: '
 ];
 const legacyPostfix = 'Val';
+const savedAtPostfix = '-savedAt';
 
 function getCode(id) {
   const code = store.get(id);
   return code ? code : null;
 }
 
+// Code saved before timestamps were stored has no savedAt, so it is treated as
+// older than any saved code from the db.
+function getLocalSavedAt(storageId) {
+  return store.get(storageId + savedAtPostfix) ?? 0;
+}
+
 function getLegacyCode(legacy) {
   const key = legacy + legacyPostfix;
-  let code = null;
   const maybeCode = store.get(key);
   if (maybeCode) {
-    code = '' + maybeCode;
+    const code = '' + maybeCode;
     store.remove(key);
     return code;
   }
@@ -83,6 +89,7 @@ function clearCodeEpic(action$, state$) {
         : id;
 
       store.remove(storageId);
+      store.remove(storageId + savedAtPostfix);
     }),
     ignoreElements()
   );
@@ -114,6 +121,7 @@ function saveCodeEpic(action$, state$) {
         ) {
           throw Error('Failed to save to localStorage');
         }
+        store.set(storageId + savedAtPostfix, Date.now());
         return action;
       } catch {
         return { ...action, error: true };
@@ -165,18 +173,21 @@ function loadCodeEpic(action$, state$) {
         return saved.id === challenge.id;
       });
 
-      // if the store is already populated with the saved files, we should not
-      // overwrite them with the local storage data
-      if (savedChallenge) {
+      const isSavedChallengeNewer =
+        savedChallenge?.challengeFiles?.length > 0 &&
+        savedChallenge.lastSavedDate >= getLocalSavedAt(storageId);
+
+      if (isSavedChallengeNewer) {
+        // do nothing (let saved db code stay in editor)
         return of(noStoredCodeFound());
       } else if (codeFound && isFilesAllPoly(codeFound)) {
         finalFiles = challengeFiles.reduce((challengeFiles, challengeFile) => {
-          let foundChallengeFile = {};
+          let foundChallengeFile;
           // TODO: after sufficient time, say 6 months from this commit, we can
           // assume that the majority of users have revisited any pages with old
           // stored code. At this point we can remove everything related to
           // indexjsCode.
-          let indexjsCode = null;
+          let indexjsCode;
           if (Array.isArray(codeFound)) {
             foundChallengeFile = codeFound.find(
               x => x.fileKey === challengeFile.fileKey

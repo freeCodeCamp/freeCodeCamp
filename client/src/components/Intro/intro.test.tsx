@@ -12,6 +12,7 @@ vi.mock('@growthbook/growthbook-react', () => ({
   useFeatureIsOn: () => false
 }));
 vi.mock('../../utils/get-words');
+vi.mock('./xp-card', () => ({ default: () => null }));
 
 function renderWithRedux(
   ui: JSX.Element,

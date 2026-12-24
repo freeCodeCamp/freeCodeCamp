@@ -1,0 +1,13 @@
+{
+  "blockLabel": "quiz",
+  "blockLayout": "link",
+  "isUpcomingChange": false,
+  "dashedName": "quiz-python-algorithms",
+  "challengeOrder": [
+    {
+      "id": "6b1c45a51e78aa35ea99c2dc",
+      "title": "Algorithms Quiz"
+    }
+  ],
+  "helpCategory": "Python"
+}

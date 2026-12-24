@@ -1,0 +1,13 @@
+{
+  "blockLabel": "review",
+  "blockLayout": "link",
+  "isUpcomingChange": false,
+  "dashedName": "review-recursion-python-v2",
+  "challengeOrder": [
+    {
+      "id": "6b1bcdb82a3a60b95478eae3",
+      "title": "Recursion Review"
+    }
+  ],
+  "helpCategory": "Python"
+}

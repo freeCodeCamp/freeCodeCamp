@@ -89,6 +89,7 @@
             "workshop-recipe-tracker",
             "lab-quiz-game",
             "lab-record-collection",
+            "workshop-artifact-provenance-auditor",
             "review-javascript-objects",
             "quiz-javascript-objects"
           ]
@@ -98,19 +99,22 @@
           "blocks": [
             "lecture-working-with-loops",
             "workshop-word-counter",
-            "workshop-sentence-analyzer",
-            "lab-traffic-light-sequencer",
-            "workshop-space-mission-roster",
-            "workshop-heritage-library-catalog",
-            "lab-longest-word-in-a-string",
             "lab-factorial-calculator",
-            "lab-mutations",
-            "lab-chunky-monkey",
-            "lab-profile-lookup",
             "lab-repeat-a-string",
-            "workshop-festival-crowd-flow-simulator",
+            "workshop-sentence-analyzer",
+            "lab-longest-word-in-a-string",
+            "lab-mutations",
             "lab-missing-letter-detector",
+            "lab-profile-lookup",
+            "lab-data-sanitizer-sweep",
+            "workshop-space-mission-roster",
+            "lab-chunky-monkey",
+            "lab-device-loan-ledger",
+            "workshop-heritage-library-catalog",
             "lab-smart-pantry-restocker",
+            "workshop-festival-crowd-flow-simulator",
+            "lab-traffic-light-sequencer",
+            "workshop-campus-directory-normalizer",
             "lab-proofreading-tool",
             "review-javascript-loops",
             "quiz-javascript-loops"
@@ -196,6 +200,8 @@
           "dashedName": "debugging-javascript",
           "blocks": [
             "lecture-debugging-techniques",
+            "workshop-library-search",
+            "workshop-debugging-registration-form",
             "lab-random-background-color-changer",
             "review-debugging-javascript",
             "quiz-debugging-javascript"
@@ -216,7 +222,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-markdown-to-html-converter",
           "blocks": ["lab-markdown-to-html-converter"]
         },
@@ -249,7 +255,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-drum-machine",
           "blocks": ["lab-drum-machine"]
         },
@@ -263,7 +269,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-voting-system",
           "blocks": ["lab-voting-system"]
         },
@@ -288,7 +294,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-bank-account-manager",
           "blocks": ["lab-bank-account-manager"]
         },
@@ -376,7 +382,7 @@
           ]
         },
         {
-          "moduleType": "cert-project",
+          "moduleType": "lab",
           "dashedName": "lab-weather-app",
           "blocks": ["lab-weather-app"]
         },
@@ -384,16 +390,6 @@
           "moduleType": "review",
           "dashedName": "review-javascript",
           "blocks": ["review-javascript"]
-        }
-      ]
-    },
-    {
-      "chapterType": "exam",
-      "dashedName": "javascript-certification-exam",
-      "modules": [
-        {
-          "dashedName": "javascript-certification-exam",
-          "blocks": ["exam-javascript-certification"]
         }
       ]
     }

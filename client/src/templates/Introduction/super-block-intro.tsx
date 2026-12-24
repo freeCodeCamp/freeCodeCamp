@@ -36,6 +36,7 @@ import type {
 import { liveCerts } from '../../../config/cert-and-project-map';
 import { superBlockToCertMap } from '@freecodecamp/shared/config/certification-settings';
 import { BlockLayouts, BlockLabel } from '@freecodecamp/shared/config/blocks';
+import ExamRegistration from './components/exam-registration';
 import { getNextUncompletedChallenge } from '../../utils/get-next-uncompleted-challenge';
 import LegacyLinks from './components/legacy-links';
 import HelpTranslate from './components/help-translate';
@@ -60,7 +61,6 @@ type ChallengeNode = {
     challengeType: number;
     title: string;
     order: number;
-    superBlock: SuperBlocks;
     dashedName: string;
     blockLayout: BlockLayouts;
     chapter: string;
@@ -143,7 +143,7 @@ const SuperBlockIntroductionPage = (props: SuperBlockProps) => {
 
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, []);
 
   const disabledBlocksFeature = useFeatureValue<string[]>(
@@ -164,14 +164,11 @@ const SuperBlockIntroductionPage = (props: SuperBlockProps) => {
     location
   } = props;
 
-  const allChallenges = useMemo(
+  const superBlockChallenges = useMemo(
     () => nodes.map(({ challenge }) => challenge),
     [nodes]
   );
-  const superBlockChallenges = useMemo(
-    () => allChallenges.filter(c => c.superBlock === superBlock),
-    [allChallenges, superBlock]
-  );
+
   const completedChallenges = useMemo(
     () =>
       (user?.completedChallenges ?? []).filter(completedChallenge =>
@@ -182,9 +179,7 @@ const SuperBlockIntroductionPage = (props: SuperBlockProps) => {
 
   const i18nTitle = i18next.t(`intro:${superBlock}.title`);
 
-  const currentSuperBlockStructure = allSuperBlockStructure.nodes.find(
-    node => node.superBlock === superBlock
-  );
+  const currentSuperBlockStructure = allSuperBlockStructure.nodes[0];
 
   const showCertification = liveCerts.some(
     cert => superBlockToCertMap[superBlock] === cert.certSlug
@@ -300,6 +295,7 @@ const SuperBlockIntroductionPage = (props: SuperBlockProps) => {
                 superBlockChallenges={superBlockChallenges}
                 user={user}
               />
+              <ExamRegistration superBlock={superBlock} />
               {!isSignedIn && !signInLoading && (
                 <>
                   <Spacer size='l' />
@@ -333,8 +329,9 @@ export default connect(
 )(withTranslation()(memo(SuperBlockIntroductionPage)));
 
 export const query = graphql`
-  query SuperBlockIntroPageQuery {
+  query SuperBlockIntroPageQuery($superBlock: String!) {
     allChallengeNode(
+      filter: { challenge: { superBlock: { eq: $superBlock } } }
       sort: [
         { challenge: { superOrder: ASC } }
         { challenge: { order: ASC } }
@@ -352,7 +349,6 @@ export const query = graphql`
           challengeType
           title
           order
-          superBlock
           dashedName
           blockLayout
           chapter
@@ -360,9 +356,8 @@ export const query = graphql`
         }
       }
     }
-    allSuperBlockStructure {
+    allSuperBlockStructure(filter: { superBlock: { eq: $superBlock } }) {
       nodes {
-        superBlock
         chapters {
           dashedName
           comingSoon

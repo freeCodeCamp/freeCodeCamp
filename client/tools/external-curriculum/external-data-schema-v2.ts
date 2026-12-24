@@ -42,6 +42,7 @@ const blockSchema = Joi.object().keys({
         'legacy-challenge-grid'
       ).required(),
       blockLabel: Joi.valid(
+        'cert-project',
         'lecture',
         'workshop',
         'lab',
@@ -96,7 +97,8 @@ const chapterBasedCurriculumSchema = Joi.object().pattern(
               moduleType: Joi.valid(
                 'review',
                 'exam',
-                'cert-project'
+                'cert-project',
+                'lab'
               ).optional(),
               name: Joi.string().required(),
               comingSoon: Joi.boolean().optional(),

@@ -1,9 +1,9 @@
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { describe, it, expect, vi, beforeAll, beforeEach } from 'vitest';
 import {
   setupServer,
   superRequest,
-  createSuperRequest
+  createSuperRequest,
+  getSetCookies
 } from '../../../vitest.utils.js';
 import { AUTH0_DOMAIN } from '../../utils/env.js';
 
@@ -24,12 +24,22 @@ const mockAuth0Unauthorized = () => ({
 
 const mockAuth0InvalidEmail = () => ({
   ok: true,
-  json: () => ({ email: 'invalid-email' })
+  json: () => ({ email: 'invalid-email', email_verified: true })
 });
 
 const mockAuth0ValidEmail = () => ({
   ok: true,
-  json: () => ({ email: newUserEmail })
+  json: () => ({ email: newUserEmail, email_verified: true })
+});
+
+const mockAuth0UnverifiedEmail = () => ({
+  ok: true,
+  json: () => ({ email: newUserEmail, email_verified: false })
+});
+
+const mockAuth0WithFlag = (flag: Record<string, unknown>) => () => ({
+  ok: true,
+  json: () => ({ email: newUserEmail, ...flag })
 });
 
 vi.mock('../../utils/env', async () => {
@@ -50,8 +60,7 @@ describe('auth0 routes', () => {
       const res = await superRequest('/signin', { method: 'GET' });
 
       expect(res.status).toBe(302);
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-      const redirectUrl = new URL(res.headers.location);
+      const redirectUrl = new URL(res.headers.location!);
       expect(redirectUrl.host).toMatch(AUTH0_DOMAIN);
       expect(redirectUrl.pathname).toBe('/authorize');
     });
@@ -149,6 +158,77 @@ describe('auth0 routes', () => {
       fastifyTestInstance.Sentry = originalSentry;
     });
 
+    it('refuses a sign-in whose email is not verified', async () => {
+      mockedFetch.mockResolvedValueOnce(mockAuth0UnverifiedEmail());
+      const count = vi.fn();
+      const originalSentry = fastifyTestInstance.Sentry;
+      fastifyTestInstance.Sentry = {
+        ...originalSentry,
+        metrics: { ...originalSentry.metrics, count }
+      };
+
+      const res = await superGet('/mobile-login').set(
+        'Authorization',
+        'Bearer valid-token'
+      );
+
+      expect(res.body).toStrictEqual({
+        type: 'danger',
+        message:
+          'Please verify your email with your sign-in provider, or sign in with an email link.'
+      });
+      expect(res.status).toBe(401);
+      expect(res.get('Set-Cookie') ?? []).not.toEqual(
+        expect.arrayContaining([expect.stringMatching(/jwt_access_token=/)])
+      );
+      expect(count).toHaveBeenCalledWith('auth.mobile_login_attempted', 1, {
+        attributes: { result: 'failure', reason: 'email_not_verified' }
+      });
+      expect(
+        await fastifyTestInstance.prisma.user.count({
+          where: { email: newUserEmail }
+        })
+      ).toBe(0);
+
+      fastifyTestInstance.Sentry = originalSentry;
+    });
+
+    it.each([
+      ['no email_verified flag', {}],
+      ['a string email_verified flag', { email_verified: 'true' }],
+      ['a numeric email_verified flag', { email_verified: 1 }]
+    ])('refuses a sign-in with %s', async (_label, flag) => {
+      mockedFetch.mockResolvedValueOnce(mockAuth0WithFlag(flag)());
+      const count = vi.fn();
+      const originalSentry = fastifyTestInstance.Sentry;
+      fastifyTestInstance.Sentry = {
+        ...originalSentry,
+        metrics: { ...originalSentry.metrics, count }
+      };
+
+      const res = await superGet('/mobile-login').set(
+        'Authorization',
+        'Bearer valid-token'
+      );
+
+      expect(res.body).toStrictEqual({
+        type: 'danger',
+        message:
+          'Please verify your email with your sign-in provider, or sign in with an email link.'
+      });
+      expect(res.status).toBe(401);
+      expect(count).toHaveBeenCalledWith('auth.mobile_login_attempted', 1, {
+        attributes: { result: 'failure', reason: 'email_not_verified' }
+      });
+      expect(
+        await fastifyTestInstance.prisma.user.count({
+          where: { email: newUserEmail }
+        })
+      ).toBe(0);
+
+      fastifyTestInstance.Sentry = originalSentry;
+    });
+
     it('should set the jwt_access_token cookie if the authorization header is valid', async () => {
       mockedFetch.mockResolvedValueOnce(mockAuth0ValidEmail());
       const count = vi.fn();
@@ -201,7 +281,7 @@ describe('auth0 routes', () => {
 
       const res = await superRequest('/mobile-login', {
         method: 'GET',
-        setCookies: firstRes.get('Set-Cookie')
+        setCookies: getSetCookies(firstRes)
       })
         .set('Authorization', 'Bearer does-not-matter')
         .set('Referer', 'https://www.freecodecamp.org/back-home');

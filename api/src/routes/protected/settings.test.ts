@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import {
   describe,
   test,
@@ -15,7 +14,8 @@ import {
   superRequest,
   createSuperRequest,
   defaultUserId,
-  defaultUserEmail
+  defaultUserEmail,
+  getSetCookies
 } from '../../../vitest.utils.js';
 import { formatMessage } from '../../plugins/redirect-with-message.js';
 import { createUserInput } from '../../utils/create-user.js';
@@ -116,6 +116,8 @@ describe('settingRoutes', () => {
       const expiredToken =
         '4kZFEVHChxzY7kX1XSzB4uhh8fcUwcqAGWV9hv25hsI6nviVlwzXCv2YE9lENYGE';
 
+      const ttl = 10000;
+
       const tokens = [
         validToken,
         tokenWithMissingUser,
@@ -137,7 +139,7 @@ describe('settingRoutes', () => {
           data: {
             created: new Date(),
             id: validToken,
-            ttl: 1000,
+            ttl,
             userId: defaultUserId
           }
         });
@@ -146,7 +148,7 @@ describe('settingRoutes', () => {
           data: {
             created: new Date(),
             id: tokenWithMissingUser,
-            ttl: 1000,
+            ttl,
             // Random ObjectId
             userId: '6650ac23ccc46c0349a86dee'
           }
@@ -156,16 +158,16 @@ describe('settingRoutes', () => {
           data: {
             created: new Date(),
             id: tokenWithDifferentUser,
-            ttl: 1000,
+            ttl,
             userId: otherUser.id
           }
         });
 
         await fastifyTestInstance.prisma.authToken.create({
           data: {
-            created: new Date(Date.now() - 1000),
+            created: new Date(Date.now() - ttl),
             id: expiredToken,
-            ttl: 1000,
+            ttl,
             userId: defaultUserId
           }
         });
@@ -350,6 +352,72 @@ describe('settingRoutes', () => {
           1,
           { attributes: { reason: 'email_mismatch' } }
         );
+      });
+
+      test('refuses a confirm when another account took the address', async () => {
+        await fastifyTestInstance.prisma.user.updateMany({
+          where: { email: otherUserEmail },
+          data: { email: newEmail }
+        });
+
+        const count = vi.fn();
+        const originalSentry = fastifyTestInstance.Sentry;
+        fastifyTestInstance.Sentry = {
+          ...originalSentry,
+          metrics: { ...originalSentry.metrics, count }
+        };
+
+        const res = await superGet(
+          `/confirm-email?email=${encodedEmail}&token=${validToken}`
+        );
+        const user = await fastifyTestInstance.prisma.user.findUniqueOrThrow({
+          where: { id: defaultUserId }
+        });
+
+        fastifyTestInstance.Sentry = originalSentry;
+        await fastifyTestInstance.prisma.user.updateMany({
+          where: { email: newEmail, id: { not: defaultUserId } },
+          data: { email: otherUserEmail }
+        });
+
+        expect(res.headers.location).toBe(
+          `${HOME_LOCATION}?` + formatMessage(defaultErrorMessage)
+        );
+        expect(res.status).toBe(302);
+        expect(user.email).toBe(defaultUserEmail);
+        expect(count).toHaveBeenCalledWith(
+          'settings.email_confirm_rejected',
+          1,
+          { attributes: { reason: 'email_taken' } }
+        );
+      });
+
+      test('confirms the current address when another account also holds it', async () => {
+        await fastifyTestInstance.prisma.user.update({
+          where: { id: defaultUserId },
+          data: { newEmail: defaultUserEmail, emailVerified: false }
+        });
+        await fastifyTestInstance.prisma.user.updateMany({
+          where: { email: otherUserEmail },
+          data: { email: defaultUserEmail }
+        });
+        const res = await superGet(
+          `/confirm-email?email=${Buffer.from(defaultUserEmail).toString('base64')}&token=${validToken}`
+        );
+        const user = await fastifyTestInstance.prisma.user.findUniqueOrThrow({
+          where: { id: defaultUserId }
+        });
+
+        await fastifyTestInstance.prisma.user.updateMany({
+          where: { email: defaultUserEmail, id: { not: defaultUserId } },
+          data: { email: otherUserEmail }
+        });
+
+        expect(res.status).toBe(302);
+        expect(res.headers.location).toBe(
+          `${HOME_LOCATION}?` + formatMessage(successMessage)
+        );
+        expect(user.emailVerified).toBe(true);
       });
 
       test('should reject requests if the auth token has expired', async () => {
@@ -703,9 +771,9 @@ Please wait 5 minutes to resend an authentication link.`
 
         expect(token).toEqual({
           ttl: 15 * 60 * 1000,
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+          // oxlint-disable-next-line typescript/no-unsafe-assignment
           created: expect.any(Date),
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+          // oxlint-disable-next-line typescript/no-unsafe-assignment
           id: expect.any(String),
           userId: defaultUserId
         });
@@ -1894,7 +1962,7 @@ Happy coding!
     // Get the CSRF cookies from an unprotected route
     beforeAll(async () => {
       const res = await superRequest('/status/ping', { method: 'GET' });
-      setCookies = res.get('Set-Cookie');
+      setCookies = getSetCookies(res);
     });
 
     describe('/confirm-email', () => {
@@ -1913,6 +1981,7 @@ Happy coding!
     const endpoints: { path: string; method: 'PUT' }[] = [
       { path: '/update-my-profileui', method: 'PUT' },
       { path: '/update-my-theme', method: 'PUT' },
+      { path: '/update-my-email', method: 'PUT' },
       { path: '/update-my-username', method: 'PUT' },
       { path: '/update-my-keyboard-shortcuts', method: 'PUT' },
       { path: '/update-my-socials', method: 'PUT' },
@@ -1921,7 +1990,9 @@ Happy coding!
       { path: '/update-my-honesty', method: 'PUT' },
       { path: '/update-privacy-terms', method: 'PUT' },
       { path: '/update-my-portfolio', method: 'PUT' },
-      { path: '/update-my-experience', method: 'PUT' }
+      { path: '/update-my-experience', method: 'PUT' },
+      { path: '/update-socrates', method: 'PUT' },
+      { path: '/update-my-classroom-mode', method: 'PUT' }
     ];
 
     endpoints.forEach(({ path, method }) => {

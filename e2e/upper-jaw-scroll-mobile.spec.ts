@@ -1,4 +1,7 @@
-import { test, expect, type Locator, type Page } from '@playwright/test';
+import { type Locator, type Page } from '@playwright/test';
+import { test, expect } from './fixtures/isolated-user';
+
+test.use({ userPreset: 'certified' });
 
 const upperJawSelector = '.editor-upper-jaw';
 const challengeWithExampleUrl =
@@ -193,7 +196,7 @@ test('breadcrumb links and example code dropdown are interactive on mobile', asy
   const mobileBreadcrumb = page.getByTestId('breadcrumb-mobile');
   await expect(mobileBreadcrumb).toBeVisible();
   await mobileBreadcrumb
-    .getByRole('link', { name: 'Responsive Web Design Certification' })
+    .getByRole('link', { name: 'Responsive Web Design Curriculum' })
     .tap();
   await expect(page).toHaveURL('/learn/responsive-web-design-v9/');
 });

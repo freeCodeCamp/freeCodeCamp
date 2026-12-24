@@ -1,0 +1,13 @@
+{
+  "isUpcomingChange": false,
+  "dashedName": "review-python-algorithms",
+  "challengeOrder": [
+    {
+      "id": "6b1c42913943e1c093edc8b0",
+      "title": "Algorithms Review"
+    }
+  ],
+  "helpCategory": "Python",
+  "blockLabel": "review",
+  "blockLayout": "link"
+}

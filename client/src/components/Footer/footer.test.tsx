@@ -30,10 +30,6 @@ const bottomLinks = [
     href: 'links:footer.sponsors-url'
   },
   {
-    title: 'footer.links.honesty',
-    href: 'links:footer.honesty-url'
-  },
-  {
     title: 'footer.links.coc',
     href: 'links:footer.coc-url'
   },
@@ -74,6 +70,12 @@ describe('<Footer />', () => {
     });
     const trendingLinks = within(trendingList).getAllByRole('link');
     expect(trendingLinks).toHaveLength(30);
+
+    // Let each link's language determine its direction in RTL locales
+    // since trending links can be in different languages.
+    trendingLinks.forEach(link => {
+      expect(link).toHaveAttribute('dir', 'auto');
+    });
     expect(trendingLinks[0]).toHaveAttribute('href', 'trending:article0link');
     expect(trendingLinks[29]).toHaveAttribute('href', 'trending:article29link');
   });

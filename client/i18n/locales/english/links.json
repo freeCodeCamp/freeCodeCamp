@@ -6,7 +6,6 @@
     "shop-url": "https://shop.freecodecamp.org/",
     "support-url": "https://www.freecodecamp.org/news/support/",
     "sponsors-url": "https://www.freecodecamp.org/news/sponsors/",
-    "honesty-url": "https://www.freecodecamp.org/news/academic-honesty-policy/",
     "coc-url": "https://www.freecodecamp.org/news/code-of-conduct/",
     "privacy-url": "https://www.freecodecamp.org/news/privacy-policy/",
     "tos-url": "https://www.freecodecamp.org/news/terms-of-service/",
@@ -21,7 +20,7 @@
     "mail-check-url": "https://www.freecodecamp.org/news/how-to-donate-to-free-code-camp/#can-i-mail-a-physical-check"
   },
   "nav": {
-    "contribute": "https://contribute.freecodecamp.org/#/",
+    "contribute": "https://contribute.freecodecamp.org/",
     "forum": "https://forum.freecodecamp.org/",
     "news": "https://freecodecamp.org/news/",
     "podcast": "https://freecodecamp.libsyn.com/"

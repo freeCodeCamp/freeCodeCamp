@@ -76,6 +76,34 @@ describe('<DeleteModal />', () => {
     expect(onHide).toHaveBeenCalled();
   });
 
+  it('clears the verification text when the cancel button is clicked', () => {
+    const { rerender } = renderDeleteModal();
+    fireEvent.change(screen.getByRole('textbox'), {
+      target: { value: verifyDeleteText }
+    });
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'settings.danger.nevermind' })
+    );
+    rerender(<DeleteModal delete={vi.fn()} onHide={vi.fn()} show={true} />);
+
+    expect(screen.getByRole('textbox')).toHaveValue('');
+  });
+
+  it('clears the verification text after the action is confirmed', () => {
+    const { rerender } = renderDeleteModal();
+    fireEvent.change(screen.getByRole('textbox'), {
+      target: { value: verifyDeleteText }
+    });
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'settings.danger.certain' })
+    );
+    rerender(<DeleteModal delete={vi.fn()} onHide={vi.fn()} show={true} />);
+
+    expect(screen.getByRole('textbox')).toHaveValue('');
+  });
+
   it('keeps the confirmation button disabled for incorrect verification text', () => {
     renderDeleteModal();
 

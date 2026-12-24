@@ -51,16 +51,27 @@ export function isCertification(x: string): x is Certification {
   return Object.values(Certification).includes(x as Certification);
 }
 
+// While true, only the certifications in alwaysClaimableCertifications can be
+// claimed. Certifications that users have already earned are unaffected.
+export const certClaimingUnavailable = true;
+
+const alwaysClaimableCertifications: Certification[] = [
+  Certification.FoundationalCSharp
+];
+
+export function isCertClaimable(cert: Certification): boolean {
+  return (
+    !certClaimingUnavailable || alwaysClaimableCertifications.includes(cert)
+  );
+}
+
 // "Current" certifications are the subset of standard certifications that are
 // live and not legacy.
 export const currentCertifications = [
   Certification.A2English,
   Certification.B1English,
   Certification.FoundationalCSharp,
-  Certification.RespWebDesignV9,
-  Certification.JsV9,
   Certification.FrontEndDevLibsV9,
-  Certification.PythonV9,
   Certification.RelationalDbV9,
   Certification.BackEndDevApisV9
 ] as const;
@@ -68,6 +79,9 @@ export const currentCertifications = [
 // "Legacy" certifications are another class of standard certifications. They're
 // still live and claimable, but some parts of the UI handle them differently.
 export const legacyCertifications = [
+  Certification.RespWebDesignV9,
+  Certification.JsV9,
+  Certification.PythonV9,
   Certification.RespWebDesign,
   Certification.JsAlgoDataStruct,
   Certification.FrontEndDevLibs,
@@ -324,6 +338,10 @@ export const superBlockToCertMap: {
   [SuperBlocks.JsV9]: Certification.JsV9,
   [SuperBlocks.FrontEndDevLibsV9]: Certification.FrontEndDevLibsV9,
   [SuperBlocks.PythonV9]: Certification.PythonV9,
+  [SuperBlocks.PythonProgrammingFundamentals]: null,
+  [SuperBlocks.FrontEndDevelopment]: null,
+  [SuperBlocks.HtmlCssJavascript]: null,
+  [SuperBlocks.AlgorithmsAndDataStructures]: null,
   [SuperBlocks.RelationalDbV9]: Certification.RelationalDbV9,
   [SuperBlocks.BackEndDevApisV9]: Certification.BackEndDevApisV9,
   [SuperBlocks.FullStackDeveloperV9]: Certification.FullStackDeveloperV9,
@@ -392,7 +410,6 @@ export const superBlockToCertMap: {
   [SuperBlocks.LearnRecursionWithJS]: null,
   [SuperBlocks.IntroductionToFunctionalProgrammingWithJS]: null,
   [SuperBlocks.IntroductionToAsynchronousJS]: null,
-  [SuperBlocks.LearnDataVisualizationWithD3]: null,
   [SuperBlocks.IntroductionToPythonBasics]: null,
   [SuperBlocks.LearnPythonLoopsAndSequences]: null,
   [SuperBlocks.LearnPythonDictionariesAndSets]: null,
@@ -409,10 +426,10 @@ export const certificationRequirements: Partial<
   Record<Certification, SuperBlocks[]>
 > = {
   [Certification.FullStackDeveloperV9]: [
-    SuperBlocks.RespWebDesignV9,
-    SuperBlocks.JsV9,
+    SuperBlocks.PythonProgrammingFundamentals,
+    SuperBlocks.AlgorithmsAndDataStructures,
+    SuperBlocks.HtmlCssJavascript,
     SuperBlocks.FrontEndDevLibsV9,
-    SuperBlocks.PythonV9,
     SuperBlocks.RelationalDbV9,
     SuperBlocks.BackEndDevApisV9
   ]
