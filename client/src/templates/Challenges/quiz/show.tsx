@@ -34,7 +34,10 @@ import {
   updateSolutionFormValues,
   initTests
 } from '../redux/actions';
-import { isChallengeCompletedSelector } from '../redux/selectors';
+import {
+  isChallengeCompletedSelector,
+  isFinishQuizModalOpenSelector
+} from '../redux/selectors';
 import PrismFormatted from '../components/prism-formatted';
 import { getChallengeContentLangProps } from '../../../utils/challenge-content-lang';
 import { usePageLeave } from '../hooks';
@@ -49,8 +52,10 @@ import './show.css';
 // Redux Setup
 const mapStateToProps = createSelector(
   isChallengeCompletedSelector,
-  (isChallengeCompleted: boolean) => ({
-    isChallengeCompleted
+  isFinishQuizModalOpenSelector,
+  (isChallengeCompleted: boolean, isFinishQuizModalOpen: boolean) => ({
+    isChallengeCompleted,
+    isFinishQuizModalOpen
   })
 );
 const mapDispatchToProps = (dispatch: Dispatch) =>
@@ -76,6 +81,7 @@ interface ShowQuizProps {
   description: string;
   initTests: (xs: Test[]) => void;
   isChallengeCompleted: boolean;
+  isFinishQuizModalOpen: boolean;
   pageContext: {
     challengeMeta: ChallengeMeta;
   };
@@ -113,6 +119,7 @@ const ShowQuiz = ({
   initTests,
   updateChallengeMeta,
   isChallengeCompleted,
+  isFinishQuizModalOpen,
   openCompletionModal,
   openExitQuizModal,
   closeExitQuizModal,
@@ -121,6 +128,8 @@ const ShowQuiz = ({
 }: ShowQuizProps) => {
   const { t } = useTranslation();
   const container = useRef<HTMLElement | null>(null);
+  const scoreRef = useRef<HTMLDivElement | null>(null);
+  const wasFinishConfirmedRef = useRef(false);
 
   // Campers are not allowed to change their answers once the quiz is submitted.
   // `hasSubmitted` is used as a flag to disable the quiz.
@@ -237,6 +246,20 @@ const ShowQuiz = ({
   );
 
   useEffect(() => {
+    // When the finish quiz modal closes after a failed attempt,
+    // move focus to the score message so screen readers announce it immediately
+    // instead of leaving focus on the newly-disabled finish quiz button.
+    // Queued as a microtask so it runs after Headless UI's FocusTrap
+    // unmount restore-focus microtask in the same tick.
+    if (wasFinishConfirmedRef.current && !isFinishQuizModalOpen && validated) {
+      wasFinishConfirmedRef.current = false;
+      if (!isPassed) {
+        queueMicrotask(() => scoreRef.current?.focus());
+      }
+    }
+  }, [isFinishQuizModalOpen, validated, isPassed]);
+
+  useEffect(() => {
     initTests(tests);
     const challengePaths = getChallengePaths({
       currentCurriculumPaths: challengeMeta
@@ -266,6 +289,7 @@ const ShowQuiz = ({
   };
 
   const handleFinishQuizModalBtnClick = () => {
+    wasFinishConfirmedRef.current = true;
     validateAnswers();
     setHasSubmitted(true);
     closeFinishQuizModal();
@@ -374,7 +398,12 @@ const ShowQuiz = ({
                 <Quiz questions={quizData} disabled={hasSubmitted} />
               </ObserveKeys>
               <Spacer size='m' />
-              <div aria-live='polite' aria-atomic='true'>
+              <div
+                ref={scoreRef}
+                tabIndex={-1}
+                aria-live={validated ? 'off' : 'polite'}
+                aria-atomic={validated ? undefined : 'true'}
+              >
                 {errorMessage}
               </div>
               <Spacer size='m' />
@@ -404,9 +433,13 @@ const ShowQuiz = ({
             </Col>
           </Row>
         </Container>
-        <CompletionModal />
+        <CompletionModal
+          score={validated && isPassed ? errorMessage : undefined}
+        />
         <ExitQuizModal onExit={handleExitQuizModalBtnClick} />
-        <FinishQuizModal onFinish={handleFinishQuizModalBtnClick} />
+        {!hasSubmitted && (
+          <FinishQuizModal onFinish={handleFinishQuizModalBtnClick} />
+        )}
         <MobileAppModal superBlock={superBlock} />
       </LearnLayout>
     </Hotkeys>
