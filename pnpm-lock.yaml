@@ -472,11 +472,11 @@ importers:
         specifier: 10.6.2
         version: 10.6.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@redux-saga/core':
-        specifier: ^1.4.2
+        specifier: 1.5.1
         version: 1.5.1
       '@reduxjs/toolkit':
-        specifier: 2.11.2
-        version: 2.11.2(react-redux@8.1.3(@types/react-dom@18.3.7(@types/react@18.3.33))(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(redux@4.2.1))(react@18.3.1)
+        specifier: 2.16.0
+        version: 2.16.0(@types/react@18.3.33)(react-redux@8.1.3(@types/react-dom@18.3.7(@types/react@18.3.33))(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(redux@4.2.1))(react@18.3.1)
       '@stripe/react-stripe-js':
         specifier: 1.16.5
         version: 1.16.5(@stripe/stripe-js@1.54.2)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -652,8 +652,8 @@ importers:
         specifier: 1.2.0
         version: 1.2.0(redux@4.2.1)(rxjs@6.6.7)
       redux-saga:
-        specifier: 1.4.2
-        version: 1.4.2
+        specifier: 1.6.0
+        version: 1.6.0
       reselect:
         specifier: 4.1.8
         version: 4.1.8
@@ -810,7 +810,7 @@ importers:
         version: 3.6.0
       redux-saga-test-plan:
         specifier: 4.0.6
-        version: 4.0.6(@redux-saga/is@1.2.1)(@redux-saga/symbols@1.2.1)(redux-saga@1.4.2)
+        version: 4.0.6(@redux-saga/is@1.2.1)(@redux-saga/symbols@1.2.1)(redux-saga@1.6.0)
       url:
         specifier: 0.11.4
         version: 0.11.4
@@ -4090,6 +4090,9 @@ packages:
   '@redux-saga/core@1.5.1':
     resolution: {integrity: sha512-Yh/eO0YBawlK5qAVXh9vSS0BDMWyFe6qIcVcKa8JtPOo3IFwRly33ZYBrsCwxu7jdSQT9QUJHChAU8fil5dRZQ==}
 
+  '@redux-saga/core@1.6.0':
+    resolution: {integrity: sha512-MW4tRpHqsiP3obdUQac2aM611gVByMDz8hEzk+5CqGQ31+n17l5SV8PCZ861cQJLDZwCuT8RT5Sa1UoWWB+xmA==}
+
   '@redux-saga/deferred@1.3.1':
     resolution: {integrity: sha512-0YZ4DUivWojXBqLB/TmuRRpDDz7tyq1I0AuDV7qi01XlLhM5m51W7+xYtIckH5U2cMlv9eAuicsfRAi1XHpXIg==}
 
@@ -4105,12 +4108,15 @@ packages:
   '@redux-saga/types@1.4.1':
     resolution: {integrity: sha512-GSOGLWvJIjA63ywISJZr4skTjTnyQdu2WZbUeVguYNMyinEa9yTflBlVOFuBZxmyMR1dQodCE3PiKDu0BvyAHg==}
 
-  '@reduxjs/toolkit@2.11.2':
-    resolution: {integrity: sha512-Kd6kAHTA6/nUpp8mySPqj3en3dm0tdMIgbttnQ1xFMVpufoj+ADi8pXLBsd4xzTRHQa7t/Jv8W5UnCuW4kuWMQ==}
+  '@reduxjs/toolkit@2.16.0':
+    resolution: {integrity: sha512-MZAZNNvsNJrMttw/+rfBhay3+/zxPZNmuK/lFmahE+SAJTemxW643i+USptYg69guUohrtUu/4/XXbocOxVFIA==}
     peerDependencies:
+      '@types/react': '*'
       react: ^16.9.0 || ^17.0.0 || ^18 || ^19
       react-redux: ^7.2.1 || ^8.1.3 || ^9.0.0
     peerDependenciesMeta:
+      '@types/react':
+        optional: true
       react:
         optional: true
       react-redux:
@@ -7971,8 +7977,8 @@ packages:
     resolution: {integrity: sha512-/8UvqAPU9DGTI9k4mxtf49U37Isfwr8Uts96+SBHIkFxPJnHS0Ew4f00sM4Scd8V8EjM0jUNtVDdv1kPdt35lg==}
     engines: {node: '>= 4'}
 
-  immer@11.1.21:
-    resolution: {integrity: sha512-bZSadeCPGdaY5/qRLgr6mDSH1ra21rD3rqpiWk7+QTr4ayYPTE9qZYdLh/NdPhMe0wSrTvHD/Lk8q5EwhUs0aw==}
+  immer@11.2.15:
+    resolution: {integrity: sha512-KbRz5Jw/RH4d3OYZrRLqoSLS6E7/8HP2MN31oxO9ZnLaWgEEHIyR7cByB+JbfTCrir4m3CYsP079x5FVYMN7ug==}
 
   immer@9.0.21:
     resolution: {integrity: sha512-bc4NBHqOqSfRW7POMkHd51LvClaeMXpm8dx0e8oE2GORbq5aRK7Bxl4FyzVLdGtLmvLKL7BTDBG5ACQm4HWjTA==}
@@ -10481,8 +10487,8 @@ packages:
       '@redux-saga/symbols': ^1.0.1
       redux-saga: ^1.0.1
 
-  redux-saga@1.4.2:
-    resolution: {integrity: sha512-QLIn/q+7MX/B+MkGJ/K6R3//60eJ4QNy65eqPsJrfGezbxdh1Jx+37VRKE2K4PsJnNET5JufJtgWdT30WBa+6w==}
+  redux-saga@1.6.0:
+    resolution: {integrity: sha512-aXhW/BR5kQjnnwqGdXO9XR9B/Oc2f3I1N/LeAfjCrABqgNV6AYtO2FGhhTSLTRu676LMZb6xMqyndImUvnGPxQ==}
 
   redux-thunk@2.4.2:
     resolution: {integrity: sha512-+P3TjtnP0k/FEjcBL5FZpoovtvrTNT/UXd4/sluaSyrURlSlhLSzEdfsTBW7WsKB6yPvgd7q/iZPICFjW4o57Q==}
@@ -15579,6 +15585,15 @@ snapshots:
       '@redux-saga/symbols': 1.2.1
       '@redux-saga/types': 1.4.1
 
+  '@redux-saga/core@1.6.0':
+    dependencies:
+      '@babel/runtime': 7.29.10
+      '@redux-saga/deferred': 1.3.1
+      '@redux-saga/delay-p': 1.3.1
+      '@redux-saga/is': 1.2.1
+      '@redux-saga/symbols': 1.2.1
+      '@redux-saga/types': 1.4.1
+
   '@redux-saga/deferred@1.3.1': {}
 
   '@redux-saga/delay-p@1.3.1':
@@ -15594,15 +15609,16 @@ snapshots:
 
   '@redux-saga/types@1.4.1': {}
 
-  '@reduxjs/toolkit@2.11.2(react-redux@8.1.3(@types/react-dom@18.3.7(@types/react@18.3.33))(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(redux@4.2.1))(react@18.3.1)':
+  '@reduxjs/toolkit@2.16.0(@types/react@18.3.33)(react-redux@8.1.3(@types/react-dom@18.3.7(@types/react@18.3.33))(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(redux@4.2.1))(react@18.3.1)':
     dependencies:
       '@standard-schema/spec': 1.1.0
       '@standard-schema/utils': 0.3.0
-      immer: 11.1.21
+      immer: 11.2.15
       redux: 5.0.1
       redux-thunk: 3.1.0(redux@5.0.1)
       reselect: 5.3.0
     optionalDependencies:
+      '@types/react': 18.3.33
       react: 18.3.1
       react-redux: 8.1.3(@types/react-dom@18.3.7(@types/react@18.3.33))(@types/react@18.3.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(redux@4.2.1)
 
@@ -20688,7 +20704,7 @@ snapshots:
 
   ignore@7.0.12: {}
 
-  immer@11.1.21: {}
+  immer@11.2.15: {}
 
   immer@9.0.21: {}
 
@@ -23473,18 +23489,19 @@ snapshots:
       redux: 4.2.1
       rxjs: 6.6.7
 
-  redux-saga-test-plan@4.0.6(@redux-saga/is@1.2.1)(@redux-saga/symbols@1.2.1)(redux-saga@1.4.2):
+  redux-saga-test-plan@4.0.6(@redux-saga/is@1.2.1)(@redux-saga/symbols@1.2.1)(redux-saga@1.6.0):
     dependencies:
       '@redux-saga/is': 1.2.1
       '@redux-saga/symbols': 1.2.1
       fsm-iterator: 1.1.0
       lodash.isequal: 4.5.0
       lodash.ismatch: 4.4.0
-      redux-saga: 1.4.2
+      redux-saga: 1.6.0
 
-  redux-saga@1.4.2:
+  redux-saga@1.6.0:
     dependencies:
-      '@redux-saga/core': 1.5.1
+      '@babel/runtime': 7.29.10
+      '@redux-saga/core': 1.6.0
 
   redux-thunk@2.4.2(redux@4.2.1):
     dependencies:
