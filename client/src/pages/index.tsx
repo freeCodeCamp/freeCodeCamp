@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useGrowthBook } from '@growthbook/growthbook-react';
 import { useSelector } from 'react-redux';
 import SEO from '../components/seo';
+import PageHead from '../components/page-head';
 import { userFetchStateSelector } from '../redux/selectors';
 import type { UserFetchState } from '../redux/prop-types';
 import LandingTop from '../components/landing/components/landing-top';
@@ -31,7 +32,6 @@ const Landing = ({ isReady }: { isReady: boolean }) => (
 );
 
 function IndexPage(): JSX.Element {
-  const { t } = useTranslation();
   const growthbook = useGrowthBook();
   const { complete } = useSelector<unknown, UserFetchState>(
     userFetchStateSelector
@@ -43,14 +43,18 @@ function IndexPage(): JSX.Element {
     growthbook?.getFeatureValue('landing-aa-test', false);
   }
 
-  return (
-    <>
-      <SEO title={t('metaTags:title')} />
-      <Landing isReady={isReady} />
-    </>
-  );
+  return <Landing isReady={isReady} />;
 }
 
 IndexPage.displayName = 'IndexPage';
 
 export default IndexPage;
+
+export function Head() {
+  const { t } = useTranslation();
+  return (
+    <PageHead>
+      <SEO title={t('metaTags:title')} />
+    </PageHead>
+  );
+}

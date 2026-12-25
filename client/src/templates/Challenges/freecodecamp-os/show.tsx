@@ -1,7 +1,6 @@
 // Package Utilities
-import { graphql } from 'gatsby';
+import { graphql, type HeadFC } from 'gatsby';
 import React, { Fragment, useEffect, useRef } from 'react';
-import Helmet from 'react-helmet';
 import type { TFunction } from 'i18next';
 import { withTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
@@ -11,6 +10,9 @@ import { createSelector } from 'reselect';
 import { Container, Col, Row, Spacer } from '@freecodecamp/ui';
 
 // Local Utilities
+import ChallengeHead, {
+  type ChallengeHeadData
+} from '../components/challenge-head';
 import LearnLayout from '../../../components/layouts/learn';
 import ChallengeTitle from '../components/challenge-title';
 import PrismFormatted from '../components/prism-formatted';
@@ -50,7 +52,6 @@ import RdbStep2Instructions from '../codeally/rdb-step-2-instructions';
 import { isCodeAllyProjectCompleted } from '../codeally/project-submit';
 import { LocalInstructions } from './local-instructions';
 import { CodespacesInstructions } from './codespaces-instructions';
-import { getBlockNameTitle } from '../utils';
 
 import '../codeally/codeally.css';
 
@@ -147,13 +148,6 @@ function ShowFreeCodeCampOs({
       }
     }
   } = data;
-  const blockNameTitle = getBlockNameTitle(
-    t(`intro:${superBlock}.blocks.${block}.title`),
-    title,
-    ': '
-  );
-  const windowTitle = `${blockNameTitle} | freeCodeCamp.org`;
-
   const isPartiallyCompleted = partiallyCompletedChallenges.some(
     challenge => challenge.id === challengeId
   );
@@ -253,7 +247,6 @@ function ShowFreeCodeCampOs({
   return (
     <Hotkeys containerRef={container}>
       <LearnLayout>
-        <Helmet title={windowTitle} />
         <Container>
           <Row>
             <Col md={8} mdOffset={2} sm={10} smOffset={1} xs={12}>
@@ -336,6 +329,10 @@ function ShowFreeCodeCampOs({
     </Hotkeys>
   );
 }
+
+export const Head: HeadFC<ChallengeHeadData> = ({ data }) => (
+  <ChallengeHead challenge={data.challengeNode.challenge} />
+);
 
 export default connect(
   mapStateToProps,

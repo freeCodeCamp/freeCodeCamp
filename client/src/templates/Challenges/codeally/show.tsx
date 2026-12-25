@@ -1,7 +1,6 @@
 // Package Utilities
-import { graphql } from 'gatsby';
+import { graphql, type HeadFC } from 'gatsby';
 import React, { Fragment, useEffect, useRef } from 'react';
-import Helmet from 'react-helmet';
 import type { TFunction } from 'i18next';
 import { withTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
@@ -12,6 +11,9 @@ import { Container, Col, Row, Spacer } from '@freecodecamp/ui';
 import { useFeature } from '@growthbook/growthbook-react';
 
 // Local Utilities
+import ChallengeHead, {
+  type ChallengeHeadData
+} from '../components/challenge-head';
 import LearnLayout from '../../../components/layouts/learn';
 import ChallengeTitle from '../components/challenge-title';
 import PrismFormatted from '../components/prism-formatted';
@@ -55,7 +57,6 @@ import { LocalInstructions } from './local-instructions';
 import './codeally.css';
 import { CodespacesInstructions } from './codespaces-instructions';
 import { isCodeAllyProjectCompleted } from './project-submit';
-import { getBlockNameTitle } from '../utils';
 
 // Redux
 const mapStateToProps = createSelector(
@@ -151,13 +152,6 @@ function ShowCodeAlly({
       }
     }
   } = data;
-  const blockNameTitle = getBlockNameTitle(
-    t(`intro:${superBlock}.blocks.${block}.title`),
-    title,
-    ': '
-  );
-  const windowTitle = `${blockNameTitle} | freeCodeCamp.org`;
-
   const isPartiallyCompleted = partiallyCompletedChallenges.some(
     challenge => challenge.id === challengeId
   );
@@ -285,7 +279,6 @@ function ShowCodeAlly({
   return (
     <Hotkeys containerRef={container}>
       <LearnLayout>
-        <Helmet title={windowTitle} />
         <Container>
           <Row>
             <Col md={8} mdOffset={2} sm={10} smOffset={1} xs={12}>
@@ -370,6 +363,10 @@ function ShowCodeAlly({
     </Hotkeys>
   );
 }
+
+export const Head: HeadFC<ChallengeHeadData> = ({ data }) => (
+  <ChallengeHead challenge={data.challengeNode.challenge} />
+);
 
 export default connect(
   mapStateToProps,
