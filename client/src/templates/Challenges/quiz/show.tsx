@@ -121,6 +121,7 @@ const ShowQuiz = ({
 }: ShowQuizProps) => {
   const { t } = useTranslation();
   const container = useRef<HTMLElement | null>(null);
+  const quizResultId = 'quiz-result';
 
   // Campers are not allowed to change their answers once the quiz is submitted.
   // `hasSubmitted` is used as a flag to disable the quiz.
@@ -224,10 +225,11 @@ const ShowQuiz = ({
       incorrect: t('learn.quiz.incorrect-answer')
     },
     passingPercent: 90,
-    onSuccess: () => {
-      openCompletionModal();
-      setIsPassed(true);
-    },
+    // The completion modal is opened in `handleFinishQuizModalAfterClose`,
+    // once the Finish Quiz modal is fully closed. Opening it while the other
+    // modal is still closing makes it lose focus, so screen readers don't
+    // announce it.
+    onSuccess: () => setIsPassed(true),
     onFailure: () => setIsPassed(false)
   });
 
@@ -269,6 +271,12 @@ const ShowQuiz = ({
     validateAnswers();
     setHasSubmitted(true);
     closeFinishQuizModal();
+  };
+
+  const handleFinishQuizModalAfterClose = () => {
+    if (isPassed) {
+      openCompletionModal();
+    }
   };
 
   const handleSubmitAndGo = () => {
@@ -342,6 +350,19 @@ const ShowQuiz = ({
 
   const errorMessage = getErrorMessage();
 
+  // Screen readers ignore live region updates while a modal is open, because
+  // the modal makes the rest of the page inert. We expose the result in two
+  // places that do get announced:
+  // - failing: focus returns to the (disabled) Finish button when the Finish
+  //   Quiz modal closes, so the result is attached as its description;
+  // - passing: the result is shown in the completion modal.
+  const quizResult = validated
+    ? t('learn.quiz.have-n-correct-questions', {
+        correctAnswerCount,
+        total: quiz.length
+      })
+    : undefined;
+
   return (
     <Hotkeys
       executeChallenge={!isPassed ? handleFinishQuiz : handleSubmitAndGo}
@@ -374,7 +395,7 @@ const ShowQuiz = ({
                 <Quiz questions={quizData} disabled={hasSubmitted} />
               </ObserveKeys>
               <Spacer size='m' />
-              <div aria-live='polite' aria-atomic='true'>
+              <div id={quizResultId} aria-live='polite' aria-atomic='true'>
                 {errorMessage}
               </div>
               <Spacer size='m' />
@@ -384,6 +405,7 @@ const ShowQuiz = ({
                   variant='primary'
                   onClick={handleFinishQuiz}
                   disabled={hasSubmitted}
+                  aria-describedby={hasSubmitted ? quizResultId : undefined}
                 >
                   {t('buttons.finish-quiz')}
                 </Button>
@@ -404,9 +426,12 @@ const ShowQuiz = ({
             </Col>
           </Row>
         </Container>
-        <CompletionModal />
+        <CompletionModal quizResult={quizResult} />
         <ExitQuizModal onExit={handleExitQuizModalBtnClick} />
-        <FinishQuizModal onFinish={handleFinishQuizModalBtnClick} />
+        <FinishQuizModal
+          onFinish={handleFinishQuizModalBtnClick}
+          onAfterClose={handleFinishQuizModalAfterClose}
+        />
         <MobileAppModal superBlock={superBlock} />
       </LearnLayout>
     </Hotkeys>
