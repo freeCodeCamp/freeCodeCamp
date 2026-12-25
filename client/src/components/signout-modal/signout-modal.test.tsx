@@ -3,7 +3,7 @@ import { Provider } from 'react-redux';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { I18nextProvider } from 'react-i18next';
-import { describe, it, expect, beforeAll, vi } from 'vitest';
+import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
 
 import i18nTestConfig from '../../../i18n/config-for-tests';
 import translations from '../../../i18n/locales/english/translations.json';
@@ -119,6 +119,58 @@ describe('<SignoutModal />', () => {
 
     await waitFor(() => {
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+  });
+
+  describe('after the user confirms', () => {
+    const { location: realLocation } = window;
+
+    afterEach(() => {
+      vi.restoreAllMocks();
+      vi.stubGlobal('location', realLocation);
+    });
+
+    async function signOutWith(response: Response | Error) {
+      if (response instanceof Error) {
+        vi.spyOn(window, 'fetch').mockRejectedValue(response);
+      } else {
+        vi.spyOn(window, 'fetch').mockResolvedValue(response);
+      }
+
+      vi.stubGlobal('location', { pathname: '/settings', href: '' });
+      const user = userEvent.setup();
+      renderSignoutModal();
+
+      await user.click(
+        screen.getByRole('button', { name: t('signout.certain') })
+      );
+    }
+
+    it('goes to the Auth0 logout URL when the API gives one', async () => {
+      const logoutUrl =
+        'https://example.auth0.com/v2/logout?client_id=x&returnTo=y';
+
+      await signOutWith(new Response(JSON.stringify({ logoutUrl })));
+
+      await waitFor(() => {
+        expect(window.location.href).toBe(logoutUrl);
+      });
+    });
+
+    it('goes to the page after sign-out without an Auth0 logout URL', async () => {
+      await signOutWith(new Response(JSON.stringify({})));
+
+      await waitFor(() => {
+        expect(window.location.href).toBe(pathAfterSignout('/settings'));
+      });
+    });
+
+    it('goes to the page after sign-out when the request fails, without an Auth0 logout URL', async () => {
+      await signOutWith(new TypeError('Failed to fetch'));
+
+      await waitFor(() => {
+        expect(window.location.href).toBe(pathAfterSignout('/settings'));
+      });
     });
   });
 
