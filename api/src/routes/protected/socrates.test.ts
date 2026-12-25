@@ -131,6 +131,29 @@ describe('socratesRoutes', () => {
           );
         });
 
+        test('should send its own request ID to Socrates', async () => {
+          mockedFetch.mockResolvedValueOnce({
+            ok: true,
+            status: 200,
+            text: () =>
+              Promise.resolve(
+                JSON.stringify({ hint: 'Try adding a closing tag.' })
+              )
+          });
+
+          const response = await superPut('/socrates/get-hint')
+            .set('cf-ray', 'edge-ray-123')
+            .set('x-request-id', 'client-spoofed')
+            .send(validPayload);
+
+          expect(response.status).toBe(200);
+          expect(mockedFetch).toHaveBeenCalledOnce();
+          expect(mockedFetch.mock.lastCall?.[1]).toHaveProperty(
+            ['headers', 'x-request-id'],
+            'edge-ray-123'
+          );
+        });
+
         test('should not consume an attempt when Socrates serves a fallback hint', async () => {
           const { Sentry } = fastifyTestInstance;
           const count = vi.fn();

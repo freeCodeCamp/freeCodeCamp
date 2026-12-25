@@ -21,4 +21,27 @@ describe('timeOperation', () => {
     );
     expect(emit).toHaveBeenCalledWith('failure', expect.any(Number));
   });
+
+  it('returns the result and emits once when emit throws after a success', async () => {
+    const emit = vi.fn(() => {
+      throw new Error('emit failed');
+    });
+
+    await expect(
+      timeOperation(() => Promise.resolve('ok'), emit)
+    ).resolves.toBe('ok');
+    expect(emit).toHaveBeenCalledExactlyOnceWith('success', expect.any(Number));
+  });
+
+  it('re-throws the operation error when emit throws after a failure', async () => {
+    const emit = vi.fn(() => {
+      throw new Error('emit failed');
+    });
+    const boom = new Error('boom');
+
+    await expect(timeOperation(() => Promise.reject(boom), emit)).rejects.toBe(
+      boom
+    );
+    expect(emit).toHaveBeenCalledExactlyOnceWith('failure', expect.any(Number));
+  });
 });
