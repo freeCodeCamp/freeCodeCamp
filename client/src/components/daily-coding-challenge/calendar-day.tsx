@@ -1,8 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from '../helpers';
-import GreenPass from '../../assets/icons/green-pass';
-import GreenNotCompleted from '../../assets/icons/green-not-completed';
 import JavaScriptIcon from '../../assets/icons/javascript';
 import PythonIcon from '../../assets/icons/python';
 import { formatDisplayDate, toMonthDay, truncate } from './helpers';
@@ -16,23 +14,6 @@ interface CalendarDayProps {
   title?: string;
 }
 
-function Checkmark({ isCompleted }: { isCompleted: boolean }) {
-  return isCompleted ? (
-    <span
-      className='dc-checkmark completed'
-      data-playwright-test-label='calendar-day-completed'
-    >
-      <GreenPass />
-    </span>
-  ) : (
-    <span
-      className='dc-checkmark not-completed'
-      data-playwright-test-label='calendar-day-not-completed'
-    >
-      <GreenNotCompleted />
-    </span>
-  );
-}
 function DailyCodingChallengeCalendarDay({
   dayNumber,
   date,
@@ -44,7 +25,7 @@ function DailyCodingChallengeCalendarDay({
   const { t } = useTranslation();
   const completed = completedLanguages.length > 0;
 
-  if (!isAvailable)
+  if (!isAvailable) {
     return (
       <button
         disabled
@@ -57,14 +38,13 @@ function DailyCodingChallengeCalendarDay({
         </span>
       </button>
     );
+  }
 
-  // isAvailable -> render link to challenge
   return (
     <Link
       to={`/learn/daily-coding-challenge/${toMonthDay(date)}`}
       className='calendar-day available'
       data-playwright-test-label='calendar-day'
-      aria-label={formatDisplayDate(date)}
     >
       <span className='calendar-day-number' aria-hidden='true'>
         {dayNumber}
@@ -72,12 +52,19 @@ function DailyCodingChallengeCalendarDay({
 
       <span className='dc-number'>#{challengeNumber}</span>
 
+      <span className='sr-only'>{formatDisplayDate(date)}</span>
+
       <div className='dc-info'>
         <div className='dc-title-wrap'>
-          <div className='dc-title'>{truncate(title)}</div>
+          <span className='sr-only'>{title}</span>
+          <div className='dc-title' aria-hidden='true'>
+            {truncate(title)}
+          </div>
         </div>
 
-        <Checkmark isCompleted={completed} />
+        <span className='sr-only'>
+          {completed ? t('completed') : t('not-completed')}
+        </span>
 
         <div className='dc-languages'>
           {completedLanguages.includes('javascript') && (
@@ -86,6 +73,7 @@ function DailyCodingChallengeCalendarDay({
               <span className='sr-only'>JavaScript</span>
             </div>
           )}
+
           {completedLanguages.includes('python') && (
             <div className='dc-language-icon'>
               <PythonIcon />
