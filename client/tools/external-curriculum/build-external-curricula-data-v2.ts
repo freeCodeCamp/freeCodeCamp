@@ -235,6 +235,21 @@ export function orderedSuperBlockInfo(
   return {
     [SuperBlockStage.Core]: [
       {
+        dashedName: SuperBlocks.PythonProgrammingFundamentals,
+        public: true,
+        title: intros[SuperBlocks.PythonProgrammingFundamentals].title
+      },
+      {
+        dashedName: SuperBlocks.AlgorithmsAndDataStructures,
+        public: true,
+        title: intros[SuperBlocks.AlgorithmsAndDataStructures].title
+      },
+      {
+        dashedName: SuperBlocks.HtmlCssJavascript,
+        public: true,
+        title: intros[SuperBlocks.HtmlCssJavascript].title
+      },
+      {
         dashedName: SuperBlocks.RespWebDesignV9,
         public: true,
         title: intros[SuperBlocks.RespWebDesignV9].title

@@ -41,6 +41,6 @@
     "yargs": "17.7.2"
   },
   "dependencies": {
-    "markdown-it": "^14.3.2"
+    "markdown-it": "14.3.2"
   }
 }

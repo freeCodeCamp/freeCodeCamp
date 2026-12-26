@@ -11,7 +11,6 @@ import Certifications from '../components/landing/components/certifications';
 import LandingCatalog from '../components/landing/components/landing-catalog';
 import Faq from '../components/landing/components/faq';
 import Benefits from '../components/landing/components/benefits';
-import { useClaimableCertsNotification } from '../components/helpers/use-claimable-certs-notification';
 
 import '../components/landing/landing.css';
 
@@ -37,7 +36,6 @@ function IndexPage(): JSX.Element {
     userFetchStateSelector
   );
   const isReady = complete && !!growthbook?.ready;
-  useClaimableCertsNotification();
 
   if (isReady) {
     growthbook?.getFeatureValue('landing-aa-test', false);

@@ -17,8 +17,8 @@ const toneUrls = {
   [FlashMessages.AlreadyClaimed]: TRY_AGAIN,
   [FlashMessages.CertClaimSuccess]:
     'https://campfire-mode.freecodecamp.org/cert.mp3',
+  [FlashMessages.CertClaimingUnavailable]: TRY_AGAIN,
   [FlashMessages.CertificateMissing]: TRY_AGAIN,
-  [FlashMessages.CertsClaimable]: CHAL_COMP,
   [FlashMessages.CertsPrivate]: TRY_AGAIN,
   [FlashMessages.ChallengeSaveTooBig]: TRY_AGAIN,
   [FlashMessages.ChallengeSubmitTooBig]: TRY_AGAIN,

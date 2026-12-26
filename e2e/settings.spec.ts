@@ -5,7 +5,6 @@ import {
   currentCertifications,
   legacyCertifications as legacyCerts
 } from '@freecodecamp/shared/config/certification-settings';
-import { alertToBeVisible } from './utils/alerts';
 
 test.use({ userPreset: 'certified' });
 
@@ -19,31 +18,19 @@ test.describe('Settings - Certified User without Full-Stack Certification', () =
     await page.goto('/settings');
   });
 
-  test('should allow claiming Full-Stack cert if the user has completed all requirements', async ({
-    page,
-    isolatedUser
+  test('should not allow claiming Full-Stack cert while claiming is unavailable', async ({
+    page
   }) => {
+    await expect(
+      page.getByText(translations.settings['cert-claiming-unavailable'])
+    ).toBeVisible();
+
     const claimButton = page.getByRole('button', {
-      name: 'Claim Certification Legacy Full-Stack'
-    });
-    const showButton = page.getByRole('link', {
-      name: 'Show Certification Legacy Full-Stack'
+      name: 'Claiming Unavailable Legacy Full-Stack'
     });
 
     await expect(claimButton).toBeVisible();
-    await expect(claimButton).toBeEnabled();
-    await claimButton.click();
-
-    await alertToBeVisible(
-      page,
-      `@${isolatedUser.username}, you have successfully claimed the Legacy Full-Stack Certification! Congratulations on behalf of the freeCodeCamp.org team!`
-    );
-    await expect(claimButton).toBeHidden();
-    await expect(showButton).toBeVisible();
-    await expect(showButton).toHaveAttribute(
-      'href',
-      `/certification/${isolatedUser.username}/full-stack`
-    );
+    await expect(claimButton).toBeDisabled();
   });
 });
 

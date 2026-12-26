@@ -11,7 +11,10 @@ import type {
   CompletedChallenge,
   User
 } from '../redux/prop-types';
-import { certsToProjects } from '../../config/cert-and-project-map';
+import {
+  certsToProjects,
+  unavailableExamIds
+} from '../../config/cert-and-project-map';
 
 import { SolutionDisplayWidget } from '../components/solution-display-widget';
 import ProjectPreviewModal from '../templates/Challenges/components/project-preview-modal';
@@ -141,9 +144,13 @@ export const ShowProjectLinks = (props: ShowProjectLinksProps): JSX.Element => {
         {projects.map(({ link, title, id }) => (
           <tr key={id}>
             <td className='col-xs-8'>
-              <Link to={link}>
-                {t(`certification.projects.title.${title}`, title)}
-              </Link>
+              {unavailableExamIds.has(id) ? (
+                t(`certification.projects.title.${title}`, title)
+              ) : (
+                <Link to={link}>
+                  {t(`certification.projects.title.${title}`, title)}
+                </Link>
+              )}
             </td>
             <td className='col-xs-4'>{getProjectSolution(id, title)}</td>
           </tr>

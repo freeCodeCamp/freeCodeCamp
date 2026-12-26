@@ -19,7 +19,7 @@ You can also practice your skills to really reinforce them by building the follo
 - [Build an RPG Character](https://www.freecodecamp.org/learn/python-programming-fundamentals/lab-rpg-character/build-an-rpg-character)
 - [Build a User Configuration Manager](https://www.freecodecamp.org/learn/python-programming-fundamentals/lab-user-configuration-manager/build-a-user-configuration-manager)
 - [Build an Order Processor](https://www.freecodecamp.org/learn/python-programming-fundamentals/lab-order-processor/build-an-order-processor)
-- [Build a Budget App](https://www.freecodecamp.org/learn/python-programming-fundamentals/lab-budget-app/build-a-budget-app)
+- [Build a Budget App](https://www.freecodecamp.org/learn/python-programming-fundamentals/lab-budget-app-v2/build-a-budget-app)
 - [Build a Polygon Area Calculator](https://www.freecodecamp.org/learn/python-programming-fundamentals/lab-polygon-area-calculator-v2/build-a-polygon-area-calculator)
 
 And here are some additional free extracurricular resources you can use to further your mastery before taking the exam:

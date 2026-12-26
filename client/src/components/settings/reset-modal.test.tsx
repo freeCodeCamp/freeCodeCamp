@@ -4,6 +4,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import ResetModal from './reset-modal';
 
+vi.mock('@growthbook/growthbook-react', () => ({
+  useFeature: () => ({ on: false })
+}));
+
 const verifyResetText = 'settings.danger.verify-reset-text';
 
 function renderResetModal(

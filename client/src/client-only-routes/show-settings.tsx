@@ -16,7 +16,6 @@ import DangerZone from '../components/settings/danger-zone';
 import Email from '../components/settings/email';
 import Privacy from '../components/settings/privacy';
 import UserToken from '../components/settings/user-token';
-import ExamToken from '../components/settings/exam-token';
 import SettingsSidebarNav from '../components/settings/settings-sidebar-nav';
 import { useStickyScrollOffset } from '../components/sidebar-panel';
 import About from '../components/profile/components/about';
@@ -265,10 +264,6 @@ export function ShowSettings(props: ShowSettingsProps): JSX.Element {
                 updateIsClassroomAccount={updateIsClassroomAccount}
               />
             </IfFeatureEnabled>
-          </ScrollElement>
-          <Spacer size='l' />
-          <ScrollElement name='exam-token'>
-            <ExamToken email={email} />
           </ScrollElement>
           <Spacer size='l' />
           <ScrollElement name='certifications'>

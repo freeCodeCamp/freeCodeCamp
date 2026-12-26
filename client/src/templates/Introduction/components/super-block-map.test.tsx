@@ -36,20 +36,20 @@ const fullStackStructure = {
 
 const requiredCerts = [
   {
-    text: 'Responsive Web Design Curriculum',
-    slug: '/learn/responsive-web-design-v9/'
+    text: 'Python Programming Fundamentals Curriculum',
+    slug: '/learn/python-programming-fundamentals/'
   },
   {
-    text: 'JavaScript Curriculum',
-    slug: '/learn/javascript-v9/'
+    text: 'Data Structures and Algorithms with Python Curriculum',
+    slug: '/learn/algorithms-and-data-structures/'
+  },
+  {
+    text: 'Web Design with HTML, CSS, and JavaScript Curriculum',
+    slug: '/learn/html-css-javascript/'
   },
   {
     text: 'Front-End Development Libraries Curriculum',
     slug: '/learn/front-end-development-libraries-v9/'
-  },
-  {
-    text: 'Python Curriculum',
-    slug: '/learn/python-v9/'
   },
   {
     text: 'Relational Databases Curriculum',

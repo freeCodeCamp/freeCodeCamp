@@ -320,6 +320,10 @@ button .block-header-button-text {
   padding-bottom: 1rem;
 }
 
+.super-block-accordion .module-intro a {
+  text-decoration: underline;
+}
+
 .super-block-accordion
   .chapter-panel
   .chapter-button[aria-expanded='false']

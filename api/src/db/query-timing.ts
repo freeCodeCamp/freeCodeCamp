@@ -5,12 +5,20 @@ export const timeOperation = async <T>(
   emit: (result: 'success' | 'failure', durationMs: number) => void
 ): Promise<T> => {
   const start = performance.now();
+  const emitSafely = (result: 'success' | 'failure') => {
+    try {
+      emit(result, performance.now() - start);
+    } catch {
+      return;
+    }
+  };
+
   try {
     const result = await op();
-    emit('success', performance.now() - start);
+    emitSafely('success');
     return result;
   } catch (err) {
-    emit('failure', performance.now() - start);
+    emitSafely('failure');
     throw err;
   }
 };
