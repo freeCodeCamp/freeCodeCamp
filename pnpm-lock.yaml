@@ -543,9 +543,6 @@ importers:
       instantsearch.js:
         specifier: 4.125.0
         version: 4.125.0(algoliasearch@4.27.0)
-      lodash:
-        specifier: 4.18.1
-        version: 4.18.1
       lodash-es:
         specifier: 4.18.1
         version: 4.18.1
