@@ -1,6 +1,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { challengeTypes } from '@freecodecamp/shared/config/challenge-types';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { CompletedChallenge } from '../../redux/prop-types';
@@ -8,19 +9,39 @@ import { SolutionDisplayWidget } from '.';
 
 const projectTitle = 'Palindrome Checker';
 
+const passedExamChallenge: CompletedChallenge = {
+  id: '647e22d18acb466c97ccbef8',
+  challengeType: challengeTypes.exam,
+  completedDate: 1693180800000,
+  challengeFiles: null,
+  examResults: {
+    numberOfCorrectAnswers: 70,
+    numberOfQuestionsInExam: 80,
+    percentCorrect: 87.5,
+    passingPercent: 70,
+    passed: true,
+    examTimeInSeconds: 3600
+  }
+};
+
 function renderWidget({
   completedChallenge,
-  showUserCode = vi.fn()
+  displayContext = 'certification',
+  showUserCode = vi.fn(),
+  showExamResults = vi.fn()
 }: {
   completedChallenge: CompletedChallenge;
+  displayContext?: 'timeline' | 'settings' | 'certification';
   showUserCode?: () => void;
+  showExamResults?: () => void;
 }) {
-  render(
+  return render(
     <SolutionDisplayWidget
       completedChallenge={completedChallenge}
       projectTitle={projectTitle}
-      displayContext='certification'
+      displayContext={displayContext}
       showUserCode={showUserCode}
+      showExamResults={showExamResults}
     />
   );
 }
@@ -103,5 +124,53 @@ describe('<SolutionDisplayWidget />', () => {
       'https://github.com/camper/metric-imperial-converter'
     );
     expect(sourceLink).toHaveAttribute('target', '_blank');
+  });
+
+  it('shows exam results button in settings context', async () => {
+    const user = userEvent.setup();
+    const showExamResults = vi.fn();
+    renderWidget({
+      completedChallenge: passedExamChallenge,
+      displayContext: 'settings',
+      showExamResults
+    });
+
+    await user.click(
+      screen.getByRole('button', {
+        name: 'buttons.view settings.labels.results-for'
+      })
+    );
+
+    expect(showExamResults).toHaveBeenCalledTimes(1);
+  });
+
+  it('hides exam results on the public timeline', () => {
+    const { container } = renderWidget({
+      completedChallenge: passedExamChallenge,
+      displayContext: 'timeline'
+    });
+
+    expect(
+      screen.queryByRole('button', {
+        name: 'buttons.view settings.labels.results-for'
+      })
+    ).not.toBeInTheDocument();
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it('hides exam results on the public certification page', () => {
+    renderWidget({
+      completedChallenge: passedExamChallenge,
+      displayContext: 'certification'
+    });
+
+    expect(
+      screen.queryByRole('button', {
+        name: 'buttons.view settings.labels.results-for'
+      })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByText('certification.project.no-solution-to-display')
+    ).toBeInTheDocument();
   });
 });

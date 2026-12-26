@@ -2,6 +2,7 @@
 /* oxlint-disable typescript/no-unsafe-call */
 import { useStaticQuery } from 'gatsby';
 import React from 'react';
+import { challengeTypes } from '@freecodecamp/shared/config/challenge-types';
 import { beforeEach, describe, it, expect, vi } from 'vitest';
 
 vi.mock('../../../utils/get-words');
@@ -81,6 +82,19 @@ beforeEach(() => {
                 'intro:javascript-v9.blocks.quiz-debugging-javascript.title'
             }
           }
+        },
+        {
+          node: {
+            challenge: {
+              block: 'foundational-c-sharp-with-microsoft-certification-exam',
+              superBlock: 'foundational-c-sharp-with-microsoft',
+              fields: {
+                slug: '/learn/foundational-c-sharp-with-microsoft/foundational-c-sharp-with-microsoft-certification-exam/foundational-c-sharp-with-microsoft-certification-exam'
+              },
+              id: '647e22d18acb466c97ccbef8',
+              title: 'Foundational C# with Microsoft Certification Exam'
+            }
+          }
         }
       ]
     }
@@ -131,7 +145,41 @@ describe('<TimeLine />', () => {
       })
     ).toBeInTheDocument();
   });
+
+  it('does not render a view button for exam results on the timeline', () => {
+    render(<TimeLine {...propsWithExam} />, store);
+    expect(
+      screen.getByRole('link', {
+        name: 'intro:foundational-c-sharp-with-microsoft.blocks.foundational-c-sharp-with-microsoft-certification-exam.title - Foundational C# with Microsoft Certification Exam'
+      })
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', {
+        name: 'buttons.view settings.labels.results-for'
+      })
+    ).not.toBeInTheDocument();
+  });
 });
+
+const propsWithExam = {
+  completedMap: [
+    {
+      id: '647e22d18acb466c97ccbef8',
+      challengeType: challengeTypes.exam,
+      completedDate: 1693180800000,
+      challengeFiles: null,
+      examResults: {
+        numberOfCorrectAnswers: 70,
+        numberOfQuestionsInExam: 80,
+        percentCorrect: 87.5,
+        passingPercent: 70,
+        passed: true,
+        examTimeInSeconds: 3600
+      }
+    }
+  ],
+  username: 'developmentuser'
+};
 
 const contents = 'This is not JS';
 const ext = 'js';

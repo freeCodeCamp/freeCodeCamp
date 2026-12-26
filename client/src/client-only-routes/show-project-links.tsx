@@ -1,6 +1,6 @@
 import { find } from 'lodash-es';
 import React, { useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
 import { Table, Spacer } from '@freecodecamp/ui';
 
@@ -18,7 +18,6 @@ import {
 
 import { SolutionDisplayWidget } from '../components/solution-display-widget';
 import ProjectPreviewModal from '../templates/Challenges/components/project-preview-modal';
-import ExamResultsModal from '../components/SolutionViewer/exam-results-modal';
 
 import { openModal } from '../templates/Challenges/redux/actions';
 
@@ -50,6 +49,11 @@ const initSolutionState: SolutionState = {
 const mapDispatchToProps = {
   openModal
 };
+
+const isCurrentCertification = (
+  cert: Certification
+): cert is (typeof currentCertifications)[number] =>
+  currentCertifications.includes(cert);
 
 export const ShowProjectLinks = (props: ShowProjectLinksProps): JSX.Element => {
   const [solutionState, setSolutionState] = useState(initSolutionState);
@@ -88,15 +92,6 @@ export const ShowProjectLinks = (props: ShowProjectLinksProps): JSX.Element => {
       openModal('projectPreview');
     };
 
-    const showExamResults = () => {
-      setSolutionState({
-        projectTitle,
-        completedChallenge: completedProject,
-        showCode: false
-      });
-      openModal('examResults');
-    };
-
     return (
       <SolutionDisplayWidget
         completedChallenge={completedProject}
@@ -104,7 +99,6 @@ export const ShowProjectLinks = (props: ShowProjectLinksProps): JSX.Element => {
         displayContext='certification'
         showUserCode={showUserCode}
         showProjectPreview={showProjectPreview}
-        showExamResults={showExamResults}
       ></SolutionDisplayWidget>
     );
   };
@@ -165,13 +159,28 @@ export const ShowProjectLinks = (props: ShowProjectLinksProps): JSX.Element => {
     user: { username }
   } = props;
   const { completedChallenge, showCode, projectTitle } = solutionState;
-  const examResults = completedChallenge?.examResults;
+
+  if (isCurrentCertification(certSlug)) {
+    const [exam] = certsToProjects[certSlug];
+    return (
+      <div data-testid='project-links'>
+        <Trans
+          i18nKey='certification.project.heading-exam'
+          values={{
+            user: name,
+            exam: t(`certification.projects.title.${exam.title}`, exam.title)
+          }}
+        >
+          <Link to={exam.link}>{'{{exam}}'}</Link>
+        </Trans>
+        <Spacer size='m' />
+      </div>
+    );
+  }
 
   const getCertHeading = (cert: Certification) => {
     if (cert === Certification.LegacyFullStack) {
       return 'certification.project.heading-legacy-full-stack';
-    } else if (currentCertifications.includes(cert)) {
-      return 'certification.project.heading-exam';
     } else {
       return 'certification.project.heading';
     }
@@ -222,7 +231,6 @@ export const ShowProjectLinks = (props: ShowProjectLinksProps): JSX.Element => {
         closeText={t('buttons.close')}
         previewTitle={projectTitle}
       />
-      <ExamResultsModal projectTitle={projectTitle} examResults={examResults} />
     </div>
   );
 };

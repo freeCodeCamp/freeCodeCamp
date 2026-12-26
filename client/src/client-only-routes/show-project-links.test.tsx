@@ -2,6 +2,7 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { I18nextProvider } from 'react-i18next';
 import { Certification } from '@freecodecamp/shared/config/certification-settings';
+import { challengeTypes } from '@freecodecamp/shared/config/challenge-types';
 import { describe, expect, test, vi } from 'vitest';
 
 import i18nTestConfig from '../../i18n/config-for-tests';
@@ -18,10 +19,6 @@ i18nTestConfig.addResourceBundle(
   true,
   true
 );
-
-vi.mock('../components/SolutionViewer/exam-results-modal', () => ({
-  default: () => null
-}));
 
 vi.mock('../templates/Challenges/components/project-preview-modal', () => ({
   default: () => null
@@ -82,21 +79,39 @@ describe('<ShowProjectLinks />', () => {
     );
   });
 
-  test('renders Microsoft certification exam link', () => {
+  test('renders Microsoft certification exam link without results or table', () => {
+    const userWithPassedExam = {
+      ...user,
+      completedChallenges: [
+        {
+          id: '647e22d18acb466c97ccbef8',
+          challengeType: challengeTypes.exam,
+          completedDate: 1693180800000,
+          challengeFiles: null,
+          examResults: {
+            numberOfCorrectAnswers: 70,
+            numberOfQuestionsInExam: 80,
+            percentCorrect: 87.5,
+            passingPercent: 70,
+            passed: true,
+            examTimeInSeconds: 3600
+          }
+        }
+      ]
+    } as unknown as User;
+
     renderWithI18n(
       <ShowProjectLinks
         certSlug={Certification.FoundationalCSharp}
         name='Full Stack User'
         openModal={vi.fn()}
-        user={user}
+        user={userWithPassedExam}
       />
     );
 
-    expect(
-      screen.getByText(
-        'As part of this certification, Full Stack User passed the following exam:'
-      )
-    ).toBeInTheDocument();
+    expect(screen.getByTestId('project-links')).toHaveTextContent(
+      'As part of this certification, Full Stack User passed the Foundational C# with Microsoft Certification Exam.'
+    );
     expect(
       screen.getByRole('link', {
         name: 'Foundational C# with Microsoft Certification Exam'
@@ -105,6 +120,34 @@ describe('<ShowProjectLinks />', () => {
       'href',
       '/learn/foundational-c-sharp-with-microsoft/foundational-c-sharp-with-microsoft-certification-exam/foundational-c-sharp-with-microsoft-certification-exam'
     );
+    expect(screen.queryByRole('table')).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: /view/i })
+    ).not.toBeInTheDocument();
+  });
+
+  test('renders exam sentence and link without table for current v9 certifications', () => {
+    renderWithI18n(
+      <ShowProjectLinks
+        certSlug={Certification.RespWebDesignV9}
+        name='Full Stack User'
+        openModal={vi.fn()}
+        user={user}
+      />
+    );
+
+    expect(screen.getByTestId('project-links')).toHaveTextContent(
+      'As part of this certification, Full Stack User passed the Responsive Web Design Certification Exam.'
+    );
+    expect(
+      screen.getByRole('link', {
+        name: 'Responsive Web Design Certification Exam'
+      })
+    ).toHaveAttribute(
+      'href',
+      '/learn/responsive-web-design-v9/exam-responsive-web-design-certification/exam-responsive-web-design-certification'
+    );
+    expect(screen.queryByRole('table')).not.toBeInTheDocument();
   });
   test('renders table header with 1 colspan on legacy certification', () => {
     renderWithI18n(
@@ -121,7 +164,7 @@ describe('<ShowProjectLinks />', () => {
   test('renders table header with 2 colspan on project certification', () => {
     renderWithI18n(
       <ShowProjectLinks
-        certSlug={Certification.RespWebDesignV9}
+        certSlug={Certification.RespWebDesign}
         name='Full Stack User'
         openModal={vi.fn()}
         user={user}
