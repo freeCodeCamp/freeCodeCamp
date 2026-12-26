@@ -171,6 +171,36 @@ export const userRoutes: FastifyPluginCallbackTypebox = (
         await fastify.prisma.user.delete({
           where: { id: req.user.id }
         });
+
+        try {
+          // Used by Exam Platform to propagate deletion
+          await fastify.prisma.deletionRequest.create({
+            data: {
+              userId
+            }
+          });
+        } catch (err) {
+          req.log.error(
+            { err, userId, audit: true },
+            'Failed to create deletion request'
+          );
+          fastify.Sentry?.captureException(err, {
+            level: 'fatal',
+            fingerprint: ['deletion-request-create-failed'],
+            tags: {
+              'deletion_request.failed': true,
+              'deletion_request.user_id': userId
+            },
+            user: { id: userId },
+            contexts: {
+              deletion_request: {
+                userId,
+                accountDeletedAt: new Date().toISOString()
+              }
+            }
+          });
+        }
+
         fastify.Sentry?.metrics?.count('account.deleted', 1, {
           attributes: { endpoint: '/users/:userId' }
         });
