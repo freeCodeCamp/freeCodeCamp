@@ -1281,6 +1281,7 @@
     "project": {
       "heading-legacy-full-stack": "As part of this Legacy Full-Stack certification, {{user}} completed the following certifications:",
       "heading-exam": "As part of this certification, {{user}} passed the following exam: ",
+      "heading-microsoft-exam": "As part of this certification, {{user}} passed {{cert}}",
       "heading": "As part of this certification, {{user}} built the following projects and got all automated test suites to pass:",
       "solution": "Solution",
       "no-solution": "error displaying solution, email support@freeCodeCamp.org to get help.",
