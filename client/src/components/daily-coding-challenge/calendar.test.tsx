@@ -1,11 +1,15 @@
 import type { ReactElement } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import React from 'react';
+import { render, screen, waitFor } from '@testing-library/react';
+import { Provider } from 'react-redux';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import {
+import DailyCodingChallengeCalendar, {
   getDaysInMonth,
   getMonthInfo,
   type DailyChallengeMap
 } from './calendar';
+import { getTodayUsCentral } from './helpers';
 
 vi.mock('../../utils/get-words', () => ({
   randomQuote: () => ({ quote: 'Test quote', author: 'Test author' })
@@ -82,5 +86,91 @@ describe('getMonthInfo', () => {
     const { days } = getMonthInfo(2026, 6, map, undefined, 5);
     expect(isAvailable(days, 5)).toBe(false);
     expect(isAvailable(days, 10)).toBe(true);
+  });
+});
+
+function createMockStore(
+  completedDailyCodingChallenges: Array<{
+    id: string;
+    languages: ('javascript' | 'python')[];
+  }> = []
+) {
+  const state = {
+    app: {
+      user: {
+        sessionUser: {
+          completedDailyCodingChallenges
+        }
+      }
+    }
+  };
+  return {
+    getState: () => state,
+    subscribe: () => () => {},
+    dispatch: () => ({ type: 'NOOP' })
+  } as unknown as Parameters<typeof Provider>[0]['store'];
+}
+
+describe('<DailyCodingChallengeCalendar />', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('displays the error view and stops loading without parsing JSON on non-OK HTTP responses', async () => {
+    const jsonSpy = vi.fn().mockRejectedValue(new SyntaxError('Invalid JSON'));
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: false,
+      status: 500,
+      json: jsonSpy
+    } as unknown as Response);
+
+    render(
+      <Provider store={createMockStore()}>
+        <DailyCodingChallengeCalendar />
+      </Provider>
+    );
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'daily-coding-challenges.not-found'
+      })
+    ).toBeInTheDocument();
+    expect(screen.queryByTestId('fcc-loader')).not.toBeInTheDocument();
+    expect(jsonSpy).not.toHaveBeenCalled();
+  });
+
+  it('renders available challenges with accessible names when fetch succeeds', async () => {
+    const today = getTodayUsCentral();
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: vi.fn().mockResolvedValue([
+        {
+          id: 'today-challenge',
+          date: `${today}T00:00:00.000Z`,
+          challengeNumber: 7,
+          title: 'Today Challenge With A Very Long Title For Testing Truncation'
+        }
+      ])
+    } as unknown as Response);
+
+    render(
+      <Provider
+        store={createMockStore([
+          { id: 'today-challenge', languages: ['javascript', 'python'] }
+        ])}
+      >
+        <DailyCodingChallengeCalendar />
+      </Provider>
+    );
+
+    await waitFor(() => {
+      expect(screen.queryByTestId('fcc-loader')).not.toBeInTheDocument();
+    });
+
+    const link = screen.getByRole('link', {
+      name: /#7 Today Challenge With A Very Long Title For Testing Truncation icons\.passed JavaScript Python/
+    });
+    expect(link).toBeInTheDocument();
   });
 });
