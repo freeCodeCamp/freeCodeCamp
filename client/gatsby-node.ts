@@ -1,6 +1,12 @@
 /* oxlint-disable typescript/no-explicit-any, typescript/no-require-imports, typescript/no-unsafe-assignment, typescript/no-unsafe-call, typescript/no-unsafe-member-access */
 
 const MonacoWebpackPlugin = require('monaco-editor-webpack-plugin');
+const path = require('node:path');
+const { createRequire } = require('node:module');
+
+// Keep module resolution at runtime when Gatsby bundles this TypeScript file.
+const resolveModule = createRequire(__filename).resolve;
+const monacoEditorEntry = resolveModule('monaco-editor/editor');
 
 const env = require('./config/env.json');
 const { createSuperBlockIntroPages } = require('./utils/gatsby');
@@ -79,13 +85,19 @@ exports.onCreateWebpackConfig = ({ stage, actions, plugins }: any) => {
   if (stage !== 'build-html' && stage !== 'develop-html') {
     newPlugins.push(
       new MonacoWebpackPlugin({
-        filename: '[name].worker-[contenthash].js'
+        filename: '[name].worker-[contenthash].js',
+        // The plugin reads Monaco's metadata through its legacy filesystem path.
+        monacoEditorPath: path.resolve(monacoEditorEntry, '../../..')
       })
     );
   }
 
   actions.setWebpackConfig({
     resolve: {
+      alias: {
+        // react-monaco-editor has not migrated to Monaco's public entry points.
+        'monaco-editor/esm/vs/editor/editor.api$': monacoEditorEntry
+      },
       fallback: {
         fs: false,
         path: 'path-browserify',

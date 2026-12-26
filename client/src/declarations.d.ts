@@ -37,4 +37,9 @@ declare var MathJax: {
   };
 };
 
-declare module 'monaco-editor/esm/vs/base/common/platform.js';
+declare module 'monaco-editor/base/common/platform.js';
+
+// react-monaco-editor still references the legacy Monaco API module.
+declare module 'monaco-editor/esm/vs/editor/editor.api' {
+  export * from 'monaco-editor/editor';
+}
