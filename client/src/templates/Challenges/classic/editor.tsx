@@ -64,6 +64,7 @@ import { initializeMathJax, isMathJaxAllowed } from '../../../utils/math-jax';
 import { getScrollbarWidth } from '../../../utils/scrollbar-width';
 import { isProjectBased } from '../../../utils/curriculum-layout';
 import { attachContentWidgetEvents } from './content-widget-events';
+import { registerClipboardFallbackActions } from './editor-clipboard';
 // Direct from npm, license in react-types-licence
 import reactTypes from './react-types.json';
 
@@ -693,6 +694,26 @@ const Editor = (props: EditorProps): JSX.Element => {
       ],
       run: toggleAriaRoledescription
     });
+    // Safari on iPad leaves Monaco without copy and cut actions, so add
+    // fallbacks there. Browsers where Monaco provides them keep the native
+    // behaviour and get no duplicate context menu entries. Both modifier
+    // variants are bound, as with the save action above, because Bluetooth
+    // keyboards differ in which key they send for the command modifier.
+    registerClipboardFallbackActions(
+      editor,
+      {
+        copy: [
+          monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyC,
+          monaco.KeyMod.WinCtrl | monaco.KeyCode.KeyC
+        ],
+        cut: [
+          monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyX,
+          monaco.KeyMod.WinCtrl | monaco.KeyCode.KeyX
+        ]
+      },
+      text => navigator.clipboard.writeText(text),
+      err => console.error(err)
+    );
     editor.addAction({
       id: 'select-all-and-copy',
       label: 'Select All and Copy',
