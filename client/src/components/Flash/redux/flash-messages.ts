@@ -47,6 +47,7 @@ export enum FlashMessages {
   ProgressReset = 'flash.progress-reset',
   ProvideUsername = 'flash.provide-username',
   ReallyWeird = 'flash.really-weird',
+  ReportError = 'flash.report-error',
   ReportSent = 'flash.report-sent',
   SigninSuccess = 'flash.signin-success',
   StartProjectErr = 'flash.start-project-err',
