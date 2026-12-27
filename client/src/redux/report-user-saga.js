@@ -5,9 +5,13 @@ import { createFlashMessage } from '../components/Flash/redux';
 import { postReportUser } from '../utils/ajax';
 import { reportUserComplete, reportUserError } from './actions';
 
-function* reportUserSaga({ payload }) {
+export function* reportUserSaga({ payload }) {
   try {
-    const { data } = yield call(postReportUser, payload);
+    const { response, data } = yield call(postReportUser, payload);
+
+    if (!response.ok) {
+      throw new Error(`HTTP Error: ${response.status} ${response.statusText}`);
+    }
 
     yield put(reportUserComplete());
     yield put(createFlashMessage(data));
