@@ -180,13 +180,18 @@ exports.sourceNodes = function sourceChallengesSourceNodes(
         // create challenge nodes
         challenges.forEach(challenge => {
           const newNode = reportNodeCreationToGatsby(challenge);
-          const existingNodes =
-            filepathToStatefullyCreatedNodes.get(challenge.sourceLocation) ||
-            [];
-          filepathToStatefullyCreatedNodes.set(challenge.sourceLocation, [
-            ...existingNodes,
-            newNode
-          ]);
+          const existingNodes = filepathToStatefullyCreatedNodes.get(
+            challenge.sourceLocation
+          );
+          if (existingNodes) {
+            // There can be thousands of nodes here, so copying them each time
+            // would be slow.
+            existingNodes.push(newNode);
+          } else {
+            filepathToStatefullyCreatedNodes.set(challenge.sourceLocation, [
+              newNode
+            ]);
+          }
           idToFilepath.set(newNode.id, challenge.sourceLocation);
         });
         // create superblock structure nodes
