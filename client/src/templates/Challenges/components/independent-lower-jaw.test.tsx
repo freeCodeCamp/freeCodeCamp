@@ -607,6 +607,41 @@ describe('<IndependentLowerJaw />', () => {
     );
   });
 
+  it('keeps the same live region element between check attempts', async () => {
+    const failingTests: Test[] = [
+      {
+        pass: false,
+        err: 'Use <code>&lt;main&gt;</code> here.',
+        message: 'Use <code>&lt;main&gt;</code> here.',
+        text: 'test',
+        testString: 'test'
+      }
+    ];
+
+    const { rerender } = render(
+      <IndependentLowerJaw {...baseProps} tests={failingTests} />,
+      createStore()
+    );
+
+    const liveRegion = getLiveRegion();
+
+    await waitFor(() =>
+      expect(liveRegion).toHaveTextContent('Use <main> here.')
+    );
+
+    rerender(
+      <IndependentLowerJaw {...baseProps} attempts={1} tests={failingTests} />
+    );
+
+    // Screen readers can miss text added to a newly inserted live region, so
+    // the same element must stay in the DOM between attempts.
+    expect(getLiveRegion()).toBe(liveRegion);
+
+    await waitFor(() =>
+      expect(liveRegion).toHaveTextContent('Use <main> here.')
+    );
+  });
+
   it('announces completion text through a hidden live region', async () => {
     render(<IndependentLowerJaw {...baseProps} />, createStore());
 

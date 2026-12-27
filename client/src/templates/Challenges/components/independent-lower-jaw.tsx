@@ -54,10 +54,12 @@ type SocratesHintState = {
 
 interface StatusAnnouncementProps {
   message: string;
+  signal: string;
 }
 
 const StatusAnnouncement = ({
-  message
+  message,
+  signal
 }: StatusAnnouncementProps): JSX.Element => {
   const [announcement, setAnnouncement] = useState('');
 
@@ -68,12 +70,12 @@ const StatusAnnouncement = ({
 
     const announceTimeout = window.setTimeout(() => {
       setAnnouncement(message);
-    }, 100);
+    }, 250);
 
     return () => {
       window.clearTimeout(announceTimeout);
     };
-  }, [message]);
+  }, [message, signal]);
 
   return (
     <span
@@ -329,7 +331,7 @@ export function IndependentLowerJaw({
       tabIndex={-1}
     >
       <StatusAnnouncement
-        key={liveAnnouncementKey}
+        signal={liveAnnouncementKey}
         message={liveAnnouncementMessage}
       />
       {showHint && hint && (
