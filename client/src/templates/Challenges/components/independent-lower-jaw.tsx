@@ -68,6 +68,8 @@ const StatusAnnouncement = ({
 
     if (!message) return;
 
+    // Wait for the screen reader to finish responding to the check shortcut,
+    // or a repeated hint can be missed.
     const announceTimeout = window.setTimeout(() => {
       setAnnouncement(message);
     }, 250);
@@ -330,6 +332,8 @@ export function IndependentLowerJaw({
       data-playwright-test-label='independentLowerJaw-container'
       tabIndex={-1}
     >
+      {/* Keep the live region mounted: screen readers can miss text added to
+          a newly inserted live region. `signal` re-announces repeated hints. */}
       <StatusAnnouncement
         signal={liveAnnouncementKey}
         message={liveAnnouncementMessage}
