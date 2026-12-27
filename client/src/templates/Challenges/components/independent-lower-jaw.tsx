@@ -54,10 +54,12 @@ type SocratesHintState = {
 
 interface StatusAnnouncementProps {
   message: string;
+  announcementSignal: string;
 }
 
 const StatusAnnouncement = ({
-  message
+  message,
+  announcementSignal
 }: StatusAnnouncementProps): JSX.Element => {
   const [announcement, setAnnouncement] = useState('');
 
@@ -73,7 +75,7 @@ const StatusAnnouncement = ({
     return () => {
       window.clearTimeout(announceTimeout);
     };
-  }, [message]);
+  }, [announcementSignal, message]);
 
   return (
     <span
@@ -247,7 +249,7 @@ export function IndependentLowerJaw({
         ? isChallengeComplete
         : liveAnnouncementMessage;
 
-  const liveAnnouncementKey = liveAnnouncementMessage
+  const liveAnnouncementSignalKey = liveAnnouncementMessage
     ? `${challengeMeta.id}-${String(liveAnnouncementSignal)}`
     : `${challengeMeta.id}-idle`;
 
@@ -329,7 +331,7 @@ export function IndependentLowerJaw({
       tabIndex={-1}
     >
       <StatusAnnouncement
-        key={liveAnnouncementKey}
+        announcementSignal={liveAnnouncementSignalKey}
         message={liveAnnouncementMessage}
       />
       {showHint && hint && (

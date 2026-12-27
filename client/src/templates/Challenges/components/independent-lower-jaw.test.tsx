@@ -577,6 +577,7 @@ describe('<IndependentLowerJaw />', () => {
     await waitFor(() =>
       expect(getLiveRegion()).toHaveTextContent('Use <main> here.')
     );
+    const liveRegion = getLiveRegion();
 
     rerender(
       <IndependentLowerJaw
@@ -586,6 +587,7 @@ describe('<IndependentLowerJaw />', () => {
       />
     );
 
+    expect(getLiveRegion()).toBe(liveRegion);
     expect(getLiveRegion()).toHaveTextContent('');
 
     await waitFor(() =>
@@ -600,6 +602,7 @@ describe('<IndependentLowerJaw />', () => {
       />
     );
 
+    expect(getLiveRegion()).toBe(liveRegion);
     expect(getLiveRegion()).toHaveTextContent('');
 
     await waitFor(() =>
@@ -608,9 +611,25 @@ describe('<IndependentLowerJaw />', () => {
   });
 
   it('announces completion text through a hidden live region', async () => {
-    render(<IndependentLowerJaw {...baseProps} />, createStore());
+    const failingTests: Test[] = [
+      {
+        pass: false,
+        err: 'Use <code>&lt;main&gt;</code> here.',
+        message: 'Use <code>&lt;main&gt;</code> here.',
+        text: 'test',
+        testString: 'test'
+      }
+    ];
 
-    expect(getLiveRegion()).toHaveTextContent('');
+    const { rerender } = render(
+      <IndependentLowerJaw {...baseProps} tests={failingTests} />,
+      createStore()
+    );
+    const liveRegion = getLiveRegion();
+
+    rerender(<IndependentLowerJaw {...baseProps} />);
+
+    expect(getLiveRegion()).toBe(liveRegion);
 
     await waitFor(() =>
       expect(getLiveRegion()).toHaveTextContent(
