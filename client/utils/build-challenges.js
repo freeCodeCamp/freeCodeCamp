@@ -1,7 +1,5 @@
 const path = require('path');
 
-const _ = require('lodash');
-
 const {
   getBlockCreator,
   getSuperblocks,
@@ -76,16 +74,7 @@ exports.buildChallenges = async function buildChallenges() {
       'utf-8'
     )
   );
-  const superBlocks = Object.keys(curriculum);
-  const blocks = superBlocks
-    .map(superBlock => curriculum[superBlock].blocks)
-    .reduce((blocks, superBlock) => {
-      const currentBlocks = Object.keys(superBlock).map(key => superBlock[key]);
-      return blocks.concat(_.flatten(currentBlocks));
-    }, []);
-
-  const builtChallenges = blocks
-    .map(({ challenges }) => challenges)
-    .reduce((accu, current) => accu.concat(current), []);
-  return builtChallenges;
+  return Object.values(curriculum)
+    .flatMap(({ blocks }) => Object.values(blocks))
+    .flatMap(({ challenges }) => challenges);
 };
