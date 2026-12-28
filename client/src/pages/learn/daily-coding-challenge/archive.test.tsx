@@ -78,6 +78,7 @@ describe('<DailyCodingChallengeArchive />', () => {
 
   it('renders the calendar from the daily coding challenge API', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: true,
       json: vi.fn().mockResolvedValue([
         {
           id: 'completed-challenge-id',
@@ -124,6 +125,7 @@ describe('<DailyCodingChallengeArchive />', () => {
 
   it('renders the not found page when the API response is invalid', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: true,
       json: vi.fn().mockResolvedValue({ invalid: 'data structure' })
     } as unknown as Response);
 
@@ -136,8 +138,35 @@ describe('<DailyCodingChallengeArchive />', () => {
     ).toBeInTheDocument();
   });
 
+  it('renders the not found page without parsing an unsuccessful response', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const json = vi.fn().mockResolvedValue([
+      {
+        id: 'challenge-id',
+        date: todayMidnight,
+        challengeNumber: 1,
+        title: 'Today challenge'
+      }
+    ]);
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: false,
+      status: 500,
+      json
+    } as unknown as Response);
+
+    renderArchive();
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'daily-coding-challenges.not-found'
+      })
+    ).toBeInTheDocument();
+    expect(json).not.toHaveBeenCalled();
+  });
+
   it('renders the not found page when there are no challenges', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: true,
       json: vi.fn().mockResolvedValue([])
     } as unknown as Response);
 
