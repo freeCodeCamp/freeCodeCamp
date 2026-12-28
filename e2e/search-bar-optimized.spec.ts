@@ -48,10 +48,12 @@ test.describe('Search bar optimized', () => {
     await expect(searchInput).toBeVisible();
 
     await searchInput.fill('test');
+
+    // Start waiting before the key press so the new page event isn't missed.
+    const newPagePromise = context.waitForEvent('page');
     await page.keyboard.press('Enter');
 
-    // Wait for the new page to load.
-    const newPage = await context.waitForEvent('page');
+    const newPage = await newPagePromise;
     await newPage.waitForLoadState();
 
     expect(newPage.url()).toBe(
@@ -68,12 +70,14 @@ test.describe('Search bar optimized', () => {
     await expect(searchInput).toBeVisible();
 
     await searchInput.fill('test');
+
+    // Start waiting before the click so the new page event isn't missed.
+    const newPagePromise = context.waitForEvent('page');
     await page
       .getByRole('button', { name: translations.icons.magnifier })
       .click();
 
-    // Wait for the new page to load.
-    const newPage = await context.waitForEvent('page');
+    const newPage = await newPagePromise;
     await newPage.waitForLoadState();
 
     expect(newPage.url()).toBe(
