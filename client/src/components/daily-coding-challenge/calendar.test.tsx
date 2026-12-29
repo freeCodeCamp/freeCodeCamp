@@ -6,6 +6,7 @@ import {
   getMonthInfo,
   type DailyChallengeMap
 } from './calendar';
+import { getCalendarDayAriaLabel } from './calendar-day';
 
 vi.mock('../../utils/get-words', () => ({
   randomQuote: () => ({ quote: 'Test quote', author: 'Test author' })
@@ -82,5 +83,21 @@ describe('getMonthInfo', () => {
     const { days } = getMonthInfo(2026, 6, map, undefined, 5);
     expect(isAvailable(days, 5)).toBe(false);
     expect(isAvailable(days, 10)).toBe(true);
+  });
+});
+
+describe('getCalendarDayAriaLabel', () => {
+  it('includes the complete challenge details for screen readers', () => {
+    expect(
+      getCalendarDayAriaLabel({
+        displayDate: 'Monday, January 1',
+        challengeNumber: 42,
+        title: 'Use array methods',
+        completionLabel: 'Completed',
+        languageLabels: 'JavaScript, Python'
+      })
+    ).toBe(
+      'Monday, January 1, #42, Use array methods, Completed, JavaScript, Python'
+    );
   });
 });
