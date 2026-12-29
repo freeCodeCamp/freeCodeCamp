@@ -1,9 +1,9 @@
 import React from 'react';
 import Helmet from 'react-helmet';
 import { useTranslation } from 'react-i18next';
-import { Button, Container, Col, Row, Spacer } from '@freecodecamp/ui';
+import { Container, Col, Row, Spacer } from '@freecodecamp/ui';
 import { randomQuote } from '../../utils/get-words';
-import { Link } from '../helpers';
+import { ButtonLink, Link } from '../helpers';
 import notFoundLogo from '../../assets/images/freeCodeCamp-404.svg';
 import { getMonthDayUsCentral } from './helpers';
 
@@ -39,16 +39,19 @@ function DailyCodingChallengeNotFound(): JSX.Element {
           </div>
           <Spacer size='l' />
           <div className='button-wrapper'>
-            <Button
+            <ButtonLink
               block={true}
               href={`/learn/daily-coding-challenge/${getMonthDayUsCentral()}`}
             >
               {t(`buttons.go-to-dcc-today`)}
-            </Button>
+            </ButtonLink>
             <Spacer size='xs' />
-            <Button block={true} href='/learn/daily-coding-challenge/archive'>
+            <ButtonLink
+              block={true}
+              href='/learn/daily-coding-challenge/archive'
+            >
               {t(`buttons.go-to-dcc-archive`)}
-            </Button>
+            </ButtonLink>
           </div>
           <Spacer size='l' />
           <Link className='btn btn-cta' to='/learn'>

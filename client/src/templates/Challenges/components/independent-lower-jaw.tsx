@@ -13,6 +13,7 @@ import {
   faClockRotateLeft,
   faRotateLeft
 } from '@fortawesome/free-solid-svg-icons';
+import { Link } from '../../../components/helpers';
 import Progress from '../../../components/Progress';
 import XpEarned from './xp-earned';
 import {
@@ -400,9 +401,8 @@ export function IndependentLowerJaw({
               data-testid='socrates-donation-cta'
             >
               {t('learn.donor-socrates-benefit')}{' '}
-              <a
-                className=''
-                href='/donate'
+              <Link
+                to='/donate'
                 onClick={() => {
                   callGA({
                     event: 'donation_related',
@@ -411,7 +411,7 @@ export function IndependentLowerJaw({
                 }}
               >
                 {t('donate.become-supporter')}
-              </a>
+              </Link>
             </div>
           )}
         </div>

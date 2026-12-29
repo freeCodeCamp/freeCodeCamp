@@ -1,6 +1,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { Link } from 'gatsby';
 import { Provider } from 'react-redux';
 import { createStore } from 'redux';
 import { describe, expect, it, vi } from 'vitest';
@@ -49,6 +50,18 @@ describe('<EmailSettings />', () => {
     expect(
       screen.getByRole('button', { name: 'buttons.no-thanks' })
     ).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('uses a locale-aware link to the update email page when the email is missing', () => {
+    vi.mocked(Link).mockClear();
+    renderEmailSettings({ email: '' });
+
+    expect(screen.getByRole('link', { name: 'buttons.edit' })).toHaveAttribute(
+      'href',
+      '/update-email'
+    );
+    // Gatsby's Link adds the locale's path prefix, plain anchors do not.
+    expect(vi.mocked(Link).mock.calls[0]?.[0].to).toBe('/update-email');
   });
 
   it('shows validation errors for invalid email input', async () => {
