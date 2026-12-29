@@ -33,6 +33,32 @@ function Checkmark({ isCompleted }: { isCompleted: boolean }) {
     </span>
   );
 }
+
+// The visible title is truncated to fit the calendar cell, so the link's
+// accessible name needs to carry the full details for screen reader users.
+export const getCalendarDayAriaLabel = ({
+  displayDate,
+  challengeNumber,
+  title,
+  statusLabel,
+  languageLabels
+}: {
+  displayDate: string;
+  challengeNumber?: number;
+  title: string;
+  statusLabel: string;
+  languageLabels: string[];
+}): string =>
+  [
+    displayDate,
+    challengeNumber === undefined ? '' : `#${challengeNumber}`,
+    title,
+    statusLabel,
+    ...languageLabels
+  ]
+    .filter(Boolean)
+    .join(', ');
+
 function DailyCodingChallengeCalendarDay({
   dayNumber,
   date,
@@ -43,6 +69,11 @@ function DailyCodingChallengeCalendarDay({
 }: CalendarDayProps): JSX.Element {
   const { t } = useTranslation();
   const completed = completedLanguages.length > 0;
+  const languageLabels = completedLanguages.map(language =>
+    language === 'javascript'
+      ? t('curriculum.catalog.topic.js')
+      : t('curriculum.catalog.topic.python')
+  );
 
   if (!isAvailable)
     return (
@@ -64,7 +95,15 @@ function DailyCodingChallengeCalendarDay({
       to={`/learn/daily-coding-challenge/${toMonthDay(date)}`}
       className='calendar-day available'
       data-playwright-test-label='calendar-day'
-      aria-label={formatDisplayDate(date)}
+      aria-label={getCalendarDayAriaLabel({
+        displayDate: formatDisplayDate(date),
+        challengeNumber,
+        title,
+        statusLabel: completed
+          ? t('learn.completed')
+          : t('learn.not-completed'),
+        languageLabels
+      })}
     >
       <span className='calendar-day-number' aria-hidden='true'>
         {dayNumber}
@@ -74,7 +113,9 @@ function DailyCodingChallengeCalendarDay({
 
       <div className='dc-info'>
         <div className='dc-title-wrap'>
-          <div className='dc-title'>{truncate(title)}</div>
+          <div className='dc-title' aria-hidden='true'>
+            {truncate(title)}
+          </div>
         </div>
 
         <Checkmark isCompleted={completed} />
