@@ -21,6 +21,7 @@ export const getSolutionDisplayType = ({
   if (challengeType === challengeTypes.examDownload)
     return 'noSolutionToDisplay';
   if (examResults) return 'showExamResults';
+  if (challengeType === challengeTypes.exam) return 'noSolutionToDisplay';
   if (challengeFiles?.length)
     return challengeType === challengeTypes.multifileCertProject
       ? 'showMultifileProjectSolution'

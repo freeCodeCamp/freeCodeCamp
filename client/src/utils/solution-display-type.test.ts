@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { challengeTypes } from '@freecodecamp/shared/config/challenge-types';
 import {
   bothLinks,
   invalidGithubLink,
@@ -14,6 +15,16 @@ import { getSolutionDisplayType } from './solution-display-type';
 describe('getSolutionDisplayType', () => {
   it('should handle missing solutions', () => {
     expect(getSolutionDisplayType(onlyGithubLink)).toBe('none');
+  });
+  it('should not report an exam without results as a missing solution', () => {
+    expect(
+      getSolutionDisplayType({
+        id: '647e22d18acb466c97ccbef8',
+        completedDate: 1693203020965,
+        challengeType: challengeTypes.exam,
+        challengeFiles: null
+      })
+    ).toBe('noSolutionToDisplay');
   });
   it('should handle legacy solutions', () => {
     expect(getSolutionDisplayType(legacySolution)).toBe('showUserCode');
