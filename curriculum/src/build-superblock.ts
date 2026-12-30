@@ -1,6 +1,6 @@
 import { existsSync, readdirSync } from 'fs';
 import { resolve } from 'path';
-import { isEmpty, cloneDeep } from 'lodash';
+import { isEmpty, cloneDeep, memoize } from 'lodash';
 import debug from 'debug';
 
 import { parseMD } from '../../tools/challenge-parser/parser';
@@ -281,6 +281,11 @@ export class BlockCreator {
   commentTranslations: CommentDictionary;
   skipValidation: boolean | undefined;
 
+  // Many blocks are in several superblocks, so this saves parsing them again.
+  // createChallenge doesn't use it by default, as the dev server calls that to
+  // update challenges when their files change.
+  parseOnce = memoize(parseMD);
+
   constructor({
     blockContentDir,
     i18nBlockContentDir,
@@ -357,7 +362,10 @@ export class BlockCreator {
 
     return await Promise.all(
       challengeFiles.map(filename =>
-        this.createChallenge({ filename, block, meta, isAudited })
+        this.createChallenge(
+          { filename, block, meta, isAudited },
+          this.parseOnce
+        )
       )
     );
   }

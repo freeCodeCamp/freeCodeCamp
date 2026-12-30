@@ -1,4 +1,8 @@
-import { describe, test, expect, vi } from 'vitest';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, beforeEach, describe, test, expect, vi } from 'vitest';
+import { SuperBlocks } from '@freecodecamp/shared/config/curriculum';
 import { isPoly } from '@freecodecamp/shared/utils/polyvinyl';
 import {
   validateChallenges,
@@ -6,6 +10,7 @@ import {
   transformSuperBlock,
   addMetaToChallenge,
   fixChallengeProperties,
+  BlockCreator,
   SuperblockCreator,
   finalizeChallenge
 } from './build-superblock.js';
@@ -546,6 +551,78 @@ describe('buildSuperblock pure functions', () => {
       ]);
       expect(result).toHaveLength(6);
     });
+  });
+});
+
+describe('BlockCreator class', () => {
+  const block = {
+    dashedName: 'shared-block',
+    challengeOrder: [{ id: 'abc', title: 'Shared' }]
+  };
+  let dir;
+  let blockCreator;
+
+  const writeChallenge = description =>
+    writeFileSync(
+      join(dir, 'shared-block', 'abc.md'),
+      `---\nid: abc\ntitle: Shared\n---\n\n# --description--\n\n${description}\n`
+    );
+
+  beforeEach(() => {
+    dir = mkdtempSync(join(tmpdir(), 'blocks-'));
+    mkdirSync(join(dir, 'shared-block'));
+    writeChallenge('original');
+    blockCreator = new BlockCreator({
+      blockContentDir: dir,
+      i18nBlockContentDir: dir,
+      lang: 'english',
+      commentTranslations: {}
+    });
+  });
+
+  afterEach(() => {
+    rmSync(dir, { recursive: true, force: true });
+  });
+
+  test('should only parse a block once if it is in several superblocks', async () => {
+    const first = await blockCreator.processBlock(block, {
+      superBlock: SuperBlocks.RespWebDesignV9,
+      order: 1
+    });
+    // If it was parsed again, this would be in the second block
+    writeChallenge('changed');
+    const second = await blockCreator.processBlock(block, {
+      superBlock: SuperBlocks.JsV9,
+      order: 2
+    });
+
+    expect(first.challenges[0]).toMatchObject({
+      superBlock: SuperBlocks.RespWebDesignV9,
+      order: 1
+    });
+    expect(second.challenges[0]).toMatchObject({
+      superBlock: SuperBlocks.JsV9,
+      order: 2,
+      description: first.challenges[0].description
+    });
+  });
+
+  test('should parse the file again when creating a single challenge', async () => {
+    const args = {
+      filename: 'abc.md',
+      block: 'shared-block',
+      meta: { ...block, superBlock: SuperBlocks.JsV9 },
+      isAudited: true
+    };
+    await blockCreator.processBlock(block, {
+      superBlock: SuperBlocks.JsV9,
+      order: 1
+    });
+    writeChallenge('changed');
+
+    const challenge = await blockCreator.createChallenge(args);
+
+    expect(challenge.description).toContain('changed');
   });
 });
 
