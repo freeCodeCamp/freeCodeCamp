@@ -4,6 +4,7 @@ import { waitFor } from '@testing-library/react';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { createStore } from '../../../redux/create-store';
+import { fetchUserComplete } from '../../../redux/actions';
 import { createFiles, openModal, updateFile } from '../redux/actions';
 import { render, screen } from '../../../../utils/test-utils';
 import callGA from '../../../analytics/call-ga';
@@ -32,8 +33,14 @@ interface ResetModalTestState {
   };
 }
 
-const setup = (props: { saveSubmissionToDB?: boolean } = {}) => {
+const setup = (
+  props: { saveSubmissionToDB?: boolean } = {},
+  { isSignedIn = false }: { isSignedIn?: boolean } = {}
+) => {
   const reduxStore = createStore();
+  if (isSignedIn) {
+    reduxStore.dispatch(fetchUserComplete({ user: { username: 'test-user' } }));
+  }
   reduxStore.dispatch(createFiles([challengeFile]));
   reduxStore.dispatch(
     updateFile({
@@ -112,8 +119,8 @@ describe('<ResetModal />', () => {
     });
   });
 
-  it('renders the saved-code revert content for DB-backed projects', () => {
-    setup({ saveSubmissionToDB: true });
+  it('renders the saved-code revert content for signed-in learners on DB-backed projects', () => {
+    setup({ saveSubmissionToDB: true }, { isSignedIn: true });
 
     const dialog = screen.getByRole('dialog', { name: 'learn.reset' });
     expect(dialog).toHaveTextContent('learn.revert-warn');
@@ -122,5 +129,20 @@ describe('<ResetModal />', () => {
     expect(
       screen.getByRole('button', { name: 'buttons.revert-to-saved-code' })
     ).toBeInTheDocument();
+  });
+
+  it('renders the lesson reset content for signed-out learners on DB-backed projects', () => {
+    setup({ saveSubmissionToDB: true }, { isSignedIn: false });
+
+    const dialog = screen.getByRole('dialog', { name: 'learn.reset' });
+    expect(dialog).toHaveTextContent('learn.reset-warn');
+    expect(dialog).toHaveTextContent('learn.reset-warn-2');
+    expect(screen.queryByText('learn.revert-warn')).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'buttons.reset-lesson' })
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'buttons.revert-to-saved-code' })
+    ).not.toBeInTheDocument();
   });
 });

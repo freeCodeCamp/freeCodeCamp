@@ -5,6 +5,7 @@ import { bindActionCreators, Dispatch } from 'redux';
 import { createSelector } from 'reselect';
 import { Button, Modal } from '@freecodecamp/ui';
 
+import { isSignedInSelector } from '../../../redux/selectors';
 import { closeModal, resetChallenge } from '../redux/actions';
 import { isResetModalOpenSelector } from '../redux/selectors';
 import callGA from '../../../analytics/call-ga';
@@ -12,6 +13,7 @@ import callGA from '../../../analytics/call-ga';
 interface ResetModalProps {
   close: () => void;
   isOpen: boolean;
+  isSignedIn: boolean;
   saveSubmissionToDB?: boolean;
   reset: () => void;
   challengeTitle: string;
@@ -19,8 +21,10 @@ interface ResetModalProps {
 
 const mapStateToProps = createSelector(
   isResetModalOpenSelector,
-  (isOpen: boolean) => ({
-    isOpen
+  isSignedInSelector,
+  (isOpen: boolean, isSignedIn: boolean) => ({
+    isOpen,
+    isSignedIn
   })
 );
 
@@ -40,11 +44,13 @@ function withActions(...fns: Array<() => void>) {
 function ResetModal({
   reset,
   close,
+  isSignedIn,
   saveSubmissionToDB,
   isOpen,
   challengeTitle
 }: ResetModalProps): JSX.Element {
   const { t } = useTranslation();
+  const showRevert = Boolean(isSignedIn && saveSubmissionToDB);
 
   useEffect(() => {
     if (isOpen) {
@@ -59,7 +65,7 @@ function ResetModal({
       </Modal.Header>
       <Modal.Body alignment='center'>
         <p>
-          {saveSubmissionToDB
+          {showRevert
             ? t('learn.revert-warn')
             : t('learn.reset-warn', {
                 title: challengeTitle
@@ -76,7 +82,7 @@ function ResetModal({
           variant='danger'
           onClick={withActions(reset, close)}
         >
-          {saveSubmissionToDB
+          {showRevert
             ? t('buttons.revert-to-saved-code')
             : t('buttons.reset-lesson')}
         </Button>
