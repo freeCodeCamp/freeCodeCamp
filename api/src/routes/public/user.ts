@@ -55,11 +55,6 @@ type RawUser = {
 };
 
 /**
- * Creates an object with the properties that are shared with the public.
- * @param user The raw user object.
- * @returns The shared user object.
- */
-/**
  * Removes the exam results from a completed challenge.
  *
  * @param challenge The completed challenge.
@@ -72,6 +67,11 @@ export const removeExamResults = <T extends { examResults?: unknown }>(
   return rest;
 };
 
+/**
+ * Creates an object with the properties that are shared with the public.
+ * @param user The raw user object.
+ * @returns The shared user object.
+ */
 export const replacePrivateData = (user: RawUser) => {
   const {
     showAbout,
@@ -135,6 +135,7 @@ export function hideCertificationFlags<T extends Record<string, unknown>>(
     )
   ) as T;
 }
+
 /**
  * Plugin containing public GET routes for user account management. They are kept
  * separate because they do not require CSRF protection or authorization.

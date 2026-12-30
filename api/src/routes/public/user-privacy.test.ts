@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
+import type { NormalizedChallenge } from '../../utils/normalize.js';
 import { hideCertificationFlags, removeExamResults } from './user.js';
 
 const flags = {
@@ -58,7 +59,12 @@ describe('removeExamResults', () => {
   });
 
   test('leaves challenges without examResults unchanged', () => {
-    const challenge = { id: 'abc', completedDate: 1, challengeType: 0 };
+    const challenge: NormalizedChallenge = {
+      id: 'abc',
+      completedDate: 1,
+      challengeType: 0,
+      files: []
+    };
     expect(removeExamResults(challenge)).toEqual(challenge);
   });
 });

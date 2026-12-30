@@ -85,7 +85,21 @@ const testUserData: Prisma.userCreateInput = {
     }
   ],
   partiallyCompletedChallenges: [{ id: '123', completedDate: 123 }],
-  completedExams: [],
+  completedExams: [
+    {
+      id: '647e22d18acb466c97ccbef8',
+      completedDate: 1520440323275,
+      challengeType: 17,
+      examResults: {
+        numberOfCorrectAnswers: 32,
+        numberOfQuestionsInExam: 80,
+        percentCorrect: 40,
+        passingPercent: 70,
+        passed: false,
+        examTimeInSeconds: 622
+      }
+    }
+  ],
   githubProfile: 'github.com/foobar',
   website: 'https://www.freecodecamp.org',
   donationEmails: ['an@add.ress'],
@@ -149,7 +163,7 @@ const lockedProfileUI = {
 const publicUserData = {
   about: testUserData.about,
   calendar: { 1520002973: 1, 1520440323: 1 },
-  // testUserData.completedChallenges, with nulls removed
+  // testUserData.completedChallenges, with nulls and examResults removed
   completedChallenges: [
     {
       id: 'a6b0bb188d873cb2c8729495',
@@ -182,18 +196,10 @@ const publicUserData = {
       completedDate: 1520440323274,
       githubLink: '',
       challengeType: 5,
-      files: [],
-      examResults: {
-        numberOfCorrectAnswers: 0,
-        numberOfQuestionsInExam: 0,
-        percentCorrect: 0,
-        passingPercent: 0,
-        passed: false,
-        examTimeInSeconds: 0
-      }
+      files: []
     }
   ],
-  completedExams: testUserData.completedExams,
+  completedExams: [],
   completedSurveys: [], // TODO: add surveys
   experience: testUserData.experience,
   githubProfile: testUserData.githubProfile,
@@ -243,6 +249,12 @@ const publicUserData = {
   yearsTopContributor: testUserData.yearsTopContributor
 };
 
+const certFlagNames = Object.keys(publicUserData).filter(key =>
+  /^is.*Cert(V\d+)?$/.test(key)
+);
+const certFlags = (value: boolean) =>
+  Object.fromEntries(certFlagNames.map(name => [name, value]));
+
 describe('userRoutes', () => {
   setupServer();
 
@@ -257,6 +269,7 @@ describe('userRoutes', () => {
       const profilelessUsername = 'profileless-user';
       const lockedUsername = 'locked-user';
       const publicUsername = 'public-user';
+      const privateCertsUsername = 'private-certs-user';
       const lockedUserProfileUI = {
         isLocked: true,
         showAbout: true,
@@ -283,7 +296,12 @@ describe('userRoutes', () => {
         showPortfolio: true,
         showTimeLine: true
       };
-      const users = [profilelessUsername, lockedUsername, publicUsername];
+      const users = [
+        profilelessUsername,
+        lockedUsername,
+        publicUsername,
+        privateCertsUsername
+      ];
       beforeAll(async () => {
         await fastifyTestInstance.prisma.user.create({
           data: {
@@ -306,6 +324,15 @@ describe('userRoutes', () => {
             email: publicUsername,
             username: publicUsername,
             profileUI: unlockedUserProfileUI
+          }
+        });
+        await fastifyTestInstance.prisma.user.create({
+          data: {
+            ...testUserData,
+            ...certFlags(true),
+            email: privateCertsUsername,
+            username: privateCertsUsername,
+            profileUI: { ...unlockedUserProfileUI, showCerts: false }
           }
         });
       });
@@ -421,6 +448,26 @@ describe('userRoutes', () => {
             },
             result: publicUsername
           });
+          expect(response.statusCode).toBe(200);
+        });
+
+        test('hides certifications and exam results if showCerts is false', async () => {
+          const response = await superGet(
+            `/users/get-public-profile?username=${privateCertsUsername}`
+          );
+          const { user } = (
+            response.body as {
+              entities: { user: Record<string, Record<string, unknown>> };
+            }
+          ).entities;
+
+          expect(certFlagNames).toContain('is2018FullStackCert');
+          expect(user[privateCertsUsername]).toMatchObject({
+            ...certFlags(false),
+            completedExams: [],
+            completedChallenges: publicUserData.completedChallenges
+          });
+          expect(response.text).not.toContain('examResults');
           expect(response.statusCode).toBe(200);
         });
       });
