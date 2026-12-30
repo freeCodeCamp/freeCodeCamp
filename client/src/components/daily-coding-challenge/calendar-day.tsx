@@ -17,10 +17,13 @@ interface CalendarDayProps {
 }
 
 function Checkmark({ isCompleted }: { isCompleted: boolean }) {
+  // The link's aria-label already carries the status, so the checkmark is
+  // hidden from screen readers to avoid double announcement.
   return isCompleted ? (
     <span
       className='dc-checkmark completed'
       data-playwright-test-label='calendar-day-completed'
+      aria-hidden='true'
     >
       <GreenPass />
     </span>
@@ -28,11 +31,40 @@ function Checkmark({ isCompleted }: { isCompleted: boolean }) {
     <span
       className='dc-checkmark not-completed'
       data-playwright-test-label='calendar-day-not-completed'
+      aria-hidden='true'
     >
       <GreenNotCompleted />
     </span>
   );
 }
+
+// The visible title is truncated to fit the calendar cell, so the link's
+// accessible name needs to carry the full details for screen reader users.
+// Only known languages are mapped; unknown ones are skipped rather than
+// mislabeled.
+export const getCalendarDayAriaLabel = ({
+  displayDate,
+  challengeNumber,
+  title,
+  statusLabel,
+  languageLabels
+}: {
+  displayDate: string;
+  challengeNumber?: number;
+  title: string;
+  statusLabel: string;
+  languageLabels: string[];
+}): string =>
+  [
+    displayDate,
+    challengeNumber === undefined ? '' : `#${challengeNumber}`,
+    title,
+    statusLabel,
+    ...languageLabels
+  ]
+    .filter(Boolean)
+    .join(', ');
+
 function DailyCodingChallengeCalendarDay({
   dayNumber,
   date,
@@ -43,6 +75,13 @@ function DailyCodingChallengeCalendarDay({
 }: CalendarDayProps): JSX.Element {
   const { t } = useTranslation();
   const completed = completedLanguages.length > 0;
+  const languageLabels = completedLanguages
+    .filter(language => language === 'javascript' || language === 'python')
+    .map(language =>
+      language === 'javascript'
+        ? t('curriculum.catalog.topic.js')
+        : t('curriculum.catalog.topic.python')
+    );
 
   if (!isAvailable)
     return (
@@ -64,22 +103,38 @@ function DailyCodingChallengeCalendarDay({
       to={`/learn/daily-coding-challenge/${toMonthDay(date)}`}
       className='calendar-day available'
       data-playwright-test-label='calendar-day'
-      aria-label={formatDisplayDate(date)}
+      aria-label={getCalendarDayAriaLabel({
+        displayDate: formatDisplayDate(date),
+        challengeNumber,
+        title,
+        statusLabel: completed
+          ? t('learn.completed')
+          : t('learn.not-completed'),
+        languageLabels
+      })}
     >
       <span className='calendar-day-number' aria-hidden='true'>
         {dayNumber}
       </span>
 
-      <span className='dc-number'>#{challengeNumber}</span>
+      <span className='dc-number' aria-hidden='true'>
+        #{challengeNumber}
+      </span>
 
       <div className='dc-info'>
         <div className='dc-title-wrap'>
-          <div className='dc-title'>{truncate(title)}</div>
+          <div className='dc-title' aria-hidden='true'>
+            {truncate(title)}
+          </div>
         </div>
 
         <Checkmark isCompleted={completed} />
 
-        <div className='dc-languages'>
+        <div
+          className='dc-languages'
+          data-playwright-test-label='dc-languages'
+          aria-hidden='true'
+        >
           {completedLanguages.includes('javascript') && (
             <div className='dc-language-icon'>
               <JavaScriptIcon />

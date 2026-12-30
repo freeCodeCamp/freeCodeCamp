@@ -111,6 +111,19 @@ export const getMonthInfo = (
   };
 };
 
+// Validate that a challenge has the shape we need to build the map.
+// Malformed entries are skipped rather than throwing inside the loop.
+function isValidChallenge(c: unknown): c is AllDailyChallengeFromDb {
+  return (
+    typeof c === 'object' &&
+    c !== null &&
+    typeof c.id === 'string' &&
+    typeof c.date === 'string' &&
+    typeof c.challengeNumber === 'number' &&
+    typeof c.title === 'string'
+  );
+}
+
 function DailyCodingChallengeCalendar({
   completedDailyCodingChallenges,
   isSignedIn
@@ -136,14 +149,19 @@ function DailyCodingChallengeCalendar({
   const fetchChallenges = async () => {
     try {
       const response = await fetch(`${apiLocation}/daily-coding-challenge/all`);
+      if (!response.ok) {
+        throw new Error(`Request failed with status ${response.status}`);
+      }
       const challenges = (await response.json()) as AllDailyChallengeFromDb[];
 
       if (Array.isArray(challenges) && challenges.length > 0) {
-        // Todo: validate shape of challenges
-
         const newDailyChallengesMap = new Map() as DailyChallengesMap;
 
         challenges.forEach(c => {
+          if (!isValidChallenge(c)) {
+            // Skip malformed entries instead of throwing inside the loop.
+            return;
+          }
           const date = c.date.split('T')[0];
 
           newDailyChallengesMap.set(toMonthDay(date), {

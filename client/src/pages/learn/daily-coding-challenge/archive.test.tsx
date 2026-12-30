@@ -78,6 +78,7 @@ describe('<DailyCodingChallengeArchive />', () => {
 
   it('renders the calendar from the daily coding challenge API', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: true,
       json: vi.fn().mockResolvedValue([
         {
           id: 'completed-challenge-id',
@@ -124,6 +125,7 @@ describe('<DailyCodingChallengeArchive />', () => {
 
   it('renders the not found page when the API response is invalid', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: true,
       json: vi.fn().mockResolvedValue({ invalid: 'data structure' })
     } as unknown as Response);
 
@@ -138,6 +140,7 @@ describe('<DailyCodingChallengeArchive />', () => {
 
   it('renders the not found page when there are no challenges', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: true,
       json: vi.fn().mockResolvedValue([])
     } as unknown as Response);
 
@@ -148,5 +151,54 @@ describe('<DailyCodingChallengeArchive />', () => {
         name: 'daily-coding-challenges.not-found'
       })
     ).toBeInTheDocument();
+  });
+
+  it('renders the not found page when the API response is not ok', async () => {
+    const json = vi.fn();
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: false,
+      status: 500,
+      json
+    } as unknown as Response);
+
+    renderArchive();
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'daily-coding-challenges.not-found'
+      })
+    ).toBeInTheDocument();
+    expect(json).not.toHaveBeenCalled();
+  });
+
+  it('skips malformed challenges instead of throwing', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: true,
+      json: vi.fn().mockResolvedValue([
+        {
+          id: 'valid-challenge-id',
+          date: todayMidnight,
+          challengeNumber: 1,
+          title: 'Valid challenge'
+        },
+        {
+          id: 'missing-date',
+          // date intentionally missing
+          challengeNumber: 2,
+          title: 'Malformed challenge'
+        }
+      ])
+    } as unknown as Response);
+
+    renderArchive();
+
+    expect(
+      await screen.findByRole('link', {
+        name: 'buttons.go-to-dcc-today'
+      })
+    ).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getAllByTestId('calendar-day')).toHaveLength(daysInMonth);
+    });
   });
 });
