@@ -1,5 +1,8 @@
 import { type FastifyPluginCallbackTypebox } from '@fastify/type-provider-typebox';
-import { PrismaClientValidationError } from '@prisma/client/runtime/library.js';
+import {
+  PrismaClientKnownRequestError,
+  PrismaClientValidationError
+} from '@prisma/client/runtime/library.js';
 import { type FastifyInstance, type FastifyReply } from 'fastify';
 import { ExamEnvironmentExamModerationStatus } from '@prisma/client';
 import jwt from 'jsonwebtoken';
@@ -213,7 +216,11 @@ async function postExamGeneratedExamHandler(
     })
   );
   if (maybeExam.hasError) {
-    if (maybeExam.error instanceof PrismaClientValidationError) {
+    if (
+      maybeExam.error instanceof PrismaClientValidationError ||
+      (maybeExam.error instanceof PrismaClientKnownRequestError &&
+        maybeExam.error.code === 'P2023')
+    ) {
       req.log.warn(maybeExam.error, 'Invalid exam id given.');
       void reply.code(400);
       return reply.send(ERRORS.FCC_EINVAL_EXAM_ID(maybeExam.error.message));
