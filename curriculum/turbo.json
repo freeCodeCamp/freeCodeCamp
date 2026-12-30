@@ -2,11 +2,36 @@
   "$schema": "https://v2-10-0.turborepo.dev/schema.json",
   "extends": ["//"],
   "tasks": {
+    // The inputs are listed because, by default, turbo hashes every file in the
+    // package. i18n-curriculum has over 180,000, which takes several seconds even
+    // if everything is cached. As it's left out, any builds that use translations
+    // must use --force.
     "build": {
+      "inputs": [
+        "src/**",
+        "!src/test/blocks-generated/**",
+        "!src/test/stubs/js/**",
+        "tsconfig.json",
+        "$TURBO_ROOT$/tools/challenge-parser/**/*.{js,ts,json}",
+        "!$TURBO_ROOT$/tools/challenge-parser/node_modules/**",
+        "challenges/**",
+        "structure/**",
+        "dictionaries/**",
+        "!**/.DS_Store"
+      ],
       "outputs": ["dist/**", "generated/**"],
       "env": ["FCC_*", "SHOW_UPCOMING_CHANGES", "CURRICULUM_LOCALE"]
     },
     "setup": {
+      "inputs": [
+        "src/**",
+        "!src/test/blocks-generated/**",
+        "!src/test/stubs/js/**",
+        "tsconfig.json",
+        "$TURBO_ROOT$/tools/challenge-parser/**/*.{js,ts,json}",
+        "!$TURBO_ROOT$/tools/challenge-parser/node_modules/**",
+        "!**/.DS_Store"
+      ],
       "outputs": ["dist/**"]
     },
     "test": {

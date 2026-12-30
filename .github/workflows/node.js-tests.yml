@@ -369,8 +369,10 @@ jobs:
         env:
           CURRICULUM_LOCALE: ${{ matrix.locale }}
           CLIENT_LOCALE: ${{ matrix.locale }}
+        # Turbo does not track i18n-curriculum (see curriculum/turbo.json), so the
+        # cache could be out of date.
         run: |
-          pnpm run build
+          pnpm run build --force
 
       - name: Install Chrome for Puppeteer
         run: pnpm -F=curriculum install-puppeteer
