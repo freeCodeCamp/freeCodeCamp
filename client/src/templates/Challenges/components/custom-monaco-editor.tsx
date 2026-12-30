@@ -1,6 +1,6 @@
 import React from 'react';
 import Loadable from '@loadable/component';
-import type * as monacoEditor from 'monaco-editor/esm/vs/editor/editor.api.js';
+import type * as monacoEditor from 'monaco-editor/editor';
 import { useActiveCode, useSandpack } from '@codesandbox/sandpack-react';
 import './custom-monaco-editor.css';
 

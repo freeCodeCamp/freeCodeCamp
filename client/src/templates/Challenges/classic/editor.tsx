@@ -2,17 +2,15 @@ import * as ReactDOMServer from 'react-dom/server';
 import Loadable from '@loadable/component';
 
 // oxlint-disable-next-line import/no-duplicates
-import type * as monacoEditor from 'monaco-editor/esm/vs/editor/editor.api.js';
+import type * as monacoEditor from 'monaco-editor/editor';
 import type {
   IRange,
   editor
   // oxlint-disable-next-line import/no-duplicates
-} from 'monaco-editor/esm/vs/editor/editor.api.js';
-import type {
-  json as monacoJsonApi,
-  typescript as monacoTypescriptApi
-} from 'monaco-editor/esm/vs/editor/editor.main.js';
-import { OS } from 'monaco-editor/esm/vs/base/common/platform.js';
+} from 'monaco-editor/editor';
+import type * as monacoJsonApi from 'monaco-editor/languages/features/json/register';
+import type * as monacoTypescriptApi from 'monaco-editor/languages/features/typescript/register';
+import { OS } from 'monaco-editor/base/common/platform.js';
 import Prism from 'prismjs';
 import React, { useEffect, Suspense, MutableRefObject, useRef } from 'react';
 import { connect } from 'react-redux';
@@ -73,13 +71,13 @@ import { useSubmit } from '../utils/fetch-all-curriculum-data';
 let monacoJson: typeof monacoJsonApi | null = null;
 let monacoTypescript: typeof monacoTypescriptApi | null = null;
 
-// Monaco 0.55 exposes JSON and TypeScript defaults from their contribution
-// modules, so load those modules before react-monaco-editor mounts.
+// Load the JSON and TypeScript language features before react-monaco-editor
+// mounts so their defaults are available when configuring the editor.
 const loadMonacoJson = async (): Promise<typeof monacoJsonApi> =>
-  (await import('monaco-editor/esm/vs/language/json/monaco.contribution.js')) as unknown as typeof monacoJsonApi;
+  import('monaco-editor/languages/features/json/register');
 
 const loadMonacoTypescript = async (): Promise<typeof monacoTypescriptApi> =>
-  (await import('monaco-editor/esm/vs/language/typescript/monaco.contribution.js')) as unknown as typeof monacoTypescriptApi;
+  import('monaco-editor/languages/features/typescript/register');
 
 const MonacoEditor = Loadable(async () => {
   const [jsonContribution, typescriptContribution, editorModule] =
@@ -393,7 +391,7 @@ const Editor = (props: EditorProps): JSX.Element => {
       enabled: 'off' as editor.ShowLightbulbIconMode
     },
     hover: {
-      enabled: false
+      enabled: 'off'
     },
     quickSuggestions: false,
     suggestOnTriggerCharacters: false,
