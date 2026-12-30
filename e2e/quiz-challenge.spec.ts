@@ -122,17 +122,17 @@ test.describe('Quiz challenge', () => {
       page.getByRole('dialog', { name: 'Finish Quiz' })
     ).toBeHidden();
 
-    // Check that the completion modal shows up
+    const completionDialog = page.getByRole('dialog', {
+      name: /You have 18 out of 20 questions correct\./
+    });
+    await expect(completionDialog).toBeVisible();
     await expect(
-      page
-        .getByRole('dialog')
-        .filter({ has: page.getByRole('button', { name: /submit and go/i }) })
+      completionDialog.getByText('You have 18 out of 20 questions correct.')
     ).toBeVisible();
-
-    await page
-      .getByRole('dialog')
-      .getByRole('button', { name: /close/i })
-      .click();
+    await expect(
+      completionDialog.getByRole('button', { name: /close/i })
+    ).toBeFocused();
+    await page.keyboard.press('Escape');
 
     // Wait for the completion modal to close
     await expect(page.getByRole('dialog')).toBeHidden();
@@ -189,9 +189,11 @@ test.describe('Quiz challenge', () => {
       page.getByRole('dialog', { name: 'Finish Quiz' })
     ).toBeHidden();
 
-    await expect(
-      page.getByText('You have 10 out of 20 questions correct.')
-    ).toBeVisible();
+    const score = page.getByText('You have 10 out of 20 questions correct.');
+    await expect(score).toBeVisible();
+    await expect(score).toBeFocused();
+    await expect(score).toHaveAttribute('aria-live', 'off');
+    await expect(page.getByRole('dialog')).toBeHidden();
 
     await expect(
       page.getByRole('button', { name: 'Finish the quiz' })
