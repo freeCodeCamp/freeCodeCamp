@@ -78,6 +78,8 @@ describe('<DailyCodingChallengeArchive />', () => {
 
   it('renders the calendar from the daily coding challenge API', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: true,
+      status: 200,
       json: vi.fn().mockResolvedValue([
         {
           id: 'completed-challenge-id',
@@ -124,6 +126,8 @@ describe('<DailyCodingChallengeArchive />', () => {
 
   it('renders the not found page when the API response is invalid', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: true,
+      status: 200,
       json: vi.fn().mockResolvedValue({ invalid: 'data structure' })
     } as unknown as Response);
 
@@ -138,6 +142,8 @@ describe('<DailyCodingChallengeArchive />', () => {
 
   it('renders the not found page when there are no challenges', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: true,
+      status: 200,
       json: vi.fn().mockResolvedValue([])
     } as unknown as Response);
 
