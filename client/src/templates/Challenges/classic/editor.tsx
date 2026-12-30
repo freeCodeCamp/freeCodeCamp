@@ -69,6 +69,7 @@ import reactTypes from './react-types.json';
 
 import './editor.css';
 import { useSubmit } from '../utils/fetch-all-curriculum-data';
+import { initializeMonacoAccessibility } from '../utils/monaco-accessibility';
 
 let monacoJson: typeof monacoJsonApi | null = null;
 let monacoTypescript: typeof monacoTypescriptApi | null = null;
@@ -510,34 +511,6 @@ const Editor = (props: EditorProps): JSX.Element => {
       }
     }
 
-    const storedAccessibilityMode = () => {
-      const accessibility = store.get('accessibilityMode') as boolean;
-
-      const isMacOS = navigator.userAgent.includes('Mac OS');
-      const a11yOffText = isMacOS
-        ? t('aria.editor-a11y-off-macos', { editorName: ariaEditorName })
-        : t('aria.editor-a11y-off-non-macos', { editorName: ariaEditorName });
-      const a11yOnText = isMacOS
-        ? t('aria.editor-a11y-on-macos', { editorName: ariaEditorName })
-        : t('aria.editor-a11y-on-non-macos', { editorName: ariaEditorName });
-
-      if (!accessibility) {
-        store.set('accessibilityMode', false);
-
-        editor.updateOptions({
-          ariaLabel: a11yOffText
-        });
-      }
-
-      if (accessibility) {
-        editor.updateOptions({
-          ariaLabel: a11yOnText
-        });
-      }
-
-      return accessibility;
-    };
-
     const setTabTrapped = (
       trapped: boolean,
       opts: { announce: boolean } = { announce: true }
@@ -561,10 +534,12 @@ const Editor = (props: EditorProps): JSX.Element => {
       setTabTrapped(false, { announce: false });
     }
 
-    const accessibilityMode = storedAccessibilityMode();
-    editor.updateOptions({
-      accessibilitySupport: accessibilityMode ? 'on' : 'auto'
-    });
+    const accessibilityMode = initializeMonacoAccessibility(
+      editor,
+      monaco,
+      t,
+      ariaEditorName
+    );
 
     document.fonts.ready
       .then(() => monaco.editor.remeasureFonts())
@@ -665,23 +640,6 @@ const Editor = (props: EditorProps): JSX.Element => {
             props.saveChallenge()
           : // save to local storage
             props.saveEditorContent()
-    });
-    editor.addAction({
-      id: 'toggle-accessibility',
-      label: 'Toggle Accessibility Mode',
-      keybindings: [
-        monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyE,
-        monaco.KeyMod.WinCtrl | monaco.KeyCode.KeyE
-      ],
-      run: () => {
-        const currentAccessibility = storedAccessibilityMode();
-
-        store.set('accessibilityMode', !currentAccessibility);
-
-        editor.updateOptions({
-          accessibilitySupport: storedAccessibilityMode() ? 'on' : 'auto'
-        });
-      }
     });
     // Introduced as a work around for a bug in JAWS 2022
     // https://github.com/FreedomScientific/VFO-standards-support/issues/598
