@@ -8,7 +8,7 @@ vi.mock('nanoid', () => ({
 
 import { createFlashMessage } from '../../components/Flash/redux';
 import { FlashMessages } from '../../components/Flash/redux/flash-messages';
-import { postDeleteAccount, postResetProgress } from '../../utils/ajax';
+import { deleteMyAccount, postResetProgress } from '../../utils/ajax';
 import { actionTypes as appTypes } from '../action-types';
 import { fetchUser, hardGoTo } from '../actions';
 import { userIdSelector } from '../selectors';
@@ -29,7 +29,7 @@ describe('deleteAccountSaga', () => {
         .next()
         .select(userIdSelector)
         .next(userId)
-        .call(postDeleteAccount, userId)
+        .call(deleteMyAccount, userId)
         .next(okResponse)
         .put(
           createFlashMessage({
@@ -50,7 +50,7 @@ describe('deleteAccountSaga', () => {
         .next()
         .select(userIdSelector)
         .next(userId)
-        .call(postDeleteAccount, userId)
+        .call(deleteMyAccount, userId)
         .next(failedResponse)
         .put(
           deleteAccountError(new Error('HTTP Error: 500 Internal Server Error'))
