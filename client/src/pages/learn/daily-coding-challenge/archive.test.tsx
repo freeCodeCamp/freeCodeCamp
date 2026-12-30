@@ -1,3 +1,4 @@
+import { Link } from 'gatsby';
 import React from 'react';
 import {
   afterAll,
@@ -45,6 +46,11 @@ afterAll(() => {
   vi.useRealTimers();
 });
 
+// Gatsby's Link adds the locale's path prefix (e.g. /espanol), plain anchors do
+// not.
+const getGatsbyLinkPaths = () =>
+  vi.mocked(Link).mock.calls.map(([props]) => props.to);
+
 function renderArchive() {
   const store = createStore({
     [MainApp]: {
@@ -69,6 +75,7 @@ function renderArchive() {
 describe('<DailyCodingChallengeArchive />', () => {
   beforeEach(() => {
     configure({ testIdAttribute: 'data-playwright-test-label' });
+    vi.mocked(Link).mockClear();
   });
 
   afterEach(() => {
@@ -114,6 +121,13 @@ describe('<DailyCodingChallengeArchive />', () => {
       'href',
       `/learn/daily-coding-challenge/${toMonthDay(todayUsCentral)}`
     );
+    // Today's calendar day links to the same path, hence two links.
+    expect(
+      getGatsbyLinkPaths().filter(
+        path =>
+          path === `/learn/daily-coding-challenge/${toMonthDay(todayUsCentral)}`
+      )
+    ).toHaveLength(2);
 
     await waitFor(() => {
       expect(screen.getAllByTestId('calendar-day')).toHaveLength(daysInMonth);
@@ -134,6 +148,24 @@ describe('<DailyCodingChallengeArchive />', () => {
         name: 'daily-coding-challenges.not-found'
       })
     ).toBeInTheDocument();
+  });
+
+  it('uses locale-aware links on the not found page', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      json: vi.fn().mockResolvedValue([])
+    } as unknown as Response);
+
+    renderArchive();
+
+    expect(
+      await screen.findByRole('link', { name: 'buttons.go-to-dcc-today' })
+    ).toBeInTheDocument();
+    expect(getGatsbyLinkPaths()).toEqual(
+      expect.arrayContaining([
+        `/learn/daily-coding-challenge/${toMonthDay(todayUsCentral)}`,
+        '/learn/daily-coding-challenge/archive'
+      ])
+    );
   });
 
   it('renders the not found page when there are no challenges', async () => {

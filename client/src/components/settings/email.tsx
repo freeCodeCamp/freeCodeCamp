@@ -5,7 +5,6 @@ import {
   FormGroupProps,
   FormControl,
   ControlLabel,
-  Button,
   Spacer
 } from '@freecodecamp/ui';
 import React, { useState } from 'react';
@@ -19,6 +18,7 @@ import isEmail from 'validator/lib/isEmail';
 import { updateMyEmail } from '../../redux/settings/actions';
 import { maybeEmailRE } from '../../utils';
 
+import { ButtonLink } from '../helpers/button-link';
 import BlockSaveButton from '../helpers/form/block-save-button';
 import FullWidthRow from '../helpers/full-width-row';
 import Link from '../helpers/link';
@@ -150,14 +150,9 @@ function EmailSettings({
           <p className='large-p text-center'>{t('settings.email.missing')}</p>
         </FullWidthRow>
         <FullWidthRow>
-          <Button
-            block={true}
-            size='large'
-            variant='primary'
-            href='/update-email'
-          >
+          <ButtonLink block={true} size='large' href='/update-email'>
             {t('buttons.edit')}
-          </Button>
+          </ButtonLink>
         </FullWidthRow>
       </div>
     );

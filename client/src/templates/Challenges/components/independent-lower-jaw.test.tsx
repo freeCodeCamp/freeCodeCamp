@@ -2,7 +2,7 @@ import React from 'react';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { useStaticQuery } from 'gatsby';
+import { Link, useStaticQuery } from 'gatsby';
 
 import type { ChallengeMeta, Test } from '../../../redux/prop-types';
 import { SuperBlocks } from '@freecodecamp/shared/config/curriculum';
@@ -387,6 +387,8 @@ describe('<IndependentLowerJaw />', () => {
     expect(
       screen.getByRole('link', { name: /donate.become-supporter/ })
     ).toHaveAttribute('href', '/donate');
+    // Gatsby's Link adds the locale's path prefix, plain anchors do not.
+    expect(vi.mocked(Link).mock.lastCall?.[0].to).toBe('/donate');
   });
 
   it('tracks donation_related analytics when become supporter link is clicked', async () => {

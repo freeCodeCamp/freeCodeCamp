@@ -10,7 +10,7 @@ import {
   CompletedDailyCodingChallenge,
   DailyCodingChallengeLanguages
 } from '../../redux/prop-types';
-import { Loader } from '../helpers';
+import { ButtonLink, Loader } from '../helpers';
 import envData from '../../../config/env.json';
 import Login from '../Header/components/login';
 import CalendarDay from './calendar-day';
@@ -203,12 +203,12 @@ function DailyCodingChallengeCalendar({
               {t('daily-coding-challenges.release-note')}
             </Callout>
 
-            <Button
+            <ButtonLink
               block={true}
               href={`/learn/daily-coding-challenge/${toMonthDay(todayUsCentral)}`}
             >
               {t('buttons.go-to-dcc-today')}
-            </Button>
+            </ButtonLink>
           </Col>
         </Row>
       </Container>
