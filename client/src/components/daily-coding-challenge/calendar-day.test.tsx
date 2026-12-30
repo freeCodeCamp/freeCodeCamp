@@ -1,6 +1,6 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { render, screen, configure } from '@testing-library/react';
+import { describe, expect, it, vi, beforeEach } from 'vitest';
 
 import DailyCodingChallengeCalendarDay, {
   getCalendarDayAriaLabel
@@ -42,6 +42,10 @@ const LONG_TITLE =
   'A very long daily coding challenge title that gets truncated';
 
 describe('<DailyCodingChallengeCalendarDay />', () => {
+  beforeEach(() => {
+    configure({ testIdAttribute: 'data-playwright-test-label' });
+  });
+
   it('announces the date, challenge number, title, and status of an incomplete challenge', () => {
     render(
       <DailyCodingChallengeCalendarDay
@@ -142,6 +146,47 @@ describe('<DailyCodingChallengeCalendarDay />', () => {
     const button = screen.getByRole('button');
     expect(button).toBeDisabled();
     expect(button).toHaveAccessibleName('December 30, (Not available)');
+  });
+
+  it('skips unknown languages instead of mislabeling them as Python', () => {
+    render(
+      <DailyCodingChallengeCalendarDay
+        dayNumber={1}
+        date='2026-12-01'
+        challengeNumber={42}
+        title='Vowel Balance'
+        isAvailable={true}
+        completedLanguages={['rust']}
+      />
+    );
+
+    expect(screen.getByRole('link')).toHaveAccessibleName(
+      'December 1, #42, Vowel Balance, Completed'
+    );
+  });
+
+  it('hides the duplicated details from the accessibility tree', () => {
+    render(
+      <DailyCodingChallengeCalendarDay
+        dayNumber={1}
+        date='2026-12-01'
+        challengeNumber={42}
+        title='Vowel Balance'
+        isAvailable={true}
+        completedLanguages={['javascript']}
+      />
+    );
+
+    // The link's accessible name already carries the challenge number,
+    // status, and language, so those children must not be announced again.
+    const dcNumber = screen.getByText('#42');
+    expect(dcNumber).toHaveAttribute('aria-hidden', 'true');
+
+    const checkmark = screen.getByTestId('calendar-day-completed');
+    expect(checkmark).toHaveAttribute('aria-hidden', 'true');
+
+    const languages = screen.getByTestId('dc-languages');
+    expect(languages).toHaveAttribute('aria-hidden', 'true');
   });
 });
 

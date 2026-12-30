@@ -170,4 +170,35 @@ describe('<DailyCodingChallengeArchive />', () => {
     ).toBeInTheDocument();
     expect(json).not.toHaveBeenCalled();
   });
+
+  it('skips malformed challenges instead of throwing', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: true,
+      json: vi.fn().mockResolvedValue([
+        {
+          id: 'valid-challenge-id',
+          date: todayMidnight,
+          challengeNumber: 1,
+          title: 'Valid challenge'
+        },
+        {
+          id: 'missing-date',
+          // date intentionally missing
+          challengeNumber: 2,
+          title: 'Malformed challenge'
+        }
+      ])
+    } as unknown as Response);
+
+    renderArchive();
+
+    expect(
+      await screen.findByRole('link', {
+        name: 'buttons.go-to-dcc-today'
+      })
+    ).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getAllByTestId('calendar-day')).toHaveLength(daysInMonth);
+    });
+  });
 });
