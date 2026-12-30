@@ -64,7 +64,17 @@ function DailyCodingChallengeCalendarDay({
       to={`/learn/daily-coding-challenge/${toMonthDay(date)}`}
       className='calendar-day available'
       data-playwright-test-label='calendar-day'
-      aria-label={formatDisplayDate(date)}
+      aria-label={`${formatDisplayDate(date)}, #${challengeNumber}, ${title}, ${
+        completed ? t('learn.completed') : t('learn.not-completed')
+      }${
+        completedLanguages.length > 0
+          ? `, ${completedLanguages
+              .map(language =>
+                language === 'javascript' ? 'JavaScript' : 'Python'
+              )
+              .join(', ')}`
+          : ''
+      }`}
     >
       <span className='calendar-day-number' aria-hidden='true'>
         {dayNumber}
@@ -73,13 +83,13 @@ function DailyCodingChallengeCalendarDay({
       <span className='dc-number'>#{challengeNumber}</span>
 
       <div className='dc-info'>
-        <div className='dc-title-wrap'>
+        <div className='dc-title-wrap' aria-hidden='true'>
           <div className='dc-title'>{truncate(title)}</div>
         </div>
 
         <Checkmark isCompleted={completed} />
 
-        <div className='dc-languages'>
+        <div className='dc-languages' aria-hidden='true'>
           {completedLanguages.includes('javascript') && (
             <div className='dc-language-icon'>
               <JavaScriptIcon />
