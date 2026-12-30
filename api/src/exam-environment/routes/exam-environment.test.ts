@@ -9,7 +9,10 @@ import {
   vi
 } from 'vitest';
 import { ExamEnvironmentExamModerationStatus } from '@prisma/client';
-import { PrismaClientValidationError } from '@prisma/client/runtime/library.js';
+import {
+  PrismaClientKnownRequestError,
+  PrismaClientValidationError
+} from '@prisma/client/runtime/library.js';
 import { Static } from '@fastify/type-provider-typebox';
 import jwt from 'jsonwebtoken';
 
@@ -418,6 +421,31 @@ describe('/exam-environment/', () => {
           message: expect.any(String)
         });
       }, 10000);
+
+      it('should return 400 without capturing to Sentry when examId is not a valid ObjectId', async () => {
+        const originalSentry = fastifyTestInstance.Sentry;
+        const captureException = vi.fn();
+        fastifyTestInstance.Sentry = { ...originalSentry, captureException };
+
+        try {
+          const res = await superPost('/exam-environment/exam/generated-exam')
+            .send({ examId: 'not-an-object-id' })
+            .set(
+              'exam-environment-authorization-token',
+              examEnvironmentAuthorizationToken
+            );
+
+          expect(res.status).toBe(400);
+          expect(res.body).toMatchObject({
+            code: 'FST_ERR_VALIDATION',
+            // oxlint-disable-next-line typescript/no-unsafe-assignment
+            message: expect.any(String)
+          });
+          expect(captureException).not.toHaveBeenCalled();
+        } finally {
+          fastifyTestInstance.Sentry = originalSentry;
+        }
+      });
 
       it('should return an error if the exam prerequisites are not met', async () => {
         await fastifyTestInstance.prisma.user.update({
@@ -1563,6 +1591,44 @@ describe('/exam-environment/', () => {
         expect(captureException).not.toHaveBeenCalled();
 
         fastifyTestInstance.Sentry = originalSentry;
+      });
+
+      it('returns 400 without capturing to Sentry on Prisma P2023 malformed ObjectId error', async () => {
+        const originalSentry = fastifyTestInstance.Sentry;
+        const captureException = vi.fn();
+        fastifyTestInstance.Sentry = { ...originalSentry, captureException };
+        vi.spyOn(
+          fastifyTestInstance.prisma.examEnvironmentExam,
+          'findUnique'
+        ).mockRejectedValueOnce(
+          new PrismaClientKnownRequestError('Malformed ObjectID', {
+            code: 'P2023',
+            clientVersion: '6.19.3'
+          })
+        );
+
+        try {
+          const body: Static<typeof examEnvironmentPostExamGeneratedExam.body> =
+            {
+              examId: mock.examId
+            };
+          const res = await superPost('/exam-environment/exam/generated-exam')
+            .send(body)
+            .set(
+              'exam-environment-authorization-token',
+              examEnvironmentAuthorizationToken
+            );
+
+          expect(res.status).toBe(400);
+          expect(res.body).toMatchObject({
+            code: 'FCC_EINVAL_EXAM_ID',
+            // oxlint-disable-next-line typescript/no-unsafe-assignment
+            message: expect.any(String)
+          });
+          expect(captureException).not.toHaveBeenCalled();
+        } finally {
+          fastifyTestInstance.Sentry = originalSentry;
+        }
       });
 
       it('captures an exception when no user is present on the request', async () => {
