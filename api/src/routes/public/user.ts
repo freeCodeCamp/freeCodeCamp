@@ -23,6 +23,7 @@ import {
   ProgressTimestamp
 } from '../../utils/progress.js';
 import { challengeTypes } from '@freecodecamp/shared/config/challenge-types';
+import { certSlugTypeMap } from '@freecodecamp/shared/config/certification-settings';
 
 type ProfileUI = Partial<{
   isLocked: boolean;
@@ -58,6 +59,19 @@ type RawUser = {
  * @param user The raw user object.
  * @returns The shared user object.
  */
+/**
+ * Removes the exam results from a completed challenge.
+ *
+ * @param challenge The completed challenge.
+ * @returns The completed challenge without examResults.
+ */
+export const removeExamResults = <T extends { examResults?: unknown }>(
+  challenge: T
+): Omit<T, 'examResults'> => {
+  const { examResults: _examResults, ...rest } = challenge;
+  return rest;
+};
+
 export const replacePrivateData = (user: RawUser) => {
   const {
     showAbout,
@@ -75,12 +89,14 @@ export const replacePrivateData = (user: RawUser) => {
   return {
     about: showAbout ? user.about : '',
     calendar: showHeatMap ? user.calendar : {},
+    // Exam results are private to the user, so they are never shared.
     completedChallenges: showTimeLine
-      ? showCerts
-        ? user.completedChallenges
-        : user.completedChallenges.filter(
-            c => c.challengeType !== challengeTypes.step
-          )
+      ? (showCerts
+          ? user.completedChallenges
+          : user.completedChallenges.filter(
+              c => c.challengeType !== challengeTypes.step
+            )
+        ).map(removeExamResults)
       : [],
     isDonating: showDonation ? user.isDonating : null,
     joinDate: showAbout ? user.joinDate : '',
@@ -93,6 +109,32 @@ export const replacePrivateData = (user: RawUser) => {
 };
 
 const blockedUserAgentParts = ['python', 'google-apps-script', 'curl'];
+
+// Certification flags hidden when the user has not chosen to show their
+// certifications. is2018FullStackCert is not in certSlugTypeMap.
+const certificationFlags = new Set<string>([
+  ...Object.values(certSlugTypeMap),
+  'is2018FullStackCert'
+]);
+
+/**
+ * Hides certification flags unless the user shows their certifications.
+ *
+ * @param flags The normalized user flags.
+ * @param showCerts Whether the user shows their certifications.
+ * @returns The flags, with certification flags set to false if hidden.
+ */
+export function hideCertificationFlags<T extends Record<string, unknown>>(
+  flags: T,
+  showCerts: boolean
+): T {
+  if (showCerts) return flags;
+  return Object.fromEntries(
+    Object.entries(flags).map(([key, value]) =>
+      certificationFlags.has(key) ? [key, false] : [key, value]
+    )
+  ) as T;
+}
 /**
  * Plugin containing public GET routes for user account management. They are kept
  * separate because they do not require CSRF protection or authorization.
@@ -197,8 +239,14 @@ export const userPublicGetRoutes: FastifyPluginCallbackTypebox = (
 
         const returnedUser = {
           ...removeNulls(publicUser),
-          ...normalizeFlags(flags),
+          ...hideCertificationFlags(
+            normalizeFlags(flags),
+            normalizedProfileUI.showCerts
+          ),
           ...sharedUser,
+          // Exam results (including failed attempts) are only visible to the
+          // user themselves, never on the public profile.
+          completedExams: [],
           picture: user.picture ?? '',
           profileUI: normalizedProfileUI,
           // TODO: should this always be returned? Shouldn't some privacy
