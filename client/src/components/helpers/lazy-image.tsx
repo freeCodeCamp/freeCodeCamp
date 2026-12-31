@@ -23,6 +23,17 @@ const LazyImage = ({
   style
 }: LazyImageProps): JSX.Element => {
   const [loaded, setLoaded] = useState(false);
+  const imgRef = React.useRef<HTMLImageElement>(null);
+
+  React.useEffect(() => {
+    if (imgRef.current) {
+      const img = imgRef.current;
+      if (img.complete && img.naturalWidth > 0) {
+        setLoaded(true);
+      }
+    }
+  }, [src]);
+
   const fullClassName = `${className} ${
     loaded ? loadedClassName : loadingClassName
   }`;
@@ -31,6 +42,7 @@ const LazyImage = ({
       alt={alt}
       className={fullClassName}
       onLoad={() => setLoaded(true)}
+      ref={imgRef}
       src={src}
       style={style}
       loading='lazy'
