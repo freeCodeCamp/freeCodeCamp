@@ -581,6 +581,7 @@ function ShowClassic({
               ? t('learn.demo-project-title')
               : t('learn.project-preview-title')
           }
+          sandbox={false}
         />
         <ShortcutsModal />
         <MobileAppModal superBlock={superBlock} />

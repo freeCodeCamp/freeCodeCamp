@@ -20,6 +20,7 @@ import './project-preview-modal.css';
 
 interface ProjectPreviewMountedPayload {
   challengeData: ChallengeData | null;
+  sandbox?: boolean;
 }
 
 interface Props {
@@ -31,6 +32,7 @@ interface Props {
   setEditorFocusability: (focusability: boolean) => void;
   previewTitle: string;
   closeText: string;
+  sandbox?: boolean;
 }
 
 const mapStateToProps = (state: unknown) => ({
@@ -51,15 +53,16 @@ function ProjectPreviewModal({
   challengeData = null,
   setEditorFocusability,
   previewTitle,
-  closeText
+  closeText,
+  sandbox = true
 }: Props): JSX.Element {
   useEffect(() => {
     if (isOpen) setEditorFocusability(false);
   }, [isOpen, setEditorFocusability]);
 
   const handlePreviewMounted = useCallback(() => {
-    projectPreviewMounted({ challengeData });
-  }, [projectPreviewMounted, challengeData]);
+    projectPreviewMounted({ challengeData, sandbox });
+  }, [projectPreviewMounted, challengeData, sandbox]);
 
   return (
     <Modal
