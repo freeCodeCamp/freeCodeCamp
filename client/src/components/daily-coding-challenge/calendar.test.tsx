@@ -1,7 +1,10 @@
-import type { ReactElement } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import React, { type ReactElement } from 'react';
+import { render, screen } from '@testing-library/react';
+import { Provider } from 'react-redux';
+import { createStore } from 'redux';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import {
+import DailyCodingChallengeCalendar, {
   getDaysInMonth,
   getMonthInfo,
   type DailyChallengeMap
@@ -82,5 +85,42 @@ describe('getMonthInfo', () => {
     const { days } = getMonthInfo(2026, 6, map, undefined, 5);
     expect(isAvailable(days, 5)).toBe(false);
     expect(isAvailable(days, 10)).toBe(true);
+  });
+});
+
+describe('<DailyCodingChallengeCalendar />', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('renders error state and skips response.json when response is not ok', async () => {
+    const jsonMock = vi.fn();
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: false,
+      status: 500,
+      json: jsonMock
+    } as unknown as Response);
+
+    const store = createStore(() => ({
+      app: {
+        user: {
+          completedDailyCodingChallenges: []
+        },
+        username: ''
+      }
+    }));
+
+    render(
+      <Provider store={store}>
+        <DailyCodingChallengeCalendar />
+      </Provider>
+    );
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'daily-coding-challenges.not-found'
+      })
+    ).toBeInTheDocument();
+    expect(jsonMock).not.toHaveBeenCalled();
   });
 });
