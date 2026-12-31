@@ -43,6 +43,14 @@ describe('format', () => {
   it(`outputs NaN as 'NaN'`, () => {
     expect(format(NaN)).toBe('NaN');
   });
+  it('formats symbols in Sets', () => {
+    expect(format(new Set([Symbol('id')]))).toBe('Set(1) {Symbol(id)}');
+  });
+  it('formats symbol keys and values in Maps', () => {
+    expect(format(new Map([[Symbol('key'), Symbol('value')]]))).toBe(
+      'Map(1) {Symbol(key) => Symbol(value)}'
+    );
+  });
   it('formats Sets', () => {
     expect(format(new Set())).toBe('Set(0) {}');
     expect(format(new Set([1, 2]))).toBe('Set(2) {1, 2}');
