@@ -75,3 +75,40 @@ export function truncate(str: string, maxLength = 35) {
   }
   return str.slice(0, maxLength) + '...';
 }
+
+interface calendarDayLabelProps {
+  date: string;
+  challengeNumber?: number;
+  title?: string;
+  completedLanguages?: string[];
+  completedLabel: string;
+  notCompletedLabel: string;
+}
+
+// Build the full accessible name for an available calendar day link
+export function buildCalendarDayLabel({
+  date,
+  challengeNumber,
+  title = '',
+  completedLanguages = [],
+  completedLabel,
+  notCompletedLabel
+}: calendarDayLabelProps) {
+  const languageNames: Record<string, string> = {
+    javascript: 'JavaScript',
+    python: 'Python'
+  };
+  const languages = Object.keys(languageNames)
+    .filter(language => completedLanguages.includes(language))
+    .map(language => languageNames[language]);
+
+  return [
+    formatDisplayDate(date),
+    challengeNumber ? `#${challengeNumber}` : '',
+    title,
+    completedLanguages.length > 0 ? completedLabel : notCompletedLabel,
+    ...languages
+  ]
+    .filter(Boolean)
+    .join(', ');
+}
