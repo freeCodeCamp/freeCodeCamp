@@ -6,7 +6,7 @@ import { connect } from 'react-redux';
 import { Container, Col, Row, Spacer } from '@freecodecamp/ui';
 import { challengeTypes } from '@freecodecamp/shared/config/challenge-types';
 import { SuperBlocks } from '@freecodecamp/shared/config/curriculum';
-import { isEqual } from 'lodash';
+import { isEqual } from 'lodash-es';
 import store from 'store';
 import { ObserveKeys } from 'react-hotkeys';
 import { YouTubeEvent } from 'react-youtube';

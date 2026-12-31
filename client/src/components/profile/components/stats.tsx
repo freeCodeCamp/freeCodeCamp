@@ -7,8 +7,7 @@ import {
 } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 import { Spacer } from '@freecodecamp/ui';
-import { last } from 'lodash-es';
-import { uniqBy } from 'lodash';
+import { last, uniqBy } from 'lodash-es';
 
 import { FullWidthRow } from '../../helpers';
 

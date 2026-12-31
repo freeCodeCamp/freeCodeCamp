@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { isEmpty } from 'lodash';
+import { isEmpty } from 'lodash-es';
 import { Button } from '@freecodecamp/ui';
 import { Link } from '../../../components/helpers';
 
