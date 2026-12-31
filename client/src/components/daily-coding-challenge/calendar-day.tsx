@@ -33,6 +33,30 @@ function Checkmark({ isCompleted }: { isCompleted: boolean }) {
     </span>
   );
 }
+
+export const getCalendarDayAriaLabel = ({
+  displayDate,
+  challengeNumber,
+  title,
+  completionLabel,
+  languageLabels
+}: {
+  displayDate: string;
+  challengeNumber?: number;
+  title: string;
+  completionLabel: string;
+  languageLabels: string;
+}): string =>
+  [
+    displayDate,
+    challengeNumber === undefined ? '' : `#${challengeNumber}`,
+    title,
+    completionLabel,
+    languageLabels
+  ]
+    .filter(Boolean)
+    .join(', ');
+
 function DailyCodingChallengeCalendarDay({
   dayNumber,
   date,
@@ -43,6 +67,13 @@ function DailyCodingChallengeCalendarDay({
 }: CalendarDayProps): JSX.Element {
   const { t } = useTranslation();
   const completed = completedLanguages.length > 0;
+  const languageLabels = completedLanguages
+    .map(language => {
+      if (language === 'javascript') return t('curriculum.topic.js');
+      if (language === 'python') return t('curriculum.topic.python');
+      return language;
+    })
+    .join(', ');
 
   if (!isAvailable)
     return (
@@ -64,7 +95,15 @@ function DailyCodingChallengeCalendarDay({
       to={`/learn/daily-coding-challenge/${toMonthDay(date)}`}
       className='calendar-day available'
       data-playwright-test-label='calendar-day'
-      aria-label={formatDisplayDate(date)}
+      aria-label={getCalendarDayAriaLabel({
+        displayDate: formatDisplayDate(date),
+        challengeNumber,
+        title,
+        completionLabel: completed
+          ? t('misc.completed')
+          : t('misc.not-completed'),
+        languageLabels
+      })}
     >
       <span className='calendar-day-number' aria-hidden='true'>
         {dayNumber}
@@ -74,7 +113,9 @@ function DailyCodingChallengeCalendarDay({
 
       <div className='dc-info'>
         <div className='dc-title-wrap'>
-          <div className='dc-title'>{truncate(title)}</div>
+          <div className='dc-title' aria-hidden='true'>
+            {truncate(title)}
+          </div>
         </div>
 
         <Checkmark isCompleted={completed} />
