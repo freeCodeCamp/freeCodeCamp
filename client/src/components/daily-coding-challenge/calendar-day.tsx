@@ -17,19 +17,23 @@ interface CalendarDayProps {
 }
 
 function Checkmark({ isCompleted }: { isCompleted: boolean }) {
+  const { t } = useTranslation();
+
   return isCompleted ? (
     <span
       className='dc-checkmark completed'
       data-playwright-test-label='calendar-day-completed'
     >
-      <GreenPass />
+      <GreenPass hushScreenReaderText />
+      <span className='sr-only'>{t('icons.passed')} </span>
     </span>
   ) : (
     <span
       className='dc-checkmark not-completed'
       data-playwright-test-label='calendar-day-not-completed'
     >
-      <GreenNotCompleted />
+      <GreenNotCompleted hushScreenReaderText />
+      <span className='sr-only'>{t('icons.not-passed')}</span>
     </span>
   );
 }
@@ -64,16 +68,15 @@ function DailyCodingChallengeCalendarDay({
       to={`/learn/daily-coding-challenge/${toMonthDay(date)}`}
       className='calendar-day available'
       data-playwright-test-label='calendar-day'
-      aria-label={formatDisplayDate(date)}
     >
+      <span className='sr-only'>{formatDisplayDate(date)} </span>
       <span className='calendar-day-number' aria-hidden='true'>
         {dayNumber}
       </span>
-
-      <span className='dc-number'>#{challengeNumber}</span>
-
+      <span className='dc-number'>#{challengeNumber}</span>{' '}
+      {title && <span className='sr-only'>{title} </span>}
       <div className='dc-info'>
-        <div className='dc-title-wrap'>
+        <div className='dc-title-wrap' aria-hidden='true'>
           <div className='dc-title'>{truncate(title)}</div>
         </div>
 
@@ -83,7 +86,7 @@ function DailyCodingChallengeCalendarDay({
           {completedLanguages.includes('javascript') && (
             <div className='dc-language-icon'>
               <JavaScriptIcon />
-              <span className='sr-only'>JavaScript</span>
+              <span className='sr-only'>JavaScript </span>
             </div>
           )}
           {completedLanguages.includes('python') && (

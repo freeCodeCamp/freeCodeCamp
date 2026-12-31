@@ -1,15 +1,37 @@
-import type { ReactElement } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import React, { type ReactElement } from 'react';
+import { render, screen } from '@testing-library/react';
+import { Provider } from 'react-redux';
+import { legacy_createStore as createStore } from 'redux';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import {
+import DailyCodingChallengeCalendar, {
   getDaysInMonth,
   getMonthInfo,
   type DailyChallengeMap
 } from './calendar';
+import { getTodayUsCentral } from './helpers';
 
 vi.mock('../../utils/get-words', () => ({
   randomQuote: () => ({ quote: 'Test quote', author: 'Test author' })
 }));
+
+vi.mock('../../redux/selectors', () => ({
+  completedDailyCodingChallengesSelector: () => [],
+  isSignedInSelector: () => true
+}));
+
+vi.mock('../helpers', async () => {
+  const actual =
+    await vi.importActual<typeof import('../helpers')>('../helpers');
+  return {
+    ...actual,
+    Loader: () => <div data-testid='calendar-loader' />
+  };
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 function buildMap(
   entries: Record<string, Partial<DailyChallengeMap>>
@@ -82,5 +104,61 @@ describe('getMonthInfo', () => {
     const { days } = getMonthInfo(2026, 6, map, undefined, 5);
     expect(isAvailable(days, 5)).toBe(false);
     expect(isAvailable(days, 10)).toBe(true);
+  });
+});
+
+describe('<DailyCodingChallengeCalendar />', () => {
+  const createMockStore = () => createStore(() => ({}));
+
+  it('shows the error fallback and clears loading without parsing JSON on non-OK responses', async () => {
+    const jsonSpy = vi.fn();
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: false,
+      status: 500,
+      json: jsonSpy
+    } as unknown as Response);
+    const consoleErrorSpy = vi
+      .spyOn(console, 'error')
+      .mockImplementation(() => {});
+
+    render(
+      <Provider store={createMockStore()}>
+        <DailyCodingChallengeCalendar />
+      </Provider>
+    );
+
+    expect(
+      await screen.findByText('daily-coding-challenges.not-found')
+    ).toBeInTheDocument();
+    expect(screen.queryByTestId('calendar-loader')).not.toBeInTheDocument();
+    expect(jsonSpy).not.toHaveBeenCalled();
+    expect(consoleErrorSpy).toHaveBeenCalled();
+  });
+
+  it('renders available calendar days and clears loading on OK responses', async () => {
+    const today = getTodayUsCentral();
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: vi.fn().mockResolvedValue([
+        {
+          id: 'challenge-1',
+          date: `${today}T00:00:00.000Z`,
+          challengeNumber: 1,
+          title: 'Sample Daily Challenge'
+        }
+      ])
+    } as unknown as Response);
+
+    render(
+      <Provider store={createMockStore()}>
+        <DailyCodingChallengeCalendar />
+      </Provider>
+    );
+
+    expect(
+      await screen.findByRole('link', { name: /Sample Daily Challenge/i })
+    ).toBeInTheDocument();
+    expect(screen.queryByTestId('calendar-loader')).not.toBeInTheDocument();
   });
 });
