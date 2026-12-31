@@ -46,6 +46,7 @@ describe('<ShowProjectLinks />', () => {
       />
     );
 
+    expect(screen.getByRole('table')).toBeInTheDocument();
     expect(
       screen.getByRole('link', { name: 'Build a Survey Form' })
     ).toHaveAttribute(
@@ -82,7 +83,7 @@ describe('<ShowProjectLinks />', () => {
     );
   });
 
-  test('renders Microsoft certification exam link', () => {
+  test('renders Microsoft certification heading without project table or policy footnote', () => {
     renderWithI18n(
       <ShowProjectLinks
         certSlug={Certification.FoundationalCSharp}
@@ -92,9 +93,10 @@ describe('<ShowProjectLinks />', () => {
       />
     );
 
+    expect(screen.queryByRole('table')).not.toBeInTheDocument();
     expect(
       screen.getByText(
-        'As part of this certification, Full Stack User passed the following exam:'
+        'As part of this certification, Full Stack User passed Foundational C# with Microsoft'
       )
     ).toBeInTheDocument();
     expect(
@@ -105,6 +107,10 @@ describe('<ShowProjectLinks />', () => {
       'href',
       '/learn/foundational-c-sharp-with-microsoft/foundational-c-sharp-with-microsoft-certification-exam/foundational-c-sharp-with-microsoft-certification-exam'
     );
+    expect(
+      screen.queryByRole('link', { name: 'academic honesty policy' })
+    ).not.toBeInTheDocument();
+    expect(screen.queryByText('Pass')).not.toBeInTheDocument();
   });
   test('renders table header with 1 colspan on legacy certification', () => {
     renderWithI18n(
