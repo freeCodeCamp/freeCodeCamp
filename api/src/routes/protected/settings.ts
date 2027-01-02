@@ -76,7 +76,10 @@ const commonImageExtensions = [
 
 const validateImageExtension = (picture?: string): boolean => {
   if (!picture) return true;
-  return commonImageExtensions.some(ext => picture.includes(`.${ext}`));
+  const normalizedPicture = picture.toLowerCase();
+  return commonImageExtensions.some(ext =>
+    normalizedPicture.includes(`.${ext}`)
+  );
 };
 
 /**
