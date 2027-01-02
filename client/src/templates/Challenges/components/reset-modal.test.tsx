@@ -32,8 +32,23 @@ interface ResetModalTestState {
   };
 }
 
-const setup = (props: { saveSubmissionToDB?: boolean } = {}) => {
-  const reduxStore = createStore();
+const setup = (
+  props: { saveSubmissionToDB?: boolean } = {},
+  { isSignedIn = false }: { isSignedIn?: boolean } = {}
+) => {
+  const reduxStore = createStore(
+    isSignedIn
+      ? {
+          app: {
+            user: {
+              sessionUser: {
+                username: 'testuser'
+              }
+            }
+          }
+        }
+      : undefined
+  );
   reduxStore.dispatch(createFiles([challengeFile]));
   reduxStore.dispatch(
     updateFile({
@@ -112,8 +127,8 @@ describe('<ResetModal />', () => {
     });
   });
 
-  it('renders the saved-code revert content for DB-backed projects', () => {
-    setup({ saveSubmissionToDB: true });
+  it('renders the saved-code revert content for signed-in users on DB-backed projects', () => {
+    setup({ saveSubmissionToDB: true }, { isSignedIn: true });
 
     const dialog = screen.getByRole('dialog', { name: 'learn.reset' });
     expect(dialog).toHaveTextContent('learn.revert-warn');
@@ -122,5 +137,20 @@ describe('<ResetModal />', () => {
     expect(
       screen.getByRole('button', { name: 'buttons.revert-to-saved-code' })
     ).toBeInTheDocument();
+  });
+
+  it('renders the lesson reset content for signed-out users on DB-backed projects', () => {
+    setup({ saveSubmissionToDB: true }, { isSignedIn: false });
+
+    const dialog = screen.getByRole('dialog', { name: 'learn.reset' });
+    expect(dialog).toHaveTextContent('learn.reset-warn');
+    expect(dialog).toHaveTextContent('learn.reset-warn-2');
+    expect(screen.queryByText('learn.revert-warn')).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'buttons.reset-lesson' })
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'buttons.revert-to-saved-code' })
+    ).not.toBeInTheDocument();
   });
 });
